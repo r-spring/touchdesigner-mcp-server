@@ -1,0 +1,517 @@
+{
+  "id": "time_filter_pop",
+  "name": "Time Filter POP",
+  "displayName": "Time Filter POP",
+  "category": "POP",
+  "subcategory": "",
+  "url": "https://docs.derivative.ca/Time_Filter_POP",
+  "description": "The Time Filter POP filters attribute values over time to smooth out noise and jitter. It can filter Point, Primitive or Vertex attributes, applying up to three passes in sequence: a filter pass, a lag pass and a post freeze pass. * Filter pass - Two main filter types are available: ** Time window filters (Gaussian, Triangle and Box) average attribute values over the most recent Filter Width time. Gaussian and Triangle filter shapes cause recent values to have more weight than the older values, while Box gives equal weight to all values within the specified Filter Width time. ** The One Euro filter is an adaptive low-pass filter that smooths more at low speeds and less at high speeds. * Lag pass - Similar to the Lag CHOP, this pass adds lag and overshoot to attribute values. Lag slows down rapid changes in the input values, while overshoot amplifies them. Each parameter has two values: when an attribute value is rising, the first lag parameter is used, and when it is decreasing, the second is used. This allows effects such as a quick rise and a slow fall, though lag up and down are often kept at the same value. * Post pass - Finally, the Freeze float parameter blends the output toward holding its current values. Note: On the time window filters (Gaussian, Triangle, Box), The Increment parameter is used as a memory optimization. When the filter widths are large a lot of memory is consumed to hold time-history. Increasing Increment compresses Increment samples into 1 sample held in memory, reducing memory use by a factor of 1/Increment, with minimal effect on accuracy. Note: You can apply time-filters on particles or POPs that have a varying number of points each frame, or re-arranged points each frame. But you need an attribute that ties a point on one frame with the same point on the next frame. The attribute `PartId` from the Particle POP is used to sync points frame-to-frame. Note: The Map page can be used to give different parameter values per-point, for example the Filter Width, giving a different reaction (filter) time for each point. See Mapping POP Attributes to Parameters. ===Notes on the One Euro Filter=== The one Euro Filter is especially useful when a person is in an interaction loop with TouchDeigner and wants quick response: It responds quickly to large changes in value, and it smooths out jitters in the input: * Cutoff Frequency: Decrease it if slow speed jitter is a problem. * Slope Cutoff Frequency: Avoids high derivative bursts caused by jitter. (The research paper implementation fixes this value to 1Hz) * Speed Coefficient: Increase if high speed lag is a problem. The 1 € filter (\"one Euro filter\") is a simple algorithm to filter noisy signals for high precision and responsiveness. It uses a first order low-pass filter with an adaptive cutoff frequency: at low speeds, a low cutoff stabilizes the signal by reducing jitter, but as speed increases, the cutoff is increased to reduce lag. The algorithm is easy to implement, uses very few resources, and with two easily understood parameters, it is easy to tune. In a comparison with other filters, the 1 € filter has less lag using a reference amount of jitter reduction. (researchgate.net) Here is a procedure to tune the One Euro filter: First Speed Coefficient is set to 0 and Cutoff Frequency to a reasonable middle-ground value such as 1 Hz. Then the body part is held steady or moved at a very low speed while Slope Cutoff Frequency is adjusted to remove jitter and preserve an acceptable lag during these slow movements (decreasing Slope Cutoff Frequency reduces jitter but increases lag, Slope Cutoff Frequency must be > 0). Next, the body part is moved quickly in different directions while Speed Coefficient is increased with a focus on minimizing lag. First find the right order of magnitude to tune Speed Coefficient, which depends on the kind of data you manipulate and their units: do not hesitate to start with values like 0.001 or 0.0001. You can first multiply and divide Speed Coefficient by factor 10 until you notice an effect on latency when moving quickly. Note that parameters Speed Coefficient and Speed Coefficient have clear conceptual relationships: if high speed lag is a problem, increase Speed Coefficient. If slow speed jitter is a problem, decrease Slope Cutoff Frequency. reference: Casiez, G., Roussel, N. and Vogel, D. (2012). 1€ Filter: A Simple Speed-based Low-pass Filter for Noisy Input in Interactive Systems See also: Filter CHOP, Lag CHOP, Cache Blend POP, Trail POP",
+  "parameters": [
+    {
+      "name": "Active",
+      "parName": "active",
+      "label": "Active",
+      "type": "Toggle",
+      "page": "Filter",
+      "description": "When enabled, the time filter POP updates its time-history with the input and filters the attributes.",
+      "isReadOnly": false,
+      "components": [
+        "active",
+        "activepulse"
+      ]
+    },
+    {
+      "name": "Always Cook",
+      "parName": "alwayscook",
+      "label": "Always Cook",
+      "type": "Toggle",
+      "page": "Filter",
+      "description": "Forces the operator to cook every frame.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Attribute Class",
+      "parName": "attrclass",
+      "label": "Attribute Class",
+      "type": "Menu",
+      "page": "Filter",
+      "description": "Whether point, primitive or vertex attributes are filtered.",
+      "isReadOnly": false,
+      "menuItems": [
+        "point",
+        "primitive",
+        "vertex"
+      ],
+      "menuLabels": [
+        "Point",
+        "Primitive",
+        "Vertex"
+      ]
+    },
+    {
+      "name": "Input Attributes",
+      "parName": "attrs",
+      "label": "Input Attributes",
+      "type": "StrMenu",
+      "page": "Filter",
+      "description": "The attributes to filter. * filters all floating point attributes.",
+      "isReadOnly": false,
+      "menuItems": [
+        "*"
+      ],
+      "menuLabels": [
+        "*"
+      ]
+    },
+    {
+      "name": "Rename to",
+      "parName": "renameto",
+      "label": "Rename to",
+      "type": "Str",
+      "page": "Filter",
+      "description": "Change the input attributes to a new name.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Type",
+      "parName": "type",
+      "label": "Type",
+      "type": "Menu",
+      "page": "Filter",
+      "description": "The type of filter used to smooth the values over time.",
+      "isReadOnly": false,
+      "menuItems": [
+        "none",
+        "gaussian",
+        "triangle",
+        "box",
+        "oneeuro"
+      ],
+      "menuLabels": [
+        "None",
+        "Gaussian",
+        "Triangle",
+        "Box",
+        "One Euro"
+      ]
+    },
+    {
+      "name": "Filter Width",
+      "parName": "width",
+      "label": "Filter Width",
+      "type": "Float",
+      "page": "Filter",
+      "description": "Width of the filter window expressed in time units.",
+      "isReadOnly": false,
+      "components": [
+        "width",
+        "widthunit"
+      ]
+    },
+    {
+      "name": "Increment",
+      "parName": "inc",
+      "label": "Increment",
+      "type": "Float",
+      "page": "Filter",
+      "description": "A lot of memory is consumed to hold time-history on the Gaussian, Triangle and Box filters. When the filter widths are large, the Increment parameter reduces memory by compressing Increment # of samples into 1 sample.",
+      "isReadOnly": false,
+      "components": [
+        "inc",
+        "incunit"
+      ]
+    },
+    {
+      "name": "Cutoff Frequency (Hz)",
+      "parName": "cutoff",
+      "label": "Cutoff Frequency (Hz)",
+      "type": "Float",
+      "page": "Filter",
+      "description": "Minimum cutoff frequency of the One Euro filter. Lower values smooth more but add lag.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Speed Coefficient",
+      "parName": "speedcoeff",
+      "label": "Speed Coefficient",
+      "type": "Float",
+      "page": "Filter",
+      "description": "How much the One Euro cutoff increases with speed. Higher values reduce lag on fast changes.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Slope Cutoff Frequency (Hz)",
+      "parName": "slopecutoff",
+      "label": "Slope Cutoff Frequency (Hz)",
+      "type": "Float",
+      "page": "Filter",
+      "description": "Cutoff frequency used to smooth the One Euro filter's speed signal.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Filter Reset",
+      "parName": "filterreset",
+      "label": "Filter Reset",
+      "type": "Toggle",
+      "page": "Filter",
+      "description": "Resets the filter.",
+      "isReadOnly": false,
+      "components": [
+        "filterreset",
+        "filterresetpulse"
+      ]
+    },
+    {
+      "name": "Fill Missed Frames",
+      "parName": "fillmissedframes",
+      "label": "Fill Missed Frames",
+      "type": "Toggle",
+      "page": "Filter",
+      "description": "Enable frame reconstruction for dropped frames using interpolation between samples.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Match by Attribute",
+      "parName": "attrmatch",
+      "label": "Match by Attribute",
+      "type": "Toggle",
+      "page": "Filter",
+      "description": "Match elements sharing the same attribute value.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Attribute Name",
+      "parName": "attrname",
+      "label": "Attribute Name",
+      "type": "StrMenu",
+      "page": "Filter",
+      "description": "Attribute to use when matching elements by attribute.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Attrib is UInt",
+      "parName": "uintmax",
+      "label": "Attrib is UInt",
+      "type": "Menu",
+      "page": "Filter",
+      "description": "When matching elements by attribute, allows to specify what the max id is. Smaller max UInt require fewer passes for the internal sort.",
+      "isReadOnly": false,
+      "menuItems": [
+        "uint4",
+        "uint8",
+        "uint12",
+        "uint16",
+        "uint20",
+        "uint24",
+        "uint28",
+        "uint32"
+      ],
+      "menuLabels": [
+        "4 bits UInt (max 16)",
+        "8 bits UInt (max 256)",
+        "12 bits UInt (max 4096)",
+        "16 bits UInt (max 65,536)",
+        "20 bits UInt (max 1 M)",
+        "24 bits UInt (max 16 M)",
+        "28 bits UInt (max 268 M)",
+        "32 bits UInt (max 4 B)"
+      ]
+    },
+    {
+      "name": "Max Number of Elements",
+      "parName": "maxelements",
+      "label": "Max Number of Elements",
+      "type": "Int",
+      "page": "Filter",
+      "description": "Sets the max number of elements to be allocated when matching by attribute. This number should be bigger than the actual number of elements for all the elements to be filtered.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Lag Type",
+      "parName": "lagtype",
+      "label": "Lag Type",
+      "type": "Menu",
+      "page": "Lag",
+      "description": "The lag type applied to the filtered attributes.",
+      "isReadOnly": false,
+      "menuItems": [
+        "none",
+        "value",
+        "amplitude"
+      ],
+      "menuLabels": [
+        "None",
+        "By Value",
+        "By Amplitude"
+      ]
+    },
+    {
+      "name": "Lag",
+      "parName": "lag",
+      "label": "Lag",
+      "type": "Float",
+      "page": "Lag",
+      "description": "Applies a lag to the input attributes. The first value is for lagging up, and the second is for lagging down. It is approximately the time that the output follows 90% of a change to the input.",
+      "isReadOnly": false,
+      "components": [
+        "lag0",
+        "lag1",
+        "lagunit"
+      ]
+    },
+    {
+      "name": "Overshoot",
+      "parName": "overshoot",
+      "label": "Overshoot",
+      "type": "Float",
+      "page": "Lag",
+      "description": "Applies overshoot to the input attributes. The first value is for overshoot while moving up, and the second is for overshoot while moving down.",
+      "isReadOnly": false,
+      "components": [
+        "overshoot0",
+        "overshoot1",
+        "overshootunit"
+      ]
+    },
+    {
+      "name": "Clamp Slope",
+      "parName": "clampslope",
+      "label": "Clamp Slope",
+      "type": "Toggle",
+      "page": "Lag",
+      "description": "Clamps the slope (or velocity) to lie between the values listed in Max Slope below. Slope is expressed as value/Units.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Max Slope",
+      "parName": "slope",
+      "label": "Max Slope",
+      "type": "Float",
+      "page": "Lag",
+      "description": "The first value limits the slope when it is rising, and the second value limits the slope when it is decreasing.",
+      "isReadOnly": false,
+      "components": [
+        "slope0",
+        "slope1"
+      ]
+    },
+    {
+      "name": "Clamp Acceleration",
+      "parName": "clampaccel",
+      "label": "Clamp Acceleration",
+      "type": "Toggle",
+      "page": "Lag",
+      "description": "Clamps the acceleration to lie between the values listed in Max Acceleration below. Acceleration is expressed as value/(Units*2) .",
+      "isReadOnly": false
+    },
+    {
+      "name": "Max Acceleration",
+      "parName": "accel",
+      "label": "Max Acceleration",
+      "type": "Float",
+      "page": "Lag",
+      "description": "The first value limits the acceleration when it is rising, and the second value limits the acceleration when it is decreasing.",
+      "isReadOnly": false,
+      "components": [
+        "accel0",
+        "accel1"
+      ]
+    },
+    {
+      "name": "Snap",
+      "parName": "snap",
+      "label": "Snap",
+      "type": "Toggle",
+      "page": "Lag",
+      "description": "When On, if the difference between the output lag value and the input attribute value is within the specified threshold, the output value gets snapped to be equal to the input value.",
+      "isReadOnly": false,
+      "components": [
+        "snap",
+        "snapthreshold"
+      ]
+    },
+    {
+      "name": "Reset Lag",
+      "parName": "lagreset",
+      "label": "Reset Lag",
+      "type": "Toggle",
+      "page": "Lag",
+      "description": "When On resets (bypasses) the lag effect.",
+      "isReadOnly": false,
+      "components": [
+        "lagreset",
+        "lagresetpulse"
+      ]
+    },
+    {
+      "name": "Freeze",
+      "parName": "freeze",
+      "label": "Freeze",
+      "type": "Float",
+      "page": "Post",
+      "description": "Blends toward holding the values: 0 filters normally, 1 freezes the output.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Reset Freeze",
+      "parName": "freezereset",
+      "label": "Reset Freeze",
+      "type": "Toggle",
+      "page": "Post",
+      "description": "Resets the freeze effect.",
+      "isReadOnly": false,
+      "components": [
+        "freezereset",
+        "freezeresetpulse"
+      ]
+    },
+    {
+      "name": "Mapping",
+      "parName": "map",
+      "label": "Mapping",
+      "type": "Sequence",
+      "page": "Map",
+      "description": "Start of Sequential Parameter Blocks for attribute-to-parameter mapping.",
+      "isReadOnly": false
+    },
+    {
+      "name": "OP",
+      "parName": "map0op",
+      "label": "OP",
+      "type": "POP",
+      "page": "Map",
+      "description": "Source OP for parameter mapping. The default of _in0 means the input POP.",
+      "isReadOnly": false,
+      "sequence": "map"
+    },
+    {
+      "name": "Element",
+      "parName": "map0element",
+      "label": "Element",
+      "type": "StrMenu",
+      "page": "Map",
+      "description": "The attribute (or component of an attribute) that will be mapped to a parameter per-point.",
+      "isReadOnly": false,
+      "sequence": "map"
+    },
+    {
+      "name": "Target Parameter",
+      "parName": "map0parm",
+      "label": "Target Parameter",
+      "type": "StrMenu",
+      "page": "Map",
+      "description": "Parameter on the current POP that will be mapped from the Element (the attribute).",
+      "isReadOnly": false,
+      "sequence": "map",
+      "menuItems": [
+        "width",
+        "cutoff",
+        "speedcoeff",
+        "slopecutoff",
+        "freeze",
+        "lag",
+        "lag0",
+        "lag1",
+        "overshoot",
+        "overshoot0",
+        "overshoot1",
+        "slope",
+        "slope0",
+        "slope1",
+        "accel",
+        "accel0",
+        "accel1",
+        "snapthreshold"
+      ],
+      "menuLabels": [
+        "width (Filter Width)",
+        "cutoff (Cutoff Frequency (Hz))",
+        "speedcoeff (Speed Coefficient)",
+        "slopecutoff (Slope Cutoff Frequency (Hz))",
+        "freeze (Freeze)",
+        "lag (Lag)",
+        "lag0",
+        "lag1",
+        "overshoot (Overshoot)",
+        "overshoot0",
+        "overshoot1",
+        "slope (Max Slope)",
+        "slope0",
+        "slope1",
+        "accel (Max Acceleration)",
+        "accel0",
+        "accel1",
+        "snapthreshold (Threshold)"
+      ]
+    },
+    {
+      "name": "Combine Operation",
+      "parName": "map0combineop",
+      "label": "Combine Operation",
+      "type": "Menu",
+      "page": "Map",
+      "description": "Combine operation for attribute value with parameter value.",
+      "isReadOnly": false,
+      "sequence": "map",
+      "menuItems": [
+        "set",
+        "mult",
+        "add"
+      ],
+      "menuLabels": [
+        "Set",
+        "Multiply",
+        "Add"
+      ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
+    }
+  ],
+  "paramsVerified": true,
+  "summary": "",
+  "tips": [],
+  "warnings": [],
+  "relatedOperators": [],
+  "commonInputs": [],
+  "commonOutputs": [],
+  "workflowPatterns": [],
+  "keywords": [],
+  "tags": [],
+  "pythonExamples": [],
+  "codeExamples": [],
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Time_Filter_POP&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "parameters and description scraped from the live Time_Filter_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
+      "url": "https://docs.derivative.ca/api.php?action=parse&page=Time_Filter_POP&prop=wikitext",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
+}

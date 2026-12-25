@@ -5,14 +5,15 @@
   "category": "SOP",
   "subcategory": "",
   "url": "https://docs.derivative.ca/Font_SOP",
-  "description": "'''Note''': Font SOP deprecated build 2019.14650, use [[Text SOP]]. The Font SOP allows you to create text in your model from Adobe Type 1 Postscript Fonts. To install fonts, copy the font files to the <code>$TFS/touch/fonts</code> directory of your installation path. They will be ready to be used in the Font SOP after restarting TouchDesigner.",
+  "description": "Note: Font SOP deprecated build 2019.14650, use Text SOP. The Font SOP allows you to create text in your model from Adobe Type 1 Postscript Fonts. To install fonts, copy the font files to the `$TFS/touch/fonts` directory of your installation path. They will be ready to be used in the Font SOP after restarting TouchDesigner.",
   "parameters": [
     {
       "name": "Primitive Type",
       "parName": "type",
       "label": "Primitive Type",
       "type": "",
-      "description": "Select from the following types. For information on the different types, see the Geometry Types section. Bzier Curves and Polygons provide the most efficient use of memory, because they use polygons for letters containing straight segments, and Bzier curves for all others. '''Note:''' Due to an Open GL bug, holes in Bzier fonts may shade incorrectly.",
+      "page": "",
+      "description": "Select from the following types. For information on the different types, see the Geometry Types section. Bzier Curves and Polygons provide the most efficient use of memory, because they use polygons for letters containing straight segments, and Bzier curves for all others. Note: Due to an Open GL bug, holes in Bzier fonts may shade incorrectly.",
       "isReadOnly": false,
       "menuItems": [
         "bezierpoly",
@@ -30,6 +31,7 @@
       "parName": "file",
       "label": "Font",
       "type": "",
+      "page": "",
       "description": "Choose the font to create the text. By clicking on the + button a File Dialog will appear, and clicking menu drop down brings up a menu of the most used fonts.",
       "isReadOnly": false
     },
@@ -38,7 +40,8 @@
       "parName": "text",
       "label": "Text",
       "type": "",
-      "description": "Enter the text you want to generate here. Your text can contain the following special characters: * <code> \\ </code> - Take the next character literally (so you can use the / and ` characters in your text); * <code> `string` </code> - Evaluate the string contained by the backquotes (above the T key) as an expression; * <code> \\n </code> - Start a new line; * <code> \\xxx </code> - Specify a character by it's ascii code (e.g. \\007). '''For Example:''' If you put something like <code>\\\\$F3</code> in the text string, you should see all the possible characters of a font as you play the animation (set the last frame to 256). '''Entering Expressions as Text''' - You can also use expressions for the text. '''For Example: '''<syntaxhighlight lang=python inline>me.time.frame</syntaxhighlight> - will display the current frame. <syntaxhighlight lang=python inline>op('null1')['chan1']</syntaxhighlight> - will display the current value of channel chan1 in CHOP <code>null1</code>. <syntaxhighlight lang=python inline>'hello world'[int(me.time.frame)%11]</syntaxhighlight> - causes the eleven letters of the text to appear in succession during the first eleven frames. '''Other Methods of Entering Text - '''You can use the <code>\\xxx</code> decimal notation to specify characters. The available characters will depend on the font type used. '''For Example: '''\\065 - will display '<code>a</code>'. You can also use the [[Par Class]] to set text in the Font SOP. This can be done from the textport, a [[Logic CHOP]] or [[Expression CHOP]], or any script. (See [[Introduction to Python Tutorial|Scripting]] articles) '''For Example: '''<syntaxhighlight lang=python inline>op('font1').par.text = 'hello world'</syntaxhighlight> - will display the words: hello world",
+      "page": "",
+      "description": "Enter the text you want to generate here. Your text can contain the following special characters: * ` \\ ` - Take the next character literally (so you can use the / and ` characters in your text); * ` `string` ` - Evaluate the string contained by the backquotes (above the T key) as an expression; * ` \\n ` - Start a new line; * ` \\xxx ` - Specify a character by it's ascii code (e.g. \\007). For Example: If you put something like `\\\\$F3` in the text string, you should see all the possible characters of a font as you play the animation (set the last frame to 256). Entering Expressions as Text - You can also use expressions for the text. For Example: me.time.frame - will display the current frame. op('null1')['chan1'] - will display the current value of channel chan1 in CHOP `null1`. 'hello world'[int(me.time.frame)%11] - causes the eleven letters of the text to appear in succession during the first eleven frames. Other Methods of Entering Text - You can use the `\\xxx` decimal notation to specify characters. The available characters will depend on the font type used. For Example: \\065 - will display '`a`'. You can also use the Par Class to set text in the Font SOP. This can be done from the textport, a Logic CHOP or Expression CHOP, or any script. (See Scripting articles) For Example: op('font1').par.text = 'hello world' - will display the words: hello world",
       "isReadOnly": false
     },
     {
@@ -46,6 +49,7 @@
       "parName": "hcenter",
       "label": "Center Text Horizontally",
       "type": "",
+      "page": "",
       "description": "This check box allows you to center the text horizontally about X = 0.",
       "isReadOnly": false
     },
@@ -54,6 +58,7 @@
       "parName": "vcenter",
       "label": "Center Text Vertically",
       "type": "",
+      "page": "",
       "description": "This check box allows you to center the text vertically about Y = 0.",
       "isReadOnly": false
     },
@@ -62,17 +67,13 @@
       "parName": "t",
       "label": "Translate",
       "type": "",
+      "page": "",
       "description": "Translates the geometry in x, y and z.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "tx",
         "ty",
         "tz"
-      ],
-      "menuLabels": [
-        "X",
-        "Y",
-        "Z"
       ]
     },
     {
@@ -80,15 +81,12 @@
       "parName": "s",
       "label": "Scale",
       "type": "",
+      "page": "",
       "description": "Scales the text in the X and Y axis.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "sx",
         "sy"
-      ],
-      "menuLabels": [
-        "X",
-        "Y"
       ]
     },
     {
@@ -96,15 +94,12 @@
       "parName": "kern",
       "label": "Kerning",
       "type": "",
+      "page": "",
       "description": "Letter spacing in the X direction. Line spacing in the Y direction if there are multiple lines. If you need manual character-by-character, you can do it in Model mode.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "kernx",
         "kerny"
-      ],
-      "menuLabels": [
-        "X",
-        "Y"
       ]
     },
     {
@@ -112,6 +107,7 @@
       "parName": "italic",
       "label": "Italic Angle",
       "type": "",
+      "page": "",
       "description": "Doesn't actually give an italic version of the font, but rather obliques the text by shearing it the specified number of degrees. A negative number makes the text slant to the left.",
       "isReadOnly": false
     },
@@ -120,6 +116,7 @@
       "parName": "lod",
       "label": "Level of Detail",
       "type": "",
+      "page": "",
       "description": "Adobe fonts are defined by Bzier curves. If polygons only is selected, the Font SOP converts these to polygons. This value adjusts the number of points in the polygons that it gets converted to.",
       "isReadOnly": false
     },
@@ -128,6 +125,7 @@
       "parName": "hole",
       "label": "Hole Faces",
       "type": "",
+      "page": "",
       "description": "Generates holes in polygons and Bzier faces.",
       "isReadOnly": false
     },
@@ -136,6 +134,7 @@
       "parName": "texture",
       "label": "Texture Coordinates",
       "type": "",
+      "page": "",
       "description": "This adds uv coordinates to the geometry created by the Font SOP.",
       "isReadOnly": false,
       "menuItems": [
@@ -161,13 +160,13 @@
   "pythonExamples": [],
   "codeExamples": [],
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Font_SOP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the live Font_SOP wiki page",
+      "fact": "parameters and description scraped from the live Font_SOP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Font_SOP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

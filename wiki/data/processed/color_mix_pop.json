@@ -1,0 +1,457 @@
+{
+  "id": "color_mix_pop",
+  "name": "Color Mix POP",
+  "displayName": "Color Mix POP",
+  "category": "POP",
+  "subcategory": "",
+  "url": "https://docs.derivative.ca/Color_Mix_POP",
+  "description": "The Color Mix POP can do a series of color operations on attributes within one node, including combining multiple attributes. It is similar to the Math Mix POP, but is specialized to do color composition operations. Each sequential block on Color Mix's Combine page is an operation that can combine one, two or three attributes. There are over 30 different operations to choose from, such as screen(A, B), or overlay(A, B). Scope A, Scope B and Scope C are parameters containing attribute names of the incoming POPs. Handling Inputs: All inputs' attributes are auto-named. The first input's attributes have their names unchanged, but the second input's attributes are prefixed with `in1_`, such as `in1_Color`. Attribute names are prefixed with `in2_` etc for the other inputs. These attribute names appear in the menus to the right of each Scope A, B and C on the Combine page. On the Inputs page, Color Mix lets you choose whether you are operating on point, vertex or primitive attributes. Inputs that are a single-point are treated as constant values and can be combined with multi-point POPs. Otherwise, when the input's sizes (number of points) don't match, it gives you a choice of erroring, warning or ignoring the mis-match, and a choice of how to make them align. Combine page: Each sequential block is like a mini-equation that lets you operate on one, two or three attributes, and put the result in the same or another attribute. * Operation - There are over 30 possible operations. * Scope A - an attribute, or components of attributes like `Color(0) Color(1) Color(2)`, or its equivalent `Color.rgb` * Scope B - an attribute (if applicable) * Scope C - an attribute (if applicable) * Result Scope (an existing attribute name, components, or a new attribute name) For A and B you can also put constant numbers, or constant vectors like `.3 .4 .5`. Also on the Uniforms page you can specify temporary attributes that have constant values that also can be used on the Combine page. Scope A, B or C can contain an attribute name, or individual \"components\" of a \"vector attribute\". Since we can put in the Scope A, B or C things like `Color(0) Color(2) N(0)`, you can actually mix and reorder components and put the results in any (other) component combination of one attribute. Attribute menu - From the Scope A, B and C's menu on their right you can choose from the incoming attributes, the new attributes you created in Color Mix, and also via the > at the bottom of the menu the set of very useful built-in attributes (they all start with a `_`. Built-in attributes include the point index, normalized indexes, the time slice step time, Pi (3.14157), Dimensions, number of points, etc. The Result Scope parameter directs the results of an operation to an attribute. You specify the name of the attribute you want to create or over-write, and it will do its best to figure out its properties - type and size. It visually shows in italics what attribute that a block would be writing to, without you explicitly specifying. It handles combining floats with floats, floats with vectors, and vectors with vectors. You can specify groups of points/vertices to operate on, others being untouched or left at default values. Output page - lets you keep or delete temporary attributes: ** Delete Attributes - which ones to delete from the output ** Delete New Attributes toggle Note that on the Common page you can select to output only the attributes that were affected in the POP, useful for cases where you want to output one attribute per POP. Pseudocode - Note the pop-up info (middle-click on the node) contains pseudocode of the operations in this POP, for easier understanding of what the POP is doing. It uses the primitives and vertices of the first input and other inputs' primitives and vertices are ignored. Optimized - Note that any attribute you select on the Inputs page does not copy the attribute data - it remains as a reference to the attribute arrays of the incoming POPs. Attaching an Info DAT will show you raw GLSL code that is generated. See also Math Mix POP See also Color Mix Combine Functions, Math Mix Combine Functions",
+  "parameters": [
+    {
+      "name": "Attribute Class",
+      "parName": "attrclass",
+      "label": "Attribute Class",
+      "type": "Menu",
+      "page": "Inputs",
+      "description": "Makes the POP operate on point attributes, vertex attributes or primitive attributes where applicable.",
+      "isReadOnly": false,
+      "menuItems": [
+        "point",
+        "vertex",
+        "primitive"
+      ],
+      "menuLabels": [
+        "Point",
+        "Vertex",
+        "Primitive"
+      ]
+    },
+    {
+      "name": "Length Mismatch",
+      "parName": "lengthmismatchnotif",
+      "label": "Length Mismatch",
+      "type": "Menu",
+      "page": "Inputs",
+      "description": "Length mis-match motification action.",
+      "isReadOnly": false,
+      "menuItems": [
+        "lengthmismatchnotif",
+        "lengthmismatchaction"
+      ],
+      "menuLabels": [
+        "Length Mismatch",
+        "Length Mismatch Action"
+      ]
+    },
+    {
+      "name": "Group",
+      "parName": "group",
+      "label": "Group",
+      "type": "StrMenu",
+      "page": "Inputs",
+      "description": "If there are input groups, specifying a group name in this field will cause this POP to act only upon the group specified.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Input",
+      "parName": "input",
+      "label": "Input",
+      "type": "Sequence",
+      "page": "Inputs",
+      "description": "Start of Sequential Parameter Blocks managing the inputs of the POP.",
+      "isReadOnly": false
+    },
+    {
+      "name": "In POP",
+      "parName": "input0pop",
+      "label": "In POP",
+      "type": "POP",
+      "page": "Inputs",
+      "description": "Input POP for the current input.",
+      "isReadOnly": false,
+      "sequence": "input"
+    },
+    {
+      "name": "Vector",
+      "parName": "vec",
+      "label": "Vector",
+      "type": "Sequence",
+      "page": "Uniforms",
+      "description": "Start of Sequential Parameter Blocks to define uniform variables.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "vec0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Uniforms",
+      "description": "The name of the uniform.",
+      "isReadOnly": false,
+      "sequence": "vec"
+    },
+    {
+      "name": "Type",
+      "parName": "vec0type",
+      "label": "Type",
+      "type": "Menu",
+      "page": "Uniforms",
+      "description": "The number of components for the array.",
+      "isReadOnly": false,
+      "sequence": "vec",
+      "menuItems": [
+        "float",
+        "float2",
+        "float3",
+        "float4",
+        "double",
+        "double2",
+        "double3",
+        "double4",
+        "int",
+        "int2",
+        "int3",
+        "int4",
+        "uint",
+        "uint2",
+        "uint3",
+        "uint4"
+      ],
+      "menuLabels": [
+        "float",
+        "float2",
+        "float3",
+        "float4",
+        "double",
+        "double2",
+        "double3",
+        "double4",
+        "int",
+        "int2",
+        "int3",
+        "int4",
+        "uint",
+        "uint2",
+        "uint3",
+        "uint4"
+      ]
+    },
+    {
+      "name": "Value",
+      "parName": "vec0value",
+      "label": "Value",
+      "type": "Float",
+      "page": "Uniforms",
+      "description": "Vector value.",
+      "isReadOnly": false,
+      "sequence": "vec",
+      "components": [
+        "vec0value0",
+        "vec0value1",
+        "vec0value2",
+        "vec0value3"
+      ]
+    },
+    {
+      "name": "Pre-Multiply RGB by Alpha",
+      "parName": "premultcolor",
+      "label": "Pre-Multiply RGB by Alpha",
+      "type": "Toggle",
+      "page": "Uniforms",
+      "description": "Enable RGB values pre-multiplication with the Alpha.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Color",
+      "parName": "color",
+      "label": "Color",
+      "type": "Sequence",
+      "page": "Uniforms",
+      "description": "Start of Sequential Parameter Blocks for color uniforms.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "color0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Uniforms",
+      "description": "The name of the color uniform.",
+      "isReadOnly": false,
+      "sequence": "color"
+    },
+    {
+      "name": "RGB",
+      "parName": "color0rgb",
+      "label": "RGB",
+      "type": "RGBA",
+      "page": "Uniforms",
+      "description": "RGB Color.",
+      "isReadOnly": false,
+      "sequence": "color",
+      "components": [
+        "color0rgbr",
+        "color0rgbg",
+        "color0rgbb"
+      ]
+    },
+    {
+      "name": "Alpha",
+      "parName": "color0alpha",
+      "label": "Alpha",
+      "type": "Float",
+      "page": "Uniforms",
+      "description": "Alpha value.",
+      "isReadOnly": false,
+      "sequence": "color"
+    },
+    {
+      "name": "Combine",
+      "parName": "comb",
+      "label": "Combine",
+      "type": "Sequence",
+      "page": "Combine",
+      "description": "Start of Sequential Parameter Blocks for combines.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Operation",
+      "parName": "comb0oper",
+      "label": "Operation",
+      "type": "Menu",
+      "page": "Combine",
+      "description": "Selects the combine operation to perform.",
+      "isReadOnly": false,
+      "sequence": "comb",
+      "menuItems": [
+        "none",
+        "copya",
+        "monochrome",
+        "luminance",
+        "brightness",
+        "contrast",
+        "gamma",
+        "lumagamma",
+        "blacklevel",
+        "lumablacklevel",
+        "saturation",
+        "hueshift",
+        "rgbtohsv",
+        "hsvtorgb",
+        "rgbmax",
+        "add",
+        "asubb",
+        "mult",
+        "min",
+        "max",
+        "avg",
+        "difference",
+        "hardlight",
+        "hue",
+        "inside",
+        "insideluma",
+        "inversecolor",
+        "lift",
+        "lumadifference",
+        "outside",
+        "over",
+        "overlay",
+        "screen",
+        "under",
+        "vibrance",
+        "matte",
+        "rangefrom",
+        "rangeto",
+        "mix",
+        "clamp"
+      ],
+      "menuLabels": [
+        "None",
+        "A",
+        "monochrome(A, B)",
+        "luminance(A)",
+        "brightness(A, B)",
+        "contrast(A, B, C)",
+        "gamma(A, B)",
+        "lumagamma(A, B)",
+        "blacklevel(A, B)",
+        "lumablacklevel(A, B)",
+        "saturation(A, B)",
+        "hueshift(A, B)",
+        "RGBtoHSV(A)",
+        "HSVtoRGB(A)",
+        "rgbmax(A)",
+        "A + B",
+        "A - B",
+        "A * B",
+        "min(A, B)",
+        "max(A, B)",
+        "avg(A, B)",
+        "difference(A, B)",
+        "hardlight(A, B)",
+        "hue(A, B)",
+        "inside(A, B)",
+        "insideluma(A, B)",
+        "inversecolor(A, B)",
+        "lift(A, B)",
+        "lumadifference(A, B)",
+        "outside(A, B)",
+        "over(A, B)",
+        "overlay(A, B)",
+        "screen(A, B)",
+        "under(A, B)",
+        "vibrance(A, B)",
+        "matte(A, B, C)",
+        "rangefrom(A, B, C)",
+        "rangeto(A, B, C)",
+        "mix(A, B, C)",
+        "clamp(A, B, C)"
+      ]
+    },
+    {
+      "name": "Scope A",
+      "parName": "comb0scopea",
+      "label": "Scope A",
+      "type": "StrMenu",
+      "page": "Combine",
+      "description": "Attribute scope for operand A.",
+      "isReadOnly": false,
+      "sequence": "comb",
+      "menuItems": [
+        "Color",
+        "Color.rgb"
+      ],
+      "menuLabels": [
+        "Color",
+        "Color.rgb"
+      ]
+    },
+    {
+      "name": "Scope B",
+      "parName": "comb0scopeb",
+      "label": "Scope B",
+      "type": "StrMenu",
+      "page": "Combine",
+      "description": "Attribute scope for operand B.",
+      "isReadOnly": false,
+      "sequence": "comb",
+      "menuItems": [
+        "Color",
+        "Color.rgb"
+      ],
+      "menuLabels": [
+        "Color",
+        "Color.rgb"
+      ]
+    },
+    {
+      "name": "Scope C",
+      "parName": "comb0scopec",
+      "label": "Scope C",
+      "type": "StrMenu",
+      "page": "Combine",
+      "description": "Attribute scope for operand C.",
+      "isReadOnly": false,
+      "sequence": "comb",
+      "menuItems": [
+        "Color",
+        "Color.rgb"
+      ],
+      "menuLabels": [
+        "Color",
+        "Color.rgb"
+      ]
+    },
+    {
+      "name": "Result Scope",
+      "parName": "comb0result",
+      "label": "Result Scope",
+      "type": "StrMenu",
+      "page": "Combine",
+      "description": "Operation result output attribute scope.",
+      "isReadOnly": false,
+      "sequence": "comb",
+      "menuItems": [
+        "Color",
+        "Color.rgb",
+        "N",
+        "Tex",
+        "Tex.i01"
+      ],
+      "menuLabels": [
+        "Color",
+        "Color.rgb",
+        "N",
+        "Tex",
+        "Tex.i01"
+      ]
+    },
+    {
+      "name": "Delete Attributes",
+      "parName": "delattrs",
+      "label": "Delete Attributes",
+      "type": "StrMenu",
+      "page": "Output",
+      "description": "Attributes to delete from output.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete New Attributes",
+      "parName": "delnewattrs",
+      "label": "Delete New Attributes",
+      "type": "Toggle",
+      "page": "Output",
+      "description": "Enable removal of attributes created by the operator",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
+    }
+  ],
+  "paramsVerified": true,
+  "summary": "",
+  "tips": [],
+  "warnings": [],
+  "relatedOperators": [],
+  "commonInputs": [],
+  "commonOutputs": [],
+  "workflowPatterns": [],
+  "keywords": [],
+  "tags": [],
+  "pythonExamples": [],
+  "codeExamples": [],
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Color_Mix_POP&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "parameters and description scraped from the live Color_Mix_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
+      "url": "https://docs.derivative.ca/api.php?action=parse&page=Color_Mix_POP&prop=wikitext",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
+}

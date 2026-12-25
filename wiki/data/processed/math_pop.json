@@ -3,13 +3,14 @@
   "id": "math_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Math POP takes one attribute of its input, does some math operations, and outputs to any existing attribute or a new attribute. The attribute you specify can be any type, including float2, float3, float4. For Input Attribute Scope you can specify a subset of the components, like <code>P(1) P(0)</code> which has the effect of re-ordering Y and X. Math operation include simple Multiply and Add, as well as 30+ math functions including the trigonometry functions, exponential, log, power, and combining multiple components of an attribute into one like <code>length()</code>. The result can then be re-ranged (see the standalone [[ReRange POP]] and quantized (see the standalone [[Quantize POP]]). If you set Parameter Size to 3 and your attribute is a float3 like <code>P</code>, then for each component of <code>P</code> you can have separate Multiply, Add and Operation parameters. The Math POP operates on either point, vertex or primitive attributes. Angle Units can be specified in degrees, radians or rotations (cycles). One cycle is 360 degrees or 6.283 (2 Pi) radians. When creating new attribute, the Math POP will determine what data type it will be, but you can override it with the >>> expansion parameters. You can cause the output parameter to be integers. See also [[Math Mix POP]], [[Math Combine POP]], [[ReRange POP]], [[Quantize POP]]",
+  "description": "The Math POP takes one attribute of its input, does some math operations, and outputs to any existing attribute or a new attribute. The attribute you specify can be any type, including float2, float3, float4. For Input Attribute Scope you can specify a subset of the components, like `P(1) P(0)` which has the effect of re-ordering Y and X. Math operation include simple Multiply and Add, as well as 30+ math functions including the trigonometry functions, exponential, log, power, and combining multiple components of an attribute into one like `length()`. The result can then be re-ranged (see the standalone ReRange POP and quantized (see the standalone Quantize POP). If you set Parameter Size to 3 and your attribute is a float3 like `P`, then for each component of `P` you can have separate Multiply, Add and Operation parameters. The Math POP operates on either point, vertex or primitive attributes. Angle Units can be specified in degrees, radians or rotations (cycles). One cycle is 360 degrees or 6.283 (2 Pi) radians. When creating new attribute, the Math POP will determine what data type it will be, but you can override it with the >>> expansion parameters. You can cause the output parameter to be integers. See also Math Mix POP, Math Combine POP, ReRange POP, Quantize POP See also Math Mix Combine Functions, POP Rotations",
   "parameters": [
     {
       "name": "Attribute Class",
       "parName": "attrclass",
       "label": "Attribute Class",
       "type": "Menu",
+      "page": "Math",
       "description": "Makes the POP operate on point attributes, vertex attributes or primitive attributes where applicable.",
       "isReadOnly": false,
       "menuItems": [
@@ -28,6 +29,7 @@
       "parName": "group",
       "label": "Group",
       "type": "StrMenu",
+      "page": "Math",
       "description": "If there are input groups, specifying a group name in this field will cause this POP to act only upon the group specified.",
       "isReadOnly": false
     },
@@ -36,6 +38,7 @@
       "parName": "inputattrscope",
       "label": "Input Attribute Scope",
       "type": "StrMenu",
+      "page": "Math",
       "description": "Input's attributes you want to affect within the chosen attribute class, or attribute components.",
       "isReadOnly": false
     },
@@ -44,6 +47,7 @@
       "parName": "angleunit",
       "label": "Angle Units",
       "type": "Menu",
+      "page": "Math",
       "description": "Any angles in parameters are expressed in degrees (0-360 is one rotation), radians (0-2*pi) or cycles (0-1 is one rotation).",
       "isReadOnly": false,
       "menuItems": [
@@ -62,6 +66,7 @@
       "parName": "parsize",
       "label": "Parameter Size",
       "type": "Menu",
+      "page": "Math",
       "description": "Number of independent configurable parameter values.",
       "isReadOnly": false,
       "menuItems": [
@@ -82,6 +87,7 @@
       "parName": "preoper",
       "label": "Pre Operation",
       "type": "Menu",
+      "page": "Math",
       "description": "Math operation before the add-multiply-add.",
       "isReadOnly": false,
       "menuItems": [
@@ -170,6 +176,7 @@
       "parName": "preadd",
       "label": "Pre Add",
       "type": "Float",
+      "page": "Math",
       "description": "Value to add before the multiply.",
       "isReadOnly": false
     },
@@ -178,6 +185,7 @@
       "parName": "mult",
       "label": "Multiply",
       "type": "Float",
+      "page": "Math",
       "description": "Multiply by this value.",
       "isReadOnly": false
     },
@@ -186,6 +194,7 @@
       "parName": "postadd",
       "label": "Post Add",
       "type": "Float",
+      "page": "Math",
       "description": "Value to add after the multiply.",
       "isReadOnly": false
     },
@@ -194,6 +203,7 @@
       "parName": "postoper",
       "label": "Post Operation",
       "type": "Menu",
+      "page": "Math",
       "description": "Math operation after the add-multiply-add.",
       "isReadOnly": false,
       "menuItems": [
@@ -282,6 +292,7 @@
       "parName": "fromlow",
       "label": "Map from Low",
       "type": "Float",
+      "page": "Math",
       "description": "Reranges the attribute value.",
       "isReadOnly": false
     },
@@ -290,6 +301,7 @@
       "parName": "fromhigh",
       "label": "Map from High",
       "type": "Float",
+      "page": "Math",
       "description": "Reranges the attribute value.",
       "isReadOnly": false
     },
@@ -298,6 +310,7 @@
       "parName": "tolow",
       "label": "Map to Low",
       "type": "Float",
+      "page": "Math",
       "description": "Reranges the attribute value.",
       "isReadOnly": false
     },
@@ -306,6 +319,7 @@
       "parName": "tohigh",
       "label": "Map to High",
       "type": "Float",
+      "page": "Math",
       "description": "Reranges the attribute value.",
       "isReadOnly": false
     },
@@ -314,6 +328,7 @@
       "parName": "quantize",
       "label": "Quantize",
       "type": "Menu",
+      "page": "Math",
       "description": "Convert values into a finite set of discrete levels.",
       "isReadOnly": false,
       "menuItems": [
@@ -346,6 +361,7 @@
       "parName": "castto",
       "label": "Cast to",
       "type": "Menu",
+      "page": "Math",
       "description": "Allows to cast the output attribute to a different type if wanted.",
       "isReadOnly": false,
       "menuItems": [
@@ -364,6 +380,7 @@
       "parName": "outputattrscope",
       "label": "Output Attribute Scope",
       "type": "StrMenu",
+      "page": "Math",
       "description": "Name of attribute to output (can choose components of attribute), can choose from menu.",
       "isReadOnly": false,
       "menuItems": [
@@ -390,6 +407,7 @@
       "parName": "overrideautoattr",
       "label": "Override Automatic Attribute",
       "type": "Toggle",
+      "page": "Math",
       "description": "Whether to override the kind of attribute automatically created based on the POP input and parameters. Allows to specify manually the type and number of components of the new attribute.",
       "isReadOnly": false
     },
@@ -398,6 +416,7 @@
       "parName": "attrtype",
       "label": "Attribute Type",
       "type": "Menu",
+      "page": "Math",
       "description": "The output attribute's data type, default float.",
       "isReadOnly": false,
       "menuItems": [
@@ -426,6 +445,7 @@
       "parName": "attrnumcomps",
       "label": "Components",
       "type": "Menu",
+      "page": "Math",
       "description": "The number of components in the new custom attribute.",
       "isReadOnly": false,
       "menuItems": [
@@ -446,20 +466,42 @@
       "parName": "attrdefaultval",
       "label": "Default Value",
       "type": "Float",
+      "page": "Math",
       "description": "Default values of the output attribute components if they cannot be computed.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "attrdefaultval0",
         "attrdefaultval1",
         "attrdefaultval2",
         "attrdefaultval3"
-      ],
-      "menuLabels": [
-        "Default Value",
-        "Default Value",
-        "Default Value",
-        "Default Value"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -479,13 +521,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Math_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Math_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Math_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

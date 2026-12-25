@@ -5,13 +5,14 @@
   "category": "TOP",
   "subcategory": "",
   "url": "https://docs.derivative.ca/SVG_TOP",
-  "description": "The SVG TOP has been deprecated and no longer works. Try [[palette:webSvg]] as an alternative. See also the [[Web Render TOP]].",
+  "description": "The SVG TOP has been deprecated and no longer works. Try palette:webSvg as an alternative. See also the Web Render TOP.",
   "parameters": [
     {
       "name": "File",
       "parName": "file",
       "label": "File",
       "type": "File",
+      "page": "Load",
       "description": "The path and name of the SVG file to load. File format .svg supported.",
       "isReadOnly": false
     },
@@ -20,6 +21,7 @@
       "parName": "dat",
       "label": "DAT",
       "type": "DAT",
+      "page": "Load",
       "description": "Not currently used.",
       "isReadOnly": false
     },
@@ -28,6 +30,7 @@
       "parName": "reload",
       "label": "Reload",
       "type": "Toggle",
+      "page": "Load",
       "description": "Change from 0 to 1 to force the file to reload, useful when the file changes or did not exist at first.",
       "isReadOnly": false
     },
@@ -36,6 +39,7 @@
       "parName": "antialias",
       "label": "Anti-Alias",
       "type": "Menu",
+      "page": "Load",
       "description": "Sets the level of anti-aliasing in the scene. Setting this to higher values uses more graphics memory.",
       "isReadOnly": false,
       "menuItems": [
@@ -66,17 +70,13 @@
       "parName": "bgcolor",
       "label": "Background Color",
       "type": "RGB",
+      "page": "Load",
       "description": "Sets the background color in the image.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "bgcolorr",
         "bgcolorg",
         "bgcolorb"
-      ],
-      "menuLabels": [
-        "Red",
-        "Green",
-        "Blue"
       ]
     },
     {
@@ -84,6 +84,7 @@
       "parName": "bgalpha",
       "label": "Background Alpha",
       "type": "Float",
+      "page": "Load",
       "description": "Sets the background alpha in the image.",
       "isReadOnly": false
     },
@@ -92,6 +93,7 @@
       "parName": "xord",
       "label": "Transform Order",
       "type": "Menu",
+      "page": "Transform",
       "description": "The menu attached to this parameter allows you to specify the order in which the changes to your TOP will take place. Changing the Transform order will change where things go much the same way as going a block and turning east gets you to a different place than turning east and then going a block.",
       "isReadOnly": false,
       "menuItems": [
@@ -116,6 +118,7 @@
       "parName": "rord",
       "label": "Rotate Order",
       "type": "Menu",
+      "page": "Transform",
       "description": "The rotational matrix presented when you click on this option allows you to set the transform order for the TOP's rotations. As with transform order (above), changing the order in which the TOP's rotations take place will alter the TOP's final position.",
       "isReadOnly": false,
       "menuItems": [
@@ -140,15 +143,12 @@
       "parName": "t",
       "label": "Translate",
       "type": "XY",
+      "page": "Transform",
       "description": "The two fields for Translate allows you to specify transforms in x and y axes.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "tx",
         "ty"
-      ],
-      "menuLabels": [
-        "X",
-        "Y"
       ]
     },
     {
@@ -156,6 +156,7 @@
       "parName": "tunit",
       "label": "Translate Unit",
       "type": "Menu",
+      "page": "Transform",
       "description": "Select the units for this parameter from Pixels, Fraction (0-1), Fraction Aspect (0-1 considering aspect ratio).",
       "isReadOnly": false
     },
@@ -164,17 +165,13 @@
       "parName": "r",
       "label": "Rotate",
       "type": "XYZ",
+      "page": "Transform",
       "description": "The three fields for Rotate allow you to specify the amount of rotation along any of the three axes.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "rx",
         "ry",
         "rz"
-      ],
-      "menuLabels": [
-        "X",
-        "Y",
-        "Z"
       ]
     },
     {
@@ -182,15 +179,12 @@
       "parName": "s",
       "label": "Scale",
       "type": "XY",
+      "page": "Transform",
       "description": "The two fields for Scale allows you to specify transforms in x and y axes.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "sx",
         "sy"
-      ],
-      "menuLabels": [
-        "X",
-        "Y"
       ]
     },
     {
@@ -198,15 +192,12 @@
       "parName": "p",
       "label": "Pivot",
       "type": "XY",
-      "description": "The Pivot point edit fields allow you to define the point about which the TOP scales and rotates. Altering the pivot point of a TOP produces different results depending on the transformation performed on the TOP image. For example, during a scaling operation, if the pivot point of a TOP image is located at <code>-1,-1</code> and you wanted to scale the image by <code>0.5</code> (reduce its size by 50%), then the TOP would scale toward the pivot point and appear to slide down and to the left.",
+      "page": "Transform",
+      "description": "The Pivot point edit fields allow you to define the point about which the TOP scales and rotates. Altering the pivot point of a TOP produces different results depending on the transformation performed on the TOP image. For example, during a scaling operation, if the pivot point of a TOP image is located at `-1,-1` and you wanted to scale the image by `0.5` (reduce its size by 50%), then the TOP would scale toward the pivot point and appear to slide down and to the left.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "px",
         "py"
-      ],
-      "menuLabels": [
-        "X",
-        "Y"
       ]
     },
     {
@@ -214,8 +205,262 @@
       "parName": "punit",
       "label": "Pivot Unit",
       "type": "Menu",
+      "page": "Transform",
       "description": "Select the units for this parameter from Pixels, Fraction (0-1), Fraction Aspect (0-1 considering aspect ratio).",
       "isReadOnly": false
+    },
+    {
+      "name": "Output Resolution",
+      "parName": "outputresolution",
+      "label": "Output Resolution",
+      "type": "Menu",
+      "page": "Common",
+      "description": "quickly change the resolution of the TOP's data.",
+      "isReadOnly": false,
+      "menuItems": [
+        "useinput",
+        "eighth",
+        "quarter",
+        "half",
+        "2x",
+        "4x",
+        "8x",
+        "fit",
+        "limit",
+        "custom"
+      ],
+      "menuLabels": [
+        "Use Input",
+        "Eighth",
+        "Quarter",
+        "Half",
+        "2X",
+        "4X",
+        "8X",
+        "Fit Resolution",
+        "Limit Resolution",
+        "Custom Resolution"
+      ]
+    },
+    {
+      "name": "Resolution",
+      "parName": "resolution",
+      "label": "Resolution",
+      "type": "Int",
+      "page": "Common",
+      "description": "Enabled only when the Resolution parameter is set to Custom Resolution. Some Generators like Constant and Ramp do not use inputs and only use this field to determine their size. The drop down menu on the right provides some commonly used resolutions.",
+      "isReadOnly": false,
+      "components": [
+        "resolutionw",
+        "resolutionh"
+      ]
+    },
+    {
+      "name": "Resolution Menu",
+      "parName": "resmenu",
+      "label": "Resolution Menu",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "A drop-down menu with some commonly used resolutions.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Use Global Res Multiplier",
+      "parName": "resmult",
+      "label": "Use Global Res Multiplier",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Uses the Global Resolution Multiplier found in Edit&gt;Preferences&gt;TOPs. This multiplies all the TOPs resolutions by the set amount. This is handy when working on computers with different hardware specifications. If a project is designed on a desktop workstation with lots of graphics memory, a user on a laptop with only 64MB VRAM can set the Global Resolution Multiplier to a value of half or quarter so it runs at an acceptable speed. By checking this checkbox on, this TOP is affected by the global multiplier.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Output Aspect",
+      "parName": "outputaspect",
+      "label": "Output Aspect",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Sets the image aspect ratio allowing any textures to be viewed in any size. Watch for unexpected results when compositing TOPs with different aspect ratios. (You can define images with non-square pixels using xres, yres, aspectx, aspecty where xres/yres != aspectx/aspecty.)",
+      "isReadOnly": false,
+      "menuItems": [
+        "useinput",
+        "resolution",
+        "custom"
+      ],
+      "menuLabels": [
+        "Use Input",
+        "Resolution",
+        "Custom Aspect"
+      ]
+    },
+    {
+      "name": "Aspect",
+      "parName": "aspect",
+      "label": "Aspect",
+      "type": "Float",
+      "page": "Common",
+      "description": "Use when Output Aspect parameter is set to Custom Aspect.",
+      "isReadOnly": false,
+      "components": [
+        "aspect1",
+        "aspect2"
+      ]
+    },
+    {
+      "name": "Aspect Menu",
+      "parName": "armenu",
+      "label": "Aspect Menu",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "A drop-down menu with some commonly used aspect ratios.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Input Smoothness",
+      "parName": "inputfiltertype",
+      "label": "Input Smoothness",
+      "type": "Menu",
+      "page": "Common",
+      "description": "This controls pixel filtering on the input image of the TOP.",
+      "isReadOnly": false,
+      "menuItems": [
+        "nearest",
+        "linear",
+        "mipmap"
+      ],
+      "menuLabels": [
+        "Nearest Pixel",
+        "Interpolate Pixels",
+        "Mipmap Pixels"
+      ]
+    },
+    {
+      "name": "Fill Viewer",
+      "parName": "fillmode",
+      "label": "Fill Viewer",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Determine how the TOP image is displayed in the viewer. NOTE:To get an understanding of how TOPs work with images, you will want to set this to Native Resolution as you lay down TOPs when starting out. This will let you see what is actually happening without any automatic viewer resizing.",
+      "isReadOnly": false,
+      "menuItems": [
+        "useinput",
+        "fill",
+        "width",
+        "height",
+        "best",
+        "outside",
+        "nativeres"
+      ],
+      "menuLabels": [
+        "Use Input",
+        "Fill",
+        "Fit Horizontal",
+        "Fit Vertical",
+        "Fit Best",
+        "Fit Outside",
+        "Native Resolution"
+      ]
+    },
+    {
+      "name": "Viewer Smoothness",
+      "parName": "filtertype",
+      "label": "Viewer Smoothness",
+      "type": "Menu",
+      "page": "Common",
+      "description": "This controls pixel filtering in the viewers.",
+      "isReadOnly": false,
+      "menuItems": [
+        "nearest",
+        "linear",
+        "mipmap"
+      ],
+      "menuLabels": [
+        "Nearest Pixel",
+        "Interpolate Pixels",
+        "Mipmap Pixels"
+      ]
+    },
+    {
+      "name": "Passes",
+      "parName": "npasses",
+      "label": "Passes",
+      "type": "Int",
+      "page": "Common",
+      "description": "Duplicates the operation of the TOP the specified number of times. For every pass after the first it takes the result of the previous pass and replaces the node's first input with the result of the previous pass. One exception to this is the GLSL TOP when using compute shaders, where the input will continue to be the connected TOP's image.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Channel Mask",
+      "parName": "chanmask",
+      "label": "Channel Mask",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Allows you to choose which channels (R, G, B, or A) the TOP will operate on. All channels are selected by default.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Pixel Format",
+      "parName": "format",
+      "label": "Pixel Format",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Format used to store data for each channel in the image (ie. R, G, B, and A). Refer to Pixel Formats for more information.",
+      "isReadOnly": false,
+      "menuItems": [
+        "useinput",
+        "rgba8fixed",
+        "srgba8fixed",
+        "rgba16float",
+        "rgba32float",
+        "rgb10a2fixed",
+        "rgba16fixed",
+        "rgba11float",
+        "rgb16float",
+        "rgb32float",
+        "mono8fixed",
+        "mono16fixed",
+        "mono16float",
+        "mono32float",
+        "rg8fixed",
+        "rg16fixed",
+        "rg16float",
+        "rg32float",
+        "a8fixed",
+        "a16fixed",
+        "a16float",
+        "a32float",
+        "monoalpha8fixed",
+        "monoalpha16fixed",
+        "monoalpha16float",
+        "monoalpha32float"
+      ],
+      "menuLabels": [
+        "Use Input",
+        "8-bit fixed (RGBA)",
+        "sRGB 8-bit fixed (RGBA)",
+        "16-bit float (RGBA)",
+        "32-bit float (RGBA)",
+        "10-bit RGB, 2-bit Alpha, fixed (RGBA)",
+        "16-bit fixed (RGBA)",
+        "11-bit float (RGB), Positive Values Only",
+        "16-bit float (RGB)",
+        "32-bit float (RGB)",
+        "8-bit fixed (Mono)",
+        "16-bit fixed (Mono)",
+        "16-bit float (Mono)",
+        "32-bit float (Mono)",
+        "8-bit fixed (RG)",
+        "16-bit fixed (RG)",
+        "16-bit float (RG)",
+        "32-bit float (RG)",
+        "8-bit fixed (A)",
+        "16-bit fixed (A)",
+        "16-bit float (A)",
+        "32-bit float (A)",
+        "8-bit fixed (Mono+Alpha)",
+        "16-bit fixed (Mono+Alpha)",
+        "16-bit float (Mono+Alpha)",
+        "32-bit float (Mono+Alpha)"
+      ]
     }
   ],
   "paramsVerified": true,
@@ -231,13 +476,13 @@
   "pythonExamples": [],
   "codeExamples": [],
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=SVG_TOP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the live SVG_TOP wiki page",
+      "fact": "parameters and description scraped from the live SVG_TOP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=SVG_TOP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

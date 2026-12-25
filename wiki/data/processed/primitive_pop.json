@@ -3,13 +3,14 @@
   "id": "primitive_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Primitive POP lets you manually create primitives. Primitives are made from points, so it takes an optional input POP, from which you can delete its primitives and create new ones. Then you can add a set of new points manually using blocks of sequential parameters on the Points page. Next on the Primitives page you create new triangles, quads, lines, line strips and point primitives. When Method is By Set, and Primitive Type is Triangles, every 3 points creates a triangle. When Method is By Pattern, the points are selected by [[Pattern Matching]], for example selecting Line Strip and pattern <code>[0-9]</code> creates a 10-point line strip. On the Setup page the points can be given any new built-in or custom attributes. On the Setup page you can remove the original primitives from the input POP by turning on turn on Delete Primitives + Keep Points. On the Post page you can remove unused points in the result or turn them into point primitives. When you create new primitives from the consolidated set of points, using sequential blocks you can create any combination of primitive types, and each primitive's vertices can be manually-specified or generated using numeric patterns. See also [[Point POP]] which is basically the Points page of the Primitive POP. You can re-connect a set of existing points by connecting a POP to the input, turning on Delete Primitives and Keep Points, adding no new points, then creating new primitives on the Primitive page. To create a Point primitive per point, on the Primitive page, change Type to Point.",
+  "description": "The Primitive POP lets you manually create primitives. Primitives are made from points, so it takes an optional input POP, from which you can delete its primitives and create new ones. Then you can add a set of new points manually using blocks of sequential parameters on the Points page. Next on the Primitives page you create new triangles, quads, lines, line strips and point primitives. When Method is By Set, and Primitive Type is Triangles, every 3 points creates a triangle. When Method is By Pattern, the points are selected by Pattern Matching, for example selecting Line Strip and pattern `[0-9]` creates a 10-point line strip. On the Setup page the points can be given any new built-in or custom attributes. On the Setup page you can remove the original primitives from the input POP by turning on turn on Delete Primitives + Keep Points. On the Post page you can remove unused points in the result or turn them into point primitives. When you create new primitives from the consolidated set of points, using sequential blocks you can create any combination of primitive types, and each primitive's vertices can be manually-specified or generated using numeric patterns. See also Point POP which is basically the Points page of the Primitive POP. You can re-connect a set of existing points by connecting a POP to the input, turning on Delete Primitives and Keep Points, adding no new points, then creating new primitives on the Primitive page. To create a Point primitive per point, on the Primitive page, change Type to Point.",
   "parameters": [
     {
       "name": "Delete Primitives and Keep Points",
       "parName": "keep",
       "label": "Delete Primitives and Keep Points",
       "type": "Toggle",
+      "page": "Setup",
       "description": "Enable removal of input primitives while keeping points.",
       "isReadOnly": false
     },
@@ -18,6 +19,7 @@
       "parName": "addpts",
       "label": "Add Points",
       "type": "Toggle",
+      "page": "Setup",
       "description": "Whether to add new points.",
       "isReadOnly": false
     },
@@ -26,6 +28,7 @@
       "parName": "premultcolor",
       "label": "Pre-Multiply RGB by Alpha",
       "type": "Toggle",
+      "page": "Setup",
       "description": "Enable RGB values pre-multiplication with the Alpha.",
       "isReadOnly": false
     },
@@ -34,29 +37,26 @@
       "parName": "attr",
       "label": "New Attribute",
       "type": "Sequence",
+      "page": "Setup",
       "description": "Start of Sequential Parameter Blocks to create new attributes.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "attr0name",
+      "label": "Name",
+      "type": "Menu",
+      "page": "Setup",
+      "description": "Choose to create a predefined attribute or a custom attribute.",
       "isReadOnly": false,
+      "sequence": "attr",
       "menuItems": [
         "custom",
         "n",
         "color",
         "tex",
         "pointscale",
-        "linewidth",
-        "float",
-        "double",
-        "int",
-        "uint",
-        "dir",
-        "ddir",
-        "1",
-        "2",
-        "3",
-        "4",
-        "attr0value0",
-        "attr0value1",
-        "attr0value2",
-        "attr0value3"
+        "linewidth"
       ],
       "menuLabels": [
         "Custom",
@@ -64,21 +64,81 @@
         "Color",
         "Tex",
         "PointScale",
-        "LineWidth",
+        "LineWidth"
+      ]
+    },
+    {
+      "name": "Custom Name",
+      "parName": "attr0customname",
+      "label": "Custom Name",
+      "type": "Str",
+      "page": "Setup",
+      "description": "The name of the new cutom attribute.",
+      "isReadOnly": false,
+      "sequence": "attr"
+    },
+    {
+      "name": "Type",
+      "parName": "attr0type",
+      "label": "Type",
+      "type": "Menu",
+      "page": "Setup",
+      "description": "Determines the type.",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "menuItems": [
         "float",
         "double",
         "int",
         "uint",
         "dir",
-        "dbl dir",
+        "ddir"
+      ],
+      "menuLabels": [
+        "float",
+        "double",
+        "int",
+        "uint",
+        "dir",
+        "dbl dir"
+      ]
+    },
+    {
+      "name": "Number of Components",
+      "parName": "attr0numcomps",
+      "label": "Number of Components",
+      "type": "Menu",
+      "page": "Setup",
+      "description": "Number of components of the new attribute.",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "menuItems": [
         "1",
         "2",
         "3",
-        "4",
-        "Default Value",
-        "Default Value",
-        "Default Value",
-        "Default Value"
+        "4"
+      ],
+      "menuLabels": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "name": "Default Value",
+      "parName": "attr0value",
+      "label": "Default Value",
+      "type": "RGBA",
+      "page": "Setup",
+      "description": "Default values of the attribute components.",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "components": [
+        "attr0value0",
+        "attr0value1",
+        "attr0value2",
+        "attr0value3"
       ]
     },
     {
@@ -86,17 +146,23 @@
       "parName": "pt",
       "label": "Point",
       "type": "Sequence",
+      "page": "Points",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Position",
+      "parName": "pt0pos",
+      "label": "Position",
+      "type": "XYZW",
+      "page": "Points",
       "description": "",
       "isReadOnly": false,
-      "menuItems": [
+      "sequence": "pt",
+      "components": [
         "pt0posx",
         "pt0posy",
         "pt0posz"
-      ],
-      "menuLabels": [
-        "Position",
-        "Position",
-        "Position"
       ]
     },
     {
@@ -104,6 +170,7 @@
       "parName": "method",
       "label": "Method",
       "type": "Menu",
+      "page": "Primitives",
       "description": "How to create new primitives - specifying by ordering rules, or by using alphanumeric patterns like [0-5]",
       "isReadOnly": false,
       "menuItems": [
@@ -122,6 +189,7 @@
       "parName": "setprimtype",
       "label": "Primitives Type",
       "type": "Menu",
+      "page": "Primitives",
       "description": "Primitive type to output from the set",
       "isReadOnly": false,
       "menuItems": [
@@ -148,6 +216,7 @@
       "parName": "set",
       "label": "Set",
       "type": "Menu",
+      "page": "Primitives",
       "description": "",
       "isReadOnly": false,
       "menuItems": [
@@ -166,6 +235,7 @@
       "parName": "n",
       "label": "N",
       "type": "Int",
+      "page": "Primitives",
       "description": "",
       "isReadOnly": false
     },
@@ -174,8 +244,19 @@
       "parName": "prim",
       "label": "Primitive",
       "type": "Sequence",
+      "page": "Primitives",
       "description": "Start of Sequential Parameter Blocks for primitive creation.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Type",
+      "parName": "prim0type",
+      "label": "Type",
+      "type": "Menu",
+      "page": "Primitives",
+      "description": "Determines the type.",
       "isReadOnly": false,
+      "sequence": "prim",
       "menuItems": [
         "none",
         "points",
@@ -196,10 +277,21 @@
       ]
     },
     {
+      "name": "Point Index Pattern",
+      "parName": "prim0pattern",
+      "label": "Point Index Pattern",
+      "type": "Str",
+      "page": "Primitives",
+      "description": "Index-matching pattern.",
+      "isReadOnly": false,
+      "sequence": "prim"
+    },
+    {
       "name": "Unused Points",
       "parName": "unusedpointsop",
       "label": "Unused Points",
       "type": "Menu",
+      "page": "Post",
       "description": "Sets the operation to do with the points not used by primitives.",
       "isReadOnly": false,
       "menuItems": [
@@ -218,7 +310,35 @@
       "parName": "cpureadback",
       "label": "Copy Topology Info Back to CPU",
       "type": "Toggle",
+      "page": "Post",
       "description": "Enable copying the point count and topology information held on the GPU to the CPU.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
       "isReadOnly": false
     }
   ],
@@ -239,13 +359,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Primitive_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Primitive_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Primitive_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

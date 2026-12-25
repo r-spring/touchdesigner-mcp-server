@@ -14,56 +14,71 @@
   "methods": [
     {
       "name": "save",
-      "signature": "savesave()",
+      "signature": "save()",
       "returns": "None",
       "parameters": [],
       "description": "Save preference values to disk. Unless saved, changes to preferences will be lost, next time application is started."
     },
     {
       "name": "resetToDefaults",
-      "signature": "resetToDefaultsresetToDefaults()",
+      "signature": "resetToDefaults()",
       "returns": "None",
       "parameters": [],
       "description": "Reset all preferences to their default values."
     },
     {
       "name": "load",
-      "signature": "loadload()",
+      "signature": "load()",
       "returns": "None",
       "parameters": [],
       "description": "Restore preference values from disk."
     },
     {
       "name": "len",
-      "signature": "lenlen(Preferences)",
+      "signature": "len(Preferences)",
       "returns": "int",
-      "parameters": [],
-      "description": "Returns the total number of preferences."
+      "parameters": [
+        {
+          "name": "Preferences",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Returns the total number of preferences.",
+      "examples": [
+        "a = len(ui.preferences)"
+      ]
     },
     {
       "name": "[]",
-      "signature": "[<preference name>]",
+      "signature": "[]",
       "returns": "value",
       "parameters": [],
-      "description": "Get or set specific preference given a preference name key."
+      "description": "Get or set specific preference given a preference name key.",
+      "examples": [
+        "v = ui.preferences['dats.autoindent']\nui.preferences['dats.autoindent'] = 0"
+      ]
     },
     {
       "name": "iterator",
       "signature": "iteratorIterator",
       "returns": "str",
       "parameters": [],
-      "description": "Iterate over each preference name."
+      "description": "Iterate over each preference name.",
+      "examples": [
+        "for p in ui.preferences:\n\tprint(p) # print the name of all preferences"
+      ]
     }
   ],
   "url": "https://docs.derivative.ca/Preferences_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Preferences_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the Preferences Class wiki page",
+      "fact": "scraped from the Preferences_Class wiki page",
       "url": "https://docs.derivative.ca/Preferences_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

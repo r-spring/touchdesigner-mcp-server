@@ -3,13 +3,14 @@
   "id": "point_generator_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Point Generator POP creates a specified number of points, either randomly or in a pattern, on the surface of shape or within the volume of a closed shape. The Shape is not a set of polygons (see [[Sprinkle POP]] for that) but is a common mathematical shape like a sphere, circle, box, cylinder, torus, rectangle or line, whose shape and position/scale/rotation is controlled with POP parameters. A menu chooses between points on a surface, or points within its volume. Volumes should be closed surfaces, but Point Generator still gives a distribution of points around holes of non-closed surfaces. A Random toggle, when off, gives predictable but patterned distribution of points on/in surfaces. There are controls of orientation axis and angles of the basic shapes. Note: Presently there is no option to make the distribution of points be uniform per unit of surface area. For example, triangles get approximately the same number of points on small triangles as on large triangles. (future option) A Random distribution of points along a line segment in Line mode is controlled with two points in XYZ. You can add normal (<code>N</code> float3) and tangent (<code>T</code> float4) attribute vectors on points, vertices or primitives, with some choices of further randomization of these attributes. See also [[Sprinkle POP]], [[Random POP]], [[Noise POP]]",
+  "description": "The Point Generator POP creates a specified number of points, either randomly or in a pattern, on the surface of shape or within the volume of a closed shape. The Shape is not a set of polygons (see Sprinkle POP for that) but is a common mathematical shape like a sphere, circle, box, cylinder, torus, rectangle or line, whose shape and position/scale/rotation is controlled with POP parameters. A menu chooses between points on a surface, or points within its volume. Volumes should be closed surfaces, but Point Generator still gives a distribution of points around holes of non-closed surfaces. A Random toggle, when off, gives predictable but patterned distribution of points on/in surfaces. There are controls of orientation axis and angles of the basic shapes. Note: Presently there is no option to make the distribution of points be uniform per unit of surface area. For example, triangles get approximately the same number of points on small triangles as on large triangles. (future option) A Random distribution of points along a line segment in Line mode is controlled with two points in XYZ. You can add normal (`N` float3) and tangent (`T` float4) attribute vectors on points, vertices or primitives, with some choices of further randomization of these attributes. See also Sprinkle POP, Random POP, Noise POP",
   "parameters": [
     {
       "name": "Shape",
       "parName": "shape",
       "label": "Shape",
       "type": "Menu",
+      "page": "Point Generator",
       "description": "Sets the points generated shape.",
       "isReadOnly": false,
       "menuItems": [
@@ -36,6 +37,7 @@
       "parName": "createpointprim",
       "label": "Create Point Primitives",
       "type": "Toggle",
+      "page": "Point Generator",
       "description": "Enable creating point primitives",
       "isReadOnly": false
     },
@@ -44,6 +46,7 @@
       "parName": "numpoints",
       "label": "Number of Points",
       "type": "Int",
+      "page": "Point Generator",
       "description": "Sets the number of points.",
       "isReadOnly": false
     },
@@ -52,6 +55,7 @@
       "parName": "distribution",
       "label": "Distribution",
       "type": "Menu",
+      "page": "Point Generator",
       "description": "Determines what distribution type is returned",
       "isReadOnly": false,
       "menuItems": [
@@ -68,6 +72,7 @@
       "parName": "random",
       "label": "Random",
       "type": "Toggle",
+      "page": "Point Generator",
       "description": "Enable random surface distribution.",
       "isReadOnly": false
     },
@@ -76,6 +81,7 @@
       "parName": "seed",
       "label": "Seed",
       "type": "Float",
+      "page": "Point Generator",
       "description": "Numerical value that initializes the randomization.",
       "isReadOnly": false
     },
@@ -84,6 +90,7 @@
       "parName": "orient",
       "label": "Orientation",
       "type": "Menu",
+      "page": "Point Generator",
       "description": "Sets the point cloud orientation.",
       "isReadOnly": false,
       "menuItems": [
@@ -104,23 +111,16 @@
       "parName": "size",
       "label": "Size",
       "type": "XYZW",
+      "page": "Point Generator",
       "description": "The geometry 3D size.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "size1",
         "size2",
         "size3",
         "sizex",
         "sizey",
         "sizez"
-      ],
-      "menuLabels": [
-        "Size",
-        "Size",
-        "Size",
-        "Size",
-        "Size",
-        "Size"
       ]
     },
     {
@@ -128,23 +128,16 @@
       "parName": "radius",
       "label": "Radius",
       "type": "XYZW",
+      "page": "Point Generator",
       "description": "Radius.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "radius1",
         "radius2",
         "radius3",
         "radiusx",
         "radiusy",
         "radiusz"
-      ],
-      "menuLabels": [
-        "Radius",
-        "Radius",
-        "Radius",
-        "Radius",
-        "Radius",
-        "Radius"
       ]
     },
     {
@@ -152,6 +145,7 @@
       "parName": "height",
       "label": "Height",
       "type": "Float",
+      "page": "Point Generator",
       "description": "The height of the tube.",
       "isReadOnly": false
     },
@@ -160,23 +154,16 @@
       "parName": "pointa",
       "label": "Point A",
       "type": "XYZW",
+      "page": "Point Generator",
       "description": "Line first point.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "pointa1",
         "pointa2",
         "pointa3",
         "pointax",
         "pointay",
         "pointaz"
-      ],
-      "menuLabels": [
-        "Point A",
-        "Point A",
-        "Point A",
-        "Point A",
-        "Point A",
-        "Point A"
       ]
     },
     {
@@ -184,23 +171,16 @@
       "parName": "pointb",
       "label": "Point B",
       "type": "XYZW",
+      "page": "Point Generator",
       "description": "Line second point.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "pointb1",
         "pointb2",
         "pointb3",
         "pointbx",
         "pointby",
         "pointbz"
-      ],
-      "menuLabels": [
-        "Point B",
-        "Point B",
-        "Point B",
-        "Point B",
-        "Point B",
-        "Point B"
       ]
     },
     {
@@ -208,6 +188,7 @@
       "parName": "normal",
       "label": "Normal",
       "type": "Menu",
+      "page": "Point Generator",
       "description": "Choose whether to create a normal attribute and the attribute class of the normal attribute.",
       "isReadOnly": false,
       "menuItems": [
@@ -228,6 +209,7 @@
       "parName": "normaldirection",
       "label": "Normal Direction",
       "type": "Menu",
+      "page": "Point Generator",
       "description": "Choose the normal direction.",
       "isReadOnly": false,
       "menuItems": [
@@ -244,6 +226,7 @@
       "parName": "dotangent",
       "label": "Tangent",
       "type": "Menu",
+      "page": "Point Generator",
       "description": "Sets the tangent mode.",
       "isReadOnly": false,
       "menuItems": [
@@ -264,6 +247,7 @@
       "parName": "xord",
       "label": "Transform Order",
       "type": "Menu",
+      "page": "Transform",
       "description": "Sets the overall transform order for the transformations.",
       "isReadOnly": false,
       "menuItems": [
@@ -288,6 +272,7 @@
       "parName": "rord",
       "label": "Rotate Order",
       "type": "Menu",
+      "page": "Transform",
       "description": "Sets the order of the rotations within the overall transform order.",
       "isReadOnly": false,
       "menuItems": [
@@ -312,17 +297,13 @@
       "parName": "t",
       "label": "Translate",
       "type": "XYZW",
+      "page": "Transform",
       "description": "Translate the points in the three axes.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "tx",
         "ty",
         "tz"
-      ],
-      "menuLabels": [
-        "Translate",
-        "Translate",
-        "Translate"
       ]
     },
     {
@@ -330,17 +311,13 @@
       "parName": "r",
       "label": "Rotate",
       "type": "XYZW",
+      "page": "Transform",
       "description": "Rotate the points around the corresponding X, Y and Z axes. Angles are given in degrees.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "rx",
         "ry",
         "rz"
-      ],
-      "menuLabels": [
-        "Rotate",
-        "Rotate",
-        "Rotate"
       ]
     },
     {
@@ -348,17 +325,13 @@
       "parName": "s",
       "label": "Scale",
       "type": "XYZW",
+      "page": "Transform",
       "description": "These three fields scale the Source geometry in the three axes.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "sx",
         "sy",
         "sz"
-      ],
-      "menuLabels": [
-        "Scale",
-        "Scale",
-        "Scale"
       ]
     },
     {
@@ -366,18 +339,41 @@
       "parName": "p",
       "label": "Pivot",
       "type": "XYZW",
+      "page": "Transform",
       "description": "The pivot point for the transform rotates and scales.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "px",
         "py",
         "pz"
-      ],
-      "menuLabels": [
-        "Pivot",
-        "Pivot",
-        "Pivot"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -397,13 +393,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Point_Generator_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Point_Generator_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Point_Generator_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

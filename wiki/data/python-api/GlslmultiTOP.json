@@ -2,8 +2,8 @@
   "className": "GlslmultiTOP",
   "displayName": "GlslmultiTOP",
   "category": "Operator",
-  "description": "",
-  "inherits": "TOP",
+  "description": "References a specific GLSL Multi TOP. Inherits the members and methods of the TOP and OP classes.",
+  "inherits": "TOP, OP",
   "members": [
     {
       "name": "compileResult",
@@ -15,13 +15,13 @@
   "methods": [],
   "url": "https://docs.derivative.ca/GlslmultiTOP_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=GlslmultiTOP_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the GlslmultiTOP Class wiki page",
+      "fact": "scraped from the GlslmultiTOP_Class wiki page",
       "url": "https://docs.derivative.ca/GlslmultiTOP_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

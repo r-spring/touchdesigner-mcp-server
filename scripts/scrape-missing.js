@@ -10,7 +10,7 @@
 import { promises as fs } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { scrapeOperator } from './scrape-operator.js';
+import { scrapeOperator, mapParam } from './scrape-operator.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DIR = join(__dirname, '..', 'wiki', 'data', 'processed');
@@ -49,16 +49,6 @@ async function existingTitles() {
     } catch { /* ignore */ }
   }
   return set;
-}
-
-function mapParam(p) {
-  const out = { name: p.label || p.name, parName: p.name, label: p.label || p.name,
-    type: p.type || '', description: p.description || '', isReadOnly: !!p.readOnly };
-  if (Array.isArray(p.menuItems) && p.menuItems.length) {
-    out.menuItems = p.menuItems.map(mi => mi.name).filter(Boolean);
-    out.menuLabels = p.menuItems.map(mi => mi.label || mi.name).filter(Boolean);
-  }
-  return out;
 }
 
 async function main() {

@@ -1,34 +1,58 @@
 {
   "className": "Attributes",
   "displayName": "Attributes Class",
-  "description": "An Attributes object describes a set of Prim Class, Point Class, or Vertex Class attributes, contained within a SOP.",
   "category": "General",
-  "fileName": "Attributes_Class.htm",
+  "description": "An Attributes object describes a set of Prim Class, Point Class, or Vertex Class attributes, contained within a SOP or a POP.",
   "members": [
     {
       "name": "owner",
-      "id": "content",
       "returnType": "OP",
       "readOnly": true,
-      "description": ""
+      "description": "The OP to which this object belongs."
     }
   ],
   "methods": [
     {
+      "name": "[]",
+      "signature": "[name]",
+      "returns": "Attribute",
+      "parameters": [],
+      "description": "Attributes can be accessed using the [] subscript operator. *name - The name of the attribute.",
+      "examples": [
+        "attribs = scriptOP.pointAttribs # get the Attributes object\nnormals = attribs['N']"
+      ]
+    },
+    {
       "name": "create",
+      "signature": "create(name, default)",
+      "returns": "Attribute",
       "parameters": [
         {
           "name": "name",
-          "type": "Any"
+          "type": "Any",
+          "description": "The name of the attribute."
         },
         {
           "name": "default",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) Specify default values for custom attributes. For standard attributes, default values are implied."
         }
       ],
-      "returns": "Attribute :",
-      "signature": "create(name, default)"
+      "description": "Create a new Attribute for SOP. Standard attributes are: N (normal), uv (texture), T (tangent), v (velocity), Cd (diffuse color).",
+      "examples": [
+        "# create a Normal attribute with implied defaults.\nn = scriptOP.pointAttribs.create('N')\n\n# set the X component of the first point's Normal attribute.\nscriptOp.points[0].N[0] = 0.3 \n\n# Create a Vertex Attribute called custom1 with defaults set to (0.0, 0.0)\nn = scriptOP.vertexAttribs.create('custom1', (0.0, 0.0) )\n\n# Create a Primitive Attribute called custom2 defaulting to 1\nn = scriptOP.primAttribs.create('custom2', 1 )"
+      ]
     }
   ],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/Attributes_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Attributes_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the Attributes_Class wiki page",
+      "url": "https://docs.derivative.ca/Attributes_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

@@ -3,13 +3,14 @@
   "id": "dimension_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Dimension POP can alter the dimensions of a POP. See [[Dimension]]. The product of the new dimensions has to be equal to the number of points, otherwise it will give a warning and not change anything. In all cases the points and point order does not change in any way, nor do vertices nor primitives – no data change. It only changes how the organization of points is viewed. You can add a Dimension <syntaxhighlight>20 33 -> 20 33 1 or 1 20 33</syntaxhighlight> Or remove a dimension <syntaxhighlight>12 5 30 -> 60 39</syntaxhighlight> Or swap, which often would not make sense <syntaxhighlight>12 25 -> 25 12</syntaxhighlight> Or split a dimension into two equal dimensions <syntaxhighlight>160 5 15 -> 80 2 5 15</syntaxhighlight>",
+  "description": "The Dimension POP can alter the dimensions of a POP. See Dimension. The product of the new dimensions has to be equal to the number of points, otherwise it will give a warning and not change anything. In all cases the points and point order does not change in any way, nor do vertices nor primitives – no data change. It only changes how the organization of points is viewed. You can add a Dimension 20 33 -> 20 33 1 or 1 20 33 Or remove a dimension 12 5 30 -> 60 39 Or swap, which often would not make sense 12 25 -> 25 12 Or split a dimension into two equal dimensions 160 5 15 -> 80 2 5 15",
   "parameters": [
     {
       "name": "Mode",
       "parName": "mode",
       "label": "Mode",
       "type": "Menu",
+      "page": "Dimension",
       "description": "Choose to reorder dimensions or set dimensions.",
       "isReadOnly": false,
       "menuItems": [
@@ -26,6 +27,7 @@
       "parName": "dimorder",
       "label": "Dimension Order",
       "type": "Str",
+      "page": "Dimension",
       "description": "Determines the dimension indices to reorder.",
       "isReadOnly": false
     },
@@ -34,7 +36,45 @@
       "parName": "dim",
       "label": "Dimension",
       "type": "Sequence",
+      "page": "Dimension",
       "description": "Start of Sequential Parameter Blocks for dimensions.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Number",
+      "parName": "dim0number",
+      "label": "Number",
+      "type": "Int",
+      "page": "Dimension",
+      "description": "The size of the dimension in the current block.",
+      "isReadOnly": false,
+      "sequence": "dim"
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
       "isReadOnly": false
     }
   ],
@@ -55,13 +95,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Dimension_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Dimension_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Dimension_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

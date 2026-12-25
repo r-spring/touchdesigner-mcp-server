@@ -5,13 +5,14 @@
   "category": "CHOP",
   "subcategory": "",
   "url": "https://docs.derivative.ca/Helios_DAC_CHOP",
-  "description": "'''DEPRECATED:''' use the [[Laser Device CHOP]] instead. Helios DAC is a laser controller. The Helios DAC CHOP takes as input up to five channels interpreted as X and Y (horizontal and vertical) position values in the first 2 channels, and red, green and blue color values in the next 3 channels. It outputs the data to a [https://bitlasers.com/helios-laser-dac/ Helios DAC]. The Helios DAC device is connected to a laser using an ILDA cable. The user can then control the image that the laser should output using the Helios DAC CHOP. Applications of the Helios DAC CHOP include displaying computer-generated shape animations or other special effects of a light show. Blanking (all-off) occurs when the incoming RGB CHOP channels are all zero, or the Red Scale, Green Scale, and Blue Scale parameters are all zero. Large changes in RGB values from sample-to-sample will likely be visibly correct as lasers generally can switch on-off quickly. The range of X and Y is typically -1 to +1, and the range of RGB is typically 0 to 1. '''Note:''' The Helios DAC CHOP listens for any device changes on the system and will perform a Helios device re-scan when triggered. However, the re-scan can only be triggered if all Helios connections are closed, meaning all Helios DAC CHOPs are either deactivated or bypassed. To perform a Helios device re-scan with only a single Helios DAC CHOP, simply deactivate and reactivate the CHOP. See also: [[EtherDream CHOP]], [[EtherDream DAT]], [[Laser CHOP]], and the [[Pattern CHOP]].",
+  "description": "DEPRECATED: use the Laser Device CHOP instead. Helios DAC is a laser controller. The Helios DAC CHOP takes as input up to five channels interpreted as X and Y (horizontal and vertical) position values in the first 2 channels, and red, green and blue color values in the next 3 channels. It outputs the data to a Helios DAC. The Helios DAC device is connected to a laser using an ILDA cable. The user can then control the image that the laser should output using the Helios DAC CHOP. Applications of the Helios DAC CHOP include displaying computer-generated shape animations or other special effects of a light show. Blanking (all-off) occurs when the incoming RGB CHOP channels are all zero, or the Red Scale, Green Scale, and Blue Scale parameters are all zero. Large changes in RGB values from sample-to-sample will likely be visibly correct as lasers generally can switch on-off quickly. The range of X and Y is typically -1 to +1, and the range of RGB is typically 0 to 1. Note: The Helios DAC CHOP listens for any device changes on the system and will perform a Helios device re-scan when triggered. However, the re-scan can only be triggered if all Helios connections are closed, meaning all Helios DAC CHOPs are either deactivated or bypassed. To perform a Helios device re-scan with only a single Helios DAC CHOP, simply deactivate and reactivate the CHOP. See also: EtherDream CHOP, EtherDream DAT, Laser CHOP, and the Pattern CHOP.",
   "parameters": [
     {
       "name": "Active",
       "parName": "active",
       "label": "Active",
       "type": "Toggle",
+      "page": "Helios DAC",
       "description": "If turned off, the Helios DAC CHOP will stop sending data to the Helios DAC and will immediately clear its point buffer. Consider it equivalent to powering off the Helios DAC.",
       "isReadOnly": false
     },
@@ -20,6 +21,7 @@
       "parName": "device",
       "label": "Device",
       "type": "StrMenu",
+      "page": "Helios DAC",
       "description": "Select the Helios DAC you want to control from this menu.",
       "isReadOnly": false
     },
@@ -28,6 +30,7 @@
       "parName": "queuetime",
       "label": "Queue Time (Seconds)",
       "type": "Float",
+      "page": "Helios DAC",
       "description": "Determines the queue size of the Helios DAC CHOP point buffer and the corresponding time required to drain it. It is often useful to reduce this value when sending fewer points.",
       "isReadOnly": false
     },
@@ -36,6 +39,7 @@
       "parName": "xscale",
       "label": "X Scale",
       "type": "Float",
+      "page": "Helios DAC",
       "description": "Allows the input x values to be scaled by the specified factor.",
       "isReadOnly": false
     },
@@ -44,6 +48,7 @@
       "parName": "yscale",
       "label": "Y Scale",
       "type": "Float",
+      "page": "Helios DAC",
       "description": "Allows the input y values to be scaled by the specified factor.",
       "isReadOnly": false
     },
@@ -52,6 +57,7 @@
       "parName": "redscale",
       "label": "Red Scale",
       "type": "Float",
+      "page": "Helios DAC",
       "description": "Allows the input r values to be scaled by the specified factor.",
       "isReadOnly": false
     },
@@ -60,6 +66,7 @@
       "parName": "greenscale",
       "label": "Green Scale",
       "type": "Float",
+      "page": "Helios DAC",
       "description": "Allows the input g values to be scaled by the specified factor.",
       "isReadOnly": false
     },
@@ -68,6 +75,7 @@
       "parName": "bluescale",
       "label": "Blue Scale",
       "type": "Float",
+      "page": "Helios DAC",
       "description": "Allows the input b values to be scaled by the specified factor.",
       "isReadOnly": false
     },
@@ -76,7 +84,102 @@
       "parName": "intensityscale",
       "label": "Intensity Scale",
       "type": "Float",
+      "page": "Helios DAC",
       "description": "Allows the input intensity values (i) to be scaled by the specified factor.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Time Slice",
+      "parName": "timeslice",
+      "label": "Time Slice",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Turning this on forces the channels to be \"Time Sliced\". A Time Slice is the time between the last cook frame and the current cook frame.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Scope",
+      "parName": "scope",
+      "label": "Scope",
+      "type": "StrMenu",
+      "page": "Common",
+      "description": "To determine which channels get affected, some CHOPs use a Scope string on the Common page. See :Pattern Matching.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Sample Rate Match",
+      "parName": "srselect",
+      "label": "Sample Rate Match",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.",
+      "isReadOnly": false,
+      "menuItems": [
+        "first",
+        "max",
+        "min",
+        "err"
+      ],
+      "menuLabels": [
+        "Resample At First Input's Rate",
+        "Resample At Maximum Rate",
+        "Resample At Minimum Rate",
+        "Error If Rates Differ"
+      ]
+    },
+    {
+      "name": "Export Method",
+      "parName": "exportmethod",
+      "label": "Export Method",
+      "type": "Menu",
+      "page": "Common",
+      "description": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.",
+      "isReadOnly": false,
+      "menuItems": [
+        "datindex",
+        "datname",
+        "autoname"
+      ],
+      "menuLabels": [
+        "DAT Table by Index",
+        "DAT Table by Name",
+        "Channel Name is Path:Parameter"
+      ]
+    },
+    {
+      "name": "Export Root",
+      "parName": "autoexportroot",
+      "label": "Export Root",
+      "type": "OP",
+      "page": "Common",
+      "description": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Export Table",
+      "parName": "exporttable",
+      "label": "Export Table",
+      "type": "DAT",
+      "page": "Common",
+      "description": "The DAT used to hold the export information when using the DAT Table Export Methods (See above).",
+      "isReadOnly": false
+    },
+    {
+      "name": "Rename from",
+      "parName": "commonrenamefrom",
+      "label": "Rename from",
+      "type": "StrMenu",
+      "page": "Common",
+      "description": "The channel pattern to rename. See Pattern Matching.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Rename to",
+      "parName": "commonrenameto",
+      "label": "Rename to",
+      "type": "StrMenu",
+      "page": "Common",
+      "description": "The replacement pattern for the names. The default parameters do not rename the channels. See Pattern Replacement. Example: : Channel Names: `c[1-10:2] ambient` : Rename From: `c* ambient` : Rename To: `b[1-5] amb` This example fetches channels `c1 c3 c5 c7 c9` and `ambient`. They are then renamed to to `b1 b2 b3 b4 b5` and `amb`. See the Rename CHOP for a further description of rename patterns.",
       "isReadOnly": false
     }
   ],
@@ -93,13 +196,13 @@
   "pythonExamples": [],
   "codeExamples": [],
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Helios_DAC_CHOP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the live Helios_DAC_CHOP wiki page",
+      "fact": "parameters and description scraped from the live Helios_DAC_CHOP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Helios_DAC_CHOP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

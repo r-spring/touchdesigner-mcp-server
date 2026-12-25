@@ -1,9 +1,14 @@
 #!/usr/bin/env node
 /**
- * rescrape-pops.js — WP6.1: re-scrape all *_pop.json operators with correct parameters.
+ * rescrape-operators.js — re-scrape processed operators' parameters from the live docs.
  *
- * The 90 POP files were the worst fabrication (menu options flattened into top-level params,
- * 100% template descriptions). This replaces their `parameters` with the deterministically
+ * Usage: node scripts/rescrape-operators.js [timestamp] [FAMILY | operator_id ...]
+ *   e.g. node scripts/rescrape-operators.js 2026-12-25T00:00:00.000Z        # every family
+ *        node scripts/rescrape-operators.js 2026-12-25T00:00:00.000Z POP    # POPs only
+ *        node scripts/rescrape-operators.js 2026-12-25T00:00:00.000Z glsl_top
+ *
+ * Run after each TouchDesigner release to pick up added/renamed parameters and menu entries.
+ * (Originally rescrape-pops.js, WP6.1.) This replaces each file's `parameters` with the deterministically
  * parsed {{Parameter}} blocks from the live wiki (menu options correctly nested as menuItems),
  * sets a real description, marks paramsVerified:true, and records provenance.
  *
@@ -11,39 +16,23 @@
  * as-is (still flagged paramsVerified:false) and the miss is logged — never fabricated.
  */
 import { promises as fs } from 'fs';
-import { join, dirname, basename } from 'path';
+import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { scrapeOperator } from './scrape-operator.js';
+import { scrapeOperator, mapParam } from './scrape-operator.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DIR = join(__dirname, '..', 'wiki', 'data', 'processed');
 const STAMP = process.argv[2] || '2026-06-25T00:00:00.000Z'; // pass a timestamp; no Date.now in libs
+const FAMILIES = process.argv.slice(3).map(f => f.toUpperCase());
+const CURATED = ['defaultValue', 'minValue', 'maxValue', 'tooltip', 'commonExpressions', 'examples'];
 const CONCURRENCY = 6;
 
 function titleFor(j) {
   if (j.sourceFile) {
-    return basename(j.sourceFile).replace(/\.html?$/i, '').replace(/^Experimental[-:]/i, '');
+    return j.sourceFile.split(/[\\/]/).pop().replace(/\.html?$/i, '').replace(/^Experimental[-:]/i, '');
   }
   if (j.name) return j.name.trim().replace(/^Experimental[-:]\s*/i, '').replace(/\s+/g, '_');
   return null;
-}
-
-function mapParam(p) {
-  const out = {
-    name: p.label || p.name,
-    parName: p.name,
-    label: p.label || p.name,
-    type: p.type || '',
-    description: p.description || '',
-    isReadOnly: !!p.readOnly,
-  };
-  if (p.hidden) out.isHidden = true;
-  if (p.deprecated) out.deprecated = true;
-  if (Array.isArray(p.menuItems) && p.menuItems.length) {
-    out.menuItems = p.menuItems.map(mi => mi.name).filter(Boolean);
-    out.menuLabels = p.menuItems.map(mi => mi.label || mi.name).filter(Boolean);
-  }
-  return out;
 }
 
 async function processFile(f, report) {
@@ -54,7 +43,17 @@ async function processFile(f, report) {
   try {
     const scraped = await scrapeOperator(title);
     if (!scraped.parameters.length) { report.zeroParams.push(`${f} (${title})`); return; }
-    j.parameters = scraped.parameters.map(mapParam);
+    j.parameters = scraped.parameters.map(sp => {
+      const np = mapParam(sp);
+      // keep hand-curated extras (defaults, ranges, example expressions) when the parameter still exists
+      const old = (j.parameters || []).find(o => (o.parName || o.name || '').toLowerCase() === np.parName.toLowerCase()
+        || (o.name || '').toLowerCase() === np.name.toLowerCase());
+      for (const k of CURATED) {
+        const v = old && old[k];
+        if (v !== undefined && v !== null && v !== '' && !(Array.isArray(v) && !v.length)) np[k] = v;
+      }
+      return np;
+    });
     if (scraped.description) j.description = scraped.description;
     j.url = scraped.docUrl;
     j.paramsVerified = true;
@@ -82,10 +81,11 @@ async function pool(items, n, worker) {
 }
 
 async function main() {
-  const files = (await fs.readdir(DIR)).filter(f => f.endsWith('_pop.json'));
+  const files = (await fs.readdir(DIR)).filter(f => f.endsWith('.json') &&
+    (!FAMILIES.length || FAMILIES.some(fam => f === `${fam.toLowerCase()}.json` || f.endsWith(`_${fam.toLowerCase()}.json`))));
   const report = { total: files.length, ok: [], zeroParams: [], skipped: [], failed: [] };
   await pool(files, CONCURRENCY, f => processFile(f, report));
-  console.log(`POP re-scrape: ${report.ok.length} ok, ${report.zeroParams.length} zero-params, ${report.failed.length} failed, ${report.skipped.length} skipped (of ${report.total})`);
+  console.log(`Re-scrape (${FAMILIES.length ? FAMILIES.join(',') : 'all families'}): ${report.ok.length} ok, ${report.zeroParams.length} zero-params, ${report.failed.length} failed, ${report.skipped.length} skipped (of ${report.total})`);
   if (report.zeroParams.length) console.log('zero-params:', report.zeroParams.join('; '));
   if (report.failed.length) console.log('failed:', report.failed.join('; '));
 }

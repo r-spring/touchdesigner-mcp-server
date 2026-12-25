@@ -3,13 +3,14 @@
   "id": "attribute_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Attribute POP lets you: * Create new attributes * Rename attributes * Duplicate attributes * Delete attributes * Create matrix attributes Refer to [[Attribute]]. When you create a new attribute, you specify: * the name (choose from built-in pre-defined names, or create your own) * the type (float, double, int, uint) * the number of components in the attribute (1, 2, 3 or 4 only). Examples: ** A float type with 3 components is therefore a float3. ** A double with 2 components is a double2. ** An int with 4 components is an ivec4. ** A uint with 3 components is a uint3. * arrays of the above, for example create a array of 8 float3, appearing as float3[8]. The array length can be anything. * the default value for each component of the attribute New attributes can also be matrices (done on the Matrix page), like creating a mat4x4.",
+  "description": "The Attribute POP lets you: * Create new attributes * Rename attributes * Duplicate attributes * Delete attributes * Create matrix attributes Refer to Attribute. When you create a new attribute, you specify: * the name (choose from built-in pre-defined names, or create your own) * the type (float, double, int, uint) * the number of components in the attribute (1, 2, 3 or 4 only). Examples: ** A float type with 3 components is therefore a float3. ** A double with 2 components is a double2. ** An int with 4 components is an ivec4. ** A uint with 3 components is a uint3. * arrays of the above, for example create a array of 8 float3, appearing as float3[8]. The array length can be anything. * the default value for each component of the attribute New attributes can also be matrices (done on the Matrix page), like creating a mat4x4.",
   "parameters": [
     {
       "name": "Attribute Class",
       "parName": "attrclass",
       "label": "Attribute Class",
       "type": "Menu",
+      "page": "Create",
       "description": "Makes the POP operate on point attributes, vertex attributes or primitive attributes where applicable.",
       "isReadOnly": false,
       "menuItems": [
@@ -28,6 +29,7 @@
       "parName": "group",
       "label": "Group",
       "type": "StrMenu",
+      "page": "Create",
       "description": "If there are input groups, specifying a group name in this field will cause this POP to act only upon the group specified.",
       "isReadOnly": false
     },
@@ -36,6 +38,7 @@
       "parName": "notificationifexists",
       "label": "Notification if Attribute Exists",
       "type": "Menu",
+      "page": "Create",
       "description": "Whether to display a notification if the attribute already exists on the input.",
       "isReadOnly": false,
       "menuItems": [
@@ -54,6 +57,7 @@
       "parName": "overrideifexists",
       "label": "Override if Attribute Exists",
       "type": "Toggle",
+      "page": "Create",
       "description": "When on, overrides an input attribute if a new attribute created by this POP has the same name.",
       "isReadOnly": false
     },
@@ -62,6 +66,7 @@
       "parName": "premultcolor",
       "label": "Pre-Multiply RGB by Alpha",
       "type": "Toggle",
+      "page": "Create",
       "description": "Enable RGB values pre-multiplication with the Alpha.",
       "isReadOnly": false
     },
@@ -70,8 +75,19 @@
       "parName": "attr",
       "label": "New Attribute",
       "type": "Sequence",
+      "page": "Create",
       "description": "Start of Sequential Parameter Blocks to create new attributes.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "attr0name",
+      "label": "Name",
+      "type": "Menu",
+      "page": "Create",
+      "description": "Choose to create a predefined attribute or a custom attribute.",
       "isReadOnly": false,
+      "sequence": "attr",
       "menuItems": [
         "custom",
         "n",
@@ -80,23 +96,7 @@
         "pointscale",
         "linewidth",
         "attr0name",
-        "attr0customname",
-        "float",
-        "double",
-        "int",
-        "uint",
-        "dir",
-        "ddir",
-        "attr0type",
-        "attr0numcomps",
-        "1",
-        "2",
-        "3",
-        "4",
-        "attr0value0",
-        "attr0value1",
-        "attr0value2",
-        "attr0value3"
+        "attr0customname"
       ],
       "menuLabels": [
         "Custom",
@@ -106,7 +106,39 @@
         "PointScale",
         "LineWidth",
         "Name",
-        "Custom Name",
+        "Custom Name"
+      ]
+    },
+    {
+      "name": "Custom Name",
+      "parName": "attr0customname",
+      "label": "Custom Name",
+      "type": "Str",
+      "page": "Create",
+      "description": "The name of the new custom attribute.",
+      "isReadOnly": false,
+      "sequence": "attr"
+    },
+    {
+      "name": "Type",
+      "parName": "attr0type",
+      "label": "Type",
+      "type": "Menu",
+      "page": "Create",
+      "description": "Determines the type.",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "menuItems": [
+        "float",
+        "double",
+        "int",
+        "uint",
+        "dir",
+        "ddir",
+        "attr0type",
+        "attr0numcomps"
+      ],
+      "menuLabels": [
         "float",
         "double",
         "int",
@@ -114,15 +146,65 @@
         "dir",
         "dbl dir",
         "Type",
-        "Number of Components",
+        "Number of Components"
+      ]
+    },
+    {
+      "name": "Number of Components",
+      "parName": "attr0numcomps",
+      "label": "Number of Components",
+      "type": "Menu",
+      "page": "Create",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "menuItems": [
         "1",
         "2",
         "3",
-        "4",
-        "Value",
-        "Value",
-        "Value",
-        "Value"
+        "4"
+      ],
+      "menuLabels": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "name": "Array",
+      "parName": "attr0isarray",
+      "label": "Array",
+      "type": "Toggle",
+      "page": "Create",
+      "description": "Attribute is an array, for example 5 float3 values is an array of size 5.",
+      "isReadOnly": false,
+      "sequence": "attr"
+    },
+    {
+      "name": "Array Size",
+      "parName": "attr0arraysize",
+      "label": "Array Size",
+      "type": "Int",
+      "page": "Create",
+      "description": "Nunber of elements in the array.",
+      "isReadOnly": false,
+      "sequence": "attr"
+    },
+    {
+      "name": "Value",
+      "parName": "attr0value",
+      "label": "Value",
+      "type": "Float",
+      "page": "Create",
+      "description": "Attribute value.",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "components": [
+        "attr0value0",
+        "attr0value1",
+        "attr0value2",
+        "attr0value3"
       ]
     },
     {
@@ -130,17 +212,72 @@
       "parName": "matattr",
       "label": "Matrix Attribute",
       "type": "Sequence",
+      "page": "Matrix",
       "description": "Start of Sequential Parameter Blocks to create new matrix attributes.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Matrix Name",
+      "parName": "matattr0name",
+      "label": "Matrix Name",
+      "type": "Str",
+      "page": "Matrix",
+      "description": "The name of the matrix attribute.",
       "isReadOnly": false,
+      "sequence": "matattr"
+    },
+    {
+      "name": "Rows",
+      "parName": "matattr0numrows",
+      "label": "Rows",
+      "type": "Int",
+      "page": "Matrix",
+      "description": "Number of rows in the matrix - 2, 3 or 4.",
+      "isReadOnly": false,
+      "sequence": "matattr"
+    },
+    {
+      "name": "Columns",
+      "parName": "matattr0numcols",
+      "label": "Columns",
+      "type": "Int",
+      "page": "Matrix",
+      "description": "Number of columns in the matrix - 2, 3 or 4.",
+      "isReadOnly": false,
+      "sequence": "matattr"
+    },
+    {
+      "name": "Array",
+      "parName": "matattr0isarray",
+      "label": "Array",
+      "type": "Toggle",
+      "page": "Matrix",
+      "description": "Attribute is an array, for example 5 float3 values is an array of size 5.",
+      "isReadOnly": false,
+      "sequence": "matattr",
       "menuItems": [
         "matattr0isarray",
-        "matattr0arraysize",
+        "matattr0arraysize"
+      ],
+      "menuLabels": [
+        "Array",
+        "Array Size"
+      ]
+    },
+    {
+      "name": "Qualifier",
+      "parName": "matattr0qualifier",
+      "label": "Qualifier",
+      "type": "Menu",
+      "page": "Matrix",
+      "description": "Additional detail on how the attribute should be interpreted.",
+      "isReadOnly": false,
+      "sequence": "matattr",
+      "menuItems": [
         "none",
         "transformMatrix"
       ],
       "menuLabels": [
-        "Array",
-        "Array Size",
         "None",
         "Transform Matrix"
       ]
@@ -150,22 +287,65 @@
       "parName": "ren",
       "label": "Rename Attribute",
       "type": "Sequence",
+      "page": "Rename",
       "description": "Start of Sequential Parameter Blocks to rename attributes.",
       "isReadOnly": false
+    },
+    {
+      "name": "From Attribute",
+      "parName": "ren0from",
+      "label": "From Attribute",
+      "type": "StrMenu",
+      "page": "Rename",
+      "description": "The attribute to rename.",
+      "isReadOnly": false,
+      "sequence": "ren"
+    },
+    {
+      "name": "To Attribute",
+      "parName": "ren0to",
+      "label": "To Attribute",
+      "type": "Str",
+      "page": "Rename",
+      "description": "Sets the new attribute name.",
+      "isReadOnly": false,
+      "sequence": "ren"
     },
     {
       "name": "Duplicate Attribute",
       "parName": "dup",
       "label": "Duplicate Attribute",
       "type": "Sequence",
+      "page": "Duplicate",
       "description": "Start of Sequential Parameter Blocks to duplicate attributes.",
       "isReadOnly": false
+    },
+    {
+      "name": "Duplicate Attribute",
+      "parName": "dup0name",
+      "label": "Duplicate Attribute",
+      "type": "StrMenu",
+      "page": "Duplicate",
+      "description": "Name of attribute to duplicate.",
+      "isReadOnly": false,
+      "sequence": "dup"
+    },
+    {
+      "name": "New Attribute Name",
+      "parName": "dup0new",
+      "label": "New Attribute Name",
+      "type": "Str",
+      "page": "Duplicate",
+      "description": "Name of new attribute being duplicated.",
+      "isReadOnly": false,
+      "sequence": "dup"
     },
     {
       "name": "Delete Point Attributes",
       "parName": "deletepoint",
       "label": "Delete Point Attributes",
       "type": "StrMenu",
+      "page": "Delete",
       "description": "List of Point attributes to delete.",
       "isReadOnly": false,
       "menuItems": [
@@ -180,6 +360,7 @@
       "parName": "deletevert",
       "label": "Delete Vertex Attributes",
       "type": "StrMenu",
+      "page": "Delete",
       "description": "List of Vertex attributes to delete.",
       "isReadOnly": false,
       "menuItems": [
@@ -194,6 +375,7 @@
       "parName": "deleteprim",
       "label": "Delete Primitive Attributes",
       "type": "StrMenu",
+      "page": "Delete",
       "description": "List of Primitive attributes to delete.",
       "isReadOnly": false,
       "menuItems": [
@@ -202,6 +384,33 @@
       "menuLabels": [
         "*"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -221,13 +430,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Attribute_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Attribute_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Attribute_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

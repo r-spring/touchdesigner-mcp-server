@@ -12,6 +12,7 @@
       "parName": "computedat",
       "label": "Compute Shader",
       "type": "DAT",
+      "page": "GLSL",
       "description": "",
       "isReadOnly": false
     },
@@ -20,6 +21,7 @@
       "parName": "primtype",
       "label": "Primitive Type",
       "type": "Menu",
+      "page": "GLSL",
       "description": "",
       "isReadOnly": false,
       "menuItems": [
@@ -40,6 +42,7 @@
       "parName": "maxprims",
       "label": "Max Number of Primitives",
       "type": "Int",
+      "page": "GLSL",
       "description": "",
       "isReadOnly": false
     },
@@ -48,6 +51,7 @@
       "parName": "indirect",
       "label": "Indirect",
       "type": "Toggle",
+      "page": "GLSL",
       "description": "",
       "isReadOnly": false
     },
@@ -56,6 +60,7 @@
       "parName": "numthreadsmode",
       "label": "Number of Threads",
       "type": "Menu",
+      "page": "GLSL",
       "description": "",
       "isReadOnly": false,
       "menuItems": [
@@ -72,17 +77,13 @@
       "parName": "workgroupsize",
       "label": "Work Group Size",
       "type": "Int",
+      "page": "GLSL",
       "description": "",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "workgroupsizex",
         "workgroupsizey",
         "workgroupsizez"
-      ],
-      "menuLabels": [
-        "Work Group Size",
-        "Work Group Size",
-        "Work Group Size"
       ]
     },
     {
@@ -90,17 +91,13 @@
       "parName": "dispatchsize",
       "label": "Dispatch Size",
       "type": "Int",
+      "page": "GLSL",
       "description": "",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "dispatchsizex",
         "dispatchsizey",
         "dispatchsizez"
-      ],
-      "menuLabels": [
-        "Dispatch Size",
-        "Dispatch Size",
-        "Dispatch Size"
       ]
     },
     {
@@ -108,6 +105,7 @@
       "parName": "pops",
       "label": "POPs",
       "type": "POP",
+      "page": "GLSL",
       "description": "",
       "isReadOnly": false
     },
@@ -116,8 +114,29 @@
       "parName": "vec",
       "label": "Vector",
       "type": "Sequence",
+      "page": "Vectors",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "vec0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Vectors",
       "description": "",
       "isReadOnly": false,
+      "sequence": "vec"
+    },
+    {
+      "name": "Type",
+      "parName": "vec0type",
+      "label": "Type",
+      "type": "Menu",
+      "page": "Vectors",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "vec",
       "menuItems": [
         "float",
         "vec2",
@@ -134,11 +153,7 @@
         "uint",
         "uvec2",
         "uvec3",
-        "uvec4",
-        "vec0valuex",
-        "vec0valuey",
-        "vec0valuez",
-        "vec0valuew"
+        "uvec4"
       ],
       "menuLabels": [
         "float",
@@ -156,11 +171,23 @@
         "uint",
         "uvec2",
         "uvec3",
-        "uvec4",
-        "Value",
-        "Value",
-        "Value",
-        "Value"
+        "uvec4"
+      ]
+    },
+    {
+      "name": "Value",
+      "parName": "vec0value",
+      "label": "Value",
+      "type": "XYZW",
+      "page": "Vectors",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "vec",
+      "components": [
+        "vec0valuex",
+        "vec0valuey",
+        "vec0valuez",
+        "vec0valuew"
       ]
     },
     {
@@ -168,37 +195,110 @@
       "parName": "sampler",
       "label": "Sampler",
       "type": "Sequence",
+      "page": "Samplers",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "sampler0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Samplers",
       "description": "",
       "isReadOnly": false,
+      "sequence": "sampler"
+    },
+    {
+      "name": "TOP",
+      "parName": "sampler0top",
+      "label": "TOP",
+      "type": "TOP",
+      "page": "Samplers",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "sampler"
+    },
+    {
+      "name": "Extend U",
+      "parName": "sampler0extendu",
+      "label": "Extend U",
+      "type": "Menu",
+      "page": "Samplers",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "sampler0top",
       "menuItems": [
         "hold",
         "zero",
         "repeat",
-        "mirror",
-        "hold",
-        "zero",
-        "repeat",
-        "mirror",
-        "hold",
-        "zero",
-        "repeat",
-        "mirror",
-        "nearest",
-        "linear"
+        "mirror"
       ],
       "menuLabels": [
         "Hold",
         "Zero",
         "Repeat",
-        "Mirror",
+        "Mirror"
+      ]
+    },
+    {
+      "name": "Extend V",
+      "parName": "sampler0extendv",
+      "label": "Extend V",
+      "type": "Menu",
+      "page": "Samplers",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "sampler0top",
+      "menuItems": [
+        "hold",
+        "zero",
+        "repeat",
+        "mirror"
+      ],
+      "menuLabels": [
         "Hold",
         "Zero",
         "Repeat",
-        "Mirror",
+        "Mirror"
+      ]
+    },
+    {
+      "name": "Extend W",
+      "parName": "sampler0extendw",
+      "label": "Extend W",
+      "type": "Menu",
+      "page": "Samplers",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "sampler0top",
+      "menuItems": [
+        "hold",
+        "zero",
+        "repeat",
+        "mirror"
+      ],
+      "menuLabels": [
         "Hold",
         "Zero",
         "Repeat",
-        "Mirror",
+        "Mirror"
+      ]
+    },
+    {
+      "name": "Filter",
+      "parName": "sampler0filter",
+      "label": "Filter",
+      "type": "Menu",
+      "page": "Samplers",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "sampler0top",
+      "menuItems": [
+        "nearest",
+        "linear"
+      ],
+      "menuLabels": [
         "Nearest Pixel",
         "Interpolate Pixels"
       ]
@@ -208,8 +308,29 @@
       "parName": "array",
       "label": "Array",
       "type": "Sequence",
+      "page": "Arrays",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "array0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Arrays",
       "description": "",
       "isReadOnly": false,
+      "sequence": "array"
+    },
+    {
+      "name": "Type",
+      "parName": "array0type",
+      "label": "Type",
+      "type": "Menu",
+      "page": "Arrays",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "array",
       "menuItems": [
         "float",
         "vec2",
@@ -224,27 +345,127 @@
       ]
     },
     {
+      "name": "CHOP",
+      "parName": "array0chop",
+      "label": "CHOP",
+      "type": "CHOP",
+      "page": "Arrays",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "array"
+    },
+    {
       "name": "Matrix",
       "parName": "matrix",
       "label": "Matrix",
       "type": "Sequence",
+      "page": "Matrices",
       "description": "",
       "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "matrix0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Matrices",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "matrix"
+    },
+    {
+      "name": "Matrix",
+      "parName": "matrix0value",
+      "label": "Matrix",
+      "type": "CHOP",
+      "page": "Matrices",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "matrix"
     },
     {
       "name": "Atomic Counter",
       "parName": "ac",
       "label": "Atomic Counter",
       "type": "Sequence",
+      "page": "Atomic Counters",
       "description": "",
       "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "ac0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Atomic Counters",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "ac"
+    },
+    {
+      "name": "Initial Value",
+      "parName": "ac0singlevalue",
+      "label": "Initial Value",
+      "type": "Int",
+      "page": "Atomic Counters",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "ac"
     },
     {
       "name": "Constant",
       "parName": "const",
       "label": "Constant",
       "type": "Sequence",
+      "page": "Constants",
       "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "const0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Constants",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "const"
+    },
+    {
+      "name": "Value",
+      "parName": "const0value",
+      "label": "Value",
+      "type": "Float",
+      "page": "Constants",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "const"
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
       "isReadOnly": false
     }
   ],
@@ -261,13 +482,13 @@
   "pythonExamples": [],
   "codeExamples": [],
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=GLSL_Create_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the live GLSL_Create_POP wiki page",
+      "fact": "parameters and description scraped from the live GLSL_Create_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=GLSL_Create_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

@@ -1,0 +1,96 @@
+{
+  "id": "delaunay_pop",
+  "name": "Delaunay POP",
+  "displayName": "Delaunay POP",
+  "category": "POP",
+  "subcategory": "",
+  "url": "https://docs.derivative.ca/Delaunay_POP",
+  "description": "The Delaunay POP takes a set of points and fills the space between them with non-overlapping triangles. It works in 2D (XY plane) and will disregard the Z coordinate of input points, which can optionally be set to 0 with the 'Flatten Input Points' parameter. An input with points in 3D space (points with varying Z coordinates) can work if points don't overlap in Z. It connects points in the input into a set of triangles respecting the Delaunay condition: for any triangle in the mesh, if one draws a circle passing through all three of its vertices (circumcircle), the interior of that circle must be completely empty of any other input points. Primitives in the input have no effect and are discarded. The current algorithm used to generate the triangulation uses two steps: first, over multiple passes (Splitting passes), input points are added to create new triangles, second, over multiple passes (Flipping passes) the edges of the triangles are flipped to respect the Delaunay condition. The \"Automatic Number of Passes\" toggle can be enabled to have the algorithm stop when the triangulation is achieved, however this requires reading data back from the GPU incurring a heavy performance cost. Alternatively the number of passes can be specified manually. To help with this process, an Info CHOP can be attached to the Delaunay POP to show the number of passes required (num_split_passes and num_flip_passes channels) when the toggle is on. If the number of Splitting passes is too small, not all points will be added to the triangulation. If the number of Flipping passes is too small, the resulting triangulation won't respect the Delaunay condition. If set too high extra passes not needed are fairly cheap. If input points are overlapping in 2D (without taking into account the Z coordinate), when 'Automatic number of passes' is On, the algorithm might be stuck in an infinite loop and the POP will display 'Flipping passes error'. Consolidating input points (Facet POP 'Operation': 'Consolidate Points' or adding a small amount of jitter (using a Random POP for example) can resolve it. Very regular inputs (such as a grid of points) also benefit from a small amount of jitter to break up the regularity, otherwise the calculations are much slower to guarantee a deterministic outcome. A constrained triangulation (only triangulate inside closed line strips), though not currently directly supported, can be achieved to some extent by resampling the input line strips and using a Delete POP with the line strips as the second input to remove triangles outside the line strips.",
+  "parameters": [
+    {
+      "name": "Flatten Input Points",
+      "parName": "flatten",
+      "label": "Flatten Input Points",
+      "type": "Toggle",
+      "page": "Delaunay",
+      "description": "Sets the Z coordinate of input points to 0.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Automatic Number of Passes (Slow)",
+      "parName": "autopasses",
+      "label": "Automatic Number of Passes (Slow)",
+      "type": "Toggle",
+      "page": "Delaunay",
+      "description": "Automatically determines the number of splitting passes and flipping passses needed. however this requires reading data back from the GPU incurring a heavy performance cost.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Number of Splitting Passes",
+      "parName": "splitpasses",
+      "label": "Number of Splitting Passes",
+      "type": "Int",
+      "page": "Delaunay",
+      "description": "Number of passes that progressively insert input points in the triangulation.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Number of Flipping Passes",
+      "parName": "flippasses",
+      "label": "Number of Flipping Passes",
+      "type": "Int",
+      "page": "Delaunay",
+      "description": "Number of passes that progressively flip triangles to make them conform to the Delaunay condition.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
+    }
+  ],
+  "paramsVerified": true,
+  "summary": "",
+  "tips": [],
+  "warnings": [],
+  "relatedOperators": [],
+  "commonInputs": [],
+  "commonOutputs": [],
+  "workflowPatterns": [],
+  "keywords": [],
+  "tags": [],
+  "pythonExamples": [],
+  "codeExamples": [],
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Delaunay_POP&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "parameters and description scraped from the live Delaunay_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
+      "url": "https://docs.derivative.ca/api.php?action=parse&page=Delaunay_POP&prop=wikitext",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
+}

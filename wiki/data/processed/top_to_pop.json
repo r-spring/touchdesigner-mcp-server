@@ -3,13 +3,14 @@
   "id": "top_to_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "Position and Active is a shortcut for P in RGB, and alpha is set to 1 for active pixels (pixels with a valid attribute value). The First RGBA Contains menu lets you treat the RGBA in different ways, including as depth maps, point clouds, height maps. Using Custom you specify which attribute and components you expect in the RGBA of the TOP, so max 4 could be <code>P(0) Color(2) N(1) P(2)</code>. When you Use Dimension all pixels are active since the resolution matches the TOP When using the other modes you can end up with unused pixels (you have 40 points, fit to square gives you 7x7, so you end up with 9 unused pixels), alpha is only set to 1 for used pixels.",
+  "description": "Position and Active is a shortcut for P in RGB, and alpha is set to 1 for active pixels (pixels with a valid attribute value). The First RGBA Contains menu lets you treat the RGBA in different ways, including as depth maps, point clouds, height maps. Using Custom you specify which attribute and components you expect in the RGBA of the TOP, so max 4 could be `P(0) Color(2) N(1) P(2)`. When you Use Dimension all pixels are active since the resolution matches the TOP When using the other modes you can end up with unused pixels (you have 40 points, fit to square gives you 7x7, so you end up with 9 unused pixels), alpha is only set to 1 for used pixels.",
   "parameters": [
     {
       "name": "First RGBA Contains",
       "parName": "rgba",
       "label": "First RGBA Contains",
       "type": "Menu",
+      "page": "Inputs",
       "description": "Determines how the TOP's pixels should be interpreted.",
       "isReadOnly": false,
       "menuItems": [
@@ -34,6 +35,7 @@
       "parName": "maxpointsenable",
       "label": "Max Number of Points",
       "type": "Toggle",
+      "page": "Inputs",
       "description": "Enable the setting of the max number of points when First RGBA Contains is set to Position.",
       "isReadOnly": false,
       "menuItems": [
@@ -50,45 +52,140 @@
       "parName": "input",
       "label": "TOP",
       "type": "Sequence",
+      "page": "Inputs",
       "description": "Start of Sequential Parameter Blocks for TOPs to convert.",
+      "isReadOnly": false
+    },
+    {
+      "name": "TOP",
+      "parName": "input0top",
+      "label": "TOP",
+      "type": "TOP",
+      "page": "Inputs",
+      "description": "Sets reference to a TOP to convert.",
       "isReadOnly": false,
+      "sequence": "input"
+    },
+    {
+      "name": "Channel Scope",
+      "parName": "input0chanscope",
+      "label": "Channel Scope",
+      "type": "StrMenu",
+      "page": "Inputs",
+      "description": "Color channels to sample.",
+      "isReadOnly": false,
+      "sequence": "input",
       "menuItems": [
         "r",
         "g",
         "b",
-        "a",
-        "P",
-        "P.i01",
-        "nearest",
-        "linear",
-        "highquality",
-        "attr0name",
-        "attr0customname",
-        "attr0type",
-        "attr0numcomps",
-        "attr0defaultval0",
-        "attr0defaultval1",
-        "attr0defaultval2",
-        "attr0defaultval3"
+        "a"
       ],
       "menuLabels": [
         "r",
         "g",
         "b",
-        "a",
+        "a"
+      ]
+    },
+    {
+      "name": "Attribute Scope",
+      "parName": "input0attrscope",
+      "label": "Attribute Scope",
+      "type": "StrMenu",
+      "page": "Inputs",
+      "description": "A list of attributes to be created according to the channel scope.",
+      "isReadOnly": false,
+      "sequence": "input",
+      "menuItems": [
         "P",
-        "P.i01",
+        "P.i01"
+      ],
+      "menuLabels": [
+        "P",
+        "P.i01"
+      ]
+    },
+    {
+      "name": "Filter",
+      "parName": "input0filter",
+      "label": "Filter",
+      "type": "Menu",
+      "page": "Inputs",
+      "description": "The TOP pixel filtering.",
+      "isReadOnly": false,
+      "sequence": "input",
+      "menuItems": [
+        "nearest",
+        "linear",
+        "highquality"
+      ],
+      "menuLabels": [
         "Nearest Pixel",
         "Interpolate Pixels",
-        "High Quality Resize",
+        "High Quality Resize"
+      ]
+    },
+    {
+      "name": "New Attribute",
+      "parName": "attr",
+      "label": "New Attribute",
+      "type": "Sequence",
+      "page": "Inputs",
+      "description": "Start of Sequential Parameter Blocks to create new attributes.",
+      "isReadOnly": false,
+      "sequence": "input"
+    },
+    {
+      "name": "New Attribute Name",
+      "parName": "attr0name",
+      "label": "New Attribute Name",
+      "type": "Menu",
+      "page": "Inputs",
+      "description": "Choose to create a predefined attribute or a custom attribute.",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "menuItems": [
+        "attr0name",
+        "attr0customname"
+      ],
+      "menuLabels": [
         "New Attribute Name",
-        "Custom Name",
+        "Custom Name"
+      ]
+    },
+    {
+      "name": "Attribute Type",
+      "parName": "attr0type",
+      "label": "Attribute Type",
+      "type": "Menu",
+      "page": "Inputs",
+      "description": "Determines the type.",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "menuItems": [
+        "attr0type",
+        "attr0numcomps"
+      ],
+      "menuLabels": [
         "Attribute Type",
-        "Components",
-        "Default Value",
-        "Default Value",
-        "Default Value",
-        "Default Value"
+        "Components"
+      ]
+    },
+    {
+      "name": "Default Value",
+      "parName": "attr0defaultval",
+      "label": "Default Value",
+      "type": "Float",
+      "page": "Inputs",
+      "description": "The value of the new custom attribute if it cannot be computed.",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "components": [
+        "attr0defaultval0",
+        "attr0defaultval1",
+        "attr0defaultval2",
+        "attr0defaultval3"
       ]
     },
     {
@@ -96,6 +193,7 @@
       "parName": "surftype",
       "label": "Connectivity",
       "type": "Menu",
+      "page": "Detail",
       "description": "Determines the primitive used to connect the points.",
       "isReadOnly": false,
       "menuItems": [
@@ -122,17 +220,13 @@
       "parName": "line",
       "label": "Line X/Y/Z",
       "type": "Toggle",
+      "page": "Detail",
       "description": "Specifies whether to enable Lines in the X/Y/Z axis.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "linex",
         "liney",
         "linez"
-      ],
-      "menuLabels": [
-        "Line X/Y/Z",
-        "Line X/Y/Z",
-        "Line X/Y/Z"
       ]
     },
     {
@@ -140,17 +234,13 @@
       "parName": "plane",
       "label": "Plane XY/YZ/ZX",
       "type": "Toggle",
+      "page": "Detail",
       "description": "Plane orientation.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "planex",
         "planey",
         "planez"
-      ],
-      "menuLabels": [
-        "Plane XY/YZ/ZX",
-        "Plane XY/YZ/ZX",
-        "Plane XY/YZ/ZX"
       ]
     },
     {
@@ -158,6 +248,7 @@
       "parName": "uniquepoints",
       "label": "Unique Points",
       "type": "Toggle",
+      "page": "Detail",
       "description": "Enable not sharing points between primitives.",
       "isReadOnly": false
     },
@@ -166,17 +257,13 @@
       "parName": "t",
       "label": "Center",
       "type": "XYZW",
+      "page": "Detail",
       "description": "The center of the output geometry.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "tx",
         "ty",
         "tz"
-      ],
-      "menuLabels": [
-        "Center",
-        "Center",
-        "Center"
       ]
     },
     {
@@ -184,17 +271,13 @@
       "parName": "overridesize",
       "label": "Override Size",
       "type": "Toggle",
+      "page": "Detail",
       "description": "When on, overrides the automatic size, which is 1 in X with the size in Y respecting the input TOP aspect ratio.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "overridesizex",
         "overridesizey",
         "overridesizez"
-      ],
-      "menuLabels": [
-        "Override Size",
-        "Override Size",
-        "Override Size"
       ]
     },
     {
@@ -202,17 +285,13 @@
       "parName": "size",
       "label": "Size",
       "type": "XYZW",
+      "page": "Detail",
       "description": "The geometry 3D size.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "sizex",
         "sizey",
         "sizez"
-      ],
-      "menuLabels": [
-        "Size",
-        "Size",
-        "Size"
       ]
     },
     {
@@ -220,17 +299,13 @@
       "parName": "overrideres",
       "label": "Override Resolution",
       "type": "Toggle",
+      "page": "Detail",
       "description": "When on, overrides the automatic resolution, which is the input TOP resolution.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "overrideresx",
         "overrideresy",
         "overrideresz"
-      ],
-      "menuLabels": [
-        "Override Resolution",
-        "Override Resolution",
-        "Override Resolution"
       ]
     },
     {
@@ -238,17 +313,13 @@
       "parName": "res",
       "label": "Resolution",
       "type": "Int",
+      "page": "Detail",
       "description": "Overriden resolution.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "resx",
         "resy",
         "resz"
-      ],
-      "menuLabels": [
-        "Resolution",
-        "Resolution",
-        "Resolution"
       ]
     },
     {
@@ -256,6 +327,7 @@
       "parName": "pixelsamplingloc",
       "label": "Pixel Sampling Location",
       "type": "Menu",
+      "page": "Detail",
       "description": "Sets where the pixels are sampled.",
       "isReadOnly": false,
       "menuItems": [
@@ -272,6 +344,7 @@
       "parName": "texture",
       "label": "Texture Coordinates",
       "type": "Menu",
+      "page": "Detail",
       "description": "Sets the attribute class where the texture coordinates should be created.",
       "isReadOnly": false,
       "menuItems": [
@@ -290,6 +363,7 @@
       "parName": "dimension",
       "label": "Append Dimension",
       "type": "Menu",
+      "page": "Detail",
       "description": "Always add a dimension, or only add a dimesion when its size is 2 or more.",
       "isReadOnly": false,
       "menuItems": [
@@ -308,6 +382,7 @@
       "parName": "rerangefromlow",
       "label": "Rerange from Low High",
       "type": "Float",
+      "page": "Depth",
       "description": "Range for input values.",
       "isReadOnly": false,
       "menuItems": [
@@ -324,6 +399,7 @@
       "parName": "rerangetolow",
       "label": "Rerange to Low High",
       "type": "Float",
+      "page": "Depth",
       "description": "Range for output values.",
       "isReadOnly": false,
       "menuItems": [
@@ -340,6 +416,7 @@
       "parName": "camera",
       "label": "Camera",
       "type": "Object",
+      "page": "Depth",
       "description": "Specify the camera component.",
       "isReadOnly": false
     },
@@ -348,6 +425,7 @@
       "parName": "overridecamera",
       "label": "Override Camera View",
       "type": "Toggle",
+      "page": "Depth",
       "description": "When on, overrides the View settings from the selected camera object.",
       "isReadOnly": false
     },
@@ -356,6 +434,7 @@
       "parName": "viewanglemethod",
       "label": "View Angle Method",
       "type": "Menu",
+      "page": "Depth",
       "description": "Sets the method to convert the depth TOP.",
       "isReadOnly": false,
       "menuItems": [
@@ -374,6 +453,7 @@
       "parName": "fov",
       "label": "FOV Angle",
       "type": "Float",
+      "page": "Depth",
       "description": "Determines the camera's field of view angle.",
       "isReadOnly": false
     },
@@ -382,15 +462,12 @@
       "parName": "focallengths",
       "label": "Focal Length (Fx, Fy)",
       "type": "XYZW",
+      "page": "Depth",
       "description": "",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "focallengthsx",
         "focallengthsy"
-      ],
-      "menuLabels": [
-        "Focal Length (Fx, Fy)",
-        "Focal Length (Fx, Fy)"
       ]
     },
     {
@@ -398,15 +475,12 @@
       "parName": "center",
       "label": "Optical Center (Cx, Cy)",
       "type": "XYZW",
+      "page": "Depth",
       "description": "The location of the center of the camera for the depth projection.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "centerx",
         "centery"
-      ],
-      "menuLabels": [
-        "Optical Center (Cx, Cy)",
-        "Optical Center (Cx, Cy)"
       ]
     },
     {
@@ -414,6 +488,7 @@
       "parName": "deletenear",
       "label": "Delete Near Points",
       "type": "Toggle",
+      "page": "Depth",
       "description": "Enable removal of points that are close to the camera.",
       "isReadOnly": false
     },
@@ -422,6 +497,7 @@
       "parName": "depthnear",
       "label": "Near Depth",
       "type": "Float",
+      "page": "Depth",
       "description": "Depth of the near clipping plane.",
       "isReadOnly": false
     },
@@ -430,6 +506,7 @@
       "parName": "deletefar",
       "label": "Delete Far Points",
       "type": "Toggle",
+      "page": "Depth",
       "description": "Enable removal of points that are far from the camera.",
       "isReadOnly": false
     },
@@ -438,6 +515,7 @@
       "parName": "depthfar",
       "label": "Far Depth",
       "type": "Float",
+      "page": "Depth",
       "description": "Depth of the far clipping plane.",
       "isReadOnly": false
     },
@@ -446,6 +524,7 @@
       "parName": "linestripbehavior",
       "label": "Line Strip Behavior",
       "type": "Menu",
+      "page": "Depth",
       "description": "What to do when points of a line strip are deleted.",
       "isReadOnly": false,
       "menuItems": [
@@ -464,7 +543,35 @@
       "parName": "dispscale",
       "label": "Displacement Scale",
       "type": "Float",
+      "page": "Height",
       "description": "Sets the displacement scale when the pixels are interpreted as heights values",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
       "isReadOnly": false
     }
   ],
@@ -485,13 +592,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=TOP_to_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live TOP_to_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=TOP_to_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

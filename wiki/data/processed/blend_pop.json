@@ -3,13 +3,14 @@
   "id": "blend_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Blend POP lets you blend together an attribute that occurs in all of it input POPs, such as the P attribute of all the inputs. There are at least 8 blend types. The simplest blend types will do operations like average an attribute of all the inputs, or take the maximum, minimum, sum or product of all the inputs for one attribute. The more complex blend types will mix based on a Blend Input factor (often a number between 0 and 1) for each input. You can specify more than one point attribute, more than one vertex and more than one primitive attribute to blend at the same time. You can get blend weights from attributes of the input POPs. The Blend POP's architecture for handling multiple inputs is similar to the [[Attribute Combine POP]]. '''Per-point mapping of parameters''' - The Random POP has a Map page, which allows every point to get a different value for the Blend Input weight parameter. In this mechanism, a separate attribute in the input contains values that override (or add to / multiply by) the parameter value. See [[Mapping POP Attributes to Parameters]].",
+  "description": "The Blend POP lets you blend together an attribute that occurs in all of it input POPs, such as the P attribute of all the inputs. There are at least 8 blend types. The simplest blend types will do operations like average an attribute of all the inputs, or take the maximum, minimum, sum or product of all the inputs for one attribute. The more complex blend types will mix based on a Blend Input factor (often a number between 0 and 1) for each input. You can specify more than one point attribute, more than one vertex and more than one primitive attribute to blend at the same time. You can get blend weights from attributes of the input POPs. The Blend POP's architecture for handling multiple inputs is similar to the Attribute Combine POP. Per-point mapping of parameters - The Random POP has a Map page, which allows every point to get a different value for the Blend Input weight parameter. In this mechanism, a separate attribute in the input contains values that override (or add to / multiply by) the parameter value. See Mapping POP Attributes to Parameters.",
   "parameters": [
     {
       "name": "Blend Type",
       "parName": "blendtype",
       "label": "Blend Type",
       "type": "Menu",
+      "page": "Blend",
       "description": "The Nth point of each input is blended according to this menu. The first group are simple blends, the last group depends on the weight of each input.",
       "isReadOnly": false,
       "menuItems": [
@@ -40,6 +41,7 @@
       "parName": "lengthmismatchnotif",
       "label": "Length Mismatch",
       "type": "Menu",
+      "page": "Blend",
       "description": "Length mis-match motification action.",
       "isReadOnly": false,
       "menuItems": [
@@ -62,6 +64,7 @@
       "parName": "weightchop",
       "label": "Blend Weights CHOP",
       "type": "CHOP",
+      "page": "Blend",
       "description": "Instead of the blend weights coling from parameters, they can come from a CHOP, wither one weight per channel, or one weight per sample.",
       "isReadOnly": false
     },
@@ -70,6 +73,7 @@
       "parName": "pointattrscope",
       "label": "Point Attribute Scope",
       "type": "StrMenu",
+      "page": "Blend",
       "description": "The Point attribute scope to blend.",
       "isReadOnly": false,
       "menuItems": [
@@ -84,6 +88,7 @@
       "parName": "primattrscope",
       "label": "Primitive Attribute Scope",
       "type": "StrMenu",
+      "page": "Blend",
       "description": "The Primitive attribute scope to blend.",
       "isReadOnly": false,
       "menuItems": [
@@ -98,6 +103,7 @@
       "parName": "vertattrscope",
       "label": "Vertex Attribute Scope",
       "type": "StrMenu",
+      "page": "Blend",
       "description": "The Vertex attribute scope to blend.",
       "isReadOnly": false,
       "menuItems": [
@@ -112,28 +118,121 @@
       "parName": "input",
       "label": "Input",
       "type": "Sequence",
+      "page": "Blend",
       "description": "Start of Sequential Parameter Blocks managing the inputs of the POP.",
       "isReadOnly": false
+    },
+    {
+      "name": "In POP(s)",
+      "parName": "input0pop",
+      "label": "In POP(s)",
+      "type": "POP",
+      "page": "Blend",
+      "description": "Input POPs for the current sequence block.",
+      "isReadOnly": false,
+      "sequence": "input"
+    },
+    {
+      "name": "Blend Input",
+      "parName": "input0weight",
+      "label": "Blend Input",
+      "type": "Float",
+      "page": "Blend",
+      "description": "The weight for the current input.",
+      "isReadOnly": false,
+      "sequence": "input"
     },
     {
       "name": "Mapping",
       "parName": "map",
       "label": "Mapping",
       "type": "Sequence",
+      "page": "Map",
       "description": "Start of Sequential Parameter Blocks for attribute-to-parameter mapping.",
+      "isReadOnly": false
+    },
+    {
+      "name": "OP",
+      "parName": "map0op",
+      "label": "OP",
+      "type": "POP",
+      "page": "Map",
+      "description": "Source OP for parameter mapping. The default of _in0 means the input POP.",
       "isReadOnly": false,
+      "sequence": "map"
+    },
+    {
+      "name": "Element",
+      "parName": "map0element",
+      "label": "Element",
+      "type": "StrMenu",
+      "page": "Map",
+      "description": "The attribute (or component of an attribute) that will be mapped to a parameter per-point.",
+      "isReadOnly": false,
+      "sequence": "map"
+    },
+    {
+      "name": "Target Parameter",
+      "parName": "map0parm",
+      "label": "Target Parameter",
+      "type": "StrMenu",
+      "page": "Map",
+      "description": "Parameter on the current POP that will be mapped from the Element (the attribute).",
+      "isReadOnly": false,
+      "sequence": "map",
       "menuItems": [
-        "input0weight",
+        "input0weight"
+      ],
+      "menuLabels": [
+        "input0weight (Blend Input)"
+      ]
+    },
+    {
+      "name": "Combine Operation",
+      "parName": "map0combineop",
+      "label": "Combine Operation",
+      "type": "Menu",
+      "page": "Map",
+      "description": "Combine operation for attribute value with parameter value.",
+      "isReadOnly": false,
+      "sequence": "map",
+      "menuItems": [
         "set",
         "mult",
         "add"
       ],
       "menuLabels": [
-        "input0weight (Blend Input)",
         "Set",
         "Multiply",
         "Add"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -153,13 +252,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Blend_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Blend_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Blend_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

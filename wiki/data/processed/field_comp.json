@@ -5,13 +5,14 @@
   "category": "COMP",
   "subcategory": "",
   "url": "https://docs.derivative.ca/Field_COMP",
-  "description": "'''Note''': Field COMP deprecated build 2022.24200, use [[Text COMP]]. The Field Component lets you enter text strings and renders text generated with the [[Text TOP]]. Internally it contains a Text TOP which points to one cell of a DAT that contains the text to render. The Field COMP modifies the DAT cell as text is entered. [[image:FieldCOMP.png]]",
+  "description": "Note: Field COMP deprecated build 2022.24200, use Text COMP. The Field Component lets you enter text strings and renders text generated with the Text TOP. Internally it contains a Text TOP which points to one cell of a DAT that contains the text to render. The Field COMP modifies the DAT cell as text is entered. image:FieldCOMP.png",
   "parameters": [
     {
       "name": "Field Type",
       "parName": "fieldtype",
       "label": "Field Type",
       "type": "",
+      "page": "Field",
       "description": "Specify what kind of data can be input into the field.",
       "isReadOnly": false,
       "menuItems": [
@@ -30,6 +31,7 @@
       "parName": "fieldformatnumbers",
       "label": "Enable Field Format Numbers",
       "type": "",
+      "page": "Field",
       "description": "Use when Field Type is set to 'Float' or 'Integer' to add formatting options to the number display.",
       "isReadOnly": false
     },
@@ -38,6 +40,7 @@
       "parName": "fielddigits",
       "label": "Field Total Digits",
       "type": "",
+      "page": "Field",
       "description": "Use when Field Type is set to 'Float' or 'Integer' to set the total number of digits that will be displayed.",
       "isReadOnly": false
     },
@@ -46,6 +49,7 @@
       "parName": "fielddecimal",
       "label": "Field Decimal Digits",
       "type": "",
+      "page": "Field",
       "description": "Use when Field Type is set to 'Float' to set the total number of decimal digits, digits after the decimal place.",
       "isReadOnly": false
     },
@@ -54,6 +58,7 @@
       "parName": "fieldzeroes",
       "label": "Field Trailing Zeros",
       "type": "",
+      "page": "Field",
       "description": "Use when Field Type is set to 'Float' to activate trailing zeros to fill the total digits setting.",
       "isReadOnly": false
     },
@@ -62,6 +67,7 @@
       "parName": "fieldleadzero",
       "label": "Field Leading Zero",
       "type": "",
+      "page": "Field",
       "description": "Use when Field Type is set to 'Float' to activate leading zeros to fill the total digits setting.",
       "isReadOnly": false
     },
@@ -70,6 +76,7 @@
       "parName": "fieldlock",
       "label": "Field Lock",
       "type": "",
+      "page": "Field",
       "description": "When checked on the field can not be edited.",
       "isReadOnly": false
     },
@@ -78,6 +85,7 @@
       "parName": "fieldexpand",
       "label": "Expand Tscript Variables",
       "type": "",
+      "page": "Field",
       "description": "Will expand any variables that are input into the field.",
       "isReadOnly": false
     },
@@ -86,6 +94,7 @@
       "parName": "fieldprotected",
       "label": "Render Password Protected",
       "type": "",
+      "page": "Field",
       "description": "Renders all characters as \"*\", useful for hiding strings in password fields.",
       "isReadOnly": false
     },
@@ -94,6 +103,7 @@
       "parName": "fieldconspaces",
       "label": "Spaces to Underscores",
       "type": "",
+      "page": "Field",
       "description": "Converts spaces to underscores.",
       "isReadOnly": false
     },
@@ -102,6 +112,7 @@
       "parName": "fieldmultiline",
       "label": "Allow Multi-Line Input",
       "type": "",
+      "page": "Field",
       "description": "Toggle this one to allow for multi-line inputs in the field. When off text entry is limited to a single line.",
       "isReadOnly": false
     },
@@ -110,7 +121,8 @@
       "parName": "fieldnoshift",
       "label": "Enter as Newline with no Shift",
       "type": "",
-      "description": "<Enter> key works as newline (carriage return) so you do not have to hold down shift for a newline.",
+      "page": "Field",
+      "description": "key works as newline (carriage return) so you do not have to hold down shift for a newline.",
       "isReadOnly": false
     },
     {
@@ -118,6 +130,7 @@
       "parName": "fieldcursor",
       "label": "Render Cursor",
       "type": "",
+      "page": "Field",
       "description": "Toggle this setting to turn on and off the cursor display in the field.",
       "isReadOnly": false
     },
@@ -126,8 +139,1416 @@
       "parName": "fieldfocus",
       "label": "Focus Order",
       "type": "",
-      "description": "The path to a DAT with a list of field component focus orders. The DAT should container a list of paths relative to the DAT parent in the focus order. When the user hits <tab> or <shift+tab> the focus will automatically be set to the field before or after the entry for this field. If the path for this field is not specified in focus order table, the focus will remain unchanged.",
+      "page": "Field",
+      "description": "The path to a DAT with a list of field component focus orders. The DAT should container a list of paths relative to the DAT parent in the focus order. When the user hits or the focus will automatically be set to the field before or after the entry for this field. If the path for this field is not specified in focus order table, the focus will remain unchanged.",
       "isReadOnly": false
+    },
+    {
+      "name": "X",
+      "parName": "x",
+      "label": "X",
+      "type": "Int",
+      "page": "Layout",
+      "description": "Specify the horizontal position, in panel units, relative to its parent.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Y",
+      "parName": "y",
+      "label": "Y",
+      "type": "Int",
+      "page": "Layout",
+      "description": "Specify the vertical position, in panel units, relative to its parent.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Width",
+      "parName": "w",
+      "label": "Width",
+      "type": "Int",
+      "page": "Layout",
+      "description": "Specify the panel's width in panel units.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Height",
+      "parName": "h",
+      "label": "Height",
+      "type": "Int",
+      "page": "Layout",
+      "description": "Specify the Panel's height in panel units.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Fixed Aspect",
+      "parName": "fixedaspect",
+      "label": "Fixed Aspect",
+      "type": "Menu",
+      "page": "Layout",
+      "description": "Allows easy creation of panels with a specific aspect set in the Aspect Ratio parameter below. Only requires setting the width or height of the panel and the other dimension is calculated based on the Aspect Ratio parameter.",
+      "isReadOnly": false,
+      "menuItems": [
+        "off",
+        "horizontal",
+        "vertical"
+      ],
+      "menuLabels": [
+        "Off",
+        "Use Horizontal",
+        "Use Vertical"
+      ]
+    },
+    {
+      "name": "Aspect Ratio",
+      "parName": "aspect",
+      "label": "Aspect Ratio",
+      "type": "Float",
+      "page": "Layout",
+      "description": "Specify the ratio when using Fixed Aspect parameter above, the ratio is width/height.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Depth Layer",
+      "parName": "layer",
+      "label": "Depth Layer",
+      "type": "Float",
+      "page": "Layout",
+      "description": "Specifies the order the panel components are drawn in, similar to layers in Photoshop. Higher values will be drawn over any other panel with a lower value (that is at the same level of hierarchy). If two panel components have the same Depth Layer value then they are ordered based on the operator's name.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Horizontal Mode",
+      "parName": "hmode",
+      "label": "Horizontal Mode",
+      "type": "Menu",
+      "page": "Layout",
+      "description": "Select one of 3 modes to determine the horizontal width of the panel.",
+      "isReadOnly": false,
+      "menuItems": [
+        "fixed",
+        "fill",
+        "anchors"
+      ],
+      "menuLabels": [
+        "Fixed Width",
+        "Fill",
+        "Anchors"
+      ]
+    },
+    {
+      "name": "Left Anchor",
+      "parName": "leftanchor",
+      "label": "Left Anchor",
+      "type": "Float",
+      "page": "Layout",
+      "description": "Position of the left anchor of the panel with respect to the parent. This value is normalized 0-1, 0 is the left edge of the parent and 1 is the right edge of the parent.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Left Offset",
+      "parName": "leftoffset",
+      "label": "Left Offset",
+      "type": "Float",
+      "page": "Layout",
+      "description": "An offset for the left anchor in panel units.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Right Anchor",
+      "parName": "rightanchor",
+      "label": "Right Anchor",
+      "type": "Float",
+      "page": "Layout",
+      "description": "Position of the right anchor of the panel with respect to the parent. This value is normalized 0-1, 0 is the left edge of the parent and 1 is the right edge of the parent.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Right Offset",
+      "parName": "rightoffset",
+      "label": "Right Offset",
+      "type": "Float",
+      "page": "Layout",
+      "description": "An offset for the right anchor in panel units.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Horizontal Origin",
+      "parName": "horigin",
+      "label": "Horizontal Origin",
+      "type": "Float",
+      "page": "Layout",
+      "description": "Sets the position of the panel's origin horizontally. The default origin (0,0) is the bottom-left corner of the panel.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Horizontal Fill Weight",
+      "parName": "hfillweight",
+      "label": "Horizontal Fill Weight",
+      "type": "Float",
+      "page": "Layout",
+      "description": "When multiple panels are using Horizontal Mode = Fill and being aligned by the parent either Left to Right or Right to Left, this fill weight parameter can be used to bias the fill width of the panels.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Vertical Mode",
+      "parName": "vmode",
+      "label": "Vertical Mode",
+      "type": "Menu",
+      "page": "Layout",
+      "description": "Select one of 3 modes to determine the vertical height of the panel.",
+      "isReadOnly": false,
+      "menuItems": [
+        "fixed",
+        "fill",
+        "anchors"
+      ],
+      "menuLabels": [
+        "Fixed Height",
+        "Fill",
+        "Anchors"
+      ]
+    },
+    {
+      "name": "Bottom Anchor",
+      "parName": "bottomanchor",
+      "label": "Bottom Anchor",
+      "type": "Float",
+      "page": "Layout",
+      "description": "Position of the bottom anchor of the panel with respect to the parent. This value is normalized 0-1, 0 is the bottom edge of the parent and 1 is the top edge of the parent.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bottom Offset",
+      "parName": "bottomoffset",
+      "label": "Bottom Offset",
+      "type": "Float",
+      "page": "Layout",
+      "description": "An offset for the bottom anchor in panel units.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Top Anchor",
+      "parName": "topanchor",
+      "label": "Top Anchor",
+      "type": "Float",
+      "page": "Layout",
+      "description": "Position of the top anchor of the panel with respect to the parent. This value is normalized 0-1, 0 is the bottom edge of the parent and 1 is the top edge of the parent.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Top Offset",
+      "parName": "topoffset",
+      "label": "Top Offset",
+      "type": "Float",
+      "page": "Layout",
+      "description": "An offset for the top anchor in panel units.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Vertical Origin",
+      "parName": "vorigin",
+      "label": "Vertical Origin",
+      "type": "Float",
+      "page": "Layout",
+      "description": "Sets the position of the panel's origin vertically. The default origin (0,0) is the bottom-left corner of the panel.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Vertical Fill Weight",
+      "parName": "vfillweight",
+      "label": "Vertical Fill Weight",
+      "type": "Float",
+      "page": "Layout",
+      "description": "When multiple panels are using Vertical Mode = Fill and being aligned by the parent either Top to Bottom or Bottom to Top, this fill weight parameter can be used to bias the fill height of the panels.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Parent Alignment",
+      "parName": "alignallow",
+      "label": "Parent Alignment",
+      "type": "Menu",
+      "page": "Layout",
+      "description": "When set to Ignore, the Panel will ignore any Align parameter settings from its parent.",
+      "isReadOnly": false,
+      "menuItems": [
+        "allow",
+        "ignore",
+        "ignoremargin"
+      ],
+      "menuLabels": [
+        "Allow",
+        "Ignore",
+        "Ignore and Ignore Margins"
+      ]
+    },
+    {
+      "name": "Align Order",
+      "parName": "alignorder",
+      "label": "Align Order",
+      "type": "Float",
+      "page": "Layout",
+      "description": "This parameter allows you to specify the align position when its parent's Align parameter is set to something other then None or Match Network Nodes. Lower numbers are first.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Post Offset",
+      "parName": "postoffset",
+      "label": "Post Offset",
+      "type": "XY",
+      "page": "Layout",
+      "description": "Adds an offset after all other postions and alignment options have been applied to the panel.",
+      "isReadOnly": false,
+      "components": [
+        "postoffsetx",
+        "postoffsety"
+      ]
+    },
+    {
+      "name": "Size from Window",
+      "parName": "sizefromwindow",
+      "label": "Size from Window",
+      "type": "Toggle",
+      "page": "Layout",
+      "description": "When enabled the panel component's width and height are set by resizing its floating viewer window.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Display",
+      "parName": "display",
+      "label": "Display",
+      "type": "Toggle",
+      "page": "Panel",
+      "description": "Specifies if the panel is displayed or hidden. Changing this parameter may incur some layout processing costs. For simple cases, such as overlays it is more performant to adjust the opacity parameter instead.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Enable",
+      "parName": "enable",
+      "label": "Enable",
+      "type": "Toggle",
+      "page": "Panel",
+      "description": "Allows you to prevent all interaction with this panel.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Help DAT",
+      "parName": "helpdat",
+      "label": "Help DAT",
+      "type": "DAT",
+      "page": "Panel",
+      "description": "Lets you specify the path to a Text DAT whose content will be displayed as a rollover pop-up help for the control panel.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Cursor",
+      "parName": "cursor",
+      "label": "Cursor",
+      "type": "Menu",
+      "page": "Panel",
+      "description": "Changes the cursor displayed when cursor is over the panel.",
+      "isReadOnly": false,
+      "menuItems": [
+        "pointer",
+        "linkselect",
+        "ibeam",
+        "cross",
+        "busy",
+        "activate",
+        "invisible"
+      ],
+      "menuLabels": [
+        "Normal Select",
+        "Link Select",
+        "Text Select",
+        "Precision Select",
+        "Busy",
+        "Activate",
+        "Invisible"
+      ]
+    },
+    {
+      "name": "Multi-Touch",
+      "parName": "multitouch",
+      "label": "Multi-Touch",
+      "type": "Menu",
+      "page": "Panel",
+      "description": "When enabled, this panel will process the first touch it gets in a similar manner to how it processes a mouse click, with updates to u, v, state etc. The touch event must be initiated from the panel. Subsequent touches are ignored. If this panel handles multi-touch events via the Multi Touch In DAT, you may want to disable Built-in Multi-Touch so it won't interfere with script processing.",
+      "isReadOnly": false,
+      "menuItems": [
+        "mtouchparent",
+        "mtouchyes",
+        "mtouchno"
+      ],
+      "menuLabels": [
+        "Use Parent's Multi-Touch Settings",
+        "Use Built-in Multi-Touch",
+        "Do Not Use Built-in Multi-Touch"
+      ]
+    },
+    {
+      "name": "Constrain Cursor",
+      "parName": "constraincursor",
+      "label": "Constrain Cursor",
+      "type": "Toggle",
+      "page": "Panel",
+      "description": "Constrains the cursor to this panel, keeping it inside once it enters.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Click Through",
+      "parName": "clickthrough",
+      "label": "Click Through",
+      "type": "Toggle",
+      "page": "Panel",
+      "description": "When enabled all mouse clicks are ignored by this Panel Component.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Use Mouse Wheel",
+      "parName": "mousewheel",
+      "label": "Use Mouse Wheel",
+      "type": "Toggle",
+      "page": "Panel",
+      "description": "Turn on to capture events when the mouse wheel is used over the panel.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Mouse UV Buttons",
+      "parName": "uvbuttons",
+      "label": "Mouse UV Buttons",
+      "type": "Toggle",
+      "page": "Panel",
+      "description": "Allows you to specify which mouse buttons update the uv Panel Values.",
+      "isReadOnly": false,
+      "components": [
+        "uvbuttonsleft",
+        "uvbuttonsmiddle",
+        "uvbuttonsright"
+      ]
+    },
+    {
+      "name": "Relative UV",
+      "parName": "mouserel",
+      "label": "Relative UV",
+      "type": "Toggle",
+      "page": "Panel",
+      "description": "When enabled the uv Panel Values will reflect relative mouse movement.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Drag Edges to Resize",
+      "parName": "resize",
+      "label": "Drag Edges to Resize",
+      "type": "Toggle",
+      "page": "Panel",
+      "description": "Four checkboxes allow you to enable resizing a panel by grabbing the corresponding edge or corner: Resize Left, Right, Bottom, Top.",
+      "isReadOnly": false,
+      "components": [
+        "resizel",
+        "resizer",
+        "resizeb",
+        "resizet"
+      ]
+    },
+    {
+      "name": "W Range",
+      "parName": "resizew",
+      "label": "W Range",
+      "type": "Float",
+      "page": "Panel",
+      "description": "Limits the left-right (width) resizing range.",
+      "isReadOnly": false,
+      "components": [
+        "resizewmin",
+        "resizewmax"
+      ]
+    },
+    {
+      "name": "H Range",
+      "parName": "resizeh",
+      "label": "H Range",
+      "type": "Float",
+      "page": "Panel",
+      "description": "Limits the bottom-top (height) resizing range.",
+      "isReadOnly": false,
+      "components": [
+        "resizehmin",
+        "resizehmax"
+      ]
+    },
+    {
+      "name": "Drag to Reposition",
+      "parName": "reposition",
+      "label": "Drag to Reposition",
+      "type": "Menu",
+      "page": "Panel",
+      "description": "Enables repositioning of the panel or window by dragging with the mouse.",
+      "isReadOnly": false,
+      "menuItems": [
+        "off",
+        "window",
+        "component"
+      ],
+      "menuLabels": [
+        "Off",
+        "Window",
+        "Component"
+      ]
+    },
+    {
+      "name": "Component",
+      "parName": "repocomp",
+      "label": "Component",
+      "type": "PanelCOMP",
+      "page": "Panel",
+      "description": "Enabled by choosing the Component option from the Reposition parameter. Specify the path to the panel component you would like to reposition by mouse.",
+      "isReadOnly": false
+    },
+    {
+      "name": "X Range",
+      "parName": "repositionx",
+      "label": "X Range",
+      "type": "Float",
+      "page": "Panel",
+      "description": "Enabled by choosing the Component option from the Reposition parameter. Sets the maximum range for repositioning the panel component horizontally.",
+      "isReadOnly": false,
+      "components": [
+        "repositionxmin",
+        "repositionxmax"
+      ]
+    },
+    {
+      "name": "Y Range",
+      "parName": "repositiony",
+      "label": "Y Range",
+      "type": "Float",
+      "page": "Panel",
+      "description": "Enabled by choosing the Component option from the Reposition parameter. Sets the maximum range for repositioning the panel component vertically.",
+      "isReadOnly": false,
+      "components": [
+        "repositionymin",
+        "repositionymax"
+      ]
+    },
+    {
+      "name": "Anchor Drag",
+      "parName": "anchordrag",
+      "label": "Anchor Drag",
+      "type": "Menu",
+      "page": "Panel",
+      "description": "When Drag To Reposition parameter is set to Component, and the panel's Horizontal Mode and/or Vertical Mode is set to Anchors, this menu determines whether drag-to-reposition actions change Anchor values or Offset values.",
+      "isReadOnly": false,
+      "menuItems": [
+        "anchors",
+        "offsets"
+      ],
+      "menuLabels": [
+        "Anchors",
+        "Offsets"
+      ]
+    },
+    {
+      "name": "Scroll Overlay",
+      "parName": "scrolloverlay",
+      "label": "Scroll Overlay",
+      "type": "Menu",
+      "page": "Panel",
+      "description": "Controls whether the panel is affected by scrollbar position. This allows the creation of panel overlays that aren't affected by the panel's scrollbars.",
+      "isReadOnly": false,
+      "menuItems": [
+        "off",
+        "ignore",
+        "ignoreover"
+      ],
+      "menuLabels": [
+        "Off",
+        "Ignore",
+        "Ignore and Draw Over"
+      ]
+    },
+    {
+      "name": "Background Color",
+      "parName": "bgcolor",
+      "label": "Background Color",
+      "type": "RGB",
+      "page": "Look",
+      "description": "RGB values for the background. (default: black (0,0,0))",
+      "isReadOnly": false,
+      "components": [
+        "bgcolorr",
+        "bgcolorg",
+        "bgcolorb"
+      ]
+    },
+    {
+      "name": "Background Alpha",
+      "parName": "bgalpha",
+      "label": "Background Alpha",
+      "type": "Float",
+      "page": "Look",
+      "description": "Set the alpha value for the background.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Background TOP",
+      "parName": "top",
+      "label": "Background TOP",
+      "type": "TOP",
+      "page": "Look",
+      "description": "Allows you to specify a TOP as the background for the panel.",
+      "isReadOnly": false
+    },
+    {
+      "name": "TOP Fill",
+      "parName": "topfill",
+      "label": "TOP Fill",
+      "type": "Menu",
+      "page": "Look",
+      "description": "This menu specifies the way the Background TOP will fill the panel's background.",
+      "isReadOnly": false,
+      "menuItems": [
+        "off",
+        "horizontal",
+        "vertical",
+        "best",
+        "native",
+        "outside"
+      ],
+      "menuLabels": [
+        "Stretch",
+        "Fill Width",
+        "Fill Height",
+        "Fill Best",
+        "Native Resolution",
+        "Fill Outside"
+      ]
+    },
+    {
+      "name": "TOP Smoothness",
+      "parName": "topsmoothness",
+      "label": "TOP Smoothness",
+      "type": "Menu",
+      "page": "Look",
+      "description": "This menu controls background TOP's viewer smoothness settings. In previous builds of TouchDesigner, this was always 'Mipmap Pixels', so old files will load with this setting whereas the default for new Panel COMP's is 'Interpolate Pixels'.",
+      "isReadOnly": false,
+      "menuItems": [
+        "nearest",
+        "linear",
+        "mipmap"
+      ],
+      "menuLabels": [
+        "Nearest Pixel",
+        "Interpolate Pixels",
+        "Mipmap Pixels"
+      ]
+    },
+    {
+      "name": "Border A",
+      "parName": "bordera",
+      "label": "Border A",
+      "type": "RGB",
+      "page": "Look",
+      "description": "RGB values for border A color.",
+      "isReadOnly": false,
+      "components": [
+        "borderar",
+        "borderag",
+        "borderab"
+      ]
+    },
+    {
+      "name": "Border A Alpha",
+      "parName": "borderaalpha",
+      "label": "Border A Alpha",
+      "type": "Float",
+      "page": "Look",
+      "description": "Alpha value for border A color.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Border B",
+      "parName": "borderb",
+      "label": "Border B",
+      "type": "RGB",
+      "page": "Look",
+      "description": "RGBA values for border B color.",
+      "isReadOnly": false,
+      "components": [
+        "borderbr",
+        "borderbg",
+        "borderbb"
+      ]
+    },
+    {
+      "name": "Border B Alpha",
+      "parName": "borderbalpha",
+      "label": "Border B Alpha",
+      "type": "Float",
+      "page": "Look",
+      "description": "Alpha value for border B color.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Left Border",
+      "parName": "leftborder",
+      "label": "Left Border",
+      "type": "Menu",
+      "page": "Look",
+      "description": "What color the 2 left-most pixels are. Options are 0 (no change), Border A (uses color defined in Border A), or Border B (uses color defined in Border B).",
+      "isReadOnly": false
+    },
+    {
+      "name": "Left Border Inside",
+      "parName": "leftborderi",
+      "label": "Left Border Inside",
+      "type": "Menu",
+      "page": "Look",
+      "description": "Same as above parameter but used for an inside border.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Right Border",
+      "parName": "rightborder",
+      "label": "Right Border",
+      "type": "Menu",
+      "page": "Look",
+      "description": "What color the 2 right-most pixels are. Options are 0 (no change), Border A (uses color defined in Border A), or Border B (uses color defined in Border B).",
+      "isReadOnly": false
+    },
+    {
+      "name": "Right Border Inside",
+      "parName": "rightborderi",
+      "label": "Right Border Inside",
+      "type": "Menu",
+      "page": "Look",
+      "description": "Same as above parameter but used for an inside border.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bottom Border",
+      "parName": "bottomborder",
+      "label": "Bottom Border",
+      "type": "Menu",
+      "page": "Look",
+      "description": "What color the 2 bottom-most pixels are. Options are 0 (no change), Border A (uses color defined in Border A), or Border B (uses color defined in Border B).",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bottom Border Inside",
+      "parName": "bottomborderi",
+      "label": "Bottom Border Inside",
+      "type": "Menu",
+      "page": "Look",
+      "description": "Same as above parameter but used for an inside border.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Top Border",
+      "parName": "topborder",
+      "label": "Top Border",
+      "type": "Menu",
+      "page": "Look",
+      "description": "What color the 2 top-most pixels are. Options are 0 (no change), Border A (uses color defined in Border A), or Border B (uses color defined in Border B).",
+      "isReadOnly": false
+    },
+    {
+      "name": "Top Border Inside",
+      "parName": "topborderi",
+      "label": "Top Border Inside",
+      "type": "Menu",
+      "page": "Look",
+      "description": "Same as above parameter but used for an inside border.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Border Over Children",
+      "parName": "borderover",
+      "label": "Border Over Children",
+      "type": "Toggle",
+      "page": "Look",
+      "description": "Draws the panel's borders on top of all children panels.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Disable Color",
+      "parName": "dodisablecolor",
+      "label": "Disable Color",
+      "type": "Toggle",
+      "page": "Look",
+      "description": "Enable the use of a unique disable color below when the panel's Enable = Off.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Disable Color",
+      "parName": "disablecolor",
+      "label": "Disable Color",
+      "type": "RGB",
+      "page": "Look",
+      "description": "RGB values for the disable color. (default: black (0,0,0))",
+      "isReadOnly": false,
+      "components": [
+        "disablecolorr",
+        "disablecolorg",
+        "disablecolorb"
+      ]
+    },
+    {
+      "name": "Disable Alpha",
+      "parName": "disablealpha",
+      "label": "Disable Alpha",
+      "type": "Float",
+      "page": "Look",
+      "description": "Set the alpha value for the disable color.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Multiply RGB by Alpha",
+      "parName": "multrgb",
+      "label": "Multiply RGB by Alpha",
+      "type": "Toggle",
+      "page": "Look",
+      "description": "Multiplies the RGB channels by the alpha channel.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Composite",
+      "parName": "composite",
+      "label": "Composite",
+      "type": "Menu",
+      "page": "Look",
+      "description": "Selects how the panel is composited with its siblings panels. See the Composite TOP for a description of the various composite methods.",
+      "isReadOnly": false,
+      "menuItems": [
+        "over",
+        "under",
+        "inside",
+        "outside",
+        "add",
+        "subtract",
+        "multiply"
+      ],
+      "menuLabels": [
+        "Over",
+        "Under",
+        "Inside",
+        "Outside",
+        "Add",
+        "Subtract",
+        "Multiply"
+      ]
+    },
+    {
+      "name": "Opacity",
+      "parName": "opacity",
+      "label": "Opacity",
+      "type": "Float",
+      "page": "Look",
+      "description": "Allows you to control the transparency of the panel.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Align",
+      "parName": "align",
+      "label": "Align",
+      "type": "Menu",
+      "page": "Children",
+      "description": "This menu allows you to specify how the children inside the Panel Component will be laid out. The options Layout Grid Rows, Layout Grid Columns and Match Network Nodes will scale the Panel Component's children to fit the Component. They use the Align Order of each of the children to determine the ordering of the children.",
+      "isReadOnly": false,
+      "menuItems": [
+        "none",
+        "horizlr",
+        "horizrl",
+        "verttb",
+        "vertbt",
+        "gridrows",
+        "gridcols",
+        "nodes"
+      ],
+      "menuLabels": [
+        "None",
+        "Left to Right",
+        "Right to Left",
+        "Top to Bottom",
+        "Bottom to Top",
+        "Grid Rows",
+        "Grid Columns",
+        "Match Network Nodes"
+      ]
+    },
+    {
+      "name": "Spacing",
+      "parName": "spacing",
+      "label": "Spacing",
+      "type": "Float",
+      "page": "Children",
+      "description": "This is enabled by choosing any Align option other than None or Match Network Nodes. It defines the space between the children when they are being aligned.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Max per Line",
+      "parName": "alignmax",
+      "label": "Max per Line",
+      "type": "Int",
+      "page": "Children",
+      "description": "This is enabled by choosing any Align option other than None, Layout Grid Horizontal, Layout Grid Vertical, or Match Network Nodes, and defines the maximum number of children placed in one row or column.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Margin",
+      "parName": "margin",
+      "label": "Margin",
+      "type": "Float",
+      "page": "Children",
+      "description": "The four fields allow you to specify the space that surrounds the Panel Component. The margin is the space between the Panel Component's border and the outer edge. The Margin is defined in absolute panel unnits and does not stretch with the window, as a result margin is not reflected in the node's panel viewer but only when the parent is drawn in a floating window.",
+      "isReadOnly": false,
+      "components": [
+        "marginl",
+        "marginr",
+        "marginb",
+        "margint"
+      ]
+    },
+    {
+      "name": "Justify Mathod",
+      "parName": "justifymethod",
+      "label": "Justify Mathod",
+      "type": "Menu",
+      "page": "Children",
+      "description": "This menu specifies if the panel's children are being justified as a group or individually using the Jusitfy Horizontal / Vertical parameters below.",
+      "isReadOnly": false,
+      "menuItems": [
+        "individual",
+        "group"
+      ],
+      "menuLabels": [
+        "individual",
+        "Group"
+      ]
+    },
+    {
+      "name": "Justify Horizontal",
+      "parName": "justifyh",
+      "label": "Justify Horizontal",
+      "type": "Menu",
+      "page": "Children",
+      "description": "This menu specifies if the panel's children are being justified horizontally.",
+      "isReadOnly": false,
+      "menuItems": [
+        "off",
+        "left",
+        "center",
+        "right"
+      ],
+      "menuLabels": [
+        "Off",
+        "Left",
+        "Center",
+        "Right"
+      ]
+    },
+    {
+      "name": "Justify Vertical",
+      "parName": "justifyv",
+      "label": "Justify Vertical",
+      "type": "Menu",
+      "page": "Children",
+      "description": "This menu specifies if the panel's children are being justified vertically.",
+      "isReadOnly": false,
+      "menuItems": [
+        "off",
+        "top",
+        "center",
+        "bottom"
+      ],
+      "menuLabels": [
+        "Off",
+        "Top",
+        "Center",
+        "Bottom"
+      ]
+    },
+    {
+      "name": "Fit",
+      "parName": "fit",
+      "label": "Fit",
+      "type": "Menu",
+      "page": "Children",
+      "description": "This menu allows you to scale the panel's children. It overrides the Justify Horizontal and Justify Vertical parameters.",
+      "isReadOnly": false,
+      "menuItems": [
+        "off",
+        "horizontal",
+        "vertical",
+        "best"
+      ],
+      "menuLabels": [
+        "Off",
+        "Fit Width",
+        "Fit Height",
+        "Fit Best"
+      ]
+    },
+    {
+      "name": "Scale",
+      "parName": "scale",
+      "label": "Scale",
+      "type": "XY",
+      "page": "Children",
+      "description": "Allows you to uniformly scale the Panel's children.",
+      "isReadOnly": false,
+      "components": [
+        "scalex",
+        "scaley"
+      ]
+    },
+    {
+      "name": "Offset",
+      "parName": "offset",
+      "label": "Offset",
+      "type": "XY",
+      "page": "Children",
+      "description": "Allows you to offset the Panel's children. This parameter is overwritten by the Align, Justify Horizontal, and Justify Vertical parameters above.",
+      "isReadOnly": false,
+      "components": [
+        "offsetx",
+        "offsety"
+      ]
+    },
+    {
+      "name": "Crop",
+      "parName": "crop",
+      "label": "Crop",
+      "type": "Menu",
+      "page": "Children",
+      "description": "This menu determines if any children panels which are positioned partially or completely outside the panel component's dimensions get cropped.",
+      "isReadOnly": false,
+      "menuItems": [
+        "off",
+        "on",
+        "never"
+      ],
+      "menuLabels": [
+        "Off (Use Parent)",
+        "On",
+        "Never"
+      ]
+    },
+    {
+      "name": "Horizontal Scrollbar",
+      "parName": "phscrollbar",
+      "label": "Horizontal Scrollbar",
+      "type": "Menu",
+      "page": "Children",
+      "description": "Setting for horizontal scrollbar on this panel.",
+      "isReadOnly": false,
+      "menuItems": [
+        "off",
+        "on",
+        "auto"
+      ],
+      "menuLabels": [
+        "Off",
+        "On",
+        "Automatic"
+      ]
+    },
+    {
+      "name": "Vertical Scrollbar",
+      "parName": "pvscrollbar",
+      "label": "Vertical Scrollbar",
+      "type": "Menu",
+      "page": "Children",
+      "description": "Setting for vertical scrollbar on this panel.",
+      "isReadOnly": false,
+      "menuItems": [
+        "off",
+        "on",
+        "auto"
+      ],
+      "menuLabels": [
+        "Off",
+        "On",
+        "Automatic"
+      ]
+    },
+    {
+      "name": "Thickness",
+      "parName": "scrollbarthickness",
+      "label": "Thickness",
+      "type": "Int",
+      "page": "Children",
+      "description": "Set the thickness of the scrollbars in panel units.",
+      "isReadOnly": false
+    },
+    {
+      "name": "When Dragging This",
+      "parName": "drag",
+      "label": "When Dragging This",
+      "type": "Menu",
+      "page": "Drag/Drop",
+      "description": "Specify if this Panel Component can be dragged.",
+      "isReadOnly": false,
+      "menuItems": [
+        "dragparent",
+        "legacy",
+        "dragno",
+        "usecallbacks"
+      ],
+      "menuLabels": [
+        "Use Parent's Drag Settings",
+        "Legacy Drag System",
+        "Do Not Allow Drag",
+        "Use Drag/Drop Callbacks"
+      ]
+    },
+    {
+      "name": "Drag Script",
+      "parName": "dragscript",
+      "label": "Drag Script",
+      "type": "DAT",
+      "page": "Drag/Drop",
+      "description": "Specify a script that will be executed when starting to drag a Panel Component. Please refer to the Drag Script section of the Drag and Drop page.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Drop Types",
+      "parName": "droptypescript",
+      "label": "Drop Types",
+      "type": "DAT",
+      "page": "Drag/Drop",
+      "description": "If a drop destination script is specified, you can also add a DAT table with a list of return types that the drop destination script will provide. Return types can be one of the op types (COMP,TOP,CHOP,SOP,MAT,DAT), channel, or supported filetypes. Please refer to the Drop Types section of the Drag and Drop page.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Drop Destination Script",
+      "parName": "dropdestscript",
+      "label": "Drop Destination Script",
+      "type": "DAT",
+      "page": "Drag/Drop",
+      "description": "Specify a script that will be executed when the dragged Panel Component is dropped. A temporary network is created and the component (or the alternative operator specified in Dropped Component) is copied to this network. You can add or modify operators in this network. Please refer to the Drop Destination Script section of the Drag and Drop page.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Dropped Operator",
+      "parName": "paneldragop",
+      "label": "Dropped Operator",
+      "type": "OP",
+      "page": "Drag/Drop",
+      "description": "The Dropped Component parameter is the easiest way to specify an alternative operator to drop. Note that this alternative operator must exist, otherwise the component itself will be dropped. The alternative is only used when dropping onto a network or control panel. Text pasted via dragging and dropping, or files saved via dropping onto the desktop, will still use the original.",
+      "isReadOnly": false
+    },
+    {
+      "name": "On Dropping Into",
+      "parName": "drop",
+      "label": "On Dropping Into",
+      "type": "Menu",
+      "page": "Drag/Drop",
+      "description": "Specify if this Panel Component accepts items that are dropped onto it.",
+      "isReadOnly": false,
+      "menuItems": [
+        "dropparent",
+        "legacy",
+        "dropno",
+        "usecallbacks",
+        "fillparm"
+      ],
+      "menuLabels": [
+        "Use Parent's Drop Settings",
+        "Legacy Drop System",
+        "Do Not Allow Drop",
+        "Use Drag/Drop Callbacks",
+        "Fill Custom Parameter"
+      ]
+    },
+    {
+      "name": "Built-In Drop Options",
+      "parName": "builtindrop",
+      "label": "Built-In Drop Options",
+      "type": "Toggle",
+      "page": "Drag/Drop",
+      "description": "Normally, when dropping over a node, if the viewer is not active, built-in drop options are provided, otherwise custom defined drop options are provided. When this option is off, custom defined drop options are used exclusively in both cases.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Drop Script",
+      "parName": "dropscript",
+      "label": "Drop Script",
+      "type": "DAT",
+      "page": "Drag/Drop",
+      "description": "A component's Drop Script is run when you drop another component or an external file into that component. Please refer to the Drop Scripts - Text section of the Drag and Drop page. Alternatively specify a Table DAT in the drop script field. TouchDesigner will automatically look for 2 columns in the table. The first column should indicate the data type and the second should indicate the Text DAT that holds the script to process that data type. Please refer to the Drop Script - Tables section of the Drag and Drop page.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Drop Parameter",
+      "parName": "dropparm",
+      "label": "Drop Parameter",
+      "type": "StrMenu",
+      "page": "Drag/Drop",
+      "description": "When 'On Dropping Into' is set to Fill Custom Parameter this specifies which parameter to fill. This option together with turning off 'Built-In Drop Options' allows quickly dropping any node onto this viewer and filling a custom parameter with that dropped path.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Drag/Drop Callbacks",
+      "parName": "dragdropcallbacks",
+      "label": "Drag/Drop Callbacks",
+      "type": "DAT",
+      "page": "Drag/Drop",
+      "description": "Specify which DAT holds the custom drag/drop scripts. If blank, press 'Add' to create a DAT with default scripts.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Re-Init Extensions",
+      "parName": "reinitextensions",
+      "label": "Re-Init Extensions",
+      "type": "Pulse",
+      "page": "Extensions",
+      "description": "Recompile all extension objects. Normally extension objects are compiled only when they are referenced and their definitions have changed.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Init Extensions On Start",
+      "parName": "initextonstart",
+      "label": "Init Extensions On Start",
+      "type": "Toggle",
+      "page": "Extensions",
+      "description": "Perform a Re-Init automatically when TouchDesigner Starts",
+      "isReadOnly": false
+    },
+    {
+      "name": "Extension",
+      "parName": "ext",
+      "label": "Extension",
+      "type": "Sequence",
+      "page": "Extensions",
+      "description": "Sequence of info for creating extensions on this component",
+      "isReadOnly": false
+    },
+    {
+      "name": "Object",
+      "parName": "ext0object",
+      "label": "Object",
+      "type": "Str",
+      "page": "Extensions",
+      "description": "A number of class instances that can be attached to the component.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "ext0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Extensions",
+      "description": "Optional name to search by, instead of the instance class name.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Promote",
+      "parName": "ext0promote",
+      "label": "Promote",
+      "type": "Toggle",
+      "page": "Extensions",
+      "description": "Controls whether or not the extensions are visible directly at the component level, or must be accessed through the `.ext` member. Example: `n.Somefunction` vs `n.ext.Somefunction`",
+      "isReadOnly": false
+    },
+    {
+      "name": "Parent Shortcut",
+      "parName": "parentshortcut",
+      "label": "Parent Shortcut",
+      "type": "COMP",
+      "page": "Common",
+      "description": "Specifies a name you can use anywhere inside the component as the path to that component. See Parent Shortcut.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Global OP Shortcut",
+      "parName": "opshortcut",
+      "label": "Global OP Shortcut",
+      "type": "COMP",
+      "page": "Common",
+      "description": "Specifies a name you can use anywhere at all as the path to that component. See Global OP Shortcut.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Internal OP",
+      "parName": "iop",
+      "label": "Internal OP",
+      "type": "Sequence",
+      "page": "Common",
+      "description": "Sequence header for internal operators.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Shortcut",
+      "parName": "iop0shortcut",
+      "label": "Shortcut",
+      "type": "COMP",
+      "page": "Common",
+      "description": "Specifies a name you can use anywhere inside the component as a path to \"Internal OP\" below. See Internal Operators.",
+      "isReadOnly": false,
+      "sequence": "iop"
+    },
+    {
+      "name": "OP",
+      "parName": "iop0op",
+      "label": "OP",
+      "type": "COMP",
+      "page": "Common",
+      "description": "The path to the Internal OP inside this component. See Internal Operators.",
+      "isReadOnly": false,
+      "sequence": "iop"
+    },
+    {
+      "name": "Node View",
+      "parName": "nodeview",
+      "label": "Node View",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Determines what is displayed in the node viewer, also known as the Node Viewer. Some options will not be available depending on the Component type (Object Component, Panel Component, Misc.)",
+      "isReadOnly": false,
+      "menuItems": [
+        "default",
+        "opviewer"
+      ],
+      "menuLabels": [
+        "Default Viewer",
+        "Operator Viewer"
+      ]
+    },
+    {
+      "name": "Operator Viewer",
+      "parName": "opviewer",
+      "label": "Operator Viewer",
+      "type": "OP",
+      "page": "Common",
+      "description": "Select which operator's node viewer to use when the Node View parameter above is set to Operator Viewer.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Keep in Memory",
+      "parName": "keepmemory",
+      "label": "Keep in Memory",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Enable Cloning",
+      "parName": "enablecloning",
+      "label": "Enable Cloning",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Control if the OP should be actively cloneing. Turning this off causes this node to stop cloning it's 'Clone Master'.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Enable Cloning Pulse",
+      "parName": "enablecloningpulse",
+      "label": "Enable Cloning Pulse",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Instantaneously clone the contents.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Clone Master",
+      "parName": "clone",
+      "label": "Clone Master",
+      "type": "COMP",
+      "page": "Common",
+      "description": "Path to a component used as the Master Clone.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Load on Demand",
+      "parName": "loadondemand",
+      "label": "Load on Demand",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Loads the component into memory only when required. Good to use for components that are not always used in the project.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Enable External .tox",
+      "parName": "enableexternaltox",
+      "label": "Enable External .tox",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "When on (default), the external .tox file will be loaded when the .toe starts and the contents of the COMP will match that of the external .tox. This can be turned off to avoid loading from the referenced external .tox on startup if desired (the contents of the COMP are instead loaded from the .toe file). Useful if you wish to have a COMP reference an external .tox but not always load from it unless you specifically push the Re-Init Network parameter button.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Enable External .tox Pulse",
+      "parName": "enableexternaltoxpulse",
+      "label": "Enable External .tox Pulse",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "This button will re-load from the external `.tox` file (if present).",
+      "isReadOnly": false
+    },
+    {
+      "name": "External .tox Path",
+      "parName": "externaltox",
+      "label": "External .tox Path",
+      "type": "File",
+      "page": "Common",
+      "description": "Path to a `.tox` file on disk which will source the component's contents upon start of a `.toe`. This allows for components to contain networks that can be updated independently. If the `.tox` file can not be found, whatever the `.toe` file was saved with will be loaded.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Reload Custom Parameters",
+      "parName": "reloadcustom",
+      "label": "Reload Custom Parameters",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "When this checkbox is enabled, the values of the component's Custom Parameters are reloaded when the .tox is reloaded. This only affects top-level parameters on the component, all parameters on nodes inside the component are always reloaded with the .tox.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Reload Built-In Parameters",
+      "parName": "reloadbuiltin",
+      "label": "Reload Built-In Parameters",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "When this checkbox is enabled, the values of the component's built-in parameters are reloaded when the .tox is reloaded. This only affects top-level parameters on the component, all parameters on nodes inside the component are always reloaded with the .tox.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Save Backup of External",
+      "parName": "savebackup",
+      "label": "Save Backup of External",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "When this checkbox is enabled, a backup copy of the component specified by the External `.tox` parameter is saved in the `.toe` file. This backup copy will be used if the External `.tox` can not be found. This may happen if the `.tox` was renamed, deleted, or the `.toe` file is running on another computer that is missing component media.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Sub-Component to Load",
+      "parName": "subcompname",
+      "label": "Sub-Component to Load",
+      "type": "Str",
+      "page": "Common",
+      "description": "When loading from an External `.tox` file, this option allows you to reach into the `.tox` and pull out a COMP and make that the top-level COMP, ignoring everything else in the file (except for the contents of that COMP). For example if a `.tox` file named `project1.tox` contains `project1/geo1`, putting `geo1` as the Sub-Component to Load, will result in `geo1` being loaded in place of the current COMP. If this parameter is blank, it just loads the `.tox` file normally using the top level COMP in the file.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Relative File Path Behavior",
+      "parName": "relpath",
+      "label": "Relative File Path Behavior",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Set whether the child file paths within this COMP are relative to the .toe itself or the .tox, or inherit from parent.",
+      "isReadOnly": false,
+      "menuItems": [
+        "inherit",
+        "project",
+        "externaltox"
+      ],
+      "menuLabels": [
+        "Use Parent's Behavior",
+        "Relative to Project File (.toe)",
+        "Relative to External COMP File (.tox)"
+      ]
     }
   ],
   "paramsVerified": true,
@@ -143,13 +1564,13 @@
   "pythonExamples": [],
   "codeExamples": [],
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Field_COMP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the live Field_COMP wiki page",
+      "fact": "parameters and description scraped from the live Field_COMP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Field_COMP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

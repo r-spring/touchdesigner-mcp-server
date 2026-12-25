@@ -5,13 +5,14 @@
   "category": "POP",
   "subcategory": "",
   "url": "https://docs.derivative.ca/Alembic_In_POP",
-  "description": "The Alembic In POP loads and plays back [http://www.alembic.io/ Alembic] file geometry and multi-frame sequences. The supported Alembic primitives are polymesh, curves, and points for geometry. As well, Alembic transformations are supported. Polymesh primitives are imported as triangles or quads for faces of 3 or 4 vertices respectively, and as a closed line strip for faces with greater than 4 vertices. For Alembic files that contain animation, use the controls on the Play page. Press Start to run and loop it. Press Cue and then scrub the Cue Time parameter to scrub the full range of the animation. With Cue off, you can adjust Speed and pause with Play. Alternately set Play Mode to Specify Index and change the Index parameter to control the current animation position expressed as fraction, seconds, frame or index (the frame number internal to the <code>.abc</code> file). An Alembic archive may contain one or more object paths for one or multiple geometries. It is possible to view these objects all at once or select them separately using the 'Object Path' parameter menu. If separate selected objects contain duplicate attributes (ie. sharing a name) but associated with a different attribute class (eg. vertex vs. point), then the duplicate attribute will be converted to a vertex attribute. Each object in an Alembic file schema may possess standard or custom attributes. The standard attributes are normal (<code>N</code>), velocity (<code>V</code>), and texture coordinates (<code>Tex</code>). Multiple custom attributes may live in an Alembic schema with more flexible names and types. Caveat - Most Alembic attributes are supported but not all convert one-to-one into a POP format: * 16-bit int attributes (eg. Int16, V2s, P3s, etc.) are converted to 32-bit int. * 64-bit attributes (eg. Uint64, Int64, V2d, etc.) are converted to double, which is the only 64-bit attribute that POPs currently support. * Attributes with > 4 components (eg. Box3f, M33f, M44f etc.) are packed as an array of vec4's. If there is an array of these attributes then they will be packed together back-to-back. Eg. M44f has 16 components and will be imported as float4[4], and M44f[2] will be imported as float4[8] with M44f[0] first followed by M44f[1]. List of '''unsupported''' attributes: * String/WString * 8-bit and 16-bit float color * Bool * UChar/Char The conversion between the Alembic geometries scopes to the TouchDesigner attributes types are shown in the table below: class=\"wikitable\" !colspan=\"2\" - style=\"width: 50%; background-color: white;\" align=\"center\" '''Alembic Scope''' style=\"width: 50%; background-color: white;\" align=\"center\" '''TouchDesigner Attribute''' - Varying, Vertex Point - Facevarying Vertex - Uniform, Constant Primitive - } See also [[Alembic]], [[Alembic Out POP]], [[File In POP]], [[File Out POP]]",
+  "description": "The Alembic In POP loads and plays back Alembic file geometry and multi-frame sequences. The supported Alembic primitives are polymesh, curves, and points for geometry. As well, Alembic transformations are supported. Polymesh primitives are imported as triangles or quads for faces of 3 or 4 vertices respectively, and as a closed line strip for faces with greater than 4 vertices. For Alembic files that contain animation, use the controls on the Play page. Press Start to run and loop it. Press Cue and then scrub the Cue Time parameter to scrub the full range of the animation. With Cue off, you can adjust Speed and pause with Play. Alternately set Play Mode to Specify Index and change the Index parameter to control the current animation position expressed as fraction, seconds, frame or index (the frame number internal to the `.abc` file). An Alembic archive may contain one or more object paths for one or multiple geometries. It is possible to view these objects all at once or select them separately using the 'Object Path' parameter menu. If separate selected objects contain duplicate attributes (ie. sharing a name) but associated with a different attribute class (eg. vertex vs. point), then the duplicate attribute will be converted to a vertex attribute. Each object in an Alembic file schema may possess standard or custom attributes. The standard attributes are normal (`N`), velocity (`V`), and texture coordinates (`Tex`). Multiple custom attributes may live in an Alembic schema with more flexible names and types. Caveat - Most Alembic attributes are supported but not all convert one-to-one into a POP format: * 16-bit int attributes (eg. Int16, V2s, P3s, etc.) are converted to 32-bit int. * 64-bit attributes (eg. Uint64, Int64, V2d, etc.) are converted to double, which is the only 64-bit attribute that POPs currently support. * Attributes with > 4 components (eg. Box3f, M33f, M44f etc.) are packed as an array of vec4's. If there is an array of these attributes then they will be packed together back-to-back. Eg. M44f has 16 components and will be imported as float4[4], and M44f[2] will be imported as float4[8] with M44f[0] first followed by M44f[1]. List of unsupported attributes: * String/WString * 8-bit and 16-bit float color * Bool * UChar/Char The conversion between the Alembic geometries scopes to the TouchDesigner attributes types are shown in the table below: class=\"wikitable\" !colspan=\"2\" - style=\"width: 50%; background-color: white;\" align=\"center\" Alembic Scope style=\"width: 50%; background-color: white;\" align=\"center\" TouchDesigner Attribute - Varying, Vertex Point - Facevarying Vertex - Uniform, Constant Primitive - } See also Alembic, Alembic Out POP, File In POP, File Out POP",
   "parameters": [
     {
       "name": "Alembic File",
       "parName": "file",
       "label": "Alembic File",
       "type": "File",
+      "page": "Alembic",
       "description": "The file path to the Alembic file.",
       "isReadOnly": false
     },
@@ -20,6 +21,7 @@
       "parName": "objectpath",
       "label": "Object Path",
       "type": "StrMenu",
+      "page": "Alembic",
       "description": "Specify which geometry object to be loaded. Each geometry object can represent a hierarchies of multiple geometries. It is also possible to choose the \"All Objects\" (ie. \"*\") option from the list of available objects. This option is selected by default.",
       "isReadOnly": false,
       "menuItems": [
@@ -36,6 +38,7 @@
       "parName": "loadtype",
       "label": "Load Type",
       "type": "Menu",
+      "page": "Alembic",
       "description": "Select whether to load the file on this frame or next. Loading next frame will significantly reduce overall cook time.",
       "isReadOnly": false,
       "menuItems": [
@@ -52,6 +55,7 @@
       "parName": "xform",
       "label": "Transform",
       "type": "Menu",
+      "page": "Alembic",
       "description": "Select which transform is applied if the transform data is available from the input Alembic file.",
       "isReadOnly": false,
       "menuItems": [
@@ -72,6 +76,7 @@
       "parName": "interp",
       "label": "Interpolation",
       "type": "Menu",
+      "page": "Alembic",
       "description": "Interpolate between the samples/keyframes in the Alembic file. This parameter only works if the selected geometries are defined as dynamic and the transformation information are available from the input Alembic file.",
       "isReadOnly": false,
       "menuItems": [
@@ -88,6 +93,7 @@
       "parName": "loadfile",
       "label": "Unload",
       "type": "Toggle",
+      "page": "Alembic",
       "description": "Toggling the unload to \"on\" will unload the file and close it. By setting it to \"off\", the file will be loaded again. When the file is unloaded it can be overwritten by other applications or deleted.",
       "isReadOnly": false
     },
@@ -96,6 +102,7 @@
       "parName": "shiftanimationstart",
       "label": "Shift Animation Start",
       "type": "Toggle",
+      "page": "Play",
       "description": "A toggle to specify whether to shift the animation to the start of animation indicated in the importing file.",
       "isReadOnly": false
     },
@@ -104,6 +111,7 @@
       "parName": "sampleratemode",
       "label": "Sample Rate Mode",
       "type": "Menu",
+      "page": "Play",
       "description": "Sets the sample rate source.",
       "isReadOnly": false,
       "menuItems": [
@@ -120,6 +128,7 @@
       "parName": "samplerate",
       "label": "Sample Rate",
       "type": "Float",
+      "page": "Play",
       "description": "Sets the custom sample rate.",
       "isReadOnly": false
     },
@@ -128,6 +137,7 @@
       "parName": "playmode",
       "label": "Play Mode",
       "type": "Menu",
+      "page": "Play",
       "description": "Pause or play the geometry animation.",
       "isReadOnly": false,
       "menuItems": [
@@ -146,6 +156,7 @@
       "parName": "initialize",
       "label": "Initialize",
       "type": "Pulse",
+      "page": "Play",
       "description": "Resets the animation to its initial state.",
       "isReadOnly": false
     },
@@ -154,6 +165,7 @@
       "parName": "start",
       "label": "Start",
       "type": "Pulse",
+      "page": "Play",
       "description": "Start playback of animation sequence.",
       "isReadOnly": false
     },
@@ -162,15 +174,12 @@
       "parName": "cue",
       "label": "Cue",
       "type": "Toggle",
+      "page": "Play",
       "description": "A toggle to jump to Cue Point when it is set to ON and it stays at that position. Only available when Play Mode is Sequential.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "cue",
         "cuepulse"
-      ],
-      "menuLabels": [
-        "Cue",
-        "Cue Pulse"
       ]
     },
     {
@@ -178,15 +187,12 @@
       "parName": "cuepoint",
       "label": "Cue Point",
       "type": "Float",
+      "page": "Play",
       "description": "Set any index in the animation as a point to jump to.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "cuepoint",
         "cuepointunit"
-      ],
-      "menuLabels": [
-        "Cue Point",
-        "Cue Point Unit"
       ]
     },
     {
@@ -194,6 +200,7 @@
       "parName": "play",
       "label": "Play",
       "type": "Toggle",
+      "page": "Play",
       "description": "Enable playback.",
       "isReadOnly": false
     },
@@ -202,15 +209,12 @@
       "parName": "index",
       "label": "Index",
       "type": "Float",
+      "page": "Play",
       "description": "This parameter explicitly sets the animation position when Play Mode is set to Specify Index. The units’ menu on the right lets you specify the index in the following units: Index, Frames, Seconds, and Fraction (percentage).",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "index",
         "indexunit"
-      ],
-      "menuLabels": [
-        "Index",
-        "Index Unit"
       ]
     },
     {
@@ -218,6 +222,7 @@
       "parName": "speed",
       "label": "Speed",
       "type": "Float",
+      "page": "Play",
       "description": "Playback speed.",
       "isReadOnly": false
     },
@@ -226,6 +231,7 @@
       "parName": "trim",
       "label": "Trim",
       "type": "Toggle",
+      "page": "Play",
       "description": "Enable the Trim Start and Trim End parameters.",
       "isReadOnly": false
     },
@@ -234,15 +240,12 @@
       "parName": "tstart",
       "label": "Trim Start",
       "type": "Float",
+      "page": "Play",
       "description": "The time to consider the starting time of 0.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "tstart",
         "tstartunit"
-      ],
-      "menuLabels": [
-        "Trim Start",
-        "Trim Start Unit"
       ]
     },
     {
@@ -250,15 +253,12 @@
       "parName": "tend",
       "label": "Trim End",
       "type": "Float",
+      "page": "Play",
       "description": "TTGrime the end of the animation.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "tend",
         "tendunit"
-      ],
-      "menuLabels": [
-        "Trim End",
-        "Trim End Unit"
       ]
     },
     {
@@ -266,6 +266,7 @@
       "parName": "textendleft",
       "label": "Extend Left",
       "type": "Menu",
+      "page": "Play",
       "description": "Determines how the parent COMP handles animation positions that lie before the Trim Start position.",
       "isReadOnly": false,
       "menuItems": [
@@ -284,6 +285,7 @@
       "parName": "textendright",
       "label": "Extend Right",
       "type": "Menu",
+      "page": "Play",
       "description": "Determines how the parent COMP handles animation positions that lie after the Trim End position.",
       "isReadOnly": false,
       "menuItems": [
@@ -296,6 +298,33 @@
         "Cycle",
         "Mirror"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "paramsVerified": true,
@@ -311,13 +340,13 @@
   "pythonExamples": [],
   "codeExamples": [],
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Alembic_In_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the live Alembic_In_POP wiki page",
+      "fact": "parameters and description scraped from the live Alembic_In_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Alembic_In_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

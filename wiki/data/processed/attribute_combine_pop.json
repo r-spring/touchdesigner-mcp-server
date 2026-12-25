@@ -3,13 +3,14 @@
   "id": "attribute_combine_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Attribute Combine POP takes multiple POP inputs and lets you choose attributes from each input by name or by pattern matching, and send the attributes to the output. On the Inputs page is a set of sequential blocks to specify the inputs. For each block, you can either wire one input to the node, or using its In POP(s) parameter you can specify one or more POPs using pattern matching. For each block you can use the In Attributes and pattern matching to specify which attribute(s) you want from that input. You can also specify a new name to rename the attributes. For each block, if there is a '''name conflict''' with a prior input, the Duplicate Attributes menu will give you the choice to make up a new incremented attribute name, to use the first or last occurance of an attribute, or use only the first input's attribute. '''Point, Vertex or Primitive Attributes''': All attributes of the first in put are sent to then output. The from the Attribute Class menu you choose which attribute type you want to pass to the output (one only) from the rest of the outputs. For example you an merge the primitive attribute from all the inputs. The '''Length Mismatch''' parameter lets you choose what to do when, say the input POPs don't have the same number of points. You can choose to not infor the user (None), or put a Warning on the node, or put an Error on the node. In any case, when there is a mismatch, for shorter inputs, you can choose to hold the values of the last points of the attributes, make them 0, make them 1, or do nothing. This '''architecture for handling multiple inputs''' to POPs in the Attribute Combine POP is also part of numerous other POPs, such as the [[Math Combine POP]], [[Math Mix POP]], [[Blend POP]], [[Merge POP]] and [[Switch POP]].",
+  "description": "The Attribute Combine POP takes multiple POP inputs and lets you choose attributes from each input by name or by pattern matching, and send the attributes to the output. On the Inputs page is a set of sequential blocks to specify the inputs. For each block, you can either wire one input to the node, or using its In POP(s) parameter you can specify one or more POPs using pattern matching. For each block you can use the In Attributes and pattern matching to specify which attribute(s) you want from that input. You can also specify a new name to rename the attributes. For each block, if there is a name conflict with a prior input, the Duplicate Attributes menu will give you the choice to make up a new incremented attribute name, to use the first or last occurance of an attribute, or use only the first input's attribute. Point, Vertex or Primitive Attributes: All attributes of the first in put are sent to then output. The from the Attribute Class menu you choose which attribute type you want to pass to the output (one only) from the rest of the outputs. For example you an merge the primitive attribute from all the inputs. The Length Mismatch parameter lets you choose what to do when, say the input POPs don't have the same number of points. You can choose to not infor the user (None), or put a Warning on the node, or put an Error on the node. In any case, when there is a mismatch, for shorter inputs, you can choose to hold the values of the last points of the attributes, make them 0, make them 1, or do nothing. This architecture for handling multiple inputs to POPs in the Attribute Combine POP is also part of numerous other POPs, such as the Math Combine POP, Math Mix POP, Blend POP, Merge POP and Switch POP.",
   "parameters": [
     {
       "name": "Attribute Class",
       "parName": "attrclass",
       "label": "Attribute Class",
       "type": "Menu",
+      "page": "Inputs",
       "description": "Makes the POP operate on point attributes, vertex attributes or primitive attributes where applicable.",
       "isReadOnly": false,
       "menuItems": [
@@ -28,6 +29,7 @@
       "parName": "lengthmismatchnotif",
       "label": "Length Mismatch",
       "type": "Menu",
+      "page": "Inputs",
       "description": "Length mis-match motification action.",
       "isReadOnly": false,
       "menuItems": [
@@ -50,6 +52,7 @@
       "parName": "duplicateattrs",
       "label": "Duplicate Attributes",
       "type": "Menu",
+      "page": "Inputs",
       "description": "Determines what to do with duplicated attributes.",
       "isReadOnly": false,
       "menuItems": [
@@ -70,14 +73,72 @@
       "parName": "input",
       "label": "In",
       "type": "Sequence",
+      "page": "Inputs",
       "description": "Start of Sequential Parameter Blocks managing the inputs of the POP.",
+      "isReadOnly": false
+    },
+    {
+      "name": "In POP(s)",
+      "parName": "input0pop",
+      "label": "In POP(s)",
+      "type": "POP",
+      "page": "Inputs",
+      "description": "Input POPs for the current sequence block.",
       "isReadOnly": false,
+      "sequence": "input"
+    },
+    {
+      "name": "In Attributes",
+      "parName": "input0attrs",
+      "label": "In Attributes",
+      "type": "StrMenu",
+      "page": "Inputs",
+      "description": "Selected attributes for the current sequence block.",
+      "isReadOnly": false,
+      "sequence": "input",
       "menuItems": [
         "*"
       ],
       "menuLabels": [
         "*"
       ]
+    },
+    {
+      "name": "Rename to",
+      "parName": "input0renameto",
+      "label": "Rename to",
+      "type": "Str",
+      "page": "Inputs",
+      "description": "Change the input attributes to a new name.",
+      "isReadOnly": false,
+      "sequence": "input"
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -97,13 +158,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Attribute_Combine_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Attribute_Combine_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Attribute_Combine_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

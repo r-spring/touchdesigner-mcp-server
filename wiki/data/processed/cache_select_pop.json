@@ -3,13 +3,14 @@
   "id": "cache_select_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Cache Select POP takes a reference to a Cache POP and outputs one of its cached data sets based on the Cache Index parameter. A Cache Index value of 0 outputs the Cache POP's current frame's data, -1 outputs its previous cached data (the second newest set), and so on. So the values you provide for index are negative integers and 0. Indexes that are out of range are clamped to be the Cache POP's -(Cache Size-1), and 0. See also: [[Cache POP]], [[Cache Blend POP]]",
+  "description": "The Cache Select POP takes a reference to a Cache POP and outputs one of its cached data sets based on the Cache Index parameter. A Cache Index value of 0 outputs the Cache POP's current frame's data, -1 outputs its previous cached data (the second newest set), and so on. So the values you provide for index are negative integers and 0. Indexes that are out of range are clamped to be the Cache POP's -(Cache Size-1), and 0. See also: Cache POP, Cache Blend POP",
   "parameters": [
     {
       "name": "Cache POP",
       "parName": "cachepop",
       "label": "Cache POP",
       "type": "POP",
+      "page": "Cache Select",
       "description": "The Cache POP to fetch cache snapshots from.",
       "isReadOnly": false
     },
@@ -18,6 +19,7 @@
       "parName": "index",
       "label": "Cache Index",
       "type": "Float",
+      "page": "Cache Select",
       "description": "The cache index to output.",
       "isReadOnly": false,
       "menuItems": [
@@ -34,7 +36,35 @@
       "parName": "interp",
       "label": "Interpolate Frames",
       "type": "Toggle",
+      "page": "Cache Select",
       "description": "When on the selected index can interpolate between the cached frames if each snapshot has the same number of points. Otherwise, the nearest cached frame is used.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
       "isReadOnly": false
     }
   ],
@@ -55,13 +85,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Cache_Select_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Cache_Select_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Cache_Select_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

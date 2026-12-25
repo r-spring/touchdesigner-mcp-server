@@ -5,13 +5,14 @@
   "category": "DAT",
   "subcategory": "",
   "url": "https://docs.derivative.ca/TCP/IP_DAT",
-  "description": "The TCP/IP DAT is used for sending and receiving information over a TCP/IP connection between two remotely located computers. It captures all the messages without any queuing or buffering, and allows you to send it any messages you want. Send messages using the [[tcpipDAT_Class]]. Handle received messages using the callback DAT attached to the TCP/IP DAT. See [[Network Protocols]]. This DAT can be used to intercept all the raw information being sent from a Pipe Out CHOP for example. The [[Pipe In CHOP]] and [[Pipe Out CHOP]] also communicate through a TCP/IP connection, though they use a specific syntax. See also [[Peer Class]], [[UDP In DAT]], [[UDP Out DAT]]. For Tscript. see Tscript <code>send</code> Command. '''NOTE for Windows OS - If experiencing connection issues make sure Windows Firewall is disabled.'''",
+  "description": "The TCP/IP DAT is used for sending and receiving information over a TCP/IP connection between two remotely located computers. It captures all the messages without any queuing or buffering, and allows you to send it any messages you want. Send messages using the tcpipDAT_Class. Handle received messages using the callback DAT attached to the TCP/IP DAT. See Network Protocols. This DAT can be used to intercept all the raw information being sent from a Pipe Out CHOP for example. The Pipe In CHOP and Pipe Out CHOP also communicate through a TCP/IP connection, though they use a specific syntax. See also Peer Class, UDP In DAT, UDP Out DAT. For Tscript. see Tscript `send` Command. NOTE for Windows OS - If experiencing connection issues make sure Windows Firewall is disabled.",
   "parameters": [
     {
       "name": "Active",
       "parName": "active",
       "label": "Active",
       "type": "Toggle",
+      "page": "Connect",
       "description": "This check box enables the connection.",
       "isReadOnly": false
     },
@@ -20,7 +21,8 @@
       "parName": "mode",
       "label": "Connection Mode",
       "type": "Menu",
-      "description": "Specify if this operator is communicating as a '''client''' or a '''server'''.",
+      "page": "Connect",
+      "description": "Specify if this operator is communicating as a client or a server.",
       "isReadOnly": false,
       "menuItems": [
         "client",
@@ -36,6 +38,7 @@
       "parName": "address",
       "label": "Network Address",
       "type": "Str",
+      "page": "Connect",
       "description": "If this node is communicating as a client, this should be the IP address of the server.",
       "isReadOnly": false
     },
@@ -44,6 +47,7 @@
       "parName": "port",
       "label": "Port",
       "type": "Int",
+      "page": "Connect",
       "description": "The network port to listen on or connect to, depending on of the node is the server or client respectively.",
       "isReadOnly": false
     },
@@ -52,6 +56,7 @@
       "parName": "shared",
       "label": "Shared Connection",
       "type": "Toggle",
+      "page": "Connect",
       "description": "Use the same connection as other networking DATs using the same network protocol.",
       "isReadOnly": false
     },
@@ -60,6 +65,7 @@
       "parName": "format",
       "label": "Row/Callback Format",
       "type": "Menu",
+      "page": "Connect",
       "description": "Determines how the incoming data is parsed into the table.",
       "isReadOnly": false,
       "menuItems": [
@@ -78,6 +84,7 @@
       "parName": "localaddress",
       "label": "Local Address",
       "type": "",
+      "page": "Connect",
       "description": "Specify an IP address to listen on when in server mode, useful when the system has multiple NICs (Network Interface Card) and you want to select which one to use. When left blank, the TCP/IP DAT will listen on all interfaces.",
       "isReadOnly": false
     },
@@ -86,6 +93,7 @@
       "parName": "callbacks",
       "label": "Callbacks DAT",
       "type": "DAT",
+      "page": "Received Data",
       "description": "The Callbacks DAT will execute once for each message received.",
       "isReadOnly": false
     },
@@ -94,6 +102,7 @@
       "parName": "executeloc",
       "label": "Execute from",
       "type": "Menu",
+      "page": "Received Data",
       "description": "Determines the location the script is run from.",
       "isReadOnly": false,
       "menuItems": [
@@ -112,7 +121,8 @@
       "parName": "fromop",
       "label": "From Operator",
       "type": "OP",
-      "description": "The component who's state change will trigger the DAT to execute its script when <span class=\"tipTextDAT\">Execute from</span> is set to <span class=\"tipTextDAT\">On Panel Change</span>. This component is also the path that the script will be executed from if the <span class=\"tipTextDAT\">Execute from</span> parameter is set to <span class=\"tipTextDAT\">Specified Component</span>.",
+      "page": "Received Data",
+      "description": "The component who's state change will trigger the DAT to execute its script when Execute from is set to On Panel Change. This component is also the path that the script will be executed from if the Execute from parameter is set to Specified Component.",
       "isReadOnly": false
     },
     {
@@ -120,6 +130,7 @@
       "parName": "clamp",
       "label": "Clamp Output",
       "type": "Toggle",
+      "page": "Received Data",
       "description": "The DAT is limited to 100 messages by default but with Clamp Output, this can be set to anything including unlimited.",
       "isReadOnly": false
     },
@@ -128,6 +139,7 @@
       "parName": "maxlines",
       "label": "Maximum Lines",
       "type": "Int",
+      "page": "Received Data",
       "description": "Limits the number of messages, older messages are removed from the list first.",
       "isReadOnly": false
     },
@@ -136,7 +148,8 @@
       "parName": "clear",
       "label": "Clear Output",
       "type": "Pulse",
-      "description": "Deletes all lines except the heading. To clear with a script command, here is an example: <code>opparm -c /serial1 clear</code>",
+      "page": "Received Data",
+      "description": "Deletes all lines except the heading. To clear with a script command, here is an example: `opparm -c /serial1 clear`",
       "isReadOnly": false
     },
     {
@@ -144,8 +157,73 @@
       "parName": "bytes",
       "label": "Bytes Column",
       "type": "Toggle",
+      "page": "Received Data",
       "description": "Outputs the raw bytes of the message in a separate column.",
       "isReadOnly": false
+    },
+    {
+      "name": "Language",
+      "parName": "language",
+      "label": "Language",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Select how the DAT decides which script language to operate on.",
+      "isReadOnly": false,
+      "menuItems": [
+        "input",
+        "node"
+      ],
+      "menuLabels": [
+        "Input",
+        "Node"
+      ]
+    },
+    {
+      "name": "Edit/View Extension",
+      "parName": "extension",
+      "label": "Edit/View Extension",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Select the file extension this DAT should expose to external editors.",
+      "isReadOnly": false,
+      "menuItems": [
+        "dat",
+        "language",
+        "custom"
+      ],
+      "menuLabels": [
+        "dat",
+        "From Language",
+        "Custom Extension"
+      ]
+    },
+    {
+      "name": "Custom Extension",
+      "parName": "customext",
+      "label": "Custom Extension",
+      "type": "Str",
+      "page": "Common",
+      "description": "Specifiy the custom extension.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Word Wrap",
+      "parName": "wordwrap",
+      "label": "Word Wrap",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Enable Word Wrap for Node Display.",
+      "isReadOnly": false,
+      "menuItems": [
+        "input",
+        "on",
+        "off"
+      ],
+      "menuLabels": [
+        "Input",
+        "On",
+        "Off"
+      ]
     }
   ],
   "paramsVerified": true,
@@ -161,13 +239,13 @@
   "pythonExamples": [],
   "codeExamples": [],
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=TCP%2FIP_DAT&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from TCP/IP_DAT",
+      "fact": "parameters and description scraped from the live TCP/IP_DAT wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=TCP%2FIP_DAT&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

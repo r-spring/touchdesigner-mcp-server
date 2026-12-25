@@ -10,6 +10,7 @@
       "parName": "attrclass",
       "label": "Attribute Class",
       "type": "Menu",
+      "page": "Twist",
       "description": "Makes the POP operate on point attributes, vertex attributes or primitive attributes where applicable.",
       "isReadOnly": false,
       "menuItems": [
@@ -28,6 +29,7 @@
       "parName": "inputattrscope",
       "label": "Input Attribute Scope",
       "type": "StrMenu",
+      "page": "Twist",
       "description": "Input's attributes you want to affect within the chosen attribute class, or attribute components.",
       "isReadOnly": false
     },
@@ -36,6 +38,7 @@
       "parName": "weightattr",
       "label": "Weight Attribute",
       "type": "StrMenu",
+      "page": "Twist",
       "description": "Specifies the scope of the attribute that stores weight values",
       "isReadOnly": false
     },
@@ -44,6 +47,7 @@
       "parName": "op",
       "label": "Operation",
       "type": "Menu",
+      "page": "Twist",
       "description": "Selects the operation to perform.",
       "isReadOnly": false,
       "menuItems": [
@@ -68,6 +72,7 @@
       "parName": "paxis",
       "label": "Primary Axis",
       "type": "Menu",
+      "page": "Twist",
       "description": "Primary transform axis of the twist.",
       "isReadOnly": false,
       "menuItems": [
@@ -86,6 +91,7 @@
       "parName": "saxis",
       "label": "Secondary Axis",
       "type": "Menu",
+      "page": "Twist",
       "description": "Secondary transform axis.",
       "isReadOnly": false,
       "menuItems": [
@@ -104,17 +110,13 @@
       "parName": "p",
       "label": "Pivot",
       "type": "XYZW",
+      "page": "Twist",
       "description": "The pivot point for the transform rotates and scales.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "px",
         "py",
         "pz"
-      ],
-      "menuLabels": [
-        "Pivot",
-        "Pivot",
-        "Pivot"
       ]
     },
     {
@@ -122,6 +124,7 @@
       "parName": "strength",
       "label": "Strength",
       "type": "Float",
+      "page": "Twist",
       "description": "Sets the transform operation strength.",
       "isReadOnly": false
     },
@@ -130,6 +133,7 @@
       "parName": "rolloff",
       "label": "Rolloff",
       "type": "Float",
+      "page": "Twist",
       "description": "Rolloff factor on the twist operation.",
       "isReadOnly": false
     },
@@ -138,6 +142,7 @@
       "parName": "outputattrscope",
       "label": "Output Attribute Scope",
       "type": "StrMenu",
+      "page": "Twist",
       "description": "Name of attribute to output (can choose components of attribute), can choose from menu.",
       "isReadOnly": false,
       "menuItems": [
@@ -190,6 +195,33 @@
         "Default Value",
         "Default Value"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -209,13 +241,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Twist_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Twist_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Twist_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

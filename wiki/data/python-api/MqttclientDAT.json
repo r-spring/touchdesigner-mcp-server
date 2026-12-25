@@ -2,8 +2,8 @@
   "className": "MqttclientDAT",
   "displayName": "MqttclientDAT",
   "category": "Operator",
-  "description": "",
-  "inherits": "DAT",
+  "description": "References a specific MQTT Client DAT. Inherits the members and methods of the DAT and OP classes.",
+  "inherits": "DAT, OP",
   "members": [
     {
       "name": "isConnected",
@@ -15,35 +15,82 @@
   "methods": [
     {
       "name": "publish",
-      "signature": "publishpublish(topic, payload, qos=0, retain=False)",
+      "signature": "publish(topic, payload, qos=0, retain=False)",
       "returns": "None",
-      "parameters": [],
-      "description": "Publish content to a specific topic. *topic - The topic to publish to. *payload - The actual message to send. *qos - (Keyword, Optional) The quality of service level to use. *retain - (Keyword, Optional) If set to True, the message will be set as the \"last known good\"retained message for the topic."
+      "parameters": [
+        {
+          "name": "topic",
+          "type": "Any",
+          "description": "The topic to publish to."
+        },
+        {
+          "name": "payload",
+          "type": "Any",
+          "description": "The actual message to send."
+        },
+        {
+          "name": "qos=0",
+          "type": "Any",
+          "description": "(Keyword, Optional) The quality of service level to use."
+        },
+        {
+          "name": "retain=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If set to True, the message will be set as the \"last known good\"retained message for the topic."
+        }
+      ],
+      "description": "Publish content to a specific topic.",
+      "examples": [
+        "n.publish('temperature', b'23')"
+      ]
     },
     {
       "name": "subscribe",
-      "signature": "subscribesubscribe(topic, qos=0)",
+      "signature": "subscribe(topic, qos=0)",
       "returns": "None",
-      "parameters": [],
-      "description": "Subscribe to a specific topic from the broker. *topic - The topic to subscribe to. Multiple topics can be subscribed to at once by providing a list. *qos - (Keyword, Optional) Quality of Service for delivery: At most once (0), At least once (1) or Exactly once (2)."
+      "parameters": [
+        {
+          "name": "topic",
+          "type": "Any",
+          "description": "The topic to subscribe to. Multiple topics can be subscribed to at once by providing a list."
+        },
+        {
+          "name": "qos=0",
+          "type": "Any",
+          "description": "(Keyword, Optional) Quality of Service for delivery: At most once (0), At least once (1) or Exactly once (2)."
+        }
+      ],
+      "description": "Subscribe to a specific topic from the broker.",
+      "examples": [
+        "n.subscribe('weather')"
+      ]
     },
     {
       "name": "unsubscribe",
-      "signature": "unsubscribeunsubscribe(topic)",
+      "signature": "unsubscribe(topic)",
       "returns": "None",
-      "parameters": [],
-      "description": "Unsubscribe from a previously subscribed topic. *topic - The topic to unsubscribe from. Multiple topics can be unsubscribed from at once by providing a list."
+      "parameters": [
+        {
+          "name": "topic",
+          "type": "Any",
+          "description": "The topic to unsubscribe from. Multiple topics can be unsubscribed from at once by providing a list."
+        }
+      ],
+      "description": "Unsubscribe from a previously subscribed topic.",
+      "examples": [
+        "n.unsubscribe('weather')"
+      ]
     }
   ],
   "url": "https://docs.derivative.ca/MqttclientDAT_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=MqttclientDAT_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the MqttclientDAT Class wiki page",
+      "fact": "scraped from the MqttclientDAT_Class wiki page",
       "url": "https://docs.derivative.ca/MqttclientDAT_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

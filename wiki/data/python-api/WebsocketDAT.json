@@ -2,48 +2,84 @@
   "className": "WebsocketDAT",
   "displayName": "WebsocketDAT",
   "category": "Operator",
-  "description": "",
-  "inherits": "DAT",
+  "description": "References a specific WebSocket DAT. Inherits the members and methods of the DAT and OP classes.",
+  "inherits": "DAT, OP",
   "members": [],
   "methods": [
     {
       "name": "sendText",
-      "signature": "sendTextsendText(message)",
+      "signature": "sendText(message)",
       "returns": "int",
-      "parameters": [],
-      "description": "Send a text frame over the WebSocket connection. Returns the number of bytes sent in the message, or a negative value on error. *message - String content to send. Multiple string values can be specified, which are joined without spaces."
+      "parameters": [
+        {
+          "name": "message",
+          "type": "Any",
+          "description": "String content to send. Multiple string values can be specified, which are joined without spaces."
+        }
+      ],
+      "description": "Send a text frame over the WebSocket connection. Returns the number of bytes sent in the message, or a negative value on error.",
+      "examples": [
+        "n = n.sendText('Hello') # send text frame consisting of 'Hello'"
+      ]
     },
     {
       "name": "sendPong",
-      "signature": "sendPongsendPong(contents)",
+      "signature": "sendPong(contents)",
       "returns": "int",
-      "parameters": [],
-      "description": "Send a pong reply over the WebSocket connection. Returns the number of bytes sent in the message, or a negative value on error. *contents - (Optional) Binary contents of the frame. This should match the contents of the original ping request frame. This can include any number of strings, byte arrays, or individual single-byte numeric values. To serialize non-byte values (example floats or integers) there are several python modules to do this, such as pickle or struct."
+      "parameters": [
+        {
+          "name": "contents",
+          "type": "Any",
+          "description": "(Optional) Binary contents of the frame. This should match the contents of the original ping request frame. This can include any number of strings, byte arrays, or individual single-byte numeric values. To serialize non-byte values (example floats or integers) there are several python modules to do this, such as pickle or struct."
+        }
+      ],
+      "description": "Send a pong reply over the WebSocket connection. Returns the number of bytes sent in the message, or a negative value on error.",
+      "examples": [
+        "n = n.sendPong( 23, 'TYPE', 255, 12, 0x34, b'\\\\x01\\\\x00\\\\x02\\\\x00\\\\x03\\\\x00\\\\x00\\\\x00') # send pong reply with specific contents."
+      ]
     },
     {
       "name": "sendPing",
-      "signature": "sendPingsendPing(contents)",
+      "signature": "sendPing(contents)",
       "returns": "int",
-      "parameters": [],
-      "description": "Send a ping request over the WebSocket connection. Returns the number of bytes sent in the message, or a negative value on error. *contents - (Optional) Binary contents of the frame. This can include any number of strings, byte arrays, or individual single-byte numeric values. To serialize non-byte values (example floats or integers) there are several python modules to do this, such as pickle or struct."
+      "parameters": [
+        {
+          "name": "contents",
+          "type": "Any",
+          "description": "(Optional) Binary contents of the frame. This can include any number of strings, byte arrays, or individual single-byte numeric values. To serialize non-byte values (example floats or integers) there are several python modules to do this, such as pickle or struct."
+        }
+      ],
+      "description": "Send a ping request over the WebSocket connection. Returns the number of bytes sent in the message, or a negative value on error.",
+      "examples": [
+        "n = n.sendPing( 23, 'TYPE', 255, 12, 0x34, b'\\\\x01\\\\x00\\\\x02\\\\x00\\\\x03\\\\x00\\\\x00\\\\x00') # send ping request with specific contents."
+      ]
     },
     {
       "name": "sendBinary",
-      "signature": "sendBinarysendBinary(contents)",
+      "signature": "sendBinary(contents)",
       "returns": "int",
-      "parameters": [],
-      "description": "Send a binary frame over the WebSocket connection. Returns the number of bytes sent in the message, or a negative value on error. *contents - (Optional) Binary contents of the frame. This can include any number of strings, byte arrays, or individual single-byte numeric values. To serialize non-byte values (example floats or integers) there are several python modules to do this, such as pickle or struct."
+      "parameters": [
+        {
+          "name": "contents",
+          "type": "Any",
+          "description": "(Optional) Binary contents of the frame. This can include any number of strings, byte arrays, or individual single-byte numeric values. To serialize non-byte values (example floats or integers) there are several python modules to do this, such as pickle or struct."
+        }
+      ],
+      "description": "Send a binary frame over the WebSocket connection. Returns the number of bytes sent in the message, or a negative value on error.",
+      "examples": [
+        "n = n.sendBinary( 23, 'TYPE', 255, 12, 0x34, b'\\\\x01\\\\x00\\\\x02\\\\x00\\\\x03\\\\x00\\\\x00\\\\x00') # send binary frame consisting of various byte values."
+      ]
     }
   ],
   "url": "https://docs.derivative.ca/WebsocketDAT_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=WebsocketDAT_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the WebsocketDAT Class wiki page",
+      "fact": "scraped from the WebsocketDAT_Class wiki page",
       "url": "https://docs.derivative.ca/WebsocketDAT_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

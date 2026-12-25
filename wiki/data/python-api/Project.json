@@ -1,111 +1,358 @@
 {
   "className": "Project",
   "displayName": "Project Class",
-  "description": "The Project class describes the current session.  It can be accessed with the project object, found in the automatically imported td module. Members changed in this such as the 'paths' member will be written to disk when the project is saved.",
   "category": "General",
-  "fileName": "Project_Class.htm",
+  "description": "The Project class describes the current session. It can be accessed with the project object, found in the automatically imported td module. Members changed in this such as the 'paths' member will be written to disk when the project is saved.",
   "members": [
     {
       "name": "folder",
-      "id": "content",
       "returnType": "str",
       "readOnly": true,
-      "description": ""
+      "description": "The folder at which the project resides."
+    },
+    {
+      "name": "name",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The filename under which the project is saved."
+    },
+    {
+      "name": "saveVersion",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The App version number when the project was last saved."
+    },
+    {
+      "name": "saveBuild",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The App build number when the project was last saved."
+    },
+    {
+      "name": "saveTime",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The time and date the project was last saved."
+    },
+    {
+      "name": "saveOsName",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The App operating system name when the project was last saved."
+    },
+    {
+      "name": "saveOsVersion",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The App operating system version when the project was last saved."
+    },
+    {
+      "name": "saveOSName",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The App operating system name when the project was last saved."
+    },
+    {
+      "name": "saveOSVersion",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The App operating system version when the project was last saved."
+    },
+    {
+      "name": "paths",
+      "returnType": "dict",
+      "readOnly": true,
+      "description": "A dictionary which can be used to define URL-syntax path prefixes, enabling you to move your media to different locations easily. This dictionary is saved and loaded in the `.toe` file. Example: Run `project.paths['movies'] = 'C:/MyMovies'`, and reference it with a parameter expression: `movies://butterfly.jpg`. To manually convert between expanded and collapsed paths, use `tdu.collapsePath()` and `tdu.expandPath`, for example `tdu.expandPath('movies://butterfly.jpg')` expands to `C:/MyMovies/butterfly.jpg`. If you already have your paths setup, choosing files from file browsers in OPs will create paths using these shortcuts rather than full paths. Additionally, to enable you to have different media locations on different machines, you can put a JSON file in the same folder as your `.toe` that gets read on startup. This will override any existing locations saved in projects.paths to the new machine specific file paths specified in the .json. Only existing entries in `project.paths` will be used. If the .json contains path names not specified in `project.paths`, those will be ignored. It would contain something like `{ \"project.paths\": { \"movies\": \"M:/MyMovies\" } }`. If your `.toe` file is called `MyProject.10.toe`, the JSON file must be called `MyProject.Settings.json`. The idea is that this .json would be unique to machines, and not commited to version control or shared between machines."
+    },
+    {
+      "name": "cookRate",
+      "returnType": "float",
+      "readOnly": false,
+      "description": "Get or set the maximum number of frames processed each second. In general you should not need to use this. It is preferred to look at the FPS of the root component to know the cooking rate. Individual components may have their own rates, specified by rate. Note: This is displayed and set in the user interface at the bottom-left: the \"FPS\" field.",
+      "examples": [
+        "a = project.cookRate # get the current cook rate \nproject.cookRate = 30 # set the cook rate to 30 FPS"
+      ]
+    },
+    {
+      "name": "realTime",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set the real time cooking state. When True, frames may be skipped in order to maintain the cookRate. When False, all frames are processed sequentially regardless of duration. This is useful to render movies out using the Movie File Out TOP without dropping any frames for example.",
+      "examples": [
+        "a = project.realTime\nproject.realTime = False # turn off real time playback."
+      ]
+    },
+    {
+      "name": "isPrivate",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True when the project networks cannot be directly viewed."
+    },
+    {
+      "name": "isPrivateKey",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True when the private networks are accessible by a pass phrase."
+    },
+    {
+      "name": "cacheParameters",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Cache parameter values instead of always evaluating."
+    },
+    {
+      "name": "externalToxModifiedInProject",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "Callback for when an external tox has been modified in the current project and there are other instances of the same tox loaded elsewhere in the project."
+    },
+    {
+      "name": "externalToxModifiedOnDisk",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "Callback for when an external tox file has been modified on disk."
+    },
+    {
+      "name": "windowOnTop",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set the window on top state."
+    },
+    {
+      "name": "windowStartMode",
+      "returnType": "WindowStartMode",
+      "readOnly": false,
+      "description": "Get or set the window start mode. The mode is one of: `WindowStartMode.AUTO`, `WindowStartMode.FULL`, `WindowStartMode.LEFT`, `WindowStartMode.RIGHT` or `WindowStartMode.CUSTOM`."
+    },
+    {
+      "name": "windowDraw",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set the window drawing state."
+    },
+    {
+      "name": "windowStartCustomWidth",
+      "returnType": "int",
+      "readOnly": false,
+      "description": "Get or set the window start width. Only used when windowStartMode is `WindowStartMode.CUSTOM`."
+    },
+    {
+      "name": "windowStartCustomHeight",
+      "returnType": "int",
+      "readOnly": false,
+      "description": "Get or set the window start height. Only used when windowStartMode is `WindowStartMode.CUSTOM`."
+    },
+    {
+      "name": "windowStartCustomX",
+      "returnType": "int",
+      "readOnly": false,
+      "description": "Get or set the window start X position. Only used when windowStartMode is `WindowStartMode.CUSTOM`."
+    },
+    {
+      "name": "windowStartCustomY",
+      "returnType": "int",
+      "readOnly": false,
+      "description": "Get or set the window start Y position. Only used when windowStartMode is `WindowStartMode.CUSTOM`."
+    },
+    {
+      "name": "performOnStart",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set the perform on start state."
+    },
+    {
+      "name": "performWindowPath",
+      "returnType": "OP",
+      "readOnly": false,
+      "description": "Get or set the perform window path."
+    },
+    {
+      "name": "resetAudioOnDeviceChange",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set whether audio devices momentarily reset when devices are added or removed to the system."
+    },
+    {
+      "name": "uiReferenceWhiteNits",
+      "returnType": "int",
+      "readOnly": false,
+      "description": "Get or set Reference White brightness in nits, of UI colors/content."
+    },
+    {
+      "name": "sdrReferenceWhiteNits",
+      "returnType": "int",
+      "readOnly": false,
+      "description": "Get or set Reference White brightness in nits, of SDR colors/content."
+    },
+    {
+      "name": "hdrReferenceWhiteNits",
+      "returnType": "int",
+      "readOnly": false,
+      "description": "Get or set Reference White brightness in nits, of HDR colors/content."
+    },
+    {
+      "name": "editorWindowPixelFormat",
+      "returnType": "WindowPixelFormat",
+      "readOnly": false,
+      "description": "Get or set the pixel format the editor window will use. This is not the format Window COMPs or the Perform window will use (which is set with a Window COMP). The project must be saved and TouchDesigner must be restarted for this to take affect. Valid values are from the WindowPixelFormat enum: *WindowPixelFormat.SDR8_FIXED *WindowPixelFormat.SDR10_FIXED *WindowPixelFormat.HDR10_FIXED *WindowPixelFormat.HDR16_FLOAT"
+    },
+    {
+      "name": "workingColorSpace",
+      "returnType": "WorkingColorSpace",
+      "readOnly": false,
+      "description": "Get or set the working color space used for this project. The project must be saved and TouchDesigner must be restarted for this to take affect. Valid values are from the WorkingColorSpace enum: *WorkingColorSpace.PASS_THROUGH *WorkingColorSpace.ACES_CG *WorkingColorSpace.SRGB_LINEAR"
+    },
+    {
+      "name": "defaultParameterColorSpace",
+      "returnType": "defaultParameterColorSpace",
+      "readOnly": false,
+      "description": "Get or set what the 'Parameter Color Space' parameter will be set to for newly created nodes by default."
     }
   ],
   "methods": [
     {
       "name": "load",
+      "signature": "load(path)",
+      "returns": "None",
       "parameters": [
         {
           "name": "path",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) The path of the file to load. If not specified, loads the default.toe file, as specified in preferences."
         }
       ],
-      "returns": "None :",
-      "signature": "load(path)"
+      "description": "Load a specific .toe file from disk.",
+      "examples": [
+        "project.load('test_demo.toe')"
+      ]
     },
     {
       "name": "save",
+      "signature": "save(path, saveExternalToxs=False)",
+      "returns": "bool",
       "parameters": [
         {
           "name": "path",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) If not provided the default/current filename is incremented and used. The current file is project.name under folder project.folder."
         },
         {
           "name": "saveExternalToxs=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If set to True, will save out the contents of any COMP that references an external .tox into the referenced .tox file."
         }
       ],
-      "returns": "bool :",
-      "signature": "save(path, saveExternalToxs=False)"
+      "description": "Save the current session to disk. Returns True if a file was saved, False otherwise (eg, if the file exists, and when prompted, the user selects to not overwrite).",
+      "examples": [
+        "project.save('test_demo.toe')\nproject.save()"
+      ]
     },
     {
       "name": "quit",
+      "signature": "quit(force=False, crash=False)",
+      "returns": "None",
       "parameters": [
         {
           "name": "force=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If set to True, unsaved changes will be discarded without prompting."
         },
         {
           "name": "crash=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If set to True, the application will terminate unexpectedly. This is used for system testing."
         }
       ],
-      "returns": "None :",
-      "signature": "quit(force=False, crash=False)"
+      "description": "Quit the project.",
+      "examples": [
+        "project.quit()  #quit project, possibly prompting for unsaved changes if 'Prompt to Save on Exit' in Preferences dialog is enabled.\nproject.quit(force=True)  #quit project immediately."
+      ]
     },
     {
       "name": "addPrivacy",
+      "signature": "addPrivacy(key)",
+      "returns": "bool",
       "parameters": [
         {
           "name": "key",
-          "type": "Any"
+          "type": "Any",
+          "description": "The key phrase. This should resolve to a non-blank string."
         }
       ],
-      "returns": "bool :",
-      "signature": "addPrivacy(key)"
+      "description": "Add privacy to a toe file with the given key. Privacy can only be added to toes that currently have no privacy, and are using a Pro license.",
+      "examples": [
+        "project.addPrivacy('secret')"
+      ]
     },
     {
       "name": "removePrivacy",
+      "signature": "removePrivacy(key)",
+      "returns": "bool",
       "parameters": [
         {
           "name": "key",
-          "type": "Any"
+          "type": "Any",
+          "description": "The current privacy key phrase."
         }
       ],
-      "returns": "bool :",
-      "signature": "removePrivacy(key)"
+      "description": "Completely remove privacy from a toe file.",
+      "examples": [
+        "project.removePrivacy('secret')"
+      ]
     },
     {
       "name": "accessPrivateContents",
+      "signature": "accessPrivateContents(key)",
+      "returns": "bool",
       "parameters": [
         {
           "name": "key",
-          "type": "Any"
+          "type": "Any",
+          "description": "The current privacy key phrase."
         }
       ],
-      "returns": "bool :",
-      "signature": "accessPrivateContents(key)"
+      "description": "Gain access to a private file. The file will still be private the next time it is saved or re-opened.",
+      "examples": [
+        "project.accessPrivateContents('secret')"
+      ]
     },
     {
       "name": "applyWindowSettings",
+      "signature": "applyWindowSettings()",
+      "returns": "None",
       "parameters": [],
-      "returns": "None :",
-      "signature": "applyWindowSettings()"
+      "description": "Applies the project's window start settings to the current TouchDesigner window."
     },
     {
       "name": "stack",
+      "signature": "stack()",
+      "returns": "str",
       "parameters": [],
-      "returns": "str :",
-      "signature": "stack()"
+      "description": "Formatted contents of current cook and parameter evaluation stack.",
+      "examples": [
+        "print(project.stack())"
+      ]
     },
     {
       "name": "pythonStack",
+      "signature": "pythonStack()",
+      "returns": "str",
       "parameters": [],
-      "returns": "str :",
-      "signature": "pythonStack()"
+      "description": "Formatted contents of current python stack.",
+      "examples": [
+        "print(project.pythonStack())"
+      ]
     }
   ],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/Project_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Project_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the Project_Class wiki page",
+      "url": "https://docs.derivative.ca/Project_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

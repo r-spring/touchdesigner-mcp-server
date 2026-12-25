@@ -1,18 +1,86 @@
 {
   "className": "SysInfo",
   "displayName": "SysInfo Class",
-  "description": "The SysInfo class describes current system information. Note: It can be accessed with the sysinfo object, found in the automatically imported td module.",
   "category": "General",
-  "fileName": "SysInfo_Class.htm",
+  "description": "The SysInfo class describes current system information. Note: It can be accessed with the `sysinfo` object, found in the automatically imported td module.",
   "members": [
     {
       "name": "numCPUs",
-      "id": "content",
       "returnType": "int",
       "readOnly": true,
-      "description": ""
+      "description": "The number of CPUs/cores on the system."
+    },
+    {
+      "name": "ram",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "Amount of available RAM memory."
+    },
+    {
+      "name": "numMonitors",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The number of monitors."
+    },
+    {
+      "name": "xres",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The system's current monitor resolution width."
+    },
+    {
+      "name": "yres",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The system's current monitor resolution height."
+    },
+    {
+      "name": "tfs",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The path to the TFS directory."
+    },
+    {
+      "name": "MIDIInputs",
+      "returnType": "list[str]",
+      "readOnly": true,
+      "description": "A list of all MIDI Input device names."
+    },
+    {
+      "name": "MIDIOutputs",
+      "returnType": "list[str]",
+      "readOnly": true,
+      "description": "A list of all MIDI Output device names."
+    },
+    {
+      "name": "GPUName",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The name of the selected GPU."
+    },
+    {
+      "name": "GPUID",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The UUID of the selected GPU."
+    },
+    {
+      "name": "GPUPlatformID",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The OS identifier of the selected GPU."
     }
   ],
   "methods": [],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/SysInfo_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=SysInfo_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the SysInfo_Class wiki page",
+      "url": "https://docs.derivative.ca/SysInfo_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

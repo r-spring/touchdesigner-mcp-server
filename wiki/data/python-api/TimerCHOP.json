@@ -2,8 +2,8 @@
   "className": "TimerCHOP",
   "displayName": "TimerCHOP",
   "category": "Operator",
-  "description": "",
-  "inherits": "CHOP",
+  "description": "References a specific Timer CHOP. Inherits the members and methods of the CHOP and OP classes.",
+  "inherits": "CHOP, OP",
   "members": [
     {
       "name": "beginFrame",
@@ -93,7 +93,7 @@
       "name": "masterTimecode",
       "returnType": "tdu.Timecode",
       "readOnly": false,
-      "description": "Get or set the master time expressed as a Timecode Object. See Timecode Class. See `.masterSeconds`."
+      "description": "Get or set the master time expressed as a Timecode Object. Example: `OP.masterTimecode = tdu.Timecode('00:00:06:10')`. See Timecode Class. See also `.masterSeconds`."
     },
     {
       "name": "cycle",
@@ -225,35 +225,71 @@
   "methods": [
     {
       "name": "goToNextSegment",
-      "signature": "goToNextSegmentgoToNextSegment()",
+      "signature": "goToNextSegment()",
       "returns": "None",
       "parameters": [],
       "description": "Jump to the next segment. Equivalent to pulsing the Go to Next Segment parameter on the Segments Page."
     },
     {
       "name": "goToCycleEnd",
-      "signature": "goToCycleEndgoToCycleEnd()",
+      "signature": "goToCycleEnd()",
       "returns": "None",
       "parameters": [],
       "description": "Jump to the end of the current cycle. Equivalent to pulsing the Go to End of Cycle parameter on the Timer Page."
     },
     {
       "name": "goTo",
-      "signature": "goTogoTo(segment=0, cycle=0, endOfCycle=True, seconds=0, frame=0, sample=0,  fraction=0)",
+      "signature": "goTo(segment=0, cycle=0, endOfCycle=True, seconds=0, frame=0, sample=0, fraction=0)",
       "returns": "None",
-      "parameters": [],
-      "description": "Allows the user to jump to a different time index based on the arguments passed in. Only one unit of time (seconds, frame, sample, fraction) can be specified when calling this method. For example, including both seconds and frame will yield an error. If there are multiple segments, and only a unit of time is specified, the method will jump to the corresponding running time index. If either a segment index or a cycle index or both are specified along with a unit of time, the method will jump to the corresponding local time index. There are fifteen different combinations of arguments that the user can pass in. An example of how this method can be called is: timerop.goTo(segment=1, cycle=2, seconds=5, endOfCycle=True). *segment - (Keyword, Optional) If specified, will jump to the indicated segment number (0 is first). *cycle - (Keyword, Optional) If specified, will jump to the indicated cycle number (0 is first). *endOfCycle - (Keyword, Optional) False by default. If specified as True, the goTo() function with the specified arguments will be called again at the end of the cycle, causing a jump only at that time to the specified location. *seconds - (Keyword, Optional) If specified, will jump to the indicated time index. Cannot also specify frame, sample, or fraction. *frame - (Keyword, Optional) If specified, will jump to the indicated time index. Cannot also specify seconds, sample, or fraction. *sample - (Keyword, Optional) If specified, will jump to the indicated time index. Cannot also specify seconds, frame, or fraction. *fraction - (Keyword, Optional) If specified, will jump to the indicated time index. Cannot also specify seconds, frame, or sample."
+      "parameters": [
+        {
+          "name": "segment=0",
+          "type": "Any",
+          "description": "(Keyword, Optional) If specified, will jump to the indicated segment number (0 is first)."
+        },
+        {
+          "name": "cycle=0",
+          "type": "Any",
+          "description": "(Keyword, Optional) If specified, will jump to the indicated cycle number (0 is first)."
+        },
+        {
+          "name": "endOfCycle=True",
+          "type": "Any",
+          "description": "(Keyword, Optional) False by default. If specified as True, the goTo() function with the specified arguments will be called again at the end of the cycle, causing a jump only at that time to the specified location."
+        },
+        {
+          "name": "seconds=0",
+          "type": "Any",
+          "description": "(Keyword, Optional) If specified, will jump to the indicated time index. Cannot also specify frame, sample, or fraction."
+        },
+        {
+          "name": "frame=0",
+          "type": "Any",
+          "description": "(Keyword, Optional) If specified, will jump to the indicated time index. Cannot also specify seconds, sample, or fraction."
+        },
+        {
+          "name": "sample=0",
+          "type": "Any",
+          "description": "(Keyword, Optional) If specified, will jump to the indicated time index. Cannot also specify seconds, frame, or fraction."
+        },
+        {
+          "name": "fraction=0",
+          "type": "Any",
+          "description": "(Keyword, Optional) If specified, will jump to the indicated time index. Cannot also specify seconds, frame, or sample."
+        }
+      ],
+      "description": "Allows the user to jump to a different time index based on the arguments passed in. Only one unit of time (seconds, frame, sample, fraction) can be specified when calling this method. For example, including both seconds and frame will yield an error. If there are multiple segments, and only a unit of time is specified, the method will jump to the corresponding running time index. If either a segment index or a cycle index or both are specified along with a unit of time, the method will jump to the corresponding local time index. There are fifteen different combinations of arguments that the user can pass in. An example of how this method can be called is: timerop.goTo(segment=1, cycle=2, seconds=5, endOfCycle=True)."
     },
     {
       "name": "goToPrevSegment",
-      "signature": "goToPrevSegmentgoToPrevSegment()",
+      "signature": "goToPrevSegment()",
       "returns": "None",
       "parameters": [],
       "description": "Jump to the previous segment. Equivalent to pulsing the Go to Previous Segment parameter on the Segments Page."
     },
     {
       "name": "lastCycle",
-      "signature": "lastCyclelastCycle()",
+      "signature": "lastCycle()",
       "returns": "None",
       "parameters": [],
       "description": "Sets the current cycle to be the last cycle of the current segment. Equivalent to pulsing the Exit at End of Cycle parameter on the Timer Page."
@@ -261,13 +297,13 @@
   ],
   "url": "https://docs.derivative.ca/TimerCHOP_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=TimerCHOP_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the TimerCHOP Class wiki page",
+      "fact": "scraped from the TimerCHOP_Class wiki page",
       "url": "https://docs.derivative.ca/TimerCHOP_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

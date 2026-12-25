@@ -2,8 +2,8 @@
   "className": "MoviefileinTOP",
   "displayName": "MoviefileinTOP",
   "category": "Operator",
-  "description": "",
-  "inherits": "TOP",
+  "description": "References a specific Movie File In TOP. Inherits the members and methods of the TOP and OP classes.",
+  "inherits": "TOP, OP",
   "members": [
     {
       "name": "fileStartTimecode",
@@ -171,42 +171,66 @@
   "methods": [
     {
       "name": "findHeader",
-      "signature": "findHeaderfindHeader(key)",
+      "signature": "findHeader(key)",
       "returns": "str",
-      "parameters": [],
-      "description": "Returns the value of the header with the given key. This method will return a blank string if the header is not found. *key - The name of the header to search for."
+      "parameters": [
+        {
+          "name": "key",
+          "type": "Any",
+          "description": "The name of the header to search for."
+        }
+      ],
+      "description": "Returns the value of the header with the given key. This method will return a blank string if the header is not found."
     },
     {
       "name": "getHeader",
-      "signature": "getHeadergetHeader(index)",
+      "signature": "getHeader(index)",
       "returns": "tuple",
-      "parameters": [],
-      "description": "Returns a tuple with the key and value of the header at the given index. This method will throw an error if the index is not valid. The numHeaders member can be used to get the number of valid headers in the file. *index - The index of the header to search for starting with 0."
+      "parameters": [
+        {
+          "name": "index",
+          "type": "Any",
+          "description": "The index of the header to search for starting with 0."
+        }
+      ],
+      "description": "Returns a tuple with the key and value of the header at the given index. This method will throw an error if the index is not valid. The numHeaders member can be used to get the number of valid headers in the file."
     },
     {
       "name": "unload",
-      "signature": "unloadunload(cacheMemory=False)",
+      "signature": "unload(cacheMemory=False)",
       "returns": "None",
-      "parameters": [],
-      "description": "Unloads the movie and frees its memory usage. The movie will open again next time it cooks, so make sure nothing is still using it to keep it closed. *cacheMemory - (Keyword, Optional) If True, this will attempt to avoid freeing the GPU memory used to upload/display the movie. This memory can be then re-used by a future movie that is opened, assuming it has the same resolution and codec. This can help avoid stutters that occur during file loading. This isn't nesseary to do when using preload() within a single Movie File In TOP, since preload() automatically try to re-use memory. It can be useful if a different Movie File In TOP will be later opened with the same resolution/codec. Single frame movies and images are always unloaded after they are done opening, except for the final texture used for the TOP."
+      "parameters": [
+        {
+          "name": "cacheMemory=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If True, this will attempt to avoid freeing the GPU memory used to upload/display the movie. This memory can be then re-used by a future movie that is opened, assuming it has the same resolution and codec. This can help avoid stutters that occur during file loading. This isn't nesseary to do when using preload() within a single Movie File In TOP, since preload() automatically try to re-use memory. It can be useful if a different Movie File In TOP will be later opened with the same resolution/codec. Single frame movies and images are always unloaded after they are done opening, except for the final texture used for the TOP."
+        }
+      ],
+      "description": "Unloads the movie and frees its memory usage. The movie will open again next time it cooks, so make sure nothing is still using it to keep it closed."
     },
     {
       "name": "preload",
-      "signature": "preloadpreload(index)",
+      "signature": "preload(index)",
       "returns": "None",
-      "parameters": [],
-      "description": "Preloads the movie by opening it and pre-reading the first frames. Use the isFullyPreRead member to see if it's ready to play. This is done in a way to minimize impact on the existing playback of the application. If movies are being loaded on startup it's better to just call cook() on the Movie File In TOP instead of preload() since cook() will be more thorough. *index - (Optional) If specified the movie will be opened at the specified frame index. If not, then the movie will be opened at the index specified by its parameters."
+      "parameters": [
+        {
+          "name": "index",
+          "type": "Any",
+          "description": "(Optional) If specified the movie will be opened at the specified frame index. If not, then the movie will be opened at the index specified by its parameters."
+        }
+      ],
+      "description": "Preloads the movie by opening it and pre-reading the first frames. Use the isFullyPreRead member to see if it's ready to play. This is done in a way to minimize impact on the existing playback of the application. If movies are being loaded on startup it's better to just call cook() on the Movie File In TOP instead of preload() since cook() will be more thorough."
     }
   ],
   "url": "https://docs.derivative.ca/MoviefileinTOP_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=MoviefileinTOP_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the MoviefileinTOP Class wiki page",
+      "fact": "scraped from the MoviefileinTOP_Class wiki page",
       "url": "https://docs.derivative.ca/MoviefileinTOP_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

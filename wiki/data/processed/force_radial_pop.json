@@ -5,13 +5,14 @@
   "category": "POP",
   "subcategory": "",
   "url": "https://docs.derivative.ca/Force_Radial_POP",
-  "description": "The Force Radial POP is used in a [[Particle POP]] loop and outputs a float3 attribute named <code>PartForce</code> that sums a set of forces defined in the Force Radial POP. The forces include, first on the Global page, a single global force, plus a Wind Speed converted to a wind force. These forces are by default uniform for all particles, but because it can be affected by attributes on the Map page, each particle (point) can have a different global force or wind speed applied to it. Currently the conversion of wind speed to wind force is hard-wired in the Force Radial POP, but more detailed control will be provided in a future build. On the Force (Local) page, you can choose between Radial, Axial, Spiral and Planar local fore types, with position (Translate), Direction, rolloff (Radius) and Strength controls. The global and local forces are added together. In one Force Radial POP, the local force is added to the global and wind forces to generate a <code>PartForce</code> attribute. If the input of the Force Radial POP already exists, then the Force Radial POP's sum of forces is added to the input's <code>PartForce</code>. Thus you can string a bunch of Force Radial POPs together and optionally mask each one with a [[Field POP]] by multiplying its <code>Weight</code> attribute by Force Radial's <code>PartForce</code> attribute. Assuming <code>PartForce</code> is in the (usually Null) POP at the end of the Particle POP's feedback loop, <code>PartForce</code> feeds back to the Particle POP where it is used to calculate all particles' velocity and position on the next frame of the simulation. However you can define multiple local forces in one Force Radial POP: To enable many forces to be included in one Force Radial POP, the parameter called Specification POP is a pointer to, usually, a [[Point POP]], where each point of the Point POP defines a separate local force, where the attribute names are matched to the the parameter names (for example, attribute <code>strength</code> represents the Strength parameter). In the Point POP you need to create the appropriate matching attributes. Then the sum of the local forces are added to the global and wind forces to generate the <code>PartForce</code> attribute. Note that you can create the <code>PartForce</code> attribute any way you want - using Noise, Math Mix, Pattern, Lookup, GLSL POPs etc. You don't need the Force POP - it is just a convenience. See also [[Particle POP]], [[Field POP]].",
+  "description": "The Force Radial POP is used in a Particle POP loop and outputs a float3 attribute named `PartForce` that sums a set of forces defined in the Force Radial POP. The forces include, first on the Global page, a single global force, plus a Wind Speed converted to a wind force. These forces are by default uniform for all particles, but because it can be affected by attributes on the Map page, each particle (point) can have a different global force or wind speed applied to it. Currently the conversion of wind speed to wind force is hard-wired in the Force Radial POP, but more detailed control will be provided in a future build. On the Force (Local) page, you can choose between Radial, Axial, Spiral and Planar local fore types, with position (Translate), Direction, rolloff (Radius) and Strength controls. The global and local forces are added together. In one Force Radial POP, the local force is added to the global and wind forces to generate a `PartForce` attribute. If the input of the Force Radial POP already exists, then the Force Radial POP's sum of forces is added to the input's `PartForce`. Thus you can string a bunch of Force Radial POPs together and optionally mask each one with a Field POP by multiplying its `Weight` attribute by Force Radial's `PartForce` attribute. Assuming `PartForce` is in the (usually Null) POP at the end of the Particle POP's feedback loop, `PartForce` feeds back to the Particle POP where it is used to calculate all particles' velocity and position on the next frame of the simulation. However you can define multiple local forces in one Force Radial POP: To enable many forces to be included in one Force Radial POP, the parameter called Specification POP is a pointer to, usually, a Point POP, where each point of the Point POP defines a separate local force, where the attribute names are matched to the the parameter names (for example, attribute `strength` represents the Strength parameter). In the Point POP you need to create the appropriate matching attributes. Then the sum of the local forces are added to the global and wind forces to generate the `PartForce` attribute. Note that you can create the `PartForce` attribute any way you want - using Noise, Math Mix, Pattern, Lookup, GLSL POPs etc. You don't need the Force POP - it is just a convenience. See also Particle POP, Field POP.",
   "parameters": [
     {
       "name": "Specification POP",
       "parName": "specpop",
       "label": "Specification POP",
       "type": "POP",
+      "page": "Force",
       "description": "Reference to a POP where each point is a specification defining a separate force.",
       "isReadOnly": false
     },
@@ -20,17 +21,13 @@
       "parName": "pos",
       "label": "Position",
       "type": "XYZW",
+      "page": "Force",
       "description": "Forces center position.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "posx",
         "posy",
         "posz"
-      ],
-      "menuLabels": [
-        "Position",
-        "Position",
-        "Position"
       ]
     },
     {
@@ -38,17 +35,13 @@
       "parName": "direction",
       "label": "Direction",
       "type": "XYZW",
+      "page": "Force",
       "description": "Determines the radial force main direction.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "directionx",
         "directiony",
         "directionz"
-      ],
-      "menuLabels": [
-        "Direction",
-        "Direction",
-        "Direction"
       ]
     },
     {
@@ -56,6 +49,7 @@
       "parName": "radial",
       "label": "Enable Radial",
       "type": "Toggle",
+      "page": "Force",
       "description": "Enable the radial force.",
       "isReadOnly": false
     },
@@ -64,6 +58,7 @@
       "parName": "radialstrength",
       "label": "Radial Strength",
       "type": "Float",
+      "page": "Force",
       "description": "Radial force magnitude.",
       "isReadOnly": false
     },
@@ -72,6 +67,7 @@
       "parName": "axial",
       "label": "Enable Axial",
       "type": "Toggle",
+      "page": "Force",
       "description": "Enable the axial force.",
       "isReadOnly": false
     },
@@ -80,17 +76,13 @@
       "parName": "axialr",
       "label": "Axis Rotation",
       "type": "XYZW",
+      "page": "Force",
       "description": "3D rotation for the axial force direction. The base axis is the Direction.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "axialrx",
         "axialry",
         "axialrz"
-      ],
-      "menuLabels": [
-        "Axis Rotation",
-        "Axis Rotation",
-        "Axis Rotation"
       ]
     },
     {
@@ -98,6 +90,7 @@
       "parName": "axialstrength",
       "label": "Axial Strength",
       "type": "Float",
+      "page": "Force",
       "description": "The strength of the force along the Direction axis.",
       "isReadOnly": false
     },
@@ -106,6 +99,7 @@
       "parName": "spiral",
       "label": "Enable Spiral",
       "type": "Toggle",
+      "page": "Force",
       "description": "Enable the spiral force.",
       "isReadOnly": false
     },
@@ -114,17 +108,13 @@
       "parName": "spiralr",
       "label": "Spiral Rotation",
       "type": "XYZW",
+      "page": "Force",
       "description": "3D rotation for the spiral force axis. The base axis is the Direction.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "spiralrx",
         "spiralry",
         "spiralrz"
-      ],
-      "menuLabels": [
-        "Spiral Rotation",
-        "Spiral Rotation",
-        "Spiral Rotation"
       ]
     },
     {
@@ -132,6 +122,7 @@
       "parName": "spiralstrength",
       "label": "Spiral Strength",
       "type": "Float",
+      "page": "Force",
       "description": "Spiral force magnitude.",
       "isReadOnly": false
     },
@@ -140,6 +131,7 @@
       "parName": "planar",
       "label": "Enable Planar",
       "type": "Toggle",
+      "page": "Force",
       "description": "Enable the planar force.",
       "isReadOnly": false
     },
@@ -148,6 +140,7 @@
       "parName": "planarexponent",
       "label": "Planar Exponent",
       "type": "Float",
+      "page": "Force",
       "description": "Planar force distance exponent.",
       "isReadOnly": false
     },
@@ -156,6 +149,7 @@
       "parName": "planarstrength",
       "label": "Planar Strength",
       "type": "Float",
+      "page": "Force",
       "description": "Planar force factor.",
       "isReadOnly": false
     },
@@ -164,6 +158,7 @@
       "parName": "falloff",
       "label": "Falloff",
       "type": "Menu",
+      "page": "Force",
       "description": "Sets the falloff type on the forces.",
       "isReadOnly": false,
       "menuItems": [
@@ -184,6 +179,7 @@
       "parName": "falloffsteepness",
       "label": "Steepness",
       "type": "Float",
+      "page": "Force",
       "description": "Controls the steepness of the S-Curve falloff.",
       "isReadOnly": false
     },
@@ -192,6 +188,7 @@
       "parName": "falloffbias",
       "label": "Bias",
       "type": "Float",
+      "page": "Force",
       "description": "In the S Curve falloff, this biases the curve to fall off closer to its inner limit or its outer limit.",
       "isReadOnly": false
     },
@@ -200,6 +197,7 @@
       "parName": "falloffexponent",
       "label": "Exponent",
       "type": "Float",
+      "page": "Force",
       "description": "Sets the exponent on the distance when enabling falloff by inverse distance.",
       "isReadOnly": false
     },
@@ -208,6 +206,7 @@
       "parName": "falloffradius",
       "label": "Radius",
       "type": "Float",
+      "page": "Force",
       "description": "The radius of the falloff.",
       "isReadOnly": false
     },
@@ -216,6 +215,7 @@
       "parName": "falloffplateau",
       "label": "Plateau",
       "type": "Float",
+      "page": "Force",
       "description": "The plateau of the falloff.",
       "isReadOnly": false
     },
@@ -224,6 +224,7 @@
       "parName": "fallofflimitrange",
       "label": "Limit Near-Range",
       "type": "Float",
+      "page": "Force",
       "description": "The near-range limit of the falloff.",
       "isReadOnly": false
     },
@@ -232,17 +233,13 @@
       "parName": "globforce",
       "label": "Global Force",
       "type": "XYZW",
+      "page": "Global",
       "description": "Global force direction.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "globforcex",
         "globforcey",
         "globforcez"
-      ],
-      "menuLabels": [
-        "Global Force",
-        "Global Force",
-        "Global Force"
       ]
     },
     {
@@ -250,6 +247,7 @@
       "parName": "globforcemult",
       "label": "Global Force Multiplier",
       "type": "Float",
+      "page": "Global",
       "description": "Multiplier for the global force.",
       "isReadOnly": false
     },
@@ -258,17 +256,13 @@
       "parName": "windspeed",
       "label": "Wind Speed",
       "type": "XYZW",
+      "page": "Global",
       "description": "Global wind speed.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "windspeedx",
         "windspeedy",
         "windspeedz"
-      ],
-      "menuLabels": [
-        "Wind Speed",
-        "Wind Speed",
-        "Wind Speed"
       ]
     },
     {
@@ -276,6 +270,7 @@
       "parName": "windspeedmult",
       "label": "Wind Speed Multiplier",
       "type": "Float",
+      "page": "Global",
       "description": "Multiplier for global wind speed.",
       "isReadOnly": false
     },
@@ -284,8 +279,39 @@
       "parName": "map",
       "label": "Mapping",
       "type": "Sequence",
+      "page": "Map",
       "description": "Start of Sequential Parameter Blocks for attribute-to-parameter mapping.",
+      "isReadOnly": false
+    },
+    {
+      "name": "OP",
+      "parName": "map0op",
+      "label": "OP",
+      "type": "POP",
+      "page": "Map",
+      "description": "Source OP for parameter mapping. The default of _in0 means the input POP.",
       "isReadOnly": false,
+      "sequence": "map"
+    },
+    {
+      "name": "Element",
+      "parName": "map0element",
+      "label": "Element",
+      "type": "StrMenu",
+      "page": "Map",
+      "description": "The attribute (or component of an attribute) that will be mapped to a parameter per-point.",
+      "isReadOnly": false,
+      "sequence": "map"
+    },
+    {
+      "name": "Parameter",
+      "parName": "map0parm",
+      "label": "Parameter",
+      "type": "StrMenu",
+      "page": "Map",
+      "description": "Parameter on the current POP that will be mapped from the Element (the attribute).",
+      "isReadOnly": false,
+      "sequence": "map",
       "menuItems": [
         "globforce",
         "globforcex",
@@ -296,10 +322,7 @@
         "windspeedx",
         "windspeedy",
         "windspeedz",
-        "windspeedmult",
-        "set",
-        "mult",
-        "add"
+        "windspeedmult"
       ],
       "menuLabels": [
         "globforce (Global Force)",
@@ -311,11 +334,55 @@
         "windspeedx",
         "windspeedy",
         "windspeedz",
-        "windspeedmult (Wind Speed Multiplier)",
+        "windspeedmult (Wind Speed Multiplier)"
+      ]
+    },
+    {
+      "name": "Combine Operation",
+      "parName": "map0combineop",
+      "label": "Combine Operation",
+      "type": "Menu",
+      "page": "Map",
+      "description": "Combine operation for attribute value with parameter value.",
+      "isReadOnly": false,
+      "sequence": "map",
+      "menuItems": [
+        "set",
+        "mult",
+        "add"
+      ],
+      "menuLabels": [
         "Set",
         "Multiply",
         "Add"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "paramsVerified": true,
@@ -331,13 +398,13 @@
   "pythonExamples": [],
   "codeExamples": [],
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Force_Radial_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the live Force_Radial_POP wiki page",
+      "fact": "parameters and description scraped from the live Force_Radial_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Force_Radial_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

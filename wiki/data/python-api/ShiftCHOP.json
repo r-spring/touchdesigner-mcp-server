@@ -2,8 +2,8 @@
   "className": "ShiftCHOP",
   "displayName": "ShiftCHOP",
   "category": "Operator",
-  "description": "",
-  "inherits": "CHOP",
+  "description": "References a specific Shift CHOP. Inherits the members and methods of the CHOP and OP classes.",
+  "inherits": "CHOP, OP",
   "members": [
     {
       "name": "chanIndex",
@@ -15,13 +15,13 @@
   "methods": [],
   "url": "https://docs.derivative.ca/ShiftCHOP_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=ShiftCHOP_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the ShiftCHOP Class wiki page",
+      "fact": "scraped from the ShiftCHOP_Class wiki page",
       "url": "https://docs.derivative.ca/ShiftCHOP_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

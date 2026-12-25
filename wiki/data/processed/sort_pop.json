@@ -3,13 +3,14 @@
   "id": "sort_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Sort POP sorts the point list and/or the primitive list based on the position <code>P</code> or any attribute component. When sorting by <code>P</code> it can sort the points relative to a vector, or proximity to a point, or relative to a Geometry COMP's Z axis. The Sort POP can also randomize the point order, or shift the point order (circularly in the point list, like first point becomes the second point and the last point becomes the first). It can do the same operations to primitives. It implements https://gpuopen.com/fidelityfx-parallel-sort/",
+  "description": "The Sort POP sorts the point list and/or the primitive list based on the position `P` or any attribute component. When sorting by `P` it can sort the points relative to a vector, or proximity to a point, or relative to a Geometry COMP's Z axis. The Sort POP can also randomize the point order, or shift the point order (circularly in the point list, like first point becomes the second point and the last point becomes the first). It can do the same operations to primitives. It implements https://gpuopen.com/fidelityfx-parallel-sort/",
   "parameters": [
     {
       "name": "Point Method",
       "parName": "ptmethod",
       "label": "Point Method",
       "type": "Menu",
+      "page": "Point",
       "description": "Point sorting criteria.",
       "isReadOnly": false,
       "menuItems": [
@@ -34,6 +35,7 @@
       "parName": "pointattr",
       "label": "Attribute",
       "type": "StrMenu",
+      "page": "Point",
       "description": "Attribute to use for sorting.",
       "isReadOnly": false
     },
@@ -42,6 +44,7 @@
       "parName": "pointuint",
       "label": "Attrib is UInt",
       "type": "Menu",
+      "page": "Point",
       "description": "When sorting by attribute, allows to specify whether the attribute is an unsigned integer and what the max value is. Smaller max UInt require fewer passes to sort.",
       "isReadOnly": false,
       "menuItems": [
@@ -72,6 +75,7 @@
       "parName": "pointseed",
       "label": "Seed",
       "type": "Float",
+      "page": "Point",
       "description": "Seed for random number generator for randomly-ordered points.",
       "isReadOnly": false
     },
@@ -80,17 +84,13 @@
       "parName": "pointprox",
       "label": "Point",
       "type": "XYZW",
+      "page": "Point",
       "description": "Proximity Point.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "pointproxx",
         "pointproxy",
         "pointproxz"
-      ],
-      "menuLabels": [
-        "Point",
-        "Point",
-        "Point"
       ]
     },
     {
@@ -98,17 +98,13 @@
       "parName": "pointdir",
       "label": "Vector",
       "type": "XYZW",
+      "page": "Point",
       "description": "When sorting points Along Vector, it takes the point position, finds the the closest point on a line through 0,0,0 in the direction of the vector, and then sorts along that line.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "pointdirx",
         "pointdiry",
         "pointdirz"
-      ],
-      "menuLabels": [
-        "Vector",
-        "Vector",
-        "Vector"
       ]
     },
     {
@@ -116,6 +112,7 @@
       "parName": "pointobj",
       "label": "Object",
       "type": "Object",
+      "page": "Point",
       "description": "3D Object to use when sorting points relative to Object Z-axis.",
       "isReadOnly": false
     },
@@ -124,6 +121,7 @@
       "parName": "pointrev",
       "label": "Reverse",
       "type": "Toggle",
+      "page": "Point",
       "description": "After sorting points, reverse their order.",
       "isReadOnly": false
     },
@@ -132,6 +130,7 @@
       "parName": "pointshift",
       "label": "Shift",
       "type": "Toggle",
+      "page": "Point",
       "description": "Enables offsetting on sorted points.",
       "isReadOnly": false
     },
@@ -140,6 +139,7 @@
       "parName": "pointoffset",
       "label": "Offset",
       "type": "Int",
+      "page": "Point",
       "description": "Shifts the point order by this offset.",
       "isReadOnly": false
     },
@@ -148,6 +148,7 @@
       "parName": "primmethod",
       "label": "Primitive Method",
       "type": "Menu",
+      "page": "Primitive",
       "description": "Primitive sorting criteria.",
       "isReadOnly": false,
       "menuItems": [
@@ -174,6 +175,7 @@
       "parName": "primattr",
       "label": "Attribute",
       "type": "StrMenu",
+      "page": "Primitive",
       "description": "Attribute to use for sorting.",
       "isReadOnly": false
     },
@@ -182,6 +184,7 @@
       "parName": "primuint",
       "label": "Attrib is UInt",
       "type": "Menu",
+      "page": "Primitive",
       "description": "When sorting by attribute, allows to specify whether the attribute is an unsigned integer and what the max value is. Smaller max UInt require fewer passes to sort.",
       "isReadOnly": false,
       "menuItems": [
@@ -212,6 +215,7 @@
       "parName": "primseed",
       "label": "Seed",
       "type": "Float",
+      "page": "Primitive",
       "description": "Seed for primitive ranomizer.",
       "isReadOnly": false
     },
@@ -220,17 +224,13 @@
       "parName": "primprox",
       "label": "Point",
       "type": "XYZW",
+      "page": "Primitive",
       "description": "Position when sorting by proximity to point.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "primproxx",
         "primproxy",
         "primproxz"
-      ],
-      "menuLabels": [
-        "Point",
-        "Point",
-        "Point"
       ]
     },
     {
@@ -238,17 +238,13 @@
       "parName": "primdir",
       "label": "Vector",
       "type": "XYZW",
+      "page": "Primitive",
       "description": "When sorting primitives Along Vector, it takes the center of the primitive, finds the closest point on a line through 0,0,0 in the direction of the vector, and then sorts along that line.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "primdirx",
         "primdiry",
         "primdirz"
-      ],
-      "menuLabels": [
-        "Vector",
-        "Vector",
-        "Vector"
       ]
     },
     {
@@ -256,6 +252,7 @@
       "parName": "primobj",
       "label": "Object",
       "type": "Object",
+      "page": "Primitive",
       "description": "3D Object to use when sorting primitives relative to Object Z-axis.",
       "isReadOnly": false
     },
@@ -264,6 +261,7 @@
       "parName": "primrev",
       "label": "Reverse",
       "type": "Toggle",
+      "page": "Primitive",
       "description": "Reverse the order of primitives.",
       "isReadOnly": false
     },
@@ -272,6 +270,7 @@
       "parName": "primshift",
       "label": "Shift",
       "type": "Toggle",
+      "page": "Primitive",
       "description": "Enables offsetting on sorted primitives.",
       "isReadOnly": false
     },
@@ -280,7 +279,35 @@
       "parName": "primoffset",
       "label": "Offset",
       "type": "Int",
+      "page": "Primitive",
       "description": "Shifts the primitive order by this offset.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
       "isReadOnly": false
     }
   ],
@@ -301,13 +328,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Sort_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Sort_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Sort_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

@@ -2,8 +2,8 @@
   "className": "InsertDAT",
   "displayName": "InsertDAT",
   "category": "Operator",
-  "description": "",
-  "inherits": "DAT",
+  "description": "References a specific Insert DAT. Inherits the members and methods of the DAT and OP classes.",
+  "inherits": "DAT, OP",
   "members": [
     {
       "name": "subRow",
@@ -27,13 +27,13 @@
   "methods": [],
   "url": "https://docs.derivative.ca/InsertDAT_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=InsertDAT_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the InsertDAT Class wiki page",
+      "fact": "scraped from the InsertDAT_Class wiki page",
       "url": "https://docs.derivative.ca/InsertDAT_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

@@ -3,8 +3,264 @@
   "id": "pop_to_chop",
   "category": "CHOP",
   "subcategory": "Experimental",
-  "description": "POP to CHOP converts POP attributes to CHOP channels.",
-  "parameters": [],
+  "description": "POP to CHOP converts POP attributes to CHOP channels. You can choose between getting POP points, vertices or primitives attributes into the channels. When Extract is set to Points, each point becomes one sample of the channels. You can thin out (reduce) the number of points etc using the Thin parameters: every Nth point, Start-End range, or Random thinning of points. The format of the channel names is limited since you cannot have `()` or `[]` in channel names. The Name Format menu lets you choose between Basic: a simple CHOP-like format with lowercase letters with numbers following, or Precise format, where `()` is represented by _ and `[]` is represented by _ in a form that can be interpreted exactly by CHOP to POP when returning channels back to POPs. If you want to preserve the type of data in POPs - floating point, integer, unsigned integer, as well as single or double precision, the Type Suffix adds a character at the end of the channel name that preserves this information. Lowercase is single precision, upper case is double precision. Matrices are named `m00`, `m01` etc. f float F double float u unsigned int t transform (float) T double transform d direction (float) D double direction m matrix (of any type) c byte b bool (of any type) See also CHOP to POP, POP to TOP, POP to DAT",
+  "parameters": [
+    {
+      "name": "Active",
+      "parName": "active",
+      "label": "Active",
+      "type": "Toggle",
+      "page": "CHOP To",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "POP",
+      "parName": "pop",
+      "label": "POP",
+      "type": "POP",
+      "page": "CHOP To",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Download Type",
+      "parName": "downloadtype",
+      "label": "Download Type",
+      "type": "Menu",
+      "page": "CHOP To",
+      "description": "",
+      "isReadOnly": false,
+      "menuItems": [
+        "immediate",
+        "nextframe"
+      ],
+      "menuLabels": [
+        "Immediate (Slow)",
+        "Next frame (Fast)"
+      ]
+    },
+    {
+      "name": "Extract",
+      "parName": "extract",
+      "label": "Extract",
+      "type": "Menu",
+      "page": "CHOP To",
+      "description": "",
+      "isReadOnly": false,
+      "menuItems": [
+        "points",
+        "vertices",
+        "primitives"
+      ],
+      "menuLabels": [
+        "Points",
+        "Vertices",
+        "Primitives"
+      ]
+    },
+    {
+      "name": "Thin Out Range",
+      "parName": "thinoutrange",
+      "label": "Thin Out Range",
+      "type": "Toggle",
+      "page": "CHOP To",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Thin Range Start",
+      "parName": "thinrangestart",
+      "label": "Thin Range Start",
+      "type": "Int",
+      "page": "CHOP To",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Thin Range Length",
+      "parName": "thinrangelength",
+      "label": "Thin Range Length",
+      "type": "Int",
+      "page": "CHOP To",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Thin Step",
+      "parName": "thinstep",
+      "label": "Thin Step",
+      "type": "Int",
+      "page": "CHOP To",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Thin Random",
+      "parName": "thinrandom",
+      "label": "Thin Random",
+      "type": "Float",
+      "page": "CHOP To",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Thin Random Seed",
+      "parName": "thinrandomseed",
+      "label": "Thin Random Seed",
+      "type": "Float",
+      "page": "CHOP To",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name Format",
+      "parName": "nameformat",
+      "label": "Name Format",
+      "type": "Menu",
+      "page": "CHOP To",
+      "description": "",
+      "isReadOnly": false,
+      "menuItems": [
+        "basic",
+        "precise"
+      ],
+      "menuLabels": [
+        "Basic",
+        "Precise"
+      ]
+    },
+    {
+      "name": "Type Suffix",
+      "parName": "typesuffix",
+      "label": "Type Suffix",
+      "type": "Toggle",
+      "page": "CHOP To",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Attributes Scope",
+      "parName": "attribscope",
+      "label": "Attributes Scope",
+      "type": "StrMenu",
+      "page": "CHOP To",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Rename Scope",
+      "parName": "renscope",
+      "label": "Rename Scope",
+      "type": "Str",
+      "page": "CHOP To",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Group",
+      "parName": "group",
+      "label": "Group",
+      "type": "StrMenu",
+      "page": "CHOP To",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Invert Group",
+      "parName": "invertgroup",
+      "label": "Invert Group",
+      "type": "Toggle",
+      "page": "CHOP To",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Sample Rate",
+      "parName": "rate",
+      "label": "Sample Rate",
+      "type": "Float",
+      "page": "CHOP To",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Time Slice",
+      "parName": "timeslice",
+      "label": "Time Slice",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Turning this on forces the channels to be \"Time Sliced\". A Time Slice is the time between the last cook frame and the current cook frame.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Scope",
+      "parName": "scope",
+      "label": "Scope",
+      "type": "StrMenu",
+      "page": "Common",
+      "description": "To determine which channels get affected, some CHOPs use a Scope string on the Common page.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Sample Rate Match",
+      "parName": "srselect",
+      "label": "Sample Rate Match",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.",
+      "isReadOnly": false,
+      "menuItems": [
+        "first",
+        "max",
+        "min",
+        "err"
+      ],
+      "menuLabels": [
+        "Resample At First Input's Rate",
+        "Resample At Maximum Rate",
+        "Resample At Minimum Rate",
+        "Error If Rates Differ"
+      ]
+    },
+    {
+      "name": "Export Method",
+      "parName": "exportmethod",
+      "label": "Export Method",
+      "type": "Menu",
+      "page": "Common",
+      "description": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.",
+      "isReadOnly": false,
+      "menuItems": [
+        "datindex",
+        "datname",
+        "autoname"
+      ],
+      "menuLabels": [
+        "DAT Table by Index",
+        "DAT Table by Name",
+        "Channel Name is Path:Parameter"
+      ]
+    },
+    {
+      "name": "Export Root",
+      "parName": "autoexportroot",
+      "label": "Export Root",
+      "type": "OP",
+      "page": "Common",
+      "description": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Export Table",
+      "parName": "exporttable",
+      "label": "Export Table",
+      "type": "DAT",
+      "page": "Common",
+      "description": "The DAT used to hold the export information when using the DAT Table Export Methods (See above).",
+      "isReadOnly": false
+    }
+  ],
   "experimental": true,
   "sourceFile": "Experimental-POP_to_CHOP.htm",
   "parsedAt": "2025-08-08T03:03:58.734Z",
@@ -19,5 +275,16 @@
   "keywords": [],
   "tags": [],
   "pythonExamples": [],
-  "codeExamples": []
+  "codeExamples": [],
+  "paramsVerified": true,
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=POP_to_CHOP&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "parameters and description scraped from the live POP_to_CHOP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
+      "url": "https://docs.derivative.ca/api.php?action=parse&page=POP_to_CHOP&prop=wikitext",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

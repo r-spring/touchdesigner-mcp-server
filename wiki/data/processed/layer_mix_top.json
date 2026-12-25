@@ -12,6 +12,7 @@
       "parName": "background",
       "label": "Background",
       "type": "Menu",
+      "page": "Setup",
       "description": "This menu determines which background plate to use while compositing.",
       "isReadOnly": false,
       "menuItems": [
@@ -30,6 +31,7 @@
       "parName": "size",
       "label": "Size",
       "type": "Menu",
+      "page": "Setup",
       "description": "This menu determines the resolution of the output image. This parameter does not affect what gets composited, regardless of which menu item is selected. It only controls the output resolution.",
       "isReadOnly": false,
       "menuItems": [
@@ -48,6 +50,7 @@
       "parName": "bgtop",
       "label": "Background TOP",
       "type": "TOP",
+      "page": "Setup",
       "description": "The path of the Background TOP being referenced. The Background and Size parameters will share the same TOP if the Background TOP menu item is selected for both menus.",
       "isReadOnly": false
     },
@@ -56,19 +59,14 @@
       "parName": "bgcolor",
       "label": "Background Color",
       "type": "RGBA",
+      "page": "Setup",
       "description": "Sets the red, green, blue, and alpha color channels if the Constant Layer menu item is selected for the Background parameter.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "bgcolorr",
         "bgcolorg",
         "bgcolorb",
         "bgcolora"
-      ],
-      "menuLabels": [
-        "Background Color",
-        "Background Color",
-        "Background Color",
-        "Background Color"
       ]
     },
     {
@@ -76,6 +74,7 @@
       "parName": "enablecrop",
       "label": "Enable Crop",
       "type": "Toggle",
+      "page": "Setup",
       "description": "Adds crop (left, right, bottom, top) parameters to each layer. If disabled, each layer will have default UV bounds of (0, 1, 0, 1).",
       "isReadOnly": false
     },
@@ -84,6 +83,7 @@
       "parName": "cropunit",
       "label": "Crop Unit",
       "type": "Menu",
+      "page": "Setup",
       "description": "Sets the units used by the Crop parameter for each layer.",
       "isReadOnly": false,
       "menuItems": [
@@ -102,6 +102,7 @@
       "parName": "prefit",
       "label": "Pre-Fit Layer",
       "type": "Menu",
+      "page": "Setup",
       "description": "Determines how each layer fills the composite.",
       "isReadOnly": false,
       "menuItems": [
@@ -128,6 +129,7 @@
       "parName": "enablejust",
       "label": "Enable Justify",
       "type": "Toggle",
+      "page": "Setup",
       "description": "Adds justify parameters to each layer. If disabled, each layer will default to center horizontal and center vertical alignment.",
       "isReadOnly": false
     },
@@ -136,6 +138,7 @@
       "parName": "extend",
       "label": "Extend",
       "type": "Menu",
+      "page": "Setup",
       "description": "Sets the extend (or repeat) conditions of the layers. This parameter determines what happens at the edges of the layers.",
       "isReadOnly": false,
       "menuItems": [
@@ -158,6 +161,7 @@
       "parName": "scalemode",
       "label": "Scale",
       "type": "Menu",
+      "page": "Setup",
       "description": "Adds scale parameters to the layers.",
       "isReadOnly": false,
       "menuItems": [
@@ -178,6 +182,7 @@
       "parName": "enabler",
       "label": "Enable Rotate",
       "type": "Toggle",
+      "page": "Setup",
       "description": "Adds rotation parameters to each layer. If disabled, each layer will have default rotation of 0.",
       "isReadOnly": false
     },
@@ -186,6 +191,7 @@
       "parName": "enablet",
       "label": "Enable Translate",
       "type": "Toggle",
+      "page": "Setup",
       "description": "Adds translation parameters to each layer. If disabled, each layer will have default translation of 0.",
       "isReadOnly": false
     },
@@ -194,6 +200,7 @@
       "parName": "enablep",
       "label": "Enable Pivot",
       "type": "Toggle",
+      "page": "Setup",
       "description": "Adds pivot parameters to each layer. If disabled, each layer will default the pivot to the center of the layer.",
       "isReadOnly": false
     },
@@ -202,6 +209,7 @@
       "parName": "transpvtunit",
       "label": "Translate / Pivot Unit",
       "type": "Menu",
+      "page": "Setup",
       "description": "Sets the units used by the Translate and Pivot parameters for each layer.",
       "isReadOnly": false,
       "menuItems": [
@@ -220,6 +228,7 @@
       "parName": "enableopac",
       "label": "Enable Opacity",
       "type": "Toggle",
+      "page": "Setup",
       "description": "Adds opacity parameters to each layer. If disabled, each layer will have default opacity of 1. Setting a layer's opacity to 0 can be used to optimize the Layer Mix TOP to stop wired input nodes from cooking if it isn't being displayed.",
       "isReadOnly": false
     },
@@ -228,7 +237,8 @@
       "parName": "enablebright",
       "label": "Enable Brightness",
       "type": "Toggle",
-      "description": "Adds brightness parameters to each layer. If disabled, each layer will have default brightness of 1.",
+      "page": "Setup",
+      "description": "Adds brightness parameters to each layer. If disabled, each layer will have default brightness of 1. Brightness multiplies the R, G and B channels individually.",
       "isReadOnly": false
     },
     {
@@ -236,6 +246,7 @@
       "parName": "enablelevels",
       "label": "Enable Levels",
       "type": "Toggle",
+      "page": "Setup",
       "description": "Adds black level and gamma parameters to each layer, using Luma Level TOP's algorithm. If disabled, each layer will have default black level of 0 and gamma of 1.",
       "isReadOnly": false
     },
@@ -244,6 +255,7 @@
       "parName": "operand",
       "label": "Operation / Swap",
       "type": "Menu",
+      "page": "Setup",
       "description": "Sets the composite (blend) operation and swap order for the layers.",
       "isReadOnly": false,
       "menuItems": [
@@ -260,7 +272,8 @@
       "parName": "comporder",
       "label": "Composite Order",
       "type": "Menu",
-      "description": "Sets the compositing order of the layers. Front to Back means the first input will be layered at the top of the compositing stack. Back to Front means the first input will be layered at the bottom of the compositing stack. [[image:LayerMixTOP Composite Order.png|450px]]",
+      "page": "Setup",
+      "description": "Sets the compositing order of the layers. Front to Back means the first input will be layered at the top of the compositing stack. Back to Front means the first input will be layered at the bottom of the compositing stack. 450px",
       "isReadOnly": false,
       "menuItems": [
         "fronttoback",
@@ -272,12 +285,276 @@
       ]
     },
     {
+      "name": "Output Resolution",
+      "parName": "outputresolution",
+      "label": "Output Resolution",
+      "type": "Menu",
+      "page": "Common",
+      "description": "quickly change the resolution of the TOP's data.",
+      "isReadOnly": false,
+      "menuItems": [
+        "useinput",
+        "eighth",
+        "quarter",
+        "half",
+        "2x",
+        "4x",
+        "8x",
+        "fit",
+        "limit",
+        "custom"
+      ],
+      "menuLabels": [
+        "Use Input",
+        "Eighth",
+        "Quarter",
+        "Half",
+        "2X",
+        "4X",
+        "8X",
+        "Fit Resolution",
+        "Limit Resolution",
+        "Custom Resolution"
+      ]
+    },
+    {
+      "name": "Resolution",
+      "parName": "resolution",
+      "label": "Resolution",
+      "type": "Int",
+      "page": "Common",
+      "description": "Enabled only when the Resolution parameter is set to Custom Resolution. Some Generators like Constant and Ramp do not use inputs and only use this field to determine their size. The drop down menu on the right provides some commonly used resolutions.",
+      "isReadOnly": false,
+      "components": [
+        "resolutionw",
+        "resolutionh"
+      ]
+    },
+    {
+      "name": "Resolution Menu",
+      "parName": "resmenu",
+      "label": "Resolution Menu",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "A drop-down menu with some commonly used resolutions.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Use Global Res Multiplier",
+      "parName": "resmult",
+      "label": "Use Global Res Multiplier",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Uses the Global Resolution Multiplier found in Edit&gt;Preferences&gt;TOPs. This multiplies all the TOPs resolutions by the set amount. This is handy when working on computers with different hardware specifications. If a project is designed on a desktop workstation with lots of graphics memory, a user on a laptop with only 64MB VRAM can set the Global Resolution Multiplier to a value of half or quarter so it runs at an acceptable speed. By checking this checkbox on, this TOP is affected by the global multiplier.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Output Aspect",
+      "parName": "outputaspect",
+      "label": "Output Aspect",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Sets the image aspect ratio allowing any textures to be viewed in any size. Watch for unexpected results when compositing TOPs with different aspect ratios. (You can define images with non-square pixels using xres, yres, aspectx, aspecty where xres/yres != aspectx/aspecty.)",
+      "isReadOnly": false,
+      "menuItems": [
+        "useinput",
+        "resolution",
+        "custom"
+      ],
+      "menuLabels": [
+        "Use Input",
+        "Resolution",
+        "Custom Aspect"
+      ]
+    },
+    {
+      "name": "Aspect",
+      "parName": "aspect",
+      "label": "Aspect",
+      "type": "Float",
+      "page": "Common",
+      "description": "Use when Output Aspect parameter is set to Custom Aspect.",
+      "isReadOnly": false,
+      "components": [
+        "aspect1",
+        "aspect2"
+      ]
+    },
+    {
+      "name": "Aspect Menu",
+      "parName": "armenu",
+      "label": "Aspect Menu",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "A drop-down menu with some commonly used aspect ratios.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Input Smoothness",
+      "parName": "inputfiltertype",
+      "label": "Input Smoothness",
+      "type": "Menu",
+      "page": "Common",
+      "description": "This controls pixel filtering on the input image of the TOP.",
+      "isReadOnly": false,
+      "menuItems": [
+        "nearest",
+        "linear",
+        "mipmap"
+      ],
+      "menuLabels": [
+        "Nearest Pixel",
+        "Interpolate Pixels",
+        "Mipmap Pixels"
+      ]
+    },
+    {
+      "name": "Fill Viewer",
+      "parName": "fillmode",
+      "label": "Fill Viewer",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Determine how the TOP image is displayed in the viewer. NOTE:To get an understanding of how TOPs work with images, you will want to set this to Native Resolution as you lay down TOPs when starting out. This will let you see what is actually happening without any automatic viewer resizing.",
+      "isReadOnly": false,
+      "menuItems": [
+        "useinput",
+        "fill",
+        "width",
+        "height",
+        "best",
+        "outside",
+        "nativeres"
+      ],
+      "menuLabels": [
+        "Use Input",
+        "Fill",
+        "Fit Horizontal",
+        "Fit Vertical",
+        "Fit Best",
+        "Fit Outside",
+        "Native Resolution"
+      ]
+    },
+    {
+      "name": "Viewer Smoothness",
+      "parName": "filtertype",
+      "label": "Viewer Smoothness",
+      "type": "Menu",
+      "page": "Common",
+      "description": "This controls pixel filtering in the viewers.",
+      "isReadOnly": false,
+      "menuItems": [
+        "nearest",
+        "linear",
+        "mipmap"
+      ],
+      "menuLabels": [
+        "Nearest Pixel",
+        "Interpolate Pixels",
+        "Mipmap Pixels"
+      ]
+    },
+    {
+      "name": "Passes",
+      "parName": "npasses",
+      "label": "Passes",
+      "type": "Int",
+      "page": "Common",
+      "description": "Duplicates the operation of the TOP the specified number of times. Making this larger than 1 is essentially the same as taking the output from each pass, and passing it into the first input of the node and repeating the process. Other inputs and parameters remain the same for each pass.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Channel Mask",
+      "parName": "chanmask",
+      "label": "Channel Mask",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Allows you to choose which channels (R, G, B, or A) the TOP will operate on. All channels are selected by default.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Pixel Format",
+      "parName": "format",
+      "label": "Pixel Format",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Format used to store data for each channel in the image (ie. R, G, B, and A). Refer to Pixel Formats for more information.",
+      "isReadOnly": false,
+      "menuItems": [
+        "useinput",
+        "rgba8fixed",
+        "srgba8fixed",
+        "rgba16float",
+        "rgba32float",
+        "rgb10a2fixed",
+        "rgba16fixed",
+        "rgba11float",
+        "rgb16float",
+        "rgb32float",
+        "mono8fixed",
+        "mono16fixed",
+        "mono16float",
+        "mono32float",
+        "rg8fixed",
+        "rg16fixed",
+        "rg16float",
+        "rg32float",
+        "a8fixed",
+        "a16fixed",
+        "a16float",
+        "a32float",
+        "monoalpha8fixed",
+        "monoalpha16fixed",
+        "monoalpha16float",
+        "monoalpha32float"
+      ],
+      "menuLabels": [
+        "Use Input",
+        "8-bit fixed (RGBA)",
+        "sRGB 8-bit fixed (RGBA)",
+        "16-bit float (RGBA)",
+        "32-bit float (RGBA)",
+        "10-bit RGB, 2-bit Alpha, fixed (RGBA)",
+        "16-bit fixed (RGBA)",
+        "11-bit float (RGB), Positive Values Only",
+        "16-bit float (RGB)",
+        "32-bit float (RGB)",
+        "8-bit fixed (Mono)",
+        "16-bit fixed (Mono)",
+        "16-bit float (Mono)",
+        "32-bit float (Mono)",
+        "8-bit fixed (RG)",
+        "16-bit fixed (RG)",
+        "16-bit float (RG)",
+        "32-bit float (RG)",
+        "8-bit fixed (A)",
+        "16-bit fixed (A)",
+        "16-bit float (A)",
+        "32-bit float (A)",
+        "8-bit fixed (Mono+Alpha)",
+        "16-bit fixed (Mono+Alpha)",
+        "16-bit float (Mono+Alpha)",
+        "32-bit float (Mono+Alpha)"
+      ]
+    },
+    {
       "name": "Layer",
       "parName": "lay",
       "label": "Layer",
       "type": "Sequence",
+      "page": "Layers",
       "description": "Sequence of layers.",
+      "isReadOnly": false
+    },
+    {
+      "name": "TOP / Bypass",
+      "parName": "lay0top",
+      "label": "TOP / Bypass",
+      "type": "",
+      "page": "Layers",
+      "description": "Sets the path and bypass for the layers.",
       "isReadOnly": false,
+      "sequence": "lay",
       "menuItems": [
         "lay0top",
         "lay0bypass"
@@ -301,13 +578,13 @@
   "pythonExamples": [],
   "codeExamples": [],
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Layer_Mix_TOP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the live Layer_Mix_TOP wiki page",
+      "fact": "parameters and description scraped from the live Layer_Mix_TOP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Layer_Mix_TOP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

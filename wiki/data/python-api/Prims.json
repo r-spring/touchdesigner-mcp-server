@@ -14,35 +14,50 @@
   "methods": [
     {
       "name": "len",
-      "signature": "lenlen(Prims)",
+      "signature": "len(Prims)",
       "returns": "int",
-      "parameters": [],
-      "description": "Returns the total number of prims."
+      "parameters": [
+        {
+          "name": "Prims",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Returns the total number of prims.",
+      "examples": [
+        "a = len(op('box1').prims)"
+      ]
     },
     {
       "name": "[]",
       "signature": "[index]",
       "returns": "td.Prim",
       "parameters": [],
-      "description": "Get a specific prim given an integer index."
+      "description": "Get a specific prim given an integer index.",
+      "examples": [
+        "n = op('box1').prims[0]"
+      ]
     },
     {
       "name": "Iterator",
-      "signature": "IteratorIterator",
+      "signature": "Iterator",
       "returns": "td.Prim",
       "parameters": [],
-      "description": "Iterate over each prim."
+      "description": "Iterate over each prim.",
+      "examples": [
+        "for m in op('box1').prims:\n\t# do something with m, which is a Prim"
+      ]
     }
   ],
   "url": "https://docs.derivative.ca/Prims_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Prims_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the Prims Class wiki page",
+      "fact": "scraped from the Prims_Class wiki page",
       "url": "https://docs.derivative.ca/Prims_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

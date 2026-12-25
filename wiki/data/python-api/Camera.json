@@ -26,77 +26,88 @@
   "methods": [
     {
       "name": "blendCamera",
-      "signature": "blendCamerablendCamera(targetCamera, blendFactor)",
+      "signature": "blendCamera(targetCamera, blendFactor)",
       "returns": "tdu.Camera",
-      "parameters": [],
-      "description": "Returns a camera that is blended with the given camera using the blendFactor. The camera position is blended using linear interpolation, while the rotation is blended using spherical linear interpolation. * targetCamera - A second camera that is the blend target. * blendfactor - A blend value between 0 and 1.\""
+      "parameters": [
+        {
+          "name": "targetCamera",
+          "type": "Any",
+          "description": "A second camera that is the blend target."
+        },
+        {
+          "name": "blendFactor",
+          "type": "Any",
+          "description": "A blend value between 0 and 1.\""
+        }
+      ],
+      "description": "Returns a camera that is blended with the given camera using the blendFactor. The camera position is blended using linear interpolation, while the rotation is blended using spherical linear interpolation."
     },
     {
       "name": "dolly",
-      "signature": "dollydolly()",
+      "signature": "dolly()",
       "returns": "None",
       "parameters": [],
       "description": "Move the camera away or towards the pivot point."
     },
     {
       "name": "frameBounds",
-      "signature": "frameBoundsframeBounds()",
+      "signature": "frameBounds()",
       "returns": "float",
       "parameters": [],
       "description": "Set the camera to frame the given bounding box. Returns the width of the framed scene that can be used when setting up orthographic projections."
     },
     {
       "name": "look",
-      "signature": "looklook()",
+      "signature": "look()",
       "returns": "None",
       "parameters": [],
       "description": "Pivot the camera around its position."
     },
     {
       "name": "move3D",
-      "signature": "move3Dmove3D()",
+      "signature": "move3D()",
       "returns": "None",
       "parameters": [],
       "description": "Move the camera using data from a 3D mouse."
     },
     {
       "name": "pan",
-      "signature": "panpan()",
+      "signature": "pan()",
       "returns": "None",
       "parameters": [],
       "description": "Pan the camera in a 2D plane facing the pivot point."
     },
     {
       "name": "setTransform",
-      "signature": "setTransformsetTransform()",
+      "signature": "setTransform()",
       "returns": "None",
       "parameters": [],
       "description": "Set the camera view matrix."
     },
     {
       "name": "track",
-      "signature": "tracktrack()",
+      "signature": "track()",
       "returns": "None",
       "parameters": [],
       "description": "Move the camera up/down in the Y-Axis or left/right."
     },
     {
       "name": "transform",
-      "signature": "transformtransform()",
+      "signature": "transform()",
       "returns": "None",
       "parameters": [],
       "description": "Get the camera view matrix."
     },
     {
       "name": "tumble",
-      "signature": "tumbletumble()",
+      "signature": "tumble()",
       "returns": "None",
       "parameters": [],
       "description": "Rotate the camera around the pivot point."
     },
     {
       "name": "walk",
-      "signature": "walkwalk()",
+      "signature": "walk()",
       "returns": "None",
       "parameters": [],
       "description": "Move the camera forward/back along in the ZX plane and rotate around its position."
@@ -104,13 +115,13 @@
   ],
   "url": "https://docs.derivative.ca/Camera_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Camera_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the Camera Class wiki page",
+      "fact": "scraped from the Camera_Class wiki page",
       "url": "https://docs.derivative.ca/Camera_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

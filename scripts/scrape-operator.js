@@ -56,6 +56,30 @@ export function parseFields(body) {
   return fields;
 }
 
+/** Reduce wiki markup to plain text: links to their label, tags and comments dropped. */
+export function cleanMarkup(s) {
+  return (s || '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1')
+    .replace(/\[https?:\/\/\S+\s+([^\]]+)\]/g, '$1')
+    .replace(/<code>([^<]*)<\/code>/g, '`$1`')
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<\/?[a-zA-Z][^>]*>/g, '')
+    .replace(/'''?/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * Compound parameters document their real scripting names as {{ParameterItem}}s:
+ * XYZ t -> tx, ty, tz; Float length -> length, lengthunit; Toggle cue -> cue, cuepulse.
+ * Those are parameters of their own, not menu entries.
+ */
+export function isComponentList(parType, parName, itemNames) {
+  if (/menu/i.test(parType || '') || !itemNames.length) return false;
+  return itemNames.every(n => n.startsWith(parName)) && itemNames.some(n => n !== parName);
+}
+
 /** Parse a full wikitext page into { description, parameters[] }. */
 export function parseWikitext(wikitext) {
   const result = { description: '', parameters: [] };
@@ -64,21 +88,46 @@ export function parseWikitext(wikitext) {
   const sum = findTemplateBlocks(wikitext, 'Summary')[0];
   if (sum) {
     const f = parseFields(sum);
-    result.description = (f.long || f.short || '').replace(/\s+/g, ' ').trim();
+    result.description = cleanMarkup(f.long || f.short || '');
   }
 
-  const paramBlocks = findTemplateBlocks(wikitext, 'Parameter');
-  for (const block of paramBlocks) {
+  // parName -> page name, from the enclosing {{ParameterPage}} blocks
+  const pageOf = new Map();
+  for (const pg of findTemplateBlocks(wikitext, 'ParameterPage')) {
+    const pageName = cleanMarkup(parseFields(pg).pageName);
+    for (const b of findTemplateBlocks(pg, 'Parameter')) {
+      const n = (parseFields(b).parName || '').trim();
+      if (n && pageName && !pageOf.has(n)) pageOf.set(n, pageName);
+    }
+  }
+
+  const seen = new Set();
+  // A sequence parameter (vec, const, ...) nests the parameters of its first block in |sequenceItems=.
+  // They are parameters of their own (vec0name, vec0valuex): list them right after their header.
+  const queue = findTemplateBlocks(wikitext, 'Parameter').map(block => ({ block, sequence: '', page: '' }));
+  while (queue.length) {
+    const { block: whole, sequence, page } = queue.shift();
+    const nested = findTemplateBlocks(whole.slice(2), 'Parameter');
+    const block = nested.reduce((s, n) => s.replace(n, () => ''), whole); // so their items don't leak into this one
     const f = parseFields(block);
-    const name = (f.parName || '').trim();
-    if (!name) continue; // a {{Parameter}} with no parName is not a real parameter
+    let name = (f.parName || '').trim();
+    // a few pages give the label here ("Verify Client"); scripting names never contain spaces
+    if (/\s/.test(name)) name = name.replace(/\s+/g, '').toLowerCase();
+    if (nested.length) {
+      const inner = { sequence: name || sequence, page: pageOf.get(name) || page };
+      queue.unshift(...nested.map(n => ({ block: n, ...inner })));
+    }
+    if (!name || seen.has(name)) continue; // no parName: not a real parameter; first definition wins
+    seen.add(name);
     const param = {
       name,
-      label: (f.parLabel || '').trim(),
+      label: cleanMarkup(f.parLabel),
       type: (f.parType || '').trim(),
-      description: (f.parSummary || '').replace(/\s+/g, ' ').trim(),
+      page: pageOf.get(name) || page,
+      description: cleanMarkup(f.parSummary),
       readOnly: /true/i.test(f.parReadOnly || ''),
     };
+    if (sequence) param.sequence = sequence;
     if (f.hidden && /true/i.test(f.hidden)) param.hidden = true;
     if (f.deprecated && /true/i.test(f.deprecated)) param.deprecated = true;
     // nested {{ParameterItem}} -> menuItems
@@ -86,23 +135,92 @@ export function parseWikitext(wikitext) {
     if (items.length) {
       param.menuItems = items.map(it => {
         const itf = parseFields(it);
-        return { name: (itf.itemName || '').trim(), label: (itf.itemLabel || '').trim() };
+        return { name: (itf.itemName || '').trim(), label: cleanMarkup(itf.itemLabel).replace(/^"+$/, '') };
       }).filter(x => x.name || x.label);
+      if (isComponentList(param.type, name, param.menuItems.map(x => x.name))) {
+        param.components = param.menuItems;
+        delete param.menuItems;
+      }
     }
     result.parameters.push(param);
   }
   return result;
 }
 
+async function fetchRaw(title, { redirects = false } = {}) {
+  const url = `${API}?action=parse&page=${encodeURIComponent(title)}&prop=wikitext&format=json${redirects ? '&redirects=1' : ''}`;
+  let lastErr;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    if (attempt) await new Promise(r => setTimeout(r, 1000 * 2 ** (attempt - 1)));
+    let j;
+    try {
+      const res = await fetch(url, { headers: { 'User-Agent': 'td-mcp-docs-sync/3.0 (operator data refresh)' }, signal: AbortSignal.timeout(30000) });
+      if (!res.ok) throw new Error(`HTTP ${res.status} for ${title}`);
+      j = await res.json();
+    } catch (e) { lastErr = e; continue; }          // transient: retry
+    if (j.error) throw new Error(`API error for ${title}: ${j.error.info || j.error.code}`);
+    const wt = j.parse && j.parse.wikitext && j.parse.wikitext['*'];
+    if (!wt) throw new Error(`No wikitext for ${title}`);
+    return wt;
+  }
+  throw lastErr;
+}
+
+const sharedPages = new Map(); // shared parameter pages are reused by hundreds of operators
+
+/**
+ * Inline {{:Some Page}} transclusions. Operator pages pull their shared parameter pages in this
+ * way (e.g. {{:COMP Xform Page}} holds tx/ty/tz, {{:TOP Generator Common Page}} the resolution
+ * parameters), so without this step every shared parameter is silently missing.
+ */
+async function inlineTransclusions(wt, depth = 0) {
+  if (depth > 3) return wt;
+  // {{:Page}} and {{Shared:Page|args}} (the latter holds methods common to several classes)
+  const re = /\{\{\s*(?::\s*|(?=Shared:))([^{}|]+?)\s*(?:\|[^{}]*)?\}\}/g;
+  const names = [...new Set([...wt.matchAll(re)].map(m => m[1]))];
+  const bodies = {};
+  for (const n of names) {
+    if (!sharedPages.has(n)) sharedPages.set(n, fetchRaw(n.startsWith('Shared:') ? `Template:${n}` : n, { redirects: true }).then(t => inlineTransclusions(t, depth + 1), e => {
+      if (!/doesn't exist/.test(e.message)) throw e;
+      console.error(`  dead transclusion in the docs, skipped: ${n}`); // renders as a red link on the wiki
+      return '';
+    }));
+    bodies[n] = await sharedPages.get(n);
+  }
+  return wt.replace(re, (_, n) => bodies[n]);
+}
+
 export async function fetchWikitext(title) {
-  const url = `${API}?action=parse&page=${encodeURIComponent(title)}&prop=wikitext&format=json`;
-  const res = await fetch(url, { headers: { 'User-Agent': 'td-mcp-docs-sync/3.0 (operator data refresh)' } });
-  if (!res.ok) throw new Error(`HTTP ${res.status} for ${title}`);
-  const j = await res.json();
-  if (j.error) throw new Error(`API error for ${title}: ${j.error.info || j.error.code}`);
-  const wt = j.parse && j.parse.wikitext && j.parse.wikitext['*'];
-  if (!wt) throw new Error(`No wikitext for ${title}`);
-  return wt;
+  let wt = await fetchRaw(title);
+  // Follow a redirect only when it is the same operator with different capitalisation
+  // ("Nvidia Flex TOP" -> "NVIDIA Flex TOP"). Others ("Force POP" -> "Force Radial POP") are different operators.
+  const target = (wt.match(/^\s*#REDIRECT\s*\[\[([^\]|#]+)/i) || [])[1];
+  if (target && target.trim().replace(/[ _]+/g, '_').toLowerCase() === title.replace(/[ _]+/g, '_').toLowerCase()) {
+    wt = await fetchRaw(target.trim());
+  }
+  return inlineTransclusions(wt);
+}
+
+/** Convert a parsed parameter to the shape stored in wiki/data/processed. */
+export function mapParam(p) {
+  const out = {
+    name: p.label || p.name,
+    parName: p.name,
+    label: p.label || p.name,
+    type: p.type || '',
+    page: p.page || '',
+    description: p.description || '',
+    isReadOnly: !!p.readOnly,
+  };
+  if (p.hidden) out.isHidden = true;
+  if (p.deprecated) out.deprecated = true;
+  if (p.sequence) out.sequence = p.sequence;
+  if (p.components) out.components = p.components.map(c => c.name);
+  if (p.menuItems && p.menuItems.length) {
+    out.menuItems = p.menuItems.map(mi => mi.name).filter(Boolean);
+    out.menuLabels = p.menuItems.map(mi => mi.label || mi.name).filter(Boolean);
+  }
+  return out;
 }
 
 export async function scrapeOperator(title) {

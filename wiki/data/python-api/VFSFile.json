@@ -2,7 +2,7 @@
   "className": "VFSFile",
   "displayName": "VFSFile",
   "category": "General",
-  "description": "The VFSFile Class describes a virtual file contained within a Virtual File System.To access a virtual file in any operator's file parameter, use the virtual path as described below in the `virtualPath` member.",
+  "description": "The VFSFile Class describes a virtual file contained within a Virtual File System. To access a virtual file in any operator's file parameter, use the virtual path as described below in the `virtualPath` member.",
   "members": [
     {
       "name": "name",
@@ -50,28 +50,34 @@
   "methods": [
     {
       "name": "destroy",
-      "signature": "destroydestroy()",
+      "signature": "destroy()",
       "returns": "None",
       "parameters": [],
       "description": "Destroys the file in VFS referenced by this object."
     },
     {
       "name": "export",
-      "signature": "exportexport(folder)",
+      "signature": "export(folder)",
       "returns": "str",
-      "parameters": [],
-      "description": "Exports the file to the specified folder on disk and returns the location. *folder - The folder on disk to export the file to."
+      "parameters": [
+        {
+          "name": "folder",
+          "type": "Any",
+          "description": "The folder on disk to export the file to."
+        }
+      ],
+      "description": "Exports the file to the specified folder on disk and returns the location."
     }
   ],
   "url": "https://docs.derivative.ca/VFSFile_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=VFSFile_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the VFSFile Class wiki page",
+      "fact": "scraped from the VFSFile_Class wiki page",
       "url": "https://docs.derivative.ca/VFSFile_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

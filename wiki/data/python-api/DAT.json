@@ -1,1162 +1,816 @@
 {
   "className": "DAT",
   "displayName": "DAT Class",
-  "description": "A DAT describes a reference to a DAT operator.\nThis class inherits from the  OP class.",
   "category": "Operator",
-  "fileName": "DAT_Class.htm",
+  "description": "A DAT describes a reference to a DAT operator.",
+  "inherits": "OP",
   "members": [
     {
       "name": "export",
-      "id": "content",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set Export Flag"
+    },
+    {
+      "name": "module",
+      "returnType": "'module'",
+      "readOnly": true,
+      "description": "Retrieve the contents of the DAT as a module. This allows for functions in the module to be called directly. E.g n.module.function(arg1, arg2)"
+    },
+    {
+      "name": "numRows",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "Number of rows in the DAT table. This value updates independently of time dependent table content."
+    },
+    {
+      "name": "numCols",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "Number of columns in the DAT table. This value updates independently of time dependent table content."
+    },
+    {
+      "name": "text",
+      "returnType": "str",
+      "readOnly": false,
+      "description": "Get or set contents. Tables are treated as tab delimited columns, newline delimited rows. Note: newlines will be removed from cell contents in this format, so multi-line text in cells is not supported. Use the `csv` member below instead."
+    },
+    {
+      "name": "csv",
+      "returnType": "str",
+      "readOnly": false,
+      "description": "Get or set contents using csv file format. Unlike the `text` member, this does support multi-line text in cells."
+    },
+    {
+      "name": "editingFile",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The path to the current file used by external editors."
+    },
+    {
+      "name": "isTable",
       "returnType": "bool",
       "readOnly": true,
-      "description": ""
+      "description": "True if the DAT contains table formatted data. This value updates independently of time dependent table content."
+    },
+    {
+      "name": "isText",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if the DAT contains text formatted data. (ie, not table formatted). This value updates independently of time dependent table content."
+    },
+    {
+      "name": "isEditable",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if the DAT contents can be edited (Text DATs, Table DATs, locked DATs etc)."
+    },
+    {
+      "name": "locals",
+      "returnType": "dict",
+      "readOnly": true,
+      "description": "Local dictionary used during python execution of scripts in this DAT. The dictionary attribute is read only, but not its contents. Its contents may be manipulated directly with scripts, or with an Examine DAT."
+    },
+    {
+      "name": "jsonObject",
+      "returnType": "dict",
+      "readOnly": true,
+      "description": "Parses the DAT as json and returns a python object."
     }
   ],
   "methods": [
     {
       "name": "flush",
+      "signature": "flush()",
+      "returns": "None",
       "parameters": [],
-      "returns": "None :",
-      "signature": "flush()"
+      "description": "Dummy function required to redirect stdout to DATs."
     },
     {
       "name": "isatty",
+      "signature": "isatty()",
+      "returns": "False",
       "parameters": [],
-      "returns": "False :",
-      "signature": "isatty()"
+      "description": "Required to redirect stdout to DATs."
     },
     {
       "name": "run",
+      "signature": "run(*args, endFrame=False, fromOP=None, asParameter=False, group=None, delayFrames=0, delayMilliSeconds=0, wallTime=False, delayRef=None)",
+      "returns": "td.Run",
       "parameters": [
         {
-          "name": "arg1",
-          "type": "Any"
-        },
-        {
-          "name": "arg2...",
-          "type": "Any"
+          "name": "*args",
+          "type": "Any",
+          "description": "(Optional) Any number of arguments that will be made available to the script in a local tuple named args."
         },
         {
           "name": "endFrame=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If set to True, the execution will be delayed until the end of the current frame."
         },
         {
           "name": "fromOP=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Specifies an optional operator from which the execution will be run relative to."
         },
         {
           "name": "asParameter=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) When fromOP used, run relative to a parameter of fromOP."
         },
         {
           "name": "group=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Can be used to specify a group label string. This label can then be used with the td.runs object to modify its execution."
         },
         {
           "name": "delayFrames=0",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Can be used to delay the execution a specific amount of frames."
         },
         {
           "name": "delayMilliSeconds=0",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Can be used to delay the execution a specific amount of milliseconds. This value is rounded to the nearest frame."
         },
         {
-          "name": "delayRef=me",
-          "type": "Any"
+          "name": "wallTime=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) Setting this to True results in the delay options being based on actual elapsed time instead of elapsed frames."
+        },
+        {
+          "name": "delayRef=None",
+          "type": "Any",
+          "description": "(Keyword, Optional) Specifies an optional operator which is controlled by a different Time Component. If your own local timeline is paused, you can point to another timeline to ensure this script will still execute for example. If no delayRef is provided, this DAT will be used."
         }
       ],
-      "returns": "td.Run :",
-      "signature": "run(arg1, arg2..., endFrame=False, fromOP=None, asParameter=False, group=None, delayFrames=0, delayMilliSeconds=0, delayRef=me)"
+      "description": "Run the contents of the DAT as a script, returning a Run object which can be used to optionally modify its execution."
     },
     {
-      "name": "save",
+      "name": "load",
+      "signature": "load(filepath)",
+      "returns": "None",
       "parameters": [
         {
           "name": "filepath",
-          "type": "Any"
+          "type": "Any",
+          "description": "The path of the file on disk to be loaded."
+        }
+      ],
+      "description": "Load the file into the operator. The OP must in an editable state. (Eg Locked)."
+    },
+    {
+      "name": "save",
+      "signature": "save(filepath, append=False, createFolders=False)",
+      "returns": "str",
+      "parameters": [
+        {
+          "name": "filepath",
+          "type": "Any",
+          "description": "(Optional) The path and filename to save the file to. If this is not given then a default named file will be saved to project.folder"
         },
         {
           "name": "append=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If set to True and the format is txt, then the contents are appended to the existing file."
         },
         {
           "name": "createFolders=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If True, it creates the not existent directories provided by the filepath."
         }
       ],
-      "returns": "str :",
-      "signature": "save(filepath, append=False, createFolders=False)"
+      "description": "Saves the content of the DAT to the file system. Returns the file path that it was saved to.",
+      "examples": [
+        "name = n.save() #save in native format with default name\nn.save('output.txt') #human readable format without channel names\nn.save('C:/Desktop/myFolder/output.txt', createFolders=True)  # supply file path and createFolder flag"
+      ]
     },
     {
       "name": "write",
+      "signature": "write(args)",
+      "returns": "str",
       "parameters": [
         {
           "name": "args",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "str :",
-      "signature": "write(args)"
+      "description": "Append content to this DAT. Can also be used to implement DAT printing functions.",
+      "examples": [
+        "# grab DAT\nn = op('text1')\n# append message directly to DAT\nn.write('Hello World')\n# use print method\nprint('Hello World', file=n)"
+      ]
     },
     {
       "name": "detectLanguage",
+      "signature": "detectLanguage(setLanguage=False)",
+      "returns": "str",
       "parameters": [
         {
           "name": "setLanguage=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If True sets the language parameters on the DAT appropriately"
         }
       ],
-      "returns": "str :",
-      "signature": "detectLanguage(setLanguage=False)"
+      "description": "Returns the result of attempting to auto-detect the programming language in the DAT based on the contained text."
     },
     {
       "name": "clear",
+      "signature": "clear(keepSize=False, keepFirstRow=False, keepFirstCol=False)",
+      "returns": "None",
       "parameters": [
         {
           "name": "keepSize=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If set to True, size is unchanged, but entries will be set to blank, dependent on other options below."
         },
         {
           "name": "keepFirstRow=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If set to True, the first row of cells are retained."
         },
         {
           "name": "keepFirstCol=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If set to True, the first column of cells are retained."
         }
       ],
-      "returns": "None :",
-      "signature": "clear(keepSize=False, keepFirstRow=False, keepFirstCol=False)"
+      "description": "Remove all rows and columns from the table.",
+      "examples": [
+        "n.clear() #remove all rows and columns\nn.clear(keepSize=True) #set all table cells to blank\nn.clear(keepFirstRow=True) #remove all rows, but keep the first\nn.clear(keepFirstRow=True, keepFirstCol=True) #keep the first row, first column, and set remaining cells to blank"
+      ]
     },
     {
       "name": "copy",
+      "signature": "copy(DAT)",
+      "returns": "None",
       "parameters": [
         {
           "name": "DAT",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "None :",
-      "signature": "copy( DAT )"
+      "description": "Copy the text or table from the specified DAT operator. *OP - The DAT operator whose contents should be copied into the DAT."
     },
     {
       "name": "appendRow",
+      "signature": "appendRow(vals, nameOrIndex=None, sort=None)",
+      "returns": "int",
       "parameters": [
         {
           "name": "vals",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) If specified, will fill the row with the given values. It should be a list of items that can be expressed as strings. Each item will be copied to one cell."
         },
         {
-          "name": "nameOrIndex",
-          "type": "Any"
+          "name": "nameOrIndex=None",
+          "type": "Any",
+          "description": "(Optional) If specified will determine where the new row will be appended. If it's a numeric value it represents the numeric index of the row. If it is a string it represents a row label."
         },
         {
           "name": "sort=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If specified will determine the column to keep sorted after the insertion. If it's a numeric value it represents the numeric index of the column. If it is a string it represents a column label."
         }
       ],
-      "returns": "int :",
-      "signature": "appendRow(vals, nameOrIndex, sort=None)"
+      "description": "Append a row to the end of the table, or after the specified row name/index. Returns the integer index of the new row.",
+      "examples": [
+        "n.appendRow()\nn.appendRow( [1,2,3], 'January' )  #append with values (1,2,3) after the row labelled 'January'\nn.appendRow( [1,2,3], 5 )  #append row with values (1,2,3) after the row 5.\nn.appendRow( [1,2,3], sort='Month' )  #append row with values (1,2,3) keeping column 'Month' sorted."
+      ]
     },
     {
       "name": "appendRows",
+      "signature": "appendRows(vals, nameOrIndex=None, sort=None)",
+      "returns": "int",
       "parameters": [
         {
           "name": "vals",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) If specified, will fill the rows with the given values. It should be a list of lists of items that can be expressed as strings. Each item will be copied to one cell."
         },
         {
-          "name": "nameOrIndex",
-          "type": "Any"
+          "name": "nameOrIndex=None",
+          "type": "Any",
+          "description": "(Optional) If specified will determine where the new row will be appended. If it's a numeric value it represents the numeric index of the row. If it is a string it represents a row label."
         },
         {
           "name": "sort=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If specified will determine the column to keep sorted after the insertion. If it's a numeric value it represents the numeric index of the column. If it is a string it represents a column label."
         }
       ],
-      "returns": "int :",
-      "signature": "appendRows(vals, nameOrIndex, sort=None)"
+      "description": "Append rows to the end of the table, or after the specified row name/index. Returns the integer of the last row appended.",
+      "examples": [
+        "n.appendRows()\nn.appendRows( [[1,2,3],[4,5,6,7]], 'January' )  #after the row labelled 'January append 2 rows: first one with values (1,2,3), then one with values (4,5,6,7)\nn.appendRows( [[1,2,3]], 5 )  # after row 5 append one row with values (1,2,3).\nn.appendRows( [1,2,3] )  # append 3 rows with values 1, 2, 3 respectively."
+      ]
     },
     {
       "name": "appendCol",
+      "signature": "appendCol(vals, nameOrIndex=None, sort=None)",
+      "returns": "int",
       "parameters": [
         {
           "name": "vals",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
-          "name": "nameOrIndex",
-          "type": "Any"
+          "name": "nameOrIndex=None",
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "sort=None",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "int :",
-      "signature": "appendCol(vals, nameOrIndex, sort=None)"
+      "description": "Append a column to the end of the table. See appendRow for similar usage."
     },
     {
       "name": "appendCols",
+      "signature": "appendCols(vals, nameOrIndex=None, sort=None)",
+      "returns": "int",
       "parameters": [
         {
           "name": "vals",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
-          "name": "nameOrIndex",
-          "type": "Any"
+          "name": "nameOrIndex=None",
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "sort=None",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "int :",
-      "signature": "appendCols(vals, nameOrIndex, sort=None)"
+      "description": "Append columns to the end of the table. See appendRows for similar usage."
     },
     {
       "name": "insertRow",
+      "signature": "insertRow(vals, nameOrIndex=None, sort=None)",
+      "returns": "int",
       "parameters": [
         {
           "name": "vals",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
-          "name": "nameOrIndex",
-          "type": "Any"
+          "name": "nameOrIndex=None",
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "sort=None",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "int :",
-      "signature": "insertRow(vals, nameOrIndex, sort=None)"
+      "description": "Insert a row to the beginning of the table or before the specified row name/index. See DAT.appendRow() for similar usage."
     },
     {
       "name": "insertCol",
+      "signature": "insertCol(vals, nameOrIndex=None, sort=None)",
+      "returns": "int",
       "parameters": [
         {
           "name": "vals",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
-          "name": "nameOrIndex",
-          "type": "Any"
+          "name": "nameOrIndex=None",
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "sort=None",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "int :",
-      "signature": "insertCol(vals, nameOrIndex, sort=None)"
+      "description": "Insert a column to the beginning of the table or before the specified row name/index. See DAT.appendRow() for similar usage."
     },
     {
       "name": "replaceRow",
+      "signature": "replaceRow(nameOrIndex, vals, entireRow=True)",
+      "returns": "int",
       "parameters": [
         {
           "name": "nameOrIndex",
-          "type": "Any"
+          "type": "Any",
+          "description": "Specifies the row that will be replaced. If it's a numeric value it represents the numeric index of the row. If it is a string it represents a row label."
         },
         {
           "name": "vals",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) If specified, will overwrite the row with the given values. It should be a list of lists of items that can be expressed as strings. Each item will be copied to one cell."
         },
         {
           "name": "entireRow=True",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If True, overwrites every cell in the specified row. If False, will only overwrite as many cells in the row as there are items in vals."
         }
       ],
-      "returns": "int :",
-      "signature": "replaceRow(nameOrIndex, vals, entireRow=True)"
+      "description": "Replaces the contents of an existing row.",
+      "examples": [
+        "n.replaceRow(0) # will empty all the cells in row 0 (ie. replaced with nothing)\nn.replaceRow('January', ['January', 1,2,3])  # the row 'January' will be replaced with the list of 4 items.\nn.replaceRow(2, [1,2,3], entireRow=False)  # at row 2 the 3 items will replace the first 3 items in the row."
+      ]
     },
     {
       "name": "replaceCol",
+      "signature": "replaceCol(nameOrIndex, vals, entireCol=True)",
+      "returns": "int",
       "parameters": [
         {
           "name": "nameOrIndex",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "vals",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "entireCol=True",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "int :",
-      "signature": "replaceCol(nameOrIndex, vals, entireCol=True)"
+      "description": "Replaces the contents of an existing column. See DAT.replaceRow for similar usage."
     },
     {
       "name": "deleteRow",
+      "signature": "deleteRow(nameOrIndex)",
+      "returns": "None",
       "parameters": [
         {
           "name": "nameOrIndex",
-          "type": "Any"
+          "type": "Any",
+          "description": "May be a string for a row name, or numeric index for rowindex."
         }
       ],
-      "returns": "None :",
-      "signature": "deleteRow(nameOrIndex)"
+      "description": "Delete a single row at the specified row name or index."
     },
     {
       "name": "deleteRows",
+      "signature": "deleteRows(vals)",
+      "returns": "None",
       "parameters": [
         {
           "name": "vals",
-          "type": "Any"
+          "type": "Any",
+          "description": "If specified, will delete each row given. It should be a list of items that can be expressed as strings. If no vals is provided deleteRows does nothing."
         }
       ],
-      "returns": "None :",
-      "signature": "deleteRows(vals)"
+      "description": "Deletes multiple rows at the row names or indices specified in vals."
     },
     {
       "name": "deleteCol",
+      "signature": "deleteCol(nameOrIndex)",
+      "returns": "None",
       "parameters": [
         {
           "name": "nameOrIndex",
-          "type": "Any"
+          "type": "Any",
+          "description": "May be a string for a column name, or numeric index for column index."
         }
       ],
-      "returns": "None :",
-      "signature": "deleteCol(nameOrIndex)"
+      "description": "Delete a single column at the specified column name or index."
     },
     {
       "name": "deleteCols",
+      "signature": "deleteCols(vals)",
+      "returns": "None",
       "parameters": [
         {
           "name": "vals",
-          "type": "Any"
+          "type": "Any",
+          "description": "If specified, will delete each column given. It should be a list of items that can be expressed as strings. If no vals is provided deleteCols does nothing."
         }
       ],
-      "returns": "None :",
-      "signature": "deleteCols(vals)"
+      "description": "Deletes multiple columns at the column names or indices specified in vals."
     },
     {
       "name": "setSize",
+      "signature": "setSize(numrows, numcols)",
+      "returns": "None",
       "parameters": [
         {
           "name": "numrows",
-          "type": "Any"
+          "type": "Any",
+          "description": "The number of rows the table should have."
         },
         {
           "name": "numcols",
-          "type": "Any"
+          "type": "Any",
+          "description": "The number of columns the table should have."
         }
       ],
-      "returns": "None :",
-      "signature": "setSize(numrows, numcols)"
+      "description": "Set the exact size of the table."
     },
     {
       "name": "scroll",
+      "signature": "scroll(row, col)",
+      "returns": "None",
       "parameters": [
         {
           "name": "row",
-          "type": "Any"
+          "type": "Any",
+          "description": "Row to scroll to."
         },
         {
           "name": "col",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) Column to scroll to for tables."
         }
       ],
-      "returns": "None :",
-      "signature": "scroll(row, col)"
+      "description": "Bring current DAT viewers to the specified row and column"
+    },
+    {
+      "name": "[]",
+      "signature": "[rowNameOrIndex, colNameOrIndex]",
+      "returns": "td.Cell",
+      "parameters": [],
+      "description": "cells in a table may be accessed with the `[]` subscript operator. The NameOrIndex may be an exact string name, or it may be a numeric index value. Pattern Matching is not supported. *rowNameOrIndex - If a string it specifies a row name, if it's numeric it specifies a row index. *colNameOrIndex - If a string it specifies a column name, if it's numeric it specifies a column index.",
+      "examples": [
+        "c = n[4, 'June']\nc = n[3, 4]"
+      ]
     },
     {
       "name": "cell",
+      "signature": "cell(rowNameOrIndex, colNameOrIndex, caseSensitive=True, val=False)",
+      "returns": "td.Cell str None",
       "parameters": [
         {
           "name": "rowNameOrIndex",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "colNameOrIndex",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "caseSensitive=True",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) Specifies whether or not case sensitivity is used."
         },
         {
           "name": "val=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If set to true, returns list of cell item strings instead of list of Cell Class items."
         }
       ],
-      "returns": "td.Cell | str | None :",
-      "signature": "cell(rowNameOrIndex, colNameOrIndex, caseSensitive=True, val=False)"
+      "description": "Find a single cell in the table, or None if none are found. *rowNameOrIndex/colNameOrIndex - If a string it specifies a row/column name. If it's numeric it specifies a row/column index. Pattern Matching is supported for strings.",
+      "examples": [
+        "c = n.cell(5, 'June') #Return a cell under row 5, column 'June'.\nc = n.cell('A*', 2) #Find a cell under any row beginning with an A, in column 2.\nc = n.cell('A*', 2, val=True) #Return the str type of the found cell"
+      ]
     },
     {
       "name": "cells",
+      "signature": "cells(rowNameOrIndex, colNameOrIndex, caseSensitive=True, val=False)",
+      "returns": "list",
       "parameters": [
         {
           "name": "rowNameOrIndex",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "colNameOrIndex",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "caseSensitive=True",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "val=False",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "list :",
-      "signature": "cells(rowNameOrIndex, colNameOrIndex, caseSensitive=True, val=False)"
+      "description": "Returns a (possibly empty) list of cells that match the given row/column names or indices. See DAT.cell method for similar usage."
     },
     {
       "name": "findCell",
+      "signature": "findCell(pattern, rows=None, cols=None, valuePattern=True, rowPattern=True, colPattern=True, caseSensitive=False, val=False)",
+      "returns": "Cell str None",
       "parameters": [
         {
           "name": "pattern",
-          "type": "Any"
+          "type": "Any",
+          "description": "The pattern to match a cell."
         },
         {
           "name": "rows=None",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "cols=None",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "valuePattern=True",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "rowPattern=True",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "colPattern=True",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "caseSensitive=False",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "val=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If set to true, returns list of cell item strings instead of list of Cell Class items."
         }
       ],
-      "returns": "Cell | str | None :",
-      "signature": "findCell(pattern, rows=None, cols=None, valuePattern=True, rowPattern=True, colPattern=True, caseSensitive=False, val=False)"
+      "description": "Returns a cell that matches the given pattern and row/column names or indices or None if no match is found. *rows (Keyword, Optional) - If specified, looks for cell only in the specified rows. Must be specified as a list. *cols (Keyword, Optional) - If specified, looks for cell only in the specified columns. Must be specified as a list. *valuePattern, rowPattern, colPattern(Keyword, Optional) - If specified and set to False, disables pattern matching for a cell, rows or columns. *caseSensitive(Keyword, Optional) - Cell matching is case sensitive if set to true.",
+      "examples": [
+        "# given a table \"table1\":\n# # id # fruit      # color  #\n# # 0  # Strawberry # Red    #\n# # 1  # Banana     # Yellow #\n# # 2  # Cucumber   # Green  #\n# # 3  # Blueberry  # Blue   #\n# # 4  # Clementine # Orange #\n# # 5  # *Fruit     # Green  #\n\n# t is the reference to a table DAT\nt = op('/project1/table1')\n\n# search for any cell with the value 'Red'\n# will return type:Cell cell:(1, 2) owner:/project1/table1 value:Red\nt.findCell('Red')\n\n# search for any cell in the column 'fruit' with a value starting with 'blue'\n# will return type:Cell cell:(4, 1) owner:/project1/table1 value:Blueberry\nt.findCell('blue*',cols=['fruit'])\n\n# search for any cell in the column 'fruit' with a value starting with 'blue'\n# with case-sensitive search enabled\n# will return None\nt.findCell('blue*',cols=['fruit'], caseSensitive=True)\n\n# will return type:Cell cell:(0, 1) owner:/project1/table1 value:fruit\n# as the '*' in the search pattern will be used to pattern match, the \n# first row of the second column is matched\nt.findCell('*Fruit')\n\n# will return type:Cell cell:(6, 1) owner:/project1/table1 value:*Fruit\n# as pattern matching for the search pattern is disabled\n# hence the '*' is not interpreted as a pattern but a string to look for\nt.findCell('*Fruit', valuePattern=False)\n\n# search for any cell with the pattern '*Fruit'\n# will return the str of the found cell, say 'SweetFruit'\nt.findCell('*Fruit', val=True)"
+      ]
     },
     {
       "name": "findCells",
+      "signature": "findCells(pattern, rows=None, cols=None, valuePattern=True, rowPattern=True, colPattern=True, val=False)",
+      "returns": "list",
       "parameters": [
         {
           "name": "pattern",
-          "type": "Any"
+          "type": "Any",
+          "description": "The pattern to match cells."
         },
         {
           "name": "rows=None",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "cols=None",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "valuePattern=True",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "rowPattern=True",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "colPattern=True",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "val=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If set to true, returns list of cell item strings instead of list of Cell Class items."
         }
       ],
-      "returns": "list :",
-      "signature": "findCells(pattern, rows=None, cols=None, valuePattern=True, rowPattern=True, colPattern=True, val=False)"
+      "description": "Returns a (possibly empty) list of cells that match the given patterns and row/column names or indices. *rows (Keyword, Optional) - If specified, looks for cells only in the specified rows. *cols (Keyword, Optional) - If specified, looks for cells only in the specified columns. *valuePattern, rowPattern, colPattern(Keyword, Optional) - If specified, overrides pattern matching for cells, rows or columns. *caseSensitive(Keyword, Optional) - Cell matching is case sensitive if set to true."
     },
     {
       "name": "row",
+      "signature": "row(*nameOrIndexes, caseSensitive=True, val=False)",
+      "returns": "List[Cell]",
       "parameters": [
         {
           "name": "*nameOrIndexes",
-          "type": "Any"
+          "type": "Any",
+          "description": "Include any number of these. If a string it specifies a row name, if it's numeric it specifies a row index. Pattern Matching is supported."
         },
         {
           "name": "caseSensitive=True",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) Specifies whether or not case sensitivity is used."
         },
         {
           "name": "val=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) If set to true, returns list of cell item strings instead of list of Cell Class items."
         }
       ],
-      "returns": "List[Cell] :",
-      "signature": "row(*nameOrIndexes, caseSensitive=True, val=False)"
+      "description": "Returns a list of cells from the first row matching the name/index, or None if nothing is found. See DAT.col() for similar usage.",
+      "examples": [
+        "r = op('table1').row(3, caseSensitive=False)\nr = op('table1').row('June')\nr = op('table1').row('A*', 'B*') #returns first row beginning with A or B\nr = op('table1').row('June', val=True) #returns list of all strings stored under the row 'June'"
+      ]
     },
     {
       "name": "rows",
+      "signature": "rows(*nameOrIndexes, caseSensitive=True, val=False)",
+      "returns": "List[List[Cell]]",
       "parameters": [
         {
           "name": "*nameOrIndexes",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) Include any number of these. If a string it specifies a row name, if it's numeric it specifies a row index. Pattern Matching is supported."
         },
         {
           "name": "caseSensitive=True",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) Specifies whether or not case sensitivity is used."
         },
         {
           "name": "val=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) If set to true, returns list of cell item strings instead of list of Cell Class items."
         }
       ],
-      "returns": "List[List[Cell]] :",
-      "signature": "rows(*nameOrIndexes, caseSensitive=True, val=False)"
+      "description": "Returns a (possibly empty) list of rows (each row being a list of cells). If no arguments are given it returns all rows in the table. See DAT.rows() for similar usage.",
+      "examples": [
+        "for r in op('table1').rows():\n\t# do something with row 'r'\n\nfor r in op('table1').rows(val=True):\n    # do something with the strings values of the row 'r'"
+      ]
     },
     {
       "name": "col",
+      "signature": "col(*nameOrIndexes, caseSensitive=True, val=False)",
+      "returns": "list",
       "parameters": [
         {
           "name": "*nameOrIndexes",
-          "type": "Any"
+          "type": "Any",
+          "description": "Include any number of these. If a string it specifies a column name, if it's numeric it specifies a column index. Pattern Matching is supported."
         },
         {
           "name": "caseSensitive=True",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) Specifies whether or not case sensitivity is used."
         },
         {
           "name": "val=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) If set to true, returns list of cell item strings instead of list of Cell Class items."
         }
       ],
-      "returns": "list :",
-      "signature": "col(*nameOrIndexes, caseSensitive=True, val=False)"
+      "description": "Returns a list of cells from the first col matching the name/index, or None if nothing is found.",
+      "examples": [
+        "r = op('table1').col(3, caseSensitive=False)\nr = op('table1').col('June')\nr = op('table1').col('A*', 'B*') #returns first column beginning with A or B\nr = op('table1').col('June', val=True) #returns list of all strings stored under the column 'June'"
+      ]
     },
     {
       "name": "cols",
+      "signature": "cols(*nameOrIndexes, caseSensitive=True, val=False)",
+      "returns": "List[List[Cell]]",
       "parameters": [
         {
           "name": "*nameOrIndexes",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) Include any number of these. If a string it specifies a column name, if it's numeric it specifies a column index. Pattern Matching is supported."
         },
         {
           "name": "caseSensitive=True",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) Specifies whether or not case sensitivity is used."
         },
         {
           "name": "val=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) If set to true, returns list of cell item strings instead of list of Cell Class items."
         }
       ],
-      "returns": "List[List[Cell]] :",
-      "signature": "cols(*nameOrIndexes, caseSensitive=True, val=False)"
-    },
-    {
-      "name": "op",
-      "parameters": [
-        {
-          "name": "pattern1",
-          "type": "Any"
-        },
-        {
-          "name": "pattern2...",
-          "type": "Any"
-        },
-        {
-          "name": "includeUtility=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "OP  or None ",
-      "signature": "op(pattern1, pattern2..., includeUtility=False)"
-    },
-    {
-      "name": "parent",
-      "parameters": [
-        {
-          "name": "n",
-          "type": "Any"
-        }
-      ],
-      "returns": "OP or None ",
-      "signature": "parent(n)"
-    },
-    {
-      "name": "pars",
-      "parameters": [
-        {
-          "name": "pattern",
-          "type": "Any"
-        }
-      ],
-      "returns": "list :",
-      "signature": "pars(pattern)"
-    },
-    {
-      "name": "cook",
-      "parameters": [
-        {
-          "name": "force=False",
-          "type": "Any"
-        },
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        },
-        {
-          "name": "includeUtility=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "cook(force=False, recurse=False, includeUtility=False)"
-    },
-    {
-      "name": "copyParameters",
-      "parameters": [
-        {
-          "name": "OP",
-          "type": "Any"
-        },
-        {
-          "name": "custom=True",
-          "type": "Any"
-        },
-        {
-          "name": "builtin=True",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "copyParameters( OP , custom=True, builtin=True)"
-    },
-    {
-      "name": "changeType",
-      "parameters": [
-        {
-          "name": "OPtype",
-          "type": "Any"
-        }
-      ],
-      "returns": "OP  :",
-      "signature": "changeType(OPtype)"
-    },
-    {
-      "name": "dependenciesTo",
-      "parameters": [
-        {
-          "name": "OP",
-          "type": "Any"
-        }
-      ],
-      "returns": "list :",
-      "signature": "dependenciesTo( OP )"
-    },
-    {
-      "name": "evalExpression",
-      "parameters": [
-        {
-          "name": "str",
-          "type": "Any"
-        }
-      ],
-      "returns": "value :",
-      "signature": "evalExpression(str)"
-    },
-    {
-      "name": "destroy",
-      "parameters": [],
-      "returns": "None :",
-      "signature": "destroy()"
-    },
-    {
-      "name": "var",
-      "parameters": [
-        {
-          "name": "name",
-          "type": "Any"
-        },
-        {
-          "name": "search=True",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "var(name, search=True)"
-    },
-    {
-      "name": "openMenu",
-      "parameters": [
-        {
-          "name": "x=None",
-          "type": "Any"
-        },
-        {
-          "name": "y=None",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "openMenu(x=None, y=None)"
-    },
-    {
-      "name": "relativePath",
-      "parameters": [
-        {
-          "name": "OP",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "relativePath( OP )"
-    },
-    {
-      "name": "setInputs",
-      "parameters": [
-        {
-          "name": "listOfOPs",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "setInputs(listOfOPs)"
-    },
-    {
-      "name": "shortcutPath",
-      "parameters": [
-        {
-          "name": "OP",
-          "type": "Any"
-        },
-        {
-          "name": "toParName=None",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "shortcutPath( OP , toParName=None)"
-    },
-    {
-      "name": "ops",
-      "parameters": [
-        {
-          "name": "pattern1",
-          "type": "Any"
-        },
-        {
-          "name": "pattern2..",
-          "type": "Any"
-        },
-        {
-          "name": "includeUtility=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "list of OPs :",
-      "signature": "ops(pattern1, pattern2.., includeUtility=False)"
-    },
-    {
-      "name": "resetPars",
-      "parameters": [
-        {
-          "name": "parNames='*'",
-          "type": "Any"
-        },
-        {
-          "name": "parGroupNames='*'",
-          "type": "Any"
-        },
-        {
-          "name": "pageNames='*'",
-          "type": "Any"
-        },
-        {
-          "name": "includeBuiltin=True",
-          "type": "Any"
-        },
-        {
-          "name": "includeCustom=True",
-          "type": "Any"
-        }
-      ],
-      "returns": "bool :",
-      "signature": "resetPars(parNames='*', parGroupNames='*', pageNames='*', includeBuiltin=True, includeCustom=True)"
-    },
-    {
-      "name": "addScriptError",
-      "parameters": [
-        {
-          "name": "msg",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "addScriptError(msg)"
-    },
-    {
-      "name": "addError",
-      "parameters": [
-        {
-          "name": "msg",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "addError(msg)"
-    },
-    {
-      "name": "addWarning",
-      "parameters": [
-        {
-          "name": "msg",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "addWarning(msg)"
-    },
-    {
-      "name": "errors",
-      "parameters": [
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "errors(recurse=False)"
-    },
-    {
-      "name": "warnings",
-      "parameters": [
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "warnings(recurse=False)"
-    },
-    {
-      "name": "scriptErrors",
-      "parameters": [
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "scriptErrors(recurse=False)"
-    },
-    {
-      "name": "clearScriptErrors",
-      "parameters": [
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        },
-        {
-          "name": "error='*'",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "clearScriptErrors(recurse=False, error='*')"
-    },
-    {
-      "name": "childrenCPUMemory",
-      "parameters": [],
-      "returns": "int :",
-      "signature": "childrenCPUMemory()"
-    },
-    {
-      "name": "childrenGPUMemory",
-      "parameters": [],
-      "returns": "int :",
-      "signature": "childrenGPUMemory()"
-    },
-    {
-      "name": "resetNodeSize",
-      "parameters": [],
-      "returns": "None :",
-      "signature": "resetNodeSize()"
-    },
-    {
-      "name": "closeViewer",
-      "parameters": [
-        {
-          "name": "topMost=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "closeViewer(topMost=False)"
-    },
-    {
-      "name": "openViewer",
-      "parameters": [
-        {
-          "name": "unique=False",
-          "type": "Any"
-        },
-        {
-          "name": "borders=True",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "openViewer(unique=False, borders=True)"
-    },
-    {
-      "name": "resetViewer",
-      "parameters": [
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "resetViewer(recurse=False)"
-    },
-    {
-      "name": "openParameters",
-      "parameters": [],
-      "returns": "None :",
-      "signature": "openParameters()"
-    },
-    {
-      "name": "fetch",
-      "parameters": [
-        {
-          "name": "key",
-          "type": "Any"
-        },
-        {
-          "name": "default",
-          "type": "Any"
-        },
-        {
-          "name": "search=True",
-          "type": "Any"
-        },
-        {
-          "name": "storeDefault=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "value :",
-      "signature": "fetch(key, default, search=True, storeDefault=False)"
-    },
-    {
-      "name": "fetchOwner",
-      "parameters": [
-        {
-          "name": "key",
-          "type": "Any"
-        }
-      ],
-      "returns": "OP  :",
-      "signature": "fetchOwner(key)"
-    },
-    {
-      "name": "store",
-      "parameters": [
-        {
-          "name": "key",
-          "type": "Any"
-        },
-        {
-          "name": "value",
-          "type": "Any"
-        }
-      ],
-      "returns": "value :",
-      "signature": "store(key, value)"
-    },
-    {
-      "name": "unstore",
-      "parameters": [
-        {
-          "name": "keys1",
-          "type": "Any"
-        },
-        {
-          "name": "keys2..",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "unstore(keys1, keys2..)"
-    },
-    {
-      "name": "storeStartupValue",
-      "parameters": [
-        {
-          "name": "key",
-          "type": "Any"
-        },
-        {
-          "name": "value",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "storeStartupValue(key, value)"
-    },
-    {
-      "name": "unstoreStartupValue",
-      "parameters": [
-        {
-          "name": "keys1",
-          "type": "Any"
-        },
-        {
-          "name": "keys2..",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "unstoreStartupValue(keys1, keys2..)"
-    },
-    {
-      "name": "__getstate__",
-      "parameters": [],
-      "returns": "dict :",
-      "signature": "__getstate__()"
-    },
-    {
-      "name": "__setstate__",
-      "parameters": [],
-      "returns": "dict :",
-      "signature": "__setstate__()"
-    },
-    {
-      "name": "colPattern",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "If specified and set to False, disables pattern matching for a cell, rows or columns. ",
-      "signature": "colPattern(Keyword, Optional)"
-    },
-    {
-      "name": "caseSensitive",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Cell matching is case sensitive if set to true. ",
-      "signature": "caseSensitive(Keyword, Optional)"
-    },
-    {
-      "name": "includeUtility",
-      "parameters": [
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "if True, allow  Utility nodes  to be returned. If False, Utility nodes will be ignored.       b   =   op  (  'project1'  ) ",
-      "signature": "includeUtility(Optional)"
-    },
-    {
-      "name": "parNames",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Specify parameters by Par name. ",
-      "signature": "parNames(Keyword, Optional)"
-    },
-    {
-      "name": "parGroupNames",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Specify parameters by  ParGroup  name. ",
-      "signature": "parGroupNames(Keyword, Optional)"
-    },
-    {
-      "name": "pageNames",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Specify parameters by page name. ",
-      "signature": "pageNames(Keyword, Optional)"
-    },
-    {
-      "name": "includeBuiltin",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Include builtin parameters. ",
-      "signature": "includeBuiltin(Keyword, Optional)"
-    },
-    {
-      "name": "includeCustom",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Include custom parameters.       op  (  'player'  )  .  resetPars  (  includeBuiltin  =  False  )   # only reset custom ",
-      "signature": "includeCustom(Keyword, Optional)"
+      "description": "Returns a (possibly empty) list of columns (each being a list themselves). If no arguments are given then all columns in the table are returned.",
+      "examples": [
+        "for c in op('table1').cols():\n\t# do something with each column 'c'\n\nfor c in op('table1').cols(val=True):\n    # do something with the string values in each column 'c'"
+      ]
     }
   ],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/DAT_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=DAT_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the DAT_Class wiki page",
+      "url": "https://docs.derivative.ca/DAT_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

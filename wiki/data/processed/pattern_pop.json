@@ -3,13 +3,14 @@
   "id": "pattern_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Pattern POP is a generator that makes simple line strip shapes using elementary math functions in X, Y and Z. Alternately it can add a new attribute to an input POP using the elementary math functions. The math functions include sine, cos, triangles, square waves, as well as ease in/out and random. Parameters control phase, repeats and re-ranging. The Pattern POP can: * make one or more 3D line strips generating a <code>P</code> attribute containing a different curve in X, Y and Z. (it can create <code>Tex</code> at the same time). (generator) * add a new attribute (1-4 components) to an input POP, each component containing a separate type of curve. (filter) * modify an existing attribute of an input POP by adding/multiplying the curve to it. (filter) * create a POP that has no P attribute - just a curve in a new attribute. (generator) See also: [[Curve POP]], [[Math Mix POP]]",
+  "description": "The Pattern POP is a generator that makes simple line strip shapes using elementary math functions in X, Y and Z. Alternately it can add a new attribute to an input POP using the elementary math functions. The math functions include sine, cos, triangles, square waves, as well as ease in/out and random. Parameters control phase, repeats and re-ranging. The Pattern POP can: * make one or more 3D line strips generating a `P` attribute containing a different curve in X, Y and Z. (it can create `Tex` at the same time). (generator) * add a new attribute (1-4 components) to an input POP, each component containing a separate type of curve. (filter) * modify an existing attribute of an input POP by adding/multiplying the curve to it. (filter) * create a POP that has no P attribute - just a curve in a new attribute. (generator) See also: Curve POP, Math Mix POP",
   "parameters": [
     {
       "name": "Number of Points",
       "parName": "numpoints",
       "label": "Number of Points",
       "type": "Int",
+      "page": "Pattern",
       "description": "Sets the number of points.",
       "isReadOnly": false
     },
@@ -18,6 +19,7 @@
       "parName": "cyclic",
       "label": "Cyclic",
       "type": "Toggle",
+      "page": "Pattern",
       "description": "Enable having completes cycle correspond to Number of Points + 1 values.",
       "isReadOnly": false
     },
@@ -26,6 +28,7 @@
       "parName": "connectivity",
       "label": "Connectivity",
       "type": "Menu",
+      "page": "Pattern",
       "description": "Determines whether and how to connect the points.",
       "isReadOnly": false,
       "menuItems": [
@@ -46,6 +49,7 @@
       "parName": "parsize",
       "label": "Parameter Size",
       "type": "Menu",
+      "page": "Pattern",
       "description": "Number of independent configurable parameter values.",
       "isReadOnly": false,
       "menuItems": [
@@ -66,6 +70,7 @@
       "parName": "type",
       "label": "Type",
       "type": "Menu",
+      "page": "Pattern",
       "description": "Determines the pattern type.",
       "isReadOnly": false,
       "menuItems": [
@@ -84,6 +89,7 @@
       "parName": "seed",
       "label": "Seed",
       "type": "Float",
+      "page": "Pattern",
       "description": "Numerical value that initializes the randomization.",
       "isReadOnly": false
     },
@@ -92,17 +98,13 @@
       "parName": "numcycles",
       "label": "Number of Cycles",
       "type": "Float",
+      "page": "Pattern",
       "description": "Set the number of repeating cycles of the Type shapes over the Length, except for Random.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "numcycles0",
         "numcycles1",
         "numcycles2"
-      ],
-      "menuLabels": [
-        "Number of Cycles",
-        "Number of Cycles",
-        "Number of Cycles"
       ]
     },
     {
@@ -110,17 +112,13 @@
       "parName": "steppercycle",
       "label": "Step per Cycle",
       "type": "Float",
+      "page": "Pattern",
       "description": "Step added to each cycle.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "steppercycle0",
         "steppercycle1",
         "steppercycle2"
-      ],
-      "menuLabels": [
-        "Step per Cycle",
-        "Step per Cycle",
-        "Step per Cycle"
       ]
     },
     {
@@ -128,17 +126,13 @@
       "parName": "bias",
       "label": "Bias",
       "type": "Float",
+      "page": "Pattern",
       "description": "Makes Triangle type into a sawtooth wave, and sets the Square type variable-width.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "bias0",
         "bias1",
         "bias2"
-      ],
-      "menuLabels": [
-        "Bias",
-        "Bias",
-        "Bias"
       ]
     },
     {
@@ -146,17 +140,13 @@
       "parName": "phase",
       "label": "Phase",
       "type": "Float",
+      "page": "Pattern",
       "description": "Shifts the cycle.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "phase0",
         "phase1",
         "phase2"
-      ],
-      "menuLabels": [
-        "Phase",
-        "Phase",
-        "Phase"
       ]
     },
     {
@@ -164,17 +154,13 @@
       "parName": "exp",
       "label": "Exponent",
       "type": "Float",
+      "page": "Pattern",
       "description": "Sets the exponent. The internal value is raised by the power of the exponent",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "exp0",
         "exp1",
         "exp2"
-      ],
-      "menuLabels": [
-        "Exponent",
-        "Exponent",
-        "Exponent"
       ]
     },
     {
@@ -182,17 +168,13 @@
       "parName": "fromlow",
       "label": "Map from Low",
       "type": "Float",
+      "page": "Pattern",
       "description": "Reranges the attribute value.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "fromlow0",
         "fromlow1",
         "fromlow2"
-      ],
-      "menuLabels": [
-        "Map from Low",
-        "Map from Low",
-        "Map from Low"
       ]
     },
     {
@@ -200,17 +182,13 @@
       "parName": "fromhigh",
       "label": "Map from High",
       "type": "Float",
+      "page": "Pattern",
       "description": "Reranges the attribute value.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "fromhigh0",
         "fromhigh1",
         "fromhigh2"
-      ],
-      "menuLabels": [
-        "Map from High",
-        "Map from High",
-        "Map from High"
       ]
     },
     {
@@ -218,17 +196,13 @@
       "parName": "tolow",
       "label": "Map to Low",
       "type": "Float",
+      "page": "Pattern",
       "description": "Reranges the attribute value.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "tolow0",
         "tolow1",
         "tolow2"
-      ],
-      "menuLabels": [
-        "Map to Low",
-        "Map to Low",
-        "Map to Low"
       ]
     },
     {
@@ -236,17 +210,13 @@
       "parName": "tohigh",
       "label": "Map to High",
       "type": "Float",
+      "page": "Pattern",
       "description": "Reranges the attribute value.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "tohigh0",
         "tohigh1",
         "tohigh2"
-      ],
-      "menuLabels": [
-        "Map to High",
-        "Map to High",
-        "Map to High"
       ]
     },
     {
@@ -254,17 +224,13 @@
       "parName": "reverse",
       "label": "Reverse",
       "type": "Toggle",
+      "page": "Pattern",
       "description": "Enable reverse order.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "reverse0",
         "reverse1",
         "reverse2"
-      ],
-      "menuLabels": [
-        "Reverse",
-        "Reverse",
-        "Reverse"
       ]
     },
     {
@@ -272,17 +238,13 @@
       "parName": "linebreakcycle",
       "label": "Line Break Each Cycle",
       "type": "Toggle",
+      "page": "Pattern",
       "description": "When on, creates a line break at each cycle.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "linebreakcycle0",
         "linebreakcycle1",
         "linebreakcycle2"
-      ],
-      "menuLabels": [
-        "Line Break Each Cycle",
-        "Line Break Each Cycle",
-        "Line Break Each Cycle"
       ]
     },
     {
@@ -290,6 +252,7 @@
       "parName": "closed",
       "label": "Closed",
       "type": "Toggle",
+      "page": "Pattern",
       "description": "The last vertex is connected to the first vertex.",
       "isReadOnly": false
     },
@@ -298,6 +261,7 @@
       "parName": "outputlinebreakattr",
       "label": "Output Line Break Attribute",
       "type": "Toggle",
+      "page": "Pattern",
       "description": "Whether to output a LineBreak attribute.",
       "isReadOnly": false
     },
@@ -306,6 +270,7 @@
       "parName": "texture",
       "label": "Texture Coordinates",
       "type": "Menu",
+      "page": "Pattern",
       "description": "Sets the texture coordinate mode relative to the cylcles.",
       "isReadOnly": false,
       "menuItems": [
@@ -324,6 +289,7 @@
       "parName": "combineop",
       "label": "Combine Operation",
       "type": "Menu",
+      "page": "Pattern",
       "description": "Specify how to combine the output value with the combine attribute value.",
       "isReadOnly": false,
       "menuItems": [
@@ -342,6 +308,7 @@
       "parName": "combineattrscope",
       "label": "Combine Attribute Scope",
       "type": "StrMenu",
+      "page": "Pattern",
       "description": "Input attribute scope for the combine operation.",
       "isReadOnly": false
     },
@@ -350,6 +317,7 @@
       "parName": "outputattrscope",
       "label": "Output Attribute Scope",
       "type": "StrMenu",
+      "page": "Pattern",
       "description": "Name of attribute to output (can choose components of attribute), can choose from menu.",
       "isReadOnly": false,
       "menuItems": [
@@ -408,6 +376,7 @@
       "parName": "attrclass",
       "label": "Attribute Class",
       "type": "Menu",
+      "page": "Pattern",
       "description": "Makes the POP operate on point attributes, vertex attributes or primitive attributes where applicable.",
       "isReadOnly": false,
       "menuItems": [
@@ -426,7 +395,35 @@
       "parName": "group",
       "label": "Group",
       "type": "StrMenu",
+      "page": "Pattern",
       "description": "If there are input groups, specifying a group name in this field will cause this POP to act only upon the group specified.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
       "isReadOnly": false
     }
   ],
@@ -447,13 +444,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Pattern_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Pattern_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Pattern_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

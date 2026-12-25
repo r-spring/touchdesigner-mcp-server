@@ -2,8 +2,8 @@
   "className": "SubstituteDAT",
   "displayName": "SubstituteDAT",
   "category": "Operator",
-  "description": "",
-  "inherits": "DAT",
+  "description": "References a specific Substitute DAT. Inherits the members and methods of the DAT and OP classes.",
+  "inherits": "DAT, OP",
   "members": [
     {
       "name": "inputCell",
@@ -27,19 +27,22 @@
       "name": "inputTable",
       "returnType": "OP",
       "readOnly": true,
-      "description": "The current input DAT being evaluated."
+      "description": "The current input DAT being evaluated.",
+      "examples": [
+        "me.inputCell.val # value in cell\nme.inputTable[2,3].val # cell row 2, column 3\nme.inputTable[me.inputRow, me.inputCol-1].val # cell in previous column\nme.inputCell.offset(0, -1) # alternative syntax for previous column"
+      ]
     }
   ],
   "methods": [],
   "url": "https://docs.derivative.ca/SubstituteDAT_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=SubstituteDAT_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the SubstituteDAT Class wiki page",
+      "fact": "scraped from the SubstituteDAT_Class wiki page",
       "url": "https://docs.derivative.ca/SubstituteDAT_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

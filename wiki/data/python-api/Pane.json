@@ -1,62 +1,152 @@
 {
   "className": "Pane",
   "displayName": "Pane",
-  "description": "Network editor pane control",
-  "category": "Interface",
-  "url": "https://docs.derivative.ca/Pane_Class",
+  "category": "UI",
+  "description": "The Pane class describes an instance of a pane interface. It can be accessed through the ui.panes object. It is the parent class of the NetworkEditor Class.",
   "members": [
     {
       "name": "owner",
-      "type": "COMP",
-      "description": "Component displayed in pane",
-      "readonly": false
+      "returnType": "COMP",
+      "readOnly": false,
+      "description": "Get or set the component this pane points to."
+    },
+    {
+      "name": "id",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "A unique numeric identifier."
+    },
+    {
+      "name": "link",
+      "returnType": "int",
+      "readOnly": false,
+      "description": "Get or set the numeric link index."
+    },
+    {
+      "name": "enable",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set mouse and keyboard interactivity on the pane."
+    },
+    {
+      "name": "maximize",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Enable or disable the pane maximize state."
+    },
+    {
+      "name": "name",
+      "returnType": "str",
+      "readOnly": false,
+      "description": "Get or set the pane name."
     },
     {
       "name": "ratio",
-      "type": "float",
-      "description": "Split ratio for pane",
-      "readonly": false
+      "returnType": "float",
+      "readOnly": false,
+      "description": "Get or set the split proportion of the pane, if the pane was previously split."
+    },
+    {
+      "name": "bottomLeft",
+      "returnType": "Coords",
+      "readOnly": true,
+      "description": "The coordinates of the bottom left corner, expressed as both x/y and u/v in a named tuple."
+    },
+    {
+      "name": "topRight",
+      "returnType": "Coords",
+      "readOnly": true,
+      "description": "The coordinates of the top right corner, expressed as both x/y and u/v in a named tuple."
+    },
+    {
+      "name": "open",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "Returns True if the Pane is currently open."
     },
     {
       "name": "type",
-      "type": "str",
-      "description": "Pane type",
-      "readonly": false
+      "returnType": "PaneType",
+      "readOnly": true,
+      "description": "The enumerated type of the pane. Example: NetworkEditor. The enumeration is called PaneType and consists of: *PaneType.NETWORKEDITOR *PaneType.PANEL *PaneType.GEOMETRYVIEWER *PaneType.TOPVIEWER *PaneType.CHOPVIEWER *PaneType.ANIMATIONEDITOR *PaneType.PARAMETERS *PaneType.TEXTPORT"
     }
   ],
   "methods": [
     {
       "name": "changeType",
-      "description": "Change pane to different type",
-      "signature": "changeType(paneType: str) -> Pane",
+      "signature": "changeType(paneType)",
+      "returns": "td.Pane",
       "parameters": [
         {
           "name": "paneType",
-          "type": "str",
-          "description": "New pane type (networkeditor, panel, etc)"
+          "type": "Any",
+          "description": "The type of pane to change this pane to."
         }
       ],
-      "returns": "Modified Pane object"
+      "description": "Change the pane to the specified type. Will return a new Pane object that represents the Pane. After being called, the current Pane instance will no longer be valid.",
+      "examples": [
+        "p = ui.panes[0]\np = p.changeType(PaneType.TOPVIEWER)  # note: must re-assign p to new object."
+      ]
     },
     {
-      "name": "home",
-      "description": "Home view to operator(s)",
-      "signature": "home(zoom: bool = True, op: OP = None) -> None",
-      "parameters": [
-        {
-          "name": "zoom",
-          "type": "bool",
-          "description": "Also adjust zoom"
-        },
-        {
-          "name": "op",
-          "type": "OP",
-          "description": "Specific op to home to"
-        }
-      ],
-      "returns": "None"
+      "name": "close",
+      "signature": "close()",
+      "returns": "None",
+      "parameters": [],
+      "description": "Close the pane."
+    },
+    {
+      "name": "floatingCopy",
+      "signature": "floatingCopy()",
+      "returns": "td.Pane",
+      "parameters": [],
+      "description": "Return a floating copy of the pane."
+    },
+    {
+      "name": "splitBottom",
+      "signature": "splitBottom()",
+      "returns": "td.Pane",
+      "parameters": [],
+      "description": "Split the bottom portion of the pane into a new pane."
+    },
+    {
+      "name": "splitLeft",
+      "signature": "splitLeft()",
+      "returns": "td.Pane",
+      "parameters": [],
+      "description": "Split the left portion of the pane into a new pane."
+    },
+    {
+      "name": "splitRight",
+      "signature": "splitRight()",
+      "returns": "td.Pane",
+      "parameters": [],
+      "description": "Split the right portion of the pane into a new pane."
+    },
+    {
+      "name": "splitTop",
+      "signature": "splitTop()",
+      "returns": "td.Pane",
+      "parameters": [],
+      "description": "Split the top portion of the pane into a new pane."
+    },
+    {
+      "name": "tearAway",
+      "signature": "tearAway()",
+      "returns": "bool",
+      "parameters": [],
+      "description": "Detach the pane into a floating window. Returns True if successful."
     }
   ],
-  "examples": [],
-  "source": "stub"
+  "url": "https://docs.derivative.ca/Pane_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Pane_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the Pane_Class wiki page",
+      "url": "https://docs.derivative.ca/Pane_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

@@ -3,13 +3,14 @@
   "id": "convert_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Convert POP is a general utility that keeps the points of the input, but reconnects them in various ways as primitives. This includes converting to and from line strips, opening/closing line strips, converting quads to triangles, stripping off all primitives, and creating Point Primitives from points. It can also “flatten” a POP into an orderly form by first making the points of all primitives unique, and then re-ordering all the points by going through each primitive and ordering the points according to the vertices of each primitive (menu item Unique Points and Reorder to Prim/Vertex Order). The first point in the point list is the first vertex of the first primitive, and the last point of the point list is the last vertex of the last primitive. See also [[Primitive POP]].",
+  "description": "The Convert POP is a general utility that keeps the points of the input, but reconnects them in various ways as primitives. This includes converting to and from line strips, opening/closing line strips, converting quads to triangles, stripping off all primitives, and creating Point Primitives from points. It can also “flatten” a POP into an orderly form by first making the points of all primitives unique, and then re-ordering all the points by going through each primitive and ordering the points according to the vertices of each primitive (menu item Unique Points and Reorder to Prim/Vertex Order). The first point in the point list is the first vertex of the first primitive, and the last point of the point list is the last vertex of the last primitive. See also Primitive POP.",
   "parameters": [
     {
       "name": "Convert",
       "parName": "convert",
       "label": "Convert",
       "type": "Menu",
+      "page": "Convert",
       "description": "Determines the converting operation to apply to the primitives or the points.",
       "isReadOnly": false,
       "menuItems": [
@@ -38,6 +39,33 @@
         "Unique and Reorder Points by Prim/Vertex Order",
         "Copy Topology Back to CPU (Slow)"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -57,13 +85,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Convert_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Convert_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Convert_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

@@ -3,14 +3,15 @@
   "id": "line_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Line POP generates a line strip where you create a set of points using parameters, and then (optionally) subdivides each segment using various interpolation methods. The default is two points with 20 divisions between them, linearly interpolated. You add a point by creating a new sequential block on the Points page and specifying the position <code>P</code> using its parameters. But each point can have any set of attributes: On the Setup page, use New Attribute to define all the attributes you want for the points. The points are automatically connected as a line strip. On Setup, you can choose the Interpolation Method for the Divisions page, the default being Linear interpolation, but also possible are splines including Cardinal, BSpline, Beziers and Quadratic. With the spline types, the Line POP adds extra parameters on the Point page for setting the spline weight, tangents and/or tension. You can also choose to have a different interpolation method per-point. On the Setup page, the toggle Multiple Line Strips lets you break the points into separate line strips, thus a parameter is added to the Points' sequential block that lets you indicate where the line breaks are. Also points can be repeated, and line strips can be open or closed. The Divisions page subdivides the line strips in two stages. The first stage allows setting the total divisions for the line strip, or the divisions per-segment, or lets you divide by distance along the curves. The second stage lets you further re-sample the line strip, adding or removing points. If you want to output your pre-divided point list, then do some other operations on it with other POPs, and later divide using the [[Line Divide POP]], you can output the line strip(s) of the Line POP with the necessary attributes to be used by the Line Divide POP to control the divisions, including the interpolation type (<code>SegMethod</code>, in integer form). <code>SegMethod</code> is 0 for Linear, 1 for Cardinal and so on following the order in the Interpolation Method menu. It will also output attributes for weight and tangents etc. Look at the mclick popup info box to see the attributes it outputs. This mode is chosen with the Output menu. See also [[Line Divide POP]], [[Curve POP]], [[Point POP]], [[Primitive POP]], [[Pattern POP]].",
+  "description": "The Line POP generates a line strip where you create a set of points using parameters, and then (optionally) subdivides each segment using various interpolation methods. The default is two points with 20 divisions between them, linearly interpolated. You add a point by creating a new sequential block on the Points page and specifying the position `P` using its parameters. But each point can have any set of attributes: On the Setup page, use New Attribute to define all the attributes you want for the points. The points are automatically connected as a line strip. On Setup, you can choose the Interpolation Method for the Divisions page, the default being Linear interpolation, but also possible are splines including Cardinal, BSpline, Beziers and Quadratic. With the spline types, the Line POP adds extra parameters on the Point page for setting the spline weight, tangents and/or tension. You can also choose to have a different interpolation method per-point. On the Setup page, the toggle Multiple Line Strips lets you break the points into separate line strips, thus a parameter is added to the Points' sequential block that lets you indicate where the line breaks are. Also points can be repeated, and line strips can be open or closed. The Divisions page subdivides the line strips in two stages. The first stage allows setting the total divisions for the line strip, or the divisions per-segment, or lets you divide by distance along the curves. The second stage lets you further re-sample the line strip, adding or removing points. If you want to output your pre-divided point list, then do some other operations on it with other POPs, and later divide using the Line Divide POP, you can output the line strip(s) of the Line POP with the necessary attributes to be used by the Line Divide POP to control the divisions, including the interpolation type (`SegMethod`, in integer form). `SegMethod` is 0 for Linear, 1 for Cardinal and so on following the order in the Interpolation Method menu. It will also output attributes for weight and tangents etc. Look at the mclick popup info box to see the attributes it outputs. This mode is chosen with the Output menu. See also Line Divide POP, Curve POP, Point POP, Primitive POP, Pattern POP.",
   "parameters": [
     {
       "name": "Output",
       "parName": "output",
       "label": "Output",
       "type": "Menu",
-      "description": "Instead of subdividing the line strip, it can output your point list as undivided control points that can be later subdivided with a [[Line Divide POP]]. It will add interpolation attributes like <code>SegMethod</code>.",
+      "page": "Setup",
+      "description": "Instead of subdividing the line strip, it can output your point list as undivided control points that can be later subdivided with a Line Divide POP. It will add interpolation attributes like `SegMethod`.",
       "isReadOnly": false,
       "menuItems": [
         "subdivlines",
@@ -26,6 +27,7 @@
       "parName": "multiplelinestrips",
       "label": "Multiple Line Strips",
       "type": "Toggle",
+      "page": "Setup",
       "description": "Allows the creation of multiple line strips, adding a line break toggle per point.",
       "isReadOnly": false
     },
@@ -34,6 +36,7 @@
       "parName": "interpmethodpersegment",
       "label": "Interpolation Method per Segment",
       "type": "Toggle",
+      "page": "Setup",
       "description": "When toggle is on, it uses a separate interpolation method for each segment in the input line strips.",
       "isReadOnly": false
     },
@@ -42,6 +45,7 @@
       "parName": "interpmethod",
       "label": "Interpolation Method",
       "type": "Menu",
+      "page": "Setup",
       "description": "Method to use for interpolation.",
       "isReadOnly": false,
       "menuItems": [
@@ -66,6 +70,7 @@
       "parName": "tension",
       "label": "Tension",
       "type": "Float",
+      "page": "Setup",
       "description": "Controls how tightly the cardinal line strip bends through the control points",
       "isReadOnly": false
     },
@@ -74,6 +79,7 @@
       "parName": "enableweights",
       "label": "Enable Weights",
       "type": "Toggle",
+      "page": "Setup",
       "description": "Enable specifying control points weigths",
       "isReadOnly": false
     },
@@ -82,6 +88,7 @@
       "parName": "enabletangent",
       "label": "Enable Tangents",
       "type": "Toggle",
+      "page": "Setup",
       "description": "Enable specifying control points tangents",
       "isReadOnly": false
     },
@@ -90,6 +97,7 @@
       "parName": "enablepointrepeat",
       "label": "Enable Point Repeat",
       "type": "Toggle",
+      "page": "Setup",
       "description": "Enable specifying repeated control points for B-Splines",
       "isReadOnly": false
     },
@@ -98,6 +106,7 @@
       "parName": "closed",
       "label": "Closed",
       "type": "Toggle",
+      "page": "Setup",
       "description": "The last vertex is connected to the first vertex.",
       "isReadOnly": false
     },
@@ -106,6 +115,7 @@
       "parName": "premultcolor",
       "label": "Pre-Multiply RGB by Alpha",
       "type": "Toggle",
+      "page": "Setup",
       "description": "Enable RGB values pre-multiplication with the Alpha.",
       "isReadOnly": false
     },
@@ -114,29 +124,26 @@
       "parName": "attr",
       "label": "New Attribute",
       "type": "Sequence",
+      "page": "Setup",
       "description": "Start of Sequential Parameter Blocks to create new attributes.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "attr0name",
+      "label": "Name",
+      "type": "Menu",
+      "page": "Setup",
+      "description": "Choose to create a predefined attribute or a custom attribute.",
       "isReadOnly": false,
+      "sequence": "attr",
       "menuItems": [
         "custom",
         "n",
         "color",
         "tex",
         "pointscale",
-        "linewidth",
-        "float",
-        "double",
-        "int",
-        "uint",
-        "dir",
-        "ddir",
-        "1",
-        "2",
-        "3",
-        "4",
-        "attr0value0",
-        "attr0value1",
-        "attr0value2",
-        "attr0value3"
+        "linewidth"
       ],
       "menuLabels": [
         "Custom",
@@ -144,21 +151,81 @@
         "Color",
         "Tex",
         "PointScale",
-        "LineWidth",
+        "LineWidth"
+      ]
+    },
+    {
+      "name": "Custom Name",
+      "parName": "attr0customname",
+      "label": "Custom Name",
+      "type": "Str",
+      "page": "Setup",
+      "description": "The name of the new cutom attribute.",
+      "isReadOnly": false,
+      "sequence": "attr"
+    },
+    {
+      "name": "Type",
+      "parName": "attr0type",
+      "label": "Type",
+      "type": "Menu",
+      "page": "Setup",
+      "description": "Determines the type.",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "menuItems": [
         "float",
         "double",
         "int",
         "uint",
         "dir",
-        "dbl dir",
+        "ddir"
+      ],
+      "menuLabels": [
+        "float",
+        "double",
+        "int",
+        "uint",
+        "dir",
+        "dbl dir"
+      ]
+    },
+    {
+      "name": "Number of Components",
+      "parName": "attr0numcomps",
+      "label": "Number of Components",
+      "type": "Menu",
+      "page": "Setup",
+      "description": "Number of components of the new attribute.",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "menuItems": [
         "1",
         "2",
         "3",
-        "4",
-        "Default Value",
-        "Default Value",
-        "Default Value",
-        "Default Value"
+        "4"
+      ],
+      "menuLabels": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "name": "Default Value",
+      "parName": "attr0value",
+      "label": "Default Value",
+      "type": "RGBA",
+      "page": "Setup",
+      "description": "Default values of the attribute components.",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "components": [
+        "attr0value0",
+        "attr0value1",
+        "attr0value2",
+        "attr0value3"
       ]
     },
     {
@@ -166,23 +233,38 @@
       "parName": "pt",
       "label": "Point",
       "type": "Sequence",
+      "page": "Points",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Position",
+      "parName": "pt0pos",
+      "label": "Position",
+      "type": "XYZW",
+      "page": "Points",
       "description": "",
       "isReadOnly": false,
-      "menuItems": [
+      "sequence": "pt",
+      "components": [
         "pt0posx",
         "pt0posy",
-        "pt0posz",
+        "pt0posz"
+      ]
+    },
+    {
+      "name": "Position",
+      "parName": "pt1pos",
+      "label": "Position",
+      "type": "XYZW",
+      "page": "Points",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "pt",
+      "components": [
         "pt1posx",
         "pt1posy",
         "pt1posz"
-      ],
-      "menuLabels": [
-        "Position",
-        "Position",
-        "Position",
-        "Position",
-        "Position",
-        "Position"
       ]
     },
     {
@@ -190,6 +272,7 @@
       "parName": "divmethod",
       "label": "Divisions Method",
       "type": "Menu",
+      "page": "Divisions",
       "description": "The method to apply the divisions.",
       "isReadOnly": false,
       "menuItems": [
@@ -210,6 +293,7 @@
       "parName": "divs",
       "label": "Divisions",
       "type": "Int",
+      "page": "Divisions",
       "description": "The number of divisions.",
       "isReadOnly": false
     },
@@ -218,6 +302,7 @@
       "parName": "dist",
       "label": "Distance",
       "type": "Float",
+      "page": "Divisions",
       "description": "Distance between points when post-resampling by distance.",
       "isReadOnly": false
     },
@@ -226,6 +311,7 @@
       "parName": "addctrlpointattr",
       "label": "Add ControlPoint Attribute",
       "type": "Toggle",
+      "page": "Divisions",
       "description": "Whether to the output control points with attributes or subdivided line strips.",
       "isReadOnly": false
     },
@@ -234,6 +320,7 @@
       "parName": "resamplemethod",
       "label": "Post-Resample Method",
       "type": "Menu",
+      "page": "Divisions",
       "description": "Resampling method used after division.",
       "isReadOnly": false,
       "menuItems": [
@@ -254,6 +341,7 @@
       "parName": "resampledivs",
       "label": "Divisions",
       "type": "Int",
+      "page": "Divisions",
       "description": "The number of divisions.",
       "isReadOnly": false
     },
@@ -262,6 +350,7 @@
       "parName": "resampledist",
       "label": "Distance",
       "type": "Float",
+      "page": "Divisions",
       "description": "Sets the maximum distance when resampling by distance between points",
       "isReadOnly": false
     },
@@ -270,6 +359,7 @@
       "parName": "indvarattr",
       "label": "Independant Variable Attribute",
       "type": "StrMenu",
+      "page": "Divisions",
       "description": "Attribute to use as the independent variable.",
       "isReadOnly": false,
       "menuItems": [
@@ -284,6 +374,7 @@
       "parName": "indvarstep",
       "label": "Independant Variable Step",
       "type": "Float",
+      "page": "Divisions",
       "description": "Step size to use for the independent variable, usually a fraction of the independent variable range.",
       "isReadOnly": false
     },
@@ -292,6 +383,7 @@
       "parName": "resamplemaxverts",
       "label": "Maximum Number of Vertices",
       "type": "Int",
+      "page": "Divisions",
       "description": "Sets the number of vertices to be allocated. It should be bigger than the actual number of vertices created (visible in info popup). More vertices allocated use more GPU memory.",
       "isReadOnly": false
     },
@@ -300,7 +392,35 @@
       "parName": "maxtries",
       "label": "Max Tries for Binary Search",
       "type": "Int",
+      "page": "Divisions",
       "description": "Max number of iterations for binary search when linearly resampling.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
       "isReadOnly": false
     }
   ],
@@ -321,13 +441,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Line_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Line_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Line_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

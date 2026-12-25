@@ -3,13 +3,14 @@
   "id": "connectivity_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Connectivity POP is intended to re-connect the input's points with a set of new primitives, similar to what the [[Grid POP]] or [[Torus POP]] does to their sets of points. It works on any POP, especially those that ore organized as multi-[[Dimension]]s, that is, having rows, columns, slices and any number of dimensions. Like the Grid POP you can connect the points in any dimension with line strips, or in any two dimensions with meshes of triangles or quads, or leave them as point primitives or no primitives. It generally takes care of the incoming POP's arrangements points, and also offers more kinds of line strip connections, like zig-zag or spiral connections of points. See also [[Torus POP]], [[Dimension POP]], [[Dimension]], [[Grid POP]], [[Plane POP]]",
+  "description": "The Connectivity POP is intended to re-connect the input's points with a set of new primitives, similar to what the Grid POP or Torus POP does to their sets of points. It works on any POP, especially those that ore organized as multi-Dimensions, that is, having rows, columns, slices and any number of dimensions. Like the Grid POP you can connect the points in any dimension with line strips, or in any two dimensions with meshes of triangles or quads, or leave them as point primitives or no primitives. It generally takes care of the incoming POP's arrangements points, and also offers more kinds of line strip connections, like zig-zag or spiral connections of points. See also Torus POP, Dimension POP, Dimension, Grid POP, Plane POP",
   "parameters": [
     {
       "name": "Connectivity",
       "parName": "surftype",
       "label": "Connectivity",
       "type": "Menu",
+      "page": "Connectivity",
       "description": "Determines the primitive used to connect the points.",
       "isReadOnly": false,
       "menuItems": [
@@ -42,6 +43,7 @@
       "parName": "firstdim",
       "label": "(First) Dimension Index",
       "type": "Int",
+      "page": "Connectivity",
       "description": "Select the dimension index. For modes requiring two dimensions, selects the first dimension index.",
       "isReadOnly": false
     },
@@ -50,6 +52,7 @@
       "parName": "seconddim",
       "label": "Second Dimension Index",
       "type": "Int",
+      "page": "Connectivity",
       "description": "Dimension index to the second dimension.",
       "isReadOnly": false
     },
@@ -58,6 +61,7 @@
       "parName": "firstdimclosed",
       "label": "(First) Dimension Closed",
       "type": "Toggle",
+      "page": "Connectivity",
       "description": "Enable wrapping on the first dimension.",
       "isReadOnly": false
     },
@@ -66,6 +70,7 @@
       "parName": "seconddimclosed",
       "label": "Second Dimension Closed",
       "type": "Toggle",
+      "page": "Connectivity",
       "description": "Enable wrapping on the second dimension.",
       "isReadOnly": false
     },
@@ -74,7 +79,35 @@
       "parName": "reorderpoints",
       "label": "Reorder Points by Prim/Vertex Order",
       "type": "Toggle",
+      "page": "Connectivity",
       "description": "Reorder points by primitive or vertex reference order.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
       "isReadOnly": false
     }
   ],
@@ -95,13 +128,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Connectivity_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Connectivity_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Connectivity_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

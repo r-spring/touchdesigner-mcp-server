@@ -2,8 +2,8 @@
   "className": "WebrenderTOP",
   "displayName": "WebrenderTOP",
   "category": "Operator",
-  "description": "",
-  "inherits": "TOP",
+  "description": "References a specific Web Render TOP. Inherits the members and methods of the TOP and OP classes.",
+  "inherits": "TOP, OP",
   "members": [
     {
       "name": "loaded",
@@ -15,42 +15,189 @@
   "methods": [
     {
       "name": "interactMouse",
-      "signature": "interactMouseinteractMouse(u, v, leftClick=0, middleClick=0, rightClick=0, left=False, middle=False, right=False, wheel=0, pixels=False)",
+      "signature": "interactMouse(u, v, leftClick=0, middleClick=0, rightClick=0, left=False, middle=False, right=False, wheel=0, pixels=False)",
       "returns": "None",
-      "parameters": [],
-      "description": "Send mouse clicks, rollovers, moves and drags to the webpage. *u - The first coordinate for the click to occur at. *v - The second coordinate for the click to occur at. *leftClick, middleClick, rightClick - (Keyword, Optional) Use to specify the number of times a button is clicked on. *left, middle, right - (Keyword, Optional) Use to specify if the button is being pressed. When set to False it simulates a mouse move with the button up. The first time the button is set to True will initiate a virtual mouse down on the web page at the coordinates u,v. Subsequent True states will simulate a drag (mouse button down and moving). Simulate a mouse-up by calling the button set to False, e.g. left=False. *wheel - (Keyword, Optional) Roll the mouse wheel *pixels - (Keyword, Optional) When True, the coordinates are treated as pixel offsets. When False, they are treated as normalized values. *aux - (Keyword, Optional) Auxiliary data."
+      "parameters": [
+        {
+          "name": "u",
+          "type": "Any",
+          "description": "The first coordinate for the click to occur at."
+        },
+        {
+          "name": "v",
+          "type": "Any",
+          "description": "The second coordinate for the click to occur at."
+        },
+        {
+          "name": "leftClick=0",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "middleClick=0",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "rightClick=0",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "left=False",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "middle=False",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "right=False",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "wheel=0",
+          "type": "Any",
+          "description": "(Keyword, Optional) Roll the mouse wheel"
+        },
+        {
+          "name": "pixels=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) When True, the coordinates are treated as pixel offsets. When False, they are treated as normalized values."
+        }
+      ],
+      "description": "Send mouse clicks, rollovers, moves and drags to the webpage. *leftClick, middleClick, rightClick - (Keyword, Optional) Use to specify the number of times a button is clicked on. *left, middle, right - (Keyword, Optional) Use to specify if the button is being pressed. When set to False it simulates a mouse move with the button up. The first time the button is set to True will initiate a virtual mouse down on the web page at the coordinates u,v. Subsequent True states will simulate a drag (mouse button down and moving). Simulate a mouse-up by calling the button set to False, e.g. left=False. *aux - (Keyword, Optional) Auxiliary data.",
+      "examples": [
+        "op('webrender1').interactMouse(0.5, 0.5) # roll over the middle of the webpage\nop('webrender1').interactMouse(0.5, 0.5, leftClick=2) # double click the middle of the webpage"
+      ]
     },
     {
       "name": "interactTouch",
-      "signature": "interactTouchinteractTouch(u, v, pixels=False, radiusx=1, radiusy=1, start=-1, move=-1, end=-1)",
+      "signature": "interactTouch(u, v, pixels=False, radiusx=1, radiusy=1, start=-1, move=-1, end=-1)",
       "returns": "None",
-      "parameters": [],
-      "description": "Send touch events to the webpage. * u - The first coordinate for the click to occur at. * v - The second coordinate for the click to occur at. * pixels - (Keyword, Optional) When True, the coordinates are treated as pixel offsets. When False, they are treated as normalized values. * radiusx - (Keyword, Optional) horizontal radius in pixels. * radiusy - (Keyword, Optional) vertical radius in pixels. * start - (Keyword, Optional) Start a touch identifiable by 'id'. If 'id' is in use, a release is sent and a new touch is started. id must be between 0 and 15. * move - (Keyword, Optional) Move a touch identifiable by 'id'. Nothing happens if 'id' is not found. * end - (Keyword, Optional) End a touch identifiable by 'id'. Nothing happens if 'id' is not found."
+      "parameters": [
+        {
+          "name": "u",
+          "type": "Any",
+          "description": "The first coordinate for the click to occur at."
+        },
+        {
+          "name": "v",
+          "type": "Any",
+          "description": "The second coordinate for the click to occur at."
+        },
+        {
+          "name": "pixels=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) When True, the coordinates are treated as pixel offsets. When False, they are treated as normalized values."
+        },
+        {
+          "name": "radiusx=1",
+          "type": "Any",
+          "description": "(Keyword, Optional) horizontal radius in pixels."
+        },
+        {
+          "name": "radiusy=1",
+          "type": "Any",
+          "description": "(Keyword, Optional) vertical radius in pixels."
+        },
+        {
+          "name": "start=-1",
+          "type": "Any",
+          "description": "(Keyword, Optional) Start a touch identifiable by 'id'. If 'id' is in use, a release is sent and a new touch is started. id must be between 0 and 15."
+        },
+        {
+          "name": "move=-1",
+          "type": "Any",
+          "description": "(Keyword, Optional) Move a touch identifiable by 'id'. Nothing happens if 'id' is not found."
+        },
+        {
+          "name": "end=-1",
+          "type": "Any",
+          "description": "(Keyword, Optional) End a touch identifiable by 'id'. Nothing happens if 'id' is not found."
+        }
+      ],
+      "description": "Send touch events to the webpage.",
+      "examples": [
+        "op('webrender1').interactTouch(0.5, 0.5, radiusu=5, radiusv=5, start=0, end=0) # touch down the middle of the webpage\nop('webrender1').interactTouch(100, 100, pixels=True, start=1) # press down at 100 pixels from bottom left\nop('webrender1').interactTouch(10, 10, pixels=True, end=1) # release touch at 10 pixels from bottom left"
+      ]
     },
     {
       "name": "executeJavaScript",
-      "signature": "executeJavaScriptexecuteJavaScript(script)",
+      "signature": "executeJavaScript(script)",
       "returns": "None",
-      "parameters": [],
-      "description": "Execute a line of javascript on the current webpage. *script - The line to be executed."
+      "parameters": [
+        {
+          "name": "script",
+          "type": "Any",
+          "description": "The line to be executed."
+        }
+      ],
+      "description": "Execute a line of javascript on the current webpage."
     },
     {
       "name": "sendKey",
-      "signature": "sendKeysendKey(key, char=None, shift=False, alt=False, ctrl=False, cmd=False)",
+      "signature": "sendKey(key, char=None, shift=False, alt=False, ctrl=False, cmd=False)",
       "returns": "None",
-      "parameters": [],
-      "description": "Send key characters to the webpage. *key - ASCII value or name of a character or key. Key name matches the names from the Keyboard In DAT. *char - (Keyword, Optional) character interpreted by the os. *shift - (Keyword, Optional) shift key state. *alt - (Keyword, Optional) alt key state. *ctrl - (Keyword, Optional) ctrl key state. *cmd - (Keyword, Optional) cmd key state."
+      "parameters": [
+        {
+          "name": "key",
+          "type": "Any",
+          "description": "ASCII value or name of a character or key. Key name matches the names from the Keyboard In DAT."
+        },
+        {
+          "name": "char=None",
+          "type": "Any",
+          "description": "(Keyword, Optional) character interpreted by the os."
+        },
+        {
+          "name": "shift=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) shift key state."
+        },
+        {
+          "name": "alt=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) alt key state."
+        },
+        {
+          "name": "ctrl=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) ctrl key state."
+        },
+        {
+          "name": "cmd=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) cmd key state."
+        }
+      ],
+      "description": "Send key characters to the webpage.",
+      "examples": [
+        "op('webrender1').sendKey(65)      # sends the character \"A\"\nop('webrender1').sendKey(\"left\")  # sends the left arrow key"
+      ]
     },
     {
       "name": "sendString",
-      "signature": "sendStringsendString(char)",
+      "signature": "sendString(char)",
       "returns": "None",
-      "parameters": [],
-      "description": "Send a string of characters to the webpage."
+      "parameters": [
+        {
+          "name": "char",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Send a string of characters to the webpage.",
+      "examples": [
+        "op('webrender1').sendString(\"TouchDesigner\")  # sends the string TouchDesigner"
+      ]
     },
     {
       "name": "flushCookieStore",
-      "signature": "flushCookieStoreflushCookieStore()",
+      "signature": "flushCookieStore()",
       "returns": "None",
       "parameters": [],
       "description": "Flush current cookies the local storage."
@@ -58,13 +205,13 @@
   ],
   "url": "https://docs.derivative.ca/WebrenderTOP_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=WebrenderTOP_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the WebrenderTOP Class wiki page",
+      "fact": "scraped from the WebrenderTOP_Class wiki page",
       "url": "https://docs.derivative.ca/WebrenderTOP_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

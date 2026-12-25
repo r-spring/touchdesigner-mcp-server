@@ -1,10 +1,19 @@
 {
   "className": "Runs",
   "displayName": "Runs Class",
-  "description": "The Runs class describes the set of all delayed run objects. It can be accessed with the runs object, found in the automatically imported td module. See Run Command Examples for more info.",
   "category": "General",
-  "fileName": "Runs_Class.htm",
+  "description": "The Runs class describes the set of all delayed run objects. It can be accessed with the runs object, found in the automatically imported td module. See Run Command Examples for more info.",
   "members": [],
   "methods": [],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/Runs_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Runs_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the Runs_Class wiki page",
+      "url": "https://docs.derivative.ca/Runs_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

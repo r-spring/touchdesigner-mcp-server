@@ -1,73 +1,578 @@
 {
   "className": "UI",
   "displayName": "UI",
-  "description": "User interface control class",
-  "category": "Interface",
-  "url": "https://docs.derivative.ca/UI_Class",
+  "category": "UI",
+  "description": "The UI class describes access to the UI elements of the application, found in the automatically imported td module. To access members and methods of this class use the default instance `ui`. For Example:",
   "members": [
     {
       "name": "clipboard",
-      "type": "str",
-      "description": "System clipboard text",
-      "readonly": false
+      "returnType": "str",
+      "readOnly": false,
+      "description": "Get or set the operating system clipboard text contents."
     },
     {
       "name": "colors",
-      "type": "dict",
-      "description": "UI color scheme",
-      "readonly": false
+      "returnType": "Colors",
+      "readOnly": true,
+      "description": "Access to the application colors."
     },
     {
       "name": "dpiBiCubicFilter",
-      "type": "bool",
-      "description": "DPI filtering setting",
-      "readonly": false
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set the global DPI scale filtering mode of TouchDesigner windows. True means bi-cubic, False means linear."
     },
     {
       "name": "masterVolume",
-      "type": "float",
-      "description": "Master audio volume",
-      "readonly": false
+      "returnType": "float",
+      "readOnly": false,
+      "description": "Get or set the master audio output volume. A value of 0 is no output, while a value of 1 is full output."
+    },
+    {
+      "name": "options",
+      "returnType": "Options",
+      "readOnly": true,
+      "description": "Access to the application options."
+    },
+    {
+      "name": "panes",
+      "returnType": "Panes",
+      "readOnly": true,
+      "description": "Access to the set of all panes."
+    },
+    {
+      "name": "performMode",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set Perform Mode. Set to True to go into Perform Mode, False to go into Designer Mode."
+    },
+    {
+      "name": "preferences",
+      "returnType": "Preferences",
+      "readOnly": true,
+      "description": "Access to the application preferences, which can also be access through the Preferences Dialog."
+    },
+    {
+      "name": "redrawMainWindow",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set whether the main window should redraw. The main window is either the main network editor, or the perform window."
+    },
+    {
+      "name": "rolloverOp",
+      "returnType": "OP None",
+      "readOnly": true,
+      "description": "Operator currently under the mouse in a network editor."
+    },
+    {
+      "name": "rolloverPar",
+      "returnType": "Par None",
+      "readOnly": true,
+      "description": "Parameter currently under the mouse in a parameter dialog."
+    },
+    {
+      "name": "rolloverParGroup",
+      "returnType": "ParGroup None",
+      "readOnly": true,
+      "description": "ParGroup currently under the mouse in a parameter dialog."
+    },
+    {
+      "name": "rolloverPanel",
+      "returnType": "PanelCOMP None",
+      "readOnly": true,
+      "description": "returns the panel currently under the mouse."
+    },
+    {
+      "name": "rolloverPage",
+      "returnType": "Page None",
+      "readOnly": true,
+      "description": "returns the Page currently under the mouse in a parameter dialog."
+    },
+    {
+      "name": "rollover",
+      "returnType": "Par ParGroup Page OP PanelCOMP None",
+      "readOnly": true,
+      "description": "combines the other rollover members into one test, reporting the TD object under the mouse. Because there is some overlap, priority is in the following order: Par ParGroup Page OP Panel. Note: Panel and OP tests both return a PanelCOMP, so to tell the difference between rolling over a PanelCOMP operator in a network and rolling over an active Panel, you may have to use the specific `rolloverPanel` or `rolloverOP` methods."
+    },
+    {
+      "name": "lastChopChannelSelected",
+      "returnType": "Channel",
+      "readOnly": true,
+      "description": "Last CHOP channel selected via mouse."
+    },
+    {
+      "name": "showPaletteBrowser",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set display of the palette browser."
+    },
+    {
+      "name": "status",
+      "returnType": "str",
+      "readOnly": false,
+      "description": "Get or set the status message.",
+      "examples": [
+        "ui.status = 'Operation Complete'"
+      ]
+    },
+    {
+      "name": "undo",
+      "returnType": "Undo",
+      "readOnly": true,
+      "description": "The Undo object, which provides access to application undo functions."
+    },
+    {
+      "name": "windowWidth",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "Get the app window width."
+    },
+    {
+      "name": "windowHeight",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "Get the app window height."
+    },
+    {
+      "name": "windowX",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "Get the app window X position."
+    },
+    {
+      "name": "windowY",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "Get the app window Y position."
     }
   ],
   "methods": [
     {
+      "name": "copyOPs",
+      "signature": "copyOPs(listOfOPs)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "listOfOPs",
+          "type": "Any",
+          "description": "A list containing one or more OPs to be copied."
+        }
+      ],
+      "description": "Copy a list of operators to the operator clipboard. All operators must be children of the same component.",
+      "examples": [
+        "ui.copyOPs( op('geo1').selected )"
+      ]
+    },
+    {
+      "name": "pasteOPs",
+      "signature": "pasteOPs(COMP, x=None, y=None)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "COMP",
+          "type": "Any",
+          "description": "The destination to receive the operators."
+        },
+        {
+          "name": "x=None",
+          "type": "Any",
+          "description": "Optional network coordinates at which to paste the operators."
+        },
+        {
+          "name": "y=None",
+          "type": "Any",
+          "description": "see x"
+        }
+      ],
+      "description": "Copy the contents of the operator clipboard into the specified component.",
+      "examples": [
+        "l = ui.pasteOPs( op('geo2') )"
+      ]
+    },
+    {
       "name": "messageBox",
-      "description": "Display message dialog",
-      "signature": "messageBox(title: str, message: str, buttons: list = [\"Ok\"]) -> int",
+      "signature": "messageBox(title, message, buttons=['Ok'])",
+      "returns": "int",
       "parameters": [
         {
           "name": "title",
-          "type": "str",
-          "description": "Dialog title"
+          "type": "Any",
+          "description": "Specifies the window title."
         },
         {
           "name": "message",
-          "type": "str",
-          "description": "Message text"
+          "type": "Any",
+          "description": "Specifies the content of the dialog."
         },
         {
-          "name": "buttons",
-          "type": "list",
-          "description": "Button labels"
+          "name": "buttons=['Ok']",
+          "type": "Any",
+          "description": "(Keyword, Optional) Specifies a list button labels to show in the dialog."
         }
       ],
-      "returns": "Index of clicked button"
+      "description": "This method will open a message dialog box with the specified message. Returns the index of the button clicked.",
+      "examples": [
+        "# basic usage\nui.messageBox('Warning', 'Have a nice day.')\n# specify options and report result\na = ui.messageBox('Please select:', 'Buttons:', buttons=['a', 'b', 'c'])\nui.messageBox('Results', 'You selected item: ' + str(a))\n# pick a node from their paths\nui.messageBox('Please select:', 'Nodes:', buttons=parent().children)\n# pick a node from their first names (list comprehension)\nui.messageBox('Please select:', 'Nodes:', buttons=[x.name for x in parent().children])\n# pick a cell\nui.messageBox('Please select:', 'Cells:', buttons=op('table1').cells('*','*'))"
+      ]
     },
     {
-      "name": "status",
-      "description": "Display status bar message",
-      "signature": "status(message: str) -> None",
+      "name": "refresh",
+      "signature": "refresh()",
+      "returns": "None",
+      "parameters": [],
+      "description": "Update and redraw all viewports, nodes, UI elements etc immediately. This update is otherwise done once per frame at the end of all script executions. For example, if the current frame is manually changed during a script, a call to refresh will cause all dependent data to update immediately.",
+      "examples": [
+        "for i in range(100):\n\tui.status = str(i)\n\tui.refresh()"
+      ]
+    },
+    {
+      "name": "chooseFile",
+      "signature": "chooseFile(load=True, start=None, fileTypes=None, title=None, asExpression=False)",
+      "returns": "str None",
       "parameters": [
         {
-          "name": "message",
-          "type": "str",
-          "description": "Status message"
+          "name": "load=True",
+          "type": "Any",
+          "description": "(Keyword, Optional) If set to True, the dialog will be a Load dialog, otherwise it's a Save dialog."
+        },
+        {
+          "name": "start=None",
+          "type": "Any",
+          "description": "(Keyword, Optional) If provided, specifies an initial folder location and/or filename selection."
+        },
+        {
+          "name": "fileTypes=None",
+          "type": "Any",
+          "description": "(Keyword, Optional) If provided, specifies a list of file extensions that can be used as filters. Otherwise '*.*' is the only filter."
+        },
+        {
+          "name": "title=None",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "asExpression=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If set to true, the results are provided as an expression, suitable for a Parameter expression or as input to an eval() call. App Class member constants such as samplesFolder may be included in the result."
         }
       ],
-      "returns": "None"
+      "description": "Open a dialog box for loading or saving a file. Returns the filename selected or None if the dialog is cancelled. *title (Keyword, Optional) If provided, will override the default window title.",
+      "examples": [
+        "a = ui.chooseFile(start='python_examples.toe', fileTypes=['toe'], title='Select a toe') # specify extension\na = ui.chooseFile(fileTypes=tdu.fileTypes['image'], title='Select an image') # any support image extension\npath = ui.chooseFile(load=False,fileTypes=['txt'],title='Save table as:')\nif (path):\n\top('table1').save(path)"
+      ]
+    },
+    {
+      "name": "chooseFolder",
+      "signature": "chooseFolder(title='Select Folder', start=None, asExpression=False)",
+      "returns": "str None",
+      "parameters": [
+        {
+          "name": "title='Select Folder'",
+          "type": "Any",
+          "description": "(Keyword, Optional) If provided, specifies the window title."
+        },
+        {
+          "name": "start=None",
+          "type": "Any",
+          "description": "(Keyword, Optional) If provided, specifies an initial folder location and/or filename selection."
+        },
+        {
+          "name": "asExpression=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If set to true, the results are provided as an expression, suitable for a Parameter expression or as input to an eval() call. App Class member constants such as samplesFolder may be included in the result."
+        }
+      ],
+      "description": "Open a dialog box for selecting a folder. Returns the folder selected or None if the dialog is cancelled.",
+      "examples": [
+        "a = ui.chooseFolder()\na = ui.chooseFolder(title='Select a folder location.')"
+      ]
+    },
+    {
+      "name": "viewFile",
+      "signature": "viewFile(URL_or_path, showInFolder=False)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "URL_or_path",
+          "type": "Any",
+          "description": "URL or path to launch."
+        },
+        {
+          "name": "showInFolder=False",
+          "type": "Any",
+          "description": "Show file as selected in Explorer or macOS Finder instead of launching an external application."
+        }
+      ],
+      "description": "View a URL or file in the default external application. You can use `ui.viewFile()` to open a folder/directory in Windows Explorer or macOS Finder.",
+      "examples": [
+        "a = ui.viewFile('output.txt')",
+        "a = ui.viewFile('output.txt', showInFolder=True)"
+      ]
+    },
+    {
+      "name": "openBeat",
+      "signature": "openBeat(alwaysOnTop=False)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "alwaysOnTop=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If `True` keeps the dialog on top of all other windows."
+        }
+      ],
+      "description": "Open the Beat Dialog."
+    },
+    {
+      "name": "openBookmarks",
+      "signature": "openBookmarks(alwaysOnTop=False)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "alwaysOnTop=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If `True` keeps the dialog on top of all other windows."
+        }
+      ],
+      "description": "Open the Bookmarks Dialog."
+    },
+    {
+      "name": "openCOMPEditor",
+      "signature": "openCOMPEditor(path)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "path",
+          "type": "Any",
+          "description": "Specifies the path to the operator. An OP can be passed in as well."
+        }
+      ],
+      "description": "Open component editor for the specific operator."
+    },
+    {
+      "name": "openConsole",
+      "signature": "openConsole()",
+      "returns": "None",
+      "parameters": [],
+      "description": "Open the Console Window."
+    },
+    {
+      "name": "openDialogHelp",
+      "signature": "openDialogHelp(title)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "title",
+          "type": "Any",
+          "description": "Specifies the help page to open."
+        }
+      ],
+      "description": "Open help page for the specific dialog.",
+      "examples": [
+        "ui.openDialogHelp('Window Placement Dialog')"
+      ]
+    },
+    {
+      "name": "openErrors",
+      "signature": "openErrors(alwaysOnTop=False)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "alwaysOnTop=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If `True` keeps the dialog on top of all other windows."
+        }
+      ],
+      "description": "Open the Errors Dialog."
+    },
+    {
+      "name": "openExplorer",
+      "signature": "openExplorer()",
+      "returns": "None",
+      "parameters": [],
+      "description": "Open an Explorer window."
+    },
+    {
+      "name": "openExportMovie",
+      "signature": "openExportMovie(path)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "path",
+          "type": "Any",
+          "description": "Specifies the operator content to export, optional."
+        }
+      ],
+      "description": "Open the Export Movie Dialog.",
+      "examples": [
+        "ui.openExportMovie('/project1/out1')"
+      ]
+    },
+    {
+      "name": "openImportFile",
+      "signature": "openImportFile()",
+      "returns": "None",
+      "parameters": [],
+      "description": "Open the Import File Dialog."
+    },
+    {
+      "name": "openKeyManager",
+      "signature": "openKeyManager(alwaysOnTop=False)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "alwaysOnTop=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If `True` keeps the dialog on top of all other windows."
+        }
+      ],
+      "description": "Open the Key Manager Dialog."
+    },
+    {
+      "name": "openMIDIDeviceMapper",
+      "signature": "openMIDIDeviceMapper(alwaysOnTop=False)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "alwaysOnTop=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If `True` keeps the dialog on top of all other windows."
+        }
+      ],
+      "description": "Open the MIDI Device Mapper Dialog."
+    },
+    {
+      "name": "openNewProject",
+      "signature": "openNewProject(alwaysOnTop=False)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "alwaysOnTop=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If `True` keeps the dialog on top of all other windows."
+        }
+      ],
+      "description": "Open the New Project Dialog."
+    },
+    {
+      "name": "openOperatorSnippets",
+      "signature": "openOperatorSnippets(optype=None, example=None)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "optype=None",
+          "type": "Any",
+          "description": "(Keyword, Optional) Specify the operator by python operator class type to open."
+        },
+        {
+          "name": "example=None",
+          "type": "Any",
+          "description": "(Keyword, Optional) Specify the numeric example for the available operator snippets."
+        }
+      ],
+      "description": "Open the Operator Snippets window."
+    },
+    {
+      "name": "openPaletteBrowser",
+      "signature": "openPaletteBrowser(alwaysOnTop=False)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "alwaysOnTop=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If `True` keeps the dialog on top of all other windows."
+        }
+      ],
+      "description": "Open the Palette."
+    },
+    {
+      "name": "openPerformanceMonitor",
+      "signature": "openPerformanceMonitor()",
+      "returns": "None",
+      "parameters": [],
+      "description": "Open the Performance Monitor Dialog."
+    },
+    {
+      "name": "openPreferences",
+      "signature": "openPreferences(alwaysOnTop=False)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "alwaysOnTop=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If `True` keeps the dialog on top of all other windows."
+        }
+      ],
+      "description": "Open the Preferences Dialog."
+    },
+    {
+      "name": "openSearch",
+      "signature": "openSearch()",
+      "returns": "None",
+      "parameters": [],
+      "description": "Open the Search Replace Dialog."
+    },
+    {
+      "name": "openTextport",
+      "signature": "openTextport(alwaysOnTop=False)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "alwaysOnTop=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If `True` keeps the dialog on top of all other windows."
+        }
+      ],
+      "description": "Open the Textport."
+    },
+    {
+      "name": "openVersion",
+      "signature": "openVersion(alwaysOnTop=False)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "alwaysOnTop=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If `True` keeps the dialog on top of all other windows."
+        }
+      ],
+      "description": "Open a dialog displaying current version information. See also: App.version"
+    },
+    {
+      "name": "openWindowPlacement",
+      "signature": "openWindowPlacement(alwaysOnTop=False)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "alwaysOnTop=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If `True` keeps the dialog on top of all other windows."
+        }
+      ],
+      "description": "Open the Window Placement Dialog."
+    },
+    {
+      "name": "findEditDAT",
+      "signature": "findEditDAT(filename)",
+      "returns": "DAT None",
+      "parameters": [
+        {
+          "name": "filename",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Given an external filename, finds the corresponding DAT thats update from this filename if any.."
     }
   ],
-  "examples": [],
-  "source": "stub"
+  "url": "https://docs.derivative.ca/UI_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=UI_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the UI_Class wiki page",
+      "url": "https://docs.derivative.ca/UI_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

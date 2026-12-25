@@ -2,34 +2,79 @@
   "className": "AnimationCOMP",
   "displayName": "AnimationCOMP",
   "category": "Operator",
-  "description": "",
-  "inherits": "COMP",
+  "description": "References a specific Animation COMP. Inherits the members and methods of the COMP and OP classes.",
+  "inherits": "COMP, OP",
   "members": [],
   "methods": [
     {
       "name": "setKeyframe",
-      "signature": "setKeyframesetKeyframe(position, channel='*', value=None, function=None)",
+      "signature": "setKeyframe(position, channel='*', value=None, function=None)",
       "returns": "None",
-      "parameters": [],
-      "description": "Add or set a keyframe in an animation channel. *position - The position along the x-axis of the animation channel. *channel - (Optional) The channel to modify. Wildcards and patterns are supported. By default all channels are modified. *value - (Keyword, Optional) The channel value at the keyframe. If not specified, and no keyframe exists at that location, one is added such that the shape of the channel is preserved. *function - (Keyword, Optional) The keyframe interpolation function."
+      "parameters": [
+        {
+          "name": "position",
+          "type": "Any",
+          "description": "The position along the x-axis of the animation channel."
+        },
+        {
+          "name": "channel='*'",
+          "type": "Any",
+          "description": "(Optional) The channel to modify. Wildcards and patterns are supported. By default all channels are modified."
+        },
+        {
+          "name": "value=None",
+          "type": "Any",
+          "description": "(Keyword, Optional) The channel value at the keyframe. If not specified, and no keyframe exists at that location, one is added such that the shape of the channel is preserved."
+        },
+        {
+          "name": "function=None",
+          "type": "Any",
+          "description": "(Keyword, Optional) The keyframe interpolation function."
+        }
+      ],
+      "description": "Add or set a keyframe in an animation channel."
     },
     {
       "name": "deleteKeyframe",
-      "signature": "deleteKeyframedeleteKeyframe(position, channel='*', value=None, function=None)",
+      "signature": "deleteKeyframe(position, channel='*', value=None, function=None)",
       "returns": "None",
-      "parameters": [],
-      "description": "Remove a keyframe from an animation channel. *position - The position along the x-axis of the animation channel. *channel - (Optional) The channel to modify. Wildcards and patterns are supported. By default all channels are modified."
+      "parameters": [
+        {
+          "name": "position",
+          "type": "Any",
+          "description": "The position along the x-axis of the animation channel."
+        },
+        {
+          "name": "channel='*'",
+          "type": "Any",
+          "description": "(Optional) The channel to modify. Wildcards and patterns are supported. By default all channels are modified."
+        },
+        {
+          "name": "value=None",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "function=None",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Remove a keyframe from an animation channel.",
+      "examples": [
+        "n = op('animation1')\nn.deleteKeyframe(50) # remove keyframe on all channels\nn.deleteKeyframe(75, channel='tz') # modify specific keyframe"
+      ]
     }
   ],
   "url": "https://docs.derivative.ca/AnimationCOMP_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=AnimationCOMP_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the AnimationCOMP Class wiki page",
+      "fact": "scraped from the AnimationCOMP_Class wiki page",
       "url": "https://docs.derivative.ca/AnimationCOMP_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

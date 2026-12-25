@@ -26,105 +26,223 @@
   "methods": [
     {
       "name": "angle",
-      "signature": "angleangle(vec)",
+      "signature": "angle(vec)",
       "returns": "float",
-      "parameters": [],
-      "description": "Returns the angel (in degrees) between the current vector and specified vector (vec)."
+      "parameters": [
+        {
+          "name": "vec",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Returns the angel (in degrees) between the current vector and specified vector (vec).",
+      "examples": [
+        "d = v.angle(v2)"
+      ]
     },
     {
       "name": "scale",
-      "signature": "scalescale(x, y, z)",
+      "signature": "scale(x, y, z)",
       "returns": "None",
-      "parameters": [],
-      "description": "Scales each component of the vector by the specified values. *x, y, z - The values to scale each component of the vector by."
+      "parameters": [
+        {
+          "name": "x",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "y",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "z",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Scales each component of the vector by the specified values. *x, y, z - The values to scale each component of the vector by.",
+      "examples": [
+        "v.scale(1, 2, 1)"
+      ]
     },
     {
       "name": "normalize",
-      "signature": "normalizenormalize()",
+      "signature": "normalize()",
       "returns": "None",
       "parameters": [],
-      "description": "Makes the length of this vector 1."
+      "description": "Makes the length of this vector 1.",
+      "examples": [
+        "m.normalize()"
+      ]
     },
     {
       "name": "length",
-      "signature": "lengthlength()",
+      "signature": "length()",
       "returns": "float",
       "parameters": [],
-      "description": "Returns the length of this vector."
+      "description": "Returns the length of this vector.",
+      "examples": [
+        "l = m.length()"
+      ]
     },
     {
       "name": "lengthSquared",
-      "signature": "lengthSquaredlengthSquared()",
+      "signature": "lengthSquared()",
       "returns": "float",
       "parameters": [],
-      "description": "Returns the squared length of this vector."
+      "description": "Returns the squared length of this vector.",
+      "examples": [
+        "l = v.lengthSquared()"
+      ]
     },
     {
       "name": "copy",
-      "signature": "copycopy()",
+      "signature": "copy()",
       "returns": "TDU.Vector",
       "parameters": [],
-      "description": "Returns a new vector that is a copy of the vector."
+      "description": "Returns a new vector that is a copy of the vector.",
+      "examples": [
+        "newV = v.copy()"
+      ]
     },
     {
       "name": "distance",
-      "signature": "distancedistance(vec)",
+      "signature": "distance(vec)",
       "returns": "float",
-      "parameters": [],
-      "description": "Returns the distance of the current vector to specified vector (vec)."
+      "parameters": [
+        {
+          "name": "vec",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Returns the distance of the current vector to specified vector (vec).",
+      "examples": [
+        "l = v.distance(v2)"
+      ]
     },
     {
       "name": "lerp",
-      "signature": "lerplerp(vec2, t)",
+      "signature": "lerp(vec2, t)",
       "returns": "TDU.Vector",
-      "parameters": [],
-      "description": "Returns the linear interpolation of this vector and vec2. That is vec1 * (1.0 - t) + vec2 * t, where vec1 is the current vector. The value for t is not restricted to the range [0, 1]."
+      "parameters": [
+        {
+          "name": "vec2",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "t",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Returns the linear interpolation of this vector and vec2. That is vec1 * (1.0 - t) + vec2 * t, where vec1 is the current vector. The value for t is not restricted to the range [0, 1].",
+      "examples": [
+        "l = v.lerp(v2, t)"
+      ]
     },
     {
       "name": "slerp",
-      "signature": "slerpslerp(vec2, t)",
+      "signature": "slerp(vec2, t)",
       "returns": "TDU.Vector",
-      "parameters": [],
-      "description": "Returns the spherical interpolation of this vector and vec2. The value for t is not restricted to the range [0, 1]."
+      "parameters": [
+        {
+          "name": "vec2",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "t",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Returns the spherical interpolation of this vector and vec2. The value for t is not restricted to the range [0, 1].",
+      "examples": [
+        "l = v.slerp(v2, t)"
+      ]
     },
     {
       "name": "dot",
-      "signature": "dotdot(vec)",
+      "signature": "dot(vec)",
       "returns": "float",
-      "parameters": [],
-      "description": "Returns the dot product of this vector and the passed vector. *vec - The other vector to use to calculate the dot product"
+      "parameters": [
+        {
+          "name": "vec",
+          "type": "Any",
+          "description": "The other vector to use to calculate the dot product"
+        }
+      ],
+      "description": "Returns the dot product of this vector and the passed vector.",
+      "examples": [
+        "d = v.dot(otherV)"
+      ]
     },
     {
       "name": "cross",
-      "signature": "crosscross(vec)",
+      "signature": "cross(vec)",
       "returns": "TDU.Vector",
-      "parameters": [],
-      "description": "Returns the cross product of this vector and the passed vector. The operation is self cross vec. *vec - The other vector to use to calculate the cross product."
+      "parameters": [
+        {
+          "name": "vec",
+          "type": "Any",
+          "description": "The other vector to use to calculate the cross product."
+        }
+      ],
+      "description": "Returns the cross product of this vector and the passed vector. The operation is self cross vec.",
+      "examples": [
+        "c = v.cross(otherV)"
+      ]
     },
     {
       "name": "project",
-      "signature": "projectproject(vec1, vec2)",
+      "signature": "project(vec1, vec2)",
       "returns": "None",
-      "parameters": [],
-      "description": "Projects this vector onto the plan defined by vec1 and vec2. Both vec1 and vec2 must be normalized. The result may not be normalized. *vec1, vec2 - The vectors that specify the plane to project onto. Must be normalized."
+      "parameters": [
+        {
+          "name": "vec1",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "vec2",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Projects this vector onto the plan defined by vec1 and vec2. Both vec1 and vec2 must be normalized. The result may not be normalized. *vec1, vec2 - The vectors that specify the plane to project onto. Must be normalized.",
+      "examples": [
+        "v.project(v1, v2)"
+      ]
     },
     {
       "name": "reflect",
-      "signature": "reflectreflect(vec)",
+      "signature": "reflect(vec)",
       "returns": "None",
-      "parameters": [],
-      "description": "Reflects the current vector about the specified vector (vec)."
+      "parameters": [
+        {
+          "name": "vec",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Reflects the current vector about the specified vector (vec).",
+      "examples": [
+        "v.reflect(v2)"
+      ]
     }
   ],
   "url": "https://docs.derivative.ca/Vector_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Vector_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the Vector Class wiki page",
+      "fact": "scraped from the Vector_Class wiki page",
       "url": "https://docs.derivative.ca/Vector_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

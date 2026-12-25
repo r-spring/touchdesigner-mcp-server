@@ -1,36 +1,95 @@
 {
   "className": "Connector",
   "displayName": "Connector Class",
-  "description": "The Connector class describes the input or output connection point of an operator.  There are two types of connections:  those between Components, and those between regular operators.\nConnections between regular operators can be accessed through the OP.inputConnectors and OP.outputConnectors members. These are the connectors on the left and right sides of Operators.\nConnections between components can be accessed through the COMP.inputCOMPConnectors and COMP.outputCOMPConnectors members. These are the connectors on the top and bottom of Component operators",
   "category": "General",
-  "fileName": "Connector_Class.htm",
+  "description": "The Connector class describes the input or output connection point of an operator. There are two types of connections: those between Components, and those between regular operators. Connections between regular operators can be accessed through the OP.inputConnectors and OP.outputConnectors members. These are the connectors on the left and right sides of Operators. Connections between components can be accessed through the COMP.inputCOMPConnectors and COMP.outputCOMPConnectors members. These are the connectors on the top and bottom of Component operators",
   "members": [
     {
       "name": "index",
-      "id": "content",
       "returnType": "int",
       "readOnly": true,
-      "description": ""
+      "description": "The numeric index of this connector."
+    },
+    {
+      "name": "isInput",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True when the connector is an input."
+    },
+    {
+      "name": "isOutput",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True when the connector is an output."
+    },
+    {
+      "name": "inOP",
+      "returnType": "OP",
+      "readOnly": true,
+      "description": "Will return any input operators (e.g. inSOP, inCHOP) associated with this connector. This only applies to regular operator connections attached to components."
+    },
+    {
+      "name": "outOP",
+      "returnType": "OP",
+      "readOnly": true,
+      "description": "Will return any output operators (e.g. outSOP, outCHOP) associated with this connector. This only applies to regular operator connections attached to components."
+    },
+    {
+      "name": "owner",
+      "returnType": "OP",
+      "readOnly": true,
+      "description": "The OP to which this object belongs."
+    },
+    {
+      "name": "connections",
+      "returnType": "list",
+      "readOnly": true,
+      "description": "The list of connector objects connected to this object."
+    },
+    {
+      "name": "description",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "A description for this connection. Example: 'Color Image'."
     }
   ],
   "methods": [
     {
       "name": "connect",
+      "signature": "connect(target)",
+      "returns": "None",
       "parameters": [
         {
           "name": "target",
-          "type": "Any"
+          "type": "Any",
+          "description": "The OP or connector you want to connect to."
         }
       ],
-      "returns": "None :",
-      "signature": "connect(target)"
+      "description": "Wire this connector to a target location. The target may be an operator or another connector. When the connector is an input, its connection is replaced with the target. When the connector is an output, a new connection is appended to the target.",
+      "examples": [
+        "# connect noise1 to lag1\nop('noise1').outputConnectors[0].connect(op('lag1'))\n\n# connect choptotop1 to 2nd input of displace1\nop('choptotop1').outputConnectors[0].connect(op('displace1').inputConnectors[1])\n\n# connect geo1 to geo2, two equivalent methods:\nop('geo1').outputCOMPConnectors[0].connect(op('geo2'))\nop('geo2').inputCOMPConnectors[0].connect(op('geo1'))"
+      ]
     },
     {
       "name": "disconnect",
+      "signature": "disconnect()",
+      "returns": "None",
       "parameters": [],
-      "returns": "None :",
-      "signature": "disconnect()"
+      "description": "Disconnect this connector.",
+      "examples": [
+        "op('lag1').inputConnectors[0].disconnect()\nop('lag1').outputConnectors[0].disconnect()\n\n# disconnect geo2 from geo1, two equivalent methods\nop('geo1').outputCOMPConnectors[0].disconnect()\nop('geo2').inputCOMPConnectors[0].disconnect()"
+      ]
     }
   ],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/Connector_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Connector_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the Connector_Class wiki page",
+      "url": "https://docs.derivative.ca/Connector_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

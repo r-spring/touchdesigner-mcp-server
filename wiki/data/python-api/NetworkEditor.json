@@ -1,147 +1,187 @@
 {
   "className": "NetworkEditor",
   "displayName": "NetworkEditor Class",
-  "description": "The NetworkEditor class describes an instance of a Network Editor. They are subclasses of the Pane Class, which can be accessed from the ui object.",
   "category": "General",
-  "fileName": "NetworkEditor_Class.htm",
+  "description": "The NetworkEditor class describes an instance of a Network Editor. They are subclasses of the Pane Class, which can be accessed from the ui object.",
+  "inherits": "Pane",
   "members": [
     {
       "name": "showBackdropCHOPs",
-      "id": "content",
       "returnType": "bool",
-      "readOnly": true,
-      "description": ""
+      "readOnly": false,
+      "description": "Enable or disable CHOP viewers as backdrops."
+    },
+    {
+      "name": "showBackdropGeometry",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Enable or disable SOP and Geometry object viewers as backdrops."
+    },
+    {
+      "name": "showBackdropTOPs",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Enable or disable TOP viewers as backdrops."
+    },
+    {
+      "name": "showColorPalette",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Enable or disable display of the operator color palette selector."
+    },
+    {
+      "name": "showDataLinks",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Enable or disable operator data links."
+    },
+    {
+      "name": "showList",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Control display of operators as a list, or connected nodes."
+    },
+    {
+      "name": "showNetworkOverview",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Enable or disable display of the network overview."
+    },
+    {
+      "name": "showParameters",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Enable or disable display of the currently selected operator parameters."
+    },
+    {
+      "name": "straightLinks",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Control display of operator links as straight or curved."
+    },
+    {
+      "name": "x",
+      "returnType": "float",
+      "readOnly": false,
+      "description": "Get or set the x coordinate of the network editor area, where 1 unit = 1 pixel when zoom = 1."
+    },
+    {
+      "name": "y",
+      "returnType": "float",
+      "readOnly": false,
+      "description": "Get or set the y coordinate of the network editor area, where 1 unit = 1 pixel when zoom = 1."
+    },
+    {
+      "name": "zoom",
+      "returnType": "float",
+      "readOnly": false,
+      "description": "Get or set the zoom factor of the network editor area, where a zoom factor of 1 draws each node at its unscaled resolution."
     }
   ],
   "methods": [
     {
       "name": "fitWidth",
+      "signature": "fitWidth(width)",
+      "returns": "None",
       "parameters": [
         {
           "name": "width",
-          "type": "Any"
+          "type": "Any",
+          "description": "The width to fit to."
         }
       ],
-      "returns": "None :",
-      "signature": "fitWidth(width)"
+      "description": "Fit the network area to specified width, specified in node units. This affects the zoom factor."
     },
     {
       "name": "fitHeight",
+      "signature": "fitHeight(height)",
+      "returns": "None",
       "parameters": [
         {
           "name": "height",
-          "type": "Any"
+          "type": "Any",
+          "description": "The height to fit to."
         }
       ],
-      "returns": "None :",
-      "signature": "fitHeight(height)"
+      "description": "Fit the network area to specified height, specified in node units. This affects the zoom factor."
     },
     {
       "name": "home",
+      "signature": "home(zoom=True, op=None)",
+      "returns": "None",
       "parameters": [
         {
           "name": "zoom=True",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) When true, the view will be scaled accordingly, otherwise the nodes will only be re-centered."
         },
         {
           "name": "op=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If an operator is specified, the network will be homed around its location."
         }
       ],
-      "returns": "None :",
-      "signature": "home(zoom=True, op=None)"
+      "description": "Home all operators in the network.",
+      "examples": [
+        "p = ui.panes['pane1']\nn = op('/project1')\np.home(op=n)\np = ui.panes[2]\np.home(zoom=True)"
+      ]
     },
     {
       "name": "homeSelected",
+      "signature": "homeSelected(zoom=True)",
+      "returns": "None",
       "parameters": [
         {
           "name": "zoom=True",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) When true, the view will be scaled accordingly, otherwise the nodes will only be re-centered."
         }
       ],
-      "returns": "None :",
-      "signature": "homeSelected(zoom=True)"
+      "description": "Home all selected operators in the network."
     },
     {
       "name": "placeOPs",
+      "signature": "placeOPs(listOfOPs, inputIndex=None, outputIndex=None, delOP=None, undoName='Operators')",
+      "returns": "None",
       "parameters": [
         {
           "name": "listOfOPs",
-          "type": "Any"
+          "type": "Any",
+          "description": "The list of operators to be placed."
         },
         {
           "name": "inputIndex=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "If specified, which input index to connect to."
         },
         {
           "name": "outputIndex=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "If specified, which output index to connect to."
         },
         {
           "name": "delOP=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "If specified, deletes that operator immediately after placing the listOfOPs."
         },
         {
           "name": "undoName='Operators'",
-          "type": "Any"
+          "type": "Any",
+          "description": "Describes the Undo operation."
         }
       ],
-      "returns": "None :",
-      "signature": "placeOPs(listOfOPs, inputIndex=None, outputIndex=None, delOP=None, undoName='Operators')"
-    },
-    {
-      "name": "changeType",
-      "parameters": [
-        {
-          "name": "paneType",
-          "type": "Any"
-        }
-      ],
-      "returns": "td. Pane  :",
-      "signature": "changeType(paneType)"
-    },
-    {
-      "name": "close",
-      "parameters": [],
-      "returns": "None :",
-      "signature": "close()"
-    },
-    {
-      "name": "floatingCopy",
-      "parameters": [],
-      "returns": "td. Pane  :",
-      "signature": "floatingCopy()"
-    },
-    {
-      "name": "splitBottom",
-      "parameters": [],
-      "returns": "td. Pane  :",
-      "signature": "splitBottom()"
-    },
-    {
-      "name": "splitLeft",
-      "parameters": [],
-      "returns": "td. Pane  :",
-      "signature": "splitLeft()"
-    },
-    {
-      "name": "splitRight",
-      "parameters": [],
-      "returns": "td. Pane  :",
-      "signature": "splitRight()"
-    },
-    {
-      "name": "splitTop",
-      "parameters": [],
-      "returns": "td. Pane  :",
-      "signature": "splitTop()"
-    },
-    {
-      "name": "tearAway",
-      "parameters": [],
-      "returns": "bool :",
-      "signature": "tearAway()"
+      "description": "Use the mouse to place the specified operators in the pane."
     }
   ],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/NetworkEditor_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=NetworkEditor_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the NetworkEditor_Class wiki page",
+      "url": "https://docs.derivative.ca/NetworkEditor_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

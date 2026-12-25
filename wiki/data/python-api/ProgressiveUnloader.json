@@ -50,7 +50,7 @@
   "methods": [
     {
       "name": "kill",
-      "signature": "killkill()",
+      "signature": "kill()",
       "returns": "None",
       "parameters": [],
       "description": "Terminate the progressive unloading operation."
@@ -58,13 +58,13 @@
   ],
   "url": "https://docs.derivative.ca/ProgressiveUnloader_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=ProgressiveUnloader_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the ProgressiveUnloader Class wiki page",
+      "fact": "scraped from the ProgressiveUnloader_Class wiki page",
       "url": "https://docs.derivative.ca/ProgressiveUnloader_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

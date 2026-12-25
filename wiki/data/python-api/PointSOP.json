@@ -2,8 +2,8 @@
   "className": "PointSOP",
   "displayName": "PointSOP",
   "category": "Operator",
-  "description": "",
-  "inherits": "SOP",
+  "description": "References a specific Point SOP. Inherits the members and methods of the SOP and OP classes.",
+  "inherits": "SOP, OP",
   "members": [
     {
       "name": "inputColor",
@@ -57,13 +57,13 @@
   "methods": [],
   "url": "https://docs.derivative.ca/PointSOP_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=PointSOP_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the PointSOP Class wiki page",
+      "fact": "scraped from the PointSOP_Class wiki page",
       "url": "https://docs.derivative.ca/PointSOP_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

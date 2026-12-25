@@ -3,8 +3,259 @@
   "id": "st2110_device_chop",
   "category": "CHOP",
   "subcategory": "Experimental",
-  "description": "This node is used to configure the IP settings of a ST2110 Device such as the DHCP settings, IP configuration and PTP settings. Currently this node does not have any channels it outputs, but it does have some Info CHOP channels that give diagnostic information.",
-  "parameters": [],
+  "description": "This node is used to configure the IP settings of a ST2110 Device such as the DHCP settings, IP configuration and PTP settings. Currently this node does not have any channels it outputs, but it does have some Info CHOP channels that give diagnostic information. See also ST2110 In TOP, ST2110 Out TOP.",
+  "parameters": [
+    {
+      "name": "Active",
+      "parName": "active",
+      "label": "Active",
+      "type": "Toggle",
+      "page": "ST2110 Device",
+      "description": "Controls if this node is actively configuring this device's settings.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Driver",
+      "parName": "driver",
+      "label": "Driver",
+      "type": "Menu",
+      "page": "ST2110 Device",
+      "description": "Select which device driver to use to search and communicate with devices.",
+      "isReadOnly": false,
+      "menuItems": [
+        "blackmagic",
+        "deltacast",
+        "aja"
+      ],
+      "menuLabels": [
+        "Blackmagic",
+        "Deltacast",
+        "AJA"
+      ]
+    },
+    {
+      "name": "Device",
+      "parName": "device",
+      "label": "Device",
+      "type": "Menu",
+      "page": "ST2110 Device",
+      "description": "Select the device to configure.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Use DHCP",
+      "parName": "usedhcp",
+      "label": "Use DHCP",
+      "type": "Toggle",
+      "page": "ST2110 Device",
+      "description": "Chooses if the IP address of the primary port on the device should be configured using DHCP.",
+      "isReadOnly": false
+    },
+    {
+      "name": "IP Address",
+      "parName": "ipaddress",
+      "label": "IP Address",
+      "type": "Str",
+      "page": "ST2110 Device",
+      "description": "Manually set the IP address, if DHCP is disabled.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Subnet",
+      "parName": "subnet",
+      "label": "Subnet",
+      "type": "Str",
+      "page": "ST2110 Device",
+      "description": "Manually set the subnet, if DHCP is disabled.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Gateway",
+      "parName": "gateway",
+      "label": "Gateway",
+      "type": "Str",
+      "page": "ST2110 Device",
+      "description": "Manually set the gateway, if DHCP is disabled.",
+      "isReadOnly": false
+    },
+    {
+      "name": "PTP Profile",
+      "parName": "ptpprofile",
+      "label": "PTP Profile",
+      "type": "Menu",
+      "page": "ST2110 Device",
+      "description": "Select the PTP profile to use, for devices that support selection.",
+      "isReadOnly": false,
+      "menuItems": [
+        "off",
+        "st2059-2",
+        "aes67"
+      ],
+      "menuLabels": [
+        "Off",
+        "ST2059-2",
+        "AES67"
+      ]
+    },
+    {
+      "name": "PTP Address",
+      "parName": "ptpaddress",
+      "label": "PTP Address",
+      "type": "Str",
+      "page": "ST2110 Device",
+      "description": "Manually set the address of the PTP grandmaster.",
+      "isReadOnly": false
+    },
+    {
+      "name": "PTP Domain",
+      "parName": "ptpdomain",
+      "label": "PTP Domain",
+      "type": "Int",
+      "page": "ST2110 Device",
+      "description": "Manually set the PTP domain.",
+      "isReadOnly": false
+    },
+    {
+      "name": "IGMP Version",
+      "parName": "igmpversion",
+      "label": "IGMP Version",
+      "type": "Menu",
+      "page": "ST2110 Device",
+      "description": "Select the IGMP version(s) to use for multicast join/leave and other IGMP operations.",
+      "isReadOnly": false,
+      "menuItems": [
+        "vesion2",
+        "version3",
+        "version2and3"
+      ],
+      "menuLabels": [
+        "Version 2",
+        "Version 3",
+        "Version 2 and 3"
+      ]
+    },
+    {
+      "name": "Enable SPS",
+      "parName": "enablesps",
+      "label": "Enable SPS",
+      "type": "Toggle",
+      "page": "SPS",
+      "description": "Enables the SPS port on the device.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Use DHCP",
+      "parName": "spsusedhcp",
+      "label": "Use DHCP",
+      "type": "Toggle",
+      "page": "SPS",
+      "description": "Chooses if the IP address of the SPS port on the device should be configured using DHCP.",
+      "isReadOnly": false
+    },
+    {
+      "name": "SPS IP Address",
+      "parName": "spsipaddress",
+      "label": "SPS IP Address",
+      "type": "Str",
+      "page": "SPS",
+      "description": "Manually set the IP address, if DHCP is disabled.",
+      "isReadOnly": false
+    },
+    {
+      "name": "SPS Subnet",
+      "parName": "spssubnet",
+      "label": "SPS Subnet",
+      "type": "Str",
+      "page": "SPS",
+      "description": "Manually set the subnet, if DHCP is disabled.",
+      "isReadOnly": false
+    },
+    {
+      "name": "SPS Gateway",
+      "parName": "spsgateway",
+      "label": "SPS Gateway",
+      "type": "Str",
+      "page": "SPS",
+      "description": "Manually set the gateway, if DHCP is disabled.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Time Slice",
+      "parName": "timeslice",
+      "label": "Time Slice",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Turning this on forces the channels to be \"Time Sliced\". A Time Slice is the time between the last cook frame and the current cook frame.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Scope",
+      "parName": "scope",
+      "label": "Scope",
+      "type": "StrMenu",
+      "page": "Common",
+      "description": "To determine which channels get affected, some CHOPs use a Scope string on the Common page.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Sample Rate Match",
+      "parName": "srselect",
+      "label": "Sample Rate Match",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.",
+      "isReadOnly": false,
+      "menuItems": [
+        "first",
+        "max",
+        "min",
+        "err"
+      ],
+      "menuLabels": [
+        "Resample At First Input's Rate",
+        "Resample At Maximum Rate",
+        "Resample At Minimum Rate",
+        "Error If Rates Differ"
+      ]
+    },
+    {
+      "name": "Export Method",
+      "parName": "exportmethod",
+      "label": "Export Method",
+      "type": "Menu",
+      "page": "Common",
+      "description": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.",
+      "isReadOnly": false,
+      "menuItems": [
+        "datindex",
+        "datname",
+        "autoname"
+      ],
+      "menuLabels": [
+        "DAT Table by Index",
+        "DAT Table by Name",
+        "Channel Name is Path:Parameter"
+      ]
+    },
+    {
+      "name": "Export Root",
+      "parName": "autoexportroot",
+      "label": "Export Root",
+      "type": "OP",
+      "page": "Common",
+      "description": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Export Table",
+      "parName": "exporttable",
+      "label": "Export Table",
+      "type": "DAT",
+      "page": "Common",
+      "description": "The DAT used to hold the export information when using the DAT Table Export Methods (See above).",
+      "isReadOnly": false
+    }
+  ],
   "experimental": true,
   "sourceFile": "Experimental-ST2110_Device_CHOP.htm",
   "parsedAt": "2025-08-08T03:03:59.958Z",
@@ -19,5 +270,16 @@
   "keywords": [],
   "tags": [],
   "pythonExamples": [],
-  "codeExamples": []
+  "codeExamples": [],
+  "paramsVerified": true,
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=ST2110_Device_CHOP&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "parameters and description scraped from the live ST2110_Device_CHOP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
+      "url": "https://docs.derivative.ca/api.php?action=parse&page=ST2110_Device_CHOP&prop=wikitext",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

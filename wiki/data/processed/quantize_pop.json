@@ -3,13 +3,14 @@
   "id": "quantize_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Quantize POP takes any attribute of its input, quantizes the values to integers or any step size, or it converts values to logical 0 or 1 values, and then outputs the resuting values to the same attribute, any other existing attribute or a new attribute. It operates on either point, vertex or primitive [[attribute]]s. It can round to the nearest step, or round down to the next lowest step, or round up to the next higher step. Alternately it can compare logically to any parameter-specified value and set the result to 0 or 1. If you set Parameter Size to 3 and your attribute is a float3 like <code>P</code>, then for each component of <code>P</code> you can have separate quantizing parameters for each attribute component. The attributes you specify can be any type, including float2, float3, float4, double, etc. You can cause the output parameter to be converted to integers. When creating a new attribute, you simply put the new attribute name in Output Attribute Scope. The Quantize POP will determine what data type it will be, but you can override it with the >>> expansion parameters. For Input Attribute Scope you can specify a subset of the components, like <code>P(0) P(1)</code> (same as <code>P.xy</code> in [[swizzle]] notation)",
+  "description": "The Quantize POP takes any attribute of its input, quantizes the values to integers or any step size, or it converts values to logical 0 or 1 values, and then outputs the resuting values to the same attribute, any other existing attribute or a new attribute. It operates on either point, vertex or primitive attributes. It can round to the nearest step, or round down to the next lowest step, or round up to the next higher step. Alternately it can compare logically to any parameter-specified value and set the result to 0 or 1. If you set Parameter Size to 3 and your attribute is a float3 like `P`, then for each component of `P` you can have separate quantizing parameters for each attribute component. The attributes you specify can be any type, including float2, float3, float4, double, etc. You can cause the output parameter to be converted to integers. When creating a new attribute, you simply put the new attribute name in Output Attribute Scope. The Quantize POP will determine what data type it will be, but you can override it with the >>> expansion parameters. For Input Attribute Scope you can specify a subset of the components, like `P(0) P(1)` (same as `P.xy` in swizzle notation)",
   "parameters": [
     {
       "name": "Attribute Class",
       "parName": "attrclass",
       "label": "Attribute Class",
       "type": "Menu",
+      "page": "Quantize",
       "description": "Makes the POP operate on point attributes, vertex attributes or primitive attributes where applicable.",
       "isReadOnly": false,
       "menuItems": [
@@ -28,6 +29,7 @@
       "parName": "group",
       "label": "Group",
       "type": "StrMenu",
+      "page": "Quantize",
       "description": "If there are input groups, specifying a group name in this field will cause this POP to act only upon the group specified.",
       "isReadOnly": false
     },
@@ -36,6 +38,7 @@
       "parName": "inputattrscope",
       "label": "Input Attribute Scope",
       "type": "StrMenu",
+      "page": "Quantize",
       "description": "Input's attributes you want to affect within the chosen attribute class, or attribute components.",
       "isReadOnly": false
     },
@@ -44,6 +47,7 @@
       "parName": "parsize",
       "label": "Parameter Size",
       "type": "Menu",
+      "page": "Quantize",
       "description": "Number of independent configurable parameter values.",
       "isReadOnly": false,
       "menuItems": [
@@ -64,6 +68,7 @@
       "parName": "quantize",
       "label": "Quantize",
       "type": "Menu",
+      "page": "Quantize",
       "description": "Convert values into a finite set of discrete levels.",
       "isReadOnly": false,
       "menuItems": [
@@ -116,6 +121,7 @@
       "parName": "quantstep",
       "label": "Value Step",
       "type": "Float",
+      "page": "Quantize",
       "description": "Determines the step value used in quantization.",
       "isReadOnly": false
     },
@@ -124,6 +130,7 @@
       "parName": "quantoffset",
       "label": "Value Offset",
       "type": "Float",
+      "page": "Quantize",
       "description": "Determines the offset value used in quantization.",
       "isReadOnly": false
     },
@@ -132,6 +139,7 @@
       "parName": "quantcompare",
       "label": "Value Compare",
       "type": "Float",
+      "page": "Quantize",
       "description": "Sets the compare value for boolean quantize operations.",
       "isReadOnly": false
     },
@@ -140,6 +148,7 @@
       "parName": "castto",
       "label": "Cast to",
       "type": "Menu",
+      "page": "Quantize",
       "description": "Allows to cast the output attribute to a different type if wanted.",
       "isReadOnly": false,
       "menuItems": [
@@ -158,6 +167,7 @@
       "parName": "outputattrscope",
       "label": "Output Attribute Scope",
       "type": "StrMenu",
+      "page": "Quantize",
       "description": "Name of attribute to output (can choose components of attribute), can choose from menu.",
       "isReadOnly": false,
       "menuItems": [
@@ -210,6 +220,33 @@
         "Default Value",
         "Default Value"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -229,13 +266,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Quantize_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Quantize_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Quantize_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

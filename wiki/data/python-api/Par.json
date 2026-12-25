@@ -1,108 +1,571 @@
 {
   "className": "Par",
   "displayName": "Par Class",
-  "description": "The Par class describes an instance of a single Parameter. See also Custom Parameters.",
   "category": "General",
-  "fileName": "Par_Class.htm",
+  "description": "The Par class describes an instance of a single Parameter. See also Custom Parameters.",
   "members": [
     {
-      "name": "val",
-      "id": "content",
-      "returnType": "Any",
+      "name": "owner",
+      "returnType": "OP",
       "readOnly": true,
-      "description": ""
+      "description": "The OP to which this object belongs."
+    },
+    {
+      "name": "val",
+      "returnType": "Any",
+      "readOnly": false,
+      "description": "Get or set the constant mode value of the parameter only. Important: To get the parameter's current working value, regardless of the Parameter Mode (constant, expression, export or bound), always use the `eval()` method described below. When setting this member, the parameter will also be placed in constant mode. See mode member below. To set a menu value by its index, use the `menuIndex` member as described below.",
+      "examples": [
+        "op('geo1').par.tx.val   # the constant value \nop('geo1').par.tx.eval()   # the evaluated parameter\nop('geo1').par.tx.val = 5\nop('geo1').par.tx = 5  # equivalent to above, more concise form\nop('parexec1').par.op = [parent(), parent(2)] # you can assign a list of ops to a parameter that allows multiple operators"
+      ]
+    },
+    {
+      "name": "expr",
+      "returnType": "str",
+      "readOnly": false,
+      "description": "Get or set the non-evaluated expression only. To get the parameter's current value, regardless of the Parameter Mode (constant, expression, export or bound), use the `eval()` method described below. When setting this member, the parameter will also be placed in expression mode. See mode member below. NOTE: For convenience, the expression is placed in double-quotes so you can safely put in expressions containing single quotes. 'a' and \"a\" have the same effect of enclosing strings in python.",
+      "examples": [
+        "op('geo1').par.tx.expr = 'absTime.frame'  #set to match current frame"
+      ]
+    },
+    {
+      "name": "enable",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set the parameter's enable state. Can only be set on Custom Parameters. TouchDesigner 2023.30000+ If the parameter is in a ParGroup with multiple parameters, this will only get/set the enable state of this individual parameter. In previous versions of TouchDesigner, this got/set the enable state for the entire ParGroup."
+    },
+    {
+      "name": "enableExpr",
+      "returnType": "str",
+      "readOnly": false,
+      "description": "Get or set an expression that controls the enable state for this parameter. This member is shared by all parameters and the parameter group. TouchDesigner 2023.30000+ If the expression is a lambda function, it will be called once for each parameter in a parameter group, with the index as an argument...",
+      "examples": [
+        "p.enableExpr = \"me.par.X.menuIndex == 5\"\n# Note the outside quotes, as this is an expression, not an object.",
+        "rgbaPar.enableExpr = \"lambda parIndex: parIndex < 3\" # enable first 3 elements\nrgbaPar2.enableExpr = \"lambda parIndex: parIndex >= 3\" # enable 4th element"
+      ]
+    },
+    {
+      "name": "readOnly",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set the parameter's read only status. When `True` the parameter cannot be modified through the UI, only scripting."
+    },
+    {
+      "name": "bindExpr",
+      "returnType": "str",
+      "readOnly": false,
+      "description": "Get or set an expression that returns a bindable object. This can be used to bind this parameter's constant value to the referenced object's value. Note the outside quotes, as bindExpr is an expression, not an object.",
+      "examples": [
+        "p.bindExpr = \"op('geo1').par.tx\""
+      ]
+    },
+    {
+      "name": "bindMaster",
+      "returnType": "OP | None",
+      "readOnly": true,
+      "description": "The object to which this parameter is bound to, possibly None."
+    },
+    {
+      "name": "bindReferences",
+      "returnType": "list",
+      "readOnly": true,
+      "description": "The (possibly empty) list of objects which bind to this parameter."
+    },
+    {
+      "name": "bindRange",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set parameter's range binding state. If True, min, max, clampMin, clampMax, normMin, normMax, normVal values will be based on master bind parameter. Can only be set on Custom Parameters."
+    },
+    {
+      "name": "vecIndex",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The parameter's vector index. For example, `op('geo1').par.tz` would have a value of 2."
+    },
+    {
+      "name": "name",
+      "returnType": "str",
+      "readOnly": false,
+      "description": "Get or set the parameter's unique name. Can only be set on Custom Parameters.",
+      "examples": [
+        "op('myOperator').par.Custompar.name = 'Translate'"
+      ]
+    },
+    {
+      "name": "label",
+      "returnType": "str",
+      "readOnly": false,
+      "description": "Get or set the parameter's label. Can only be set on Custom Parameters.",
+      "examples": [
+        "op('myOperator').par.Custompar.label = 'Translate'"
+      ]
+    },
+    {
+      "name": "subLabel",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Returns the name of the sub-label."
+    },
+    {
+      "name": "startSection",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set the parameter's separator status. When `True` a visible separator is drawn between this parameter and the ones preceding it. Can only be set on Custom Parameters."
+    },
+    {
+      "name": "help",
+      "returnType": "str",
+      "readOnly": false,
+      "description": "Get or set a custom parameter's help text. To see any parameter's help, rollover the parameter while holding the Alt key. For built-in parameters this can be used to get the parameter's help text."
+    },
+    {
+      "name": "parGroup",
+      "returnType": "ParGroup",
+      "readOnly": true,
+      "description": "The ParGroup of parameters this parameter belongs to. A ParGroup is a set of parameters sharing one line on a parameter dialog with a common label, example: Translate (x, y, z).."
+    },
+    {
+      "name": "min",
+      "returnType": "int | float",
+      "readOnly": false,
+      "description": "Get or set the parameter's numerical minimum value. The parameter's value will be clamped at that minimum if clampMin = True. Can only be set on Custom Parameters."
+    },
+    {
+      "name": "max",
+      "returnType": "int | float",
+      "readOnly": false,
+      "description": "Get or set the parameter's numerical maximum value. The parameter's value will be clamped at that maximum if clampMax = True. Can only be set on Custom Parameters."
+    },
+    {
+      "name": "clampMin",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set the parameter's numerical clamping behavior. If set to clampMin = True, the parameter will clamp on the lower end at the value specified in min Can only be set on Custom Parameters."
+    },
+    {
+      "name": "clampMax",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set the parameter's numerical clamping behavior. If set to clampMax = True, the parameter will clamp on the upper end at the value specified in max Can only be set on Custom Parameters."
+    },
+    {
+      "name": "normMin",
+      "returnType": "int|float",
+      "readOnly": false,
+      "description": "Get or set the parameter's minimum slider value if the parameter is a numerical slider. Can only be set on Custom Parameters."
+    },
+    {
+      "name": "normMax",
+      "returnType": "int|float",
+      "readOnly": false,
+      "description": "Get or set the parameter's maximum slider value if the parameter is a numerical slider. Can only be set on Custom Parameters."
+    },
+    {
+      "name": "normVal",
+      "returnType": "float",
+      "readOnly": false,
+      "description": "Get or set the parameter's value as a normalized slider position. Can only be set on Custom Parameters."
+    },
+    {
+      "name": "default",
+      "returnType": "Any",
+      "readOnly": false,
+      "description": "Get or set the parameter's default value. Can only be set on Custom Parameters."
+    },
+    {
+      "name": "defaultBindExpr",
+      "returnType": "str",
+      "readOnly": false,
+      "description": "Get or set the parameter's default bind expression. Can only be set on Custom Parameters.",
+      "examples": [
+        "op('base1').par.Size.defaultBindExpr = 'me.par.tx'"
+      ]
+    },
+    {
+      "name": "defaultExpr",
+      "returnType": "str",
+      "readOnly": false,
+      "description": "Get or set the parameter's default expression. Can only be set on Custom Parameters.",
+      "examples": [
+        "# value defaults to this expression.\nop('base1').par.Size.defaultExpr = 'me.time.frame'"
+      ]
+    },
+    {
+      "name": "defaultMode",
+      "returnType": "ParMode",
+      "readOnly": false,
+      "description": "Get or set the parameter's default evaluation mode. The mode is one of: ParMode.CONSTANT, ParMode.EXPRESSION, or ParMode.EXPORT, or ParMode.BIND. See Parameter_Dialog#Working_with_Parameter_Modes for more information.",
+      "examples": [
+        "op('geo1').par.tx.defaultMode = ParMode.EXPRESSION"
+      ]
+    },
+    {
+      "name": "order",
+      "returnType": "float",
+      "readOnly": false,
+      "description": "Get or set the parameter's position on the parameter page. Can only be set on Custom Parameters."
+    },
+    {
+      "name": "page",
+      "returnType": "td.Page",
+      "readOnly": false,
+      "description": "Get or set the parameter page the custom parameter is part of. Can only be set on Custom Parameters."
+    },
+    {
+      "name": "sequence",
+      "returnType": "Sequence None",
+      "readOnly": true,
+      "description": "The Sequence this parameter belongs to. None if not in a sequence."
+    },
+    {
+      "name": "sequenceBlock",
+      "returnType": "SequenceBlock None",
+      "readOnly": true,
+      "description": "The SequenceBlock this parameter belongs to. None if not in a sequence."
+    },
+    {
+      "name": "password",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set the parameter's password mode. When True all text is rendered as asterisks. Can only be set on Custom string, int or float parameters. Custom Parameters."
+    },
+    {
+      "name": "mode",
+      "returnType": "ParMode",
+      "readOnly": false,
+      "description": "Get or set the parameter's evaluation mode. The mode is one of: `ParMode.CONSTANT`, `ParMode.EXPRESSION`, or `ParMode.EXPORT`, or `ParMode.BIND`. See Parameter_Dialog#Working_with_Parameter_Modes for more information.",
+      "examples": [
+        "op('geo1').par.tx.mode = ParMode.EXPRESSION"
+      ]
+    },
+    {
+      "name": "prevMode",
+      "returnType": "ParMode",
+      "readOnly": true,
+      "description": "The parameter's previous evaluation mode."
+    },
+    {
+      "name": "menuNames",
+      "returnType": "list",
+      "readOnly": false,
+      "description": "Get or set a list of all possible menu choice names. In the case of non menu parameters, None is returned. Can only be set on Custom Parameters."
+    },
+    {
+      "name": "menuLabels",
+      "returnType": "list",
+      "readOnly": false,
+      "description": "Get or set a list of all possible menu choice labels. In the case of non menu parameters, None is returned. Can only be set on Custom Parameters."
+    },
+    {
+      "name": "menuIndex",
+      "returnType": "int",
+      "readOnly": false,
+      "description": "Get or set a menu constant value by its index."
+    },
+    {
+      "name": "menuSource",
+      "returnType": "str",
+      "readOnly": false,
+      "description": "Get or set an expression that returns an object with .menuItems .menuNames members. This can be used to create a custom menu whose entries dynamically follow that of another menu for example. Simple menu sources include another parameter with a menu, or an object created by `tdu.TableMenu`, `tdu.ParMenu`. Note the outside quotes, as menuSource is an expression, not an object.",
+      "examples": [
+        "p.menuSource = \"op('audiodevin1').par.device\""
+      ]
+    },
+    {
+      "name": "exportOP",
+      "returnType": "OP | None",
+      "readOnly": true,
+      "description": "The operator exporting to this parameter."
+    },
+    {
+      "name": "exportSource",
+      "returnType": "Channel | None",
+      "readOnly": true,
+      "description": "The object exporting to this parameter. Examples: Cell, Channel or None."
+    },
+    {
+      "name": "collapser",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "Returns True if the parameter is a parent of collapsable parameters (ie. a collapser)."
+    },
+    {
+      "name": "collapsable",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "Returns True if the parameter is collapsable."
+    },
+    {
+      "name": "styleCloneImmune",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set the parameter's style clone immunity. When `False`, the parameter definition is matched to any matching master parameter its operator is cloned to. When `True`, it is left unchanged."
+    },
+    {
+      "name": "lastScriptChange",
+      "returnType": "tuple",
+      "readOnly": true,
+      "description": "Return information about when this parameter was last modified by a script. Cleared when the parameter is updated via the UI.",
+      "examples": [
+        "python >>> op('/level1').par.invert.lastScriptChange\nSetInfo(dat=type:textDAT path:/text1, function='<module>', line=1, frame=300061, timeStamp=1613150878)"
+      ]
+    },
+    {
+      "name": "isDefault",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True when the parameter value, expression and mode are in their default settings."
+    },
+    {
+      "name": "isCustom",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True for Custom Parameters."
+    },
+    {
+      "name": "isPulse",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True for pulse parameters."
+    },
+    {
+      "name": "isMomentary",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True for momentary parameters."
+    },
+    {
+      "name": "isMenu",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True for menu parameters."
+    },
+    {
+      "name": "isNumber",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True for numeric parameters."
+    },
+    {
+      "name": "isFloat",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True for floating point numeric parameters."
+    },
+    {
+      "name": "isInt",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True for integer numeric parameters."
+    },
+    {
+      "name": "isOP",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True for OP parameters."
+    },
+    {
+      "name": "isPython",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True for python parameters."
+    },
+    {
+      "name": "isSequence",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True for sequence header parameters."
+    },
+    {
+      "name": "isString",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True for string parameters."
+    },
+    {
+      "name": "isToggle",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True for toggle parameters."
+    },
+    {
+      "name": "valid",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if the referenced parameter currently exists, False if it has been deleted."
+    },
+    {
+      "name": "index",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "A unique identifier for the parameter. May change in the case of custom parameters."
+    },
+    {
+      "name": "style",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Describes the behavior and contents of the custom parameter. Example `'Float'`, `'Int'`, `'Pulse'`, `'XYZ'`, etc."
+    },
+    {
+      "name": "hidden",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "Get the parameter's hidden status. When True the parameter is considered obsolete or irrelevant and should not be modified. They are not shown in the dialog but only maintained for backward compatibility."
+    },
+    {
+      "name": "tuplet",
+      "returnType": "tuple",
+      "readOnly": true,
+      "description": "A tuple of parameters this parameter belongs to. A tuple is typically a set of parameters sharing one line on a parameter dialog. This has largely been replaced by the ParGroup Class."
+    },
+    {
+      "name": "tupletName",
+      "returnType": "str",
+      "readOnly": false,
+      "description": "The tuplet name of a parameter. Example: The tuplet name of a (tx,ty,tz) translate parameter is t."
     }
   ],
   "methods": [
     {
-      "name": "copy",
-      "parameters": [
-        {
-          "name": "Par",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "copy(Par)"
-    },
-    {
       "name": "eval",
+      "signature": "eval()",
+      "returns": "Any",
       "parameters": [],
-      "returns": "Any :",
-      "signature": "eval()"
+      "description": "Evaluate a parameter. This value may be derived by the parameter's constant value, expression, export, or bind, dependent on its mode. Calling `eval` on an OP parameter that can hold multiple OPs will return a single OP if there is only 1 result, a list of OPs if there are more than 1, and None if there are no results.",
+      "examples": [
+        "a = op('geo1').par.tx.eval()"
+      ]
     },
     {
       "name": "evalNorm",
+      "signature": "evalNorm()",
+      "returns": "float",
       "parameters": [],
-      "returns": "float :",
-      "signature": "evalNorm()"
+      "description": "Similar to eval() but the returns the normalized slider value."
     },
     {
       "name": "evalExpression",
+      "signature": "evalExpression()",
+      "returns": "Any",
       "parameters": [],
-      "returns": "Any :",
-      "signature": "evalExpression()"
+      "description": "Evaluate the expression portion of a parameter, if it contains one. This will ignore any exports, etc. Note: the results of evalExpression is always the expression's Python return value, which can be slightly different than `Par.eval()`. For example, in parameters that hold an operator, `.eval()` will always return an operator if it exists, even if the expression actually returns a string path. The evalExpression function would return the string path. To evaluate an arbitrary expression string, that is not inside a parameter, see OP.evalExpression.",
+      "examples": [
+        "a = op('geo1').par.tx.evalExpression()"
+      ]
     },
     {
       "name": "evalExport",
+      "signature": "evalExport()",
+      "returns": "Any",
       "parameters": [],
-      "returns": "Any :",
-      "signature": "evalExport()"
+      "description": "Evaluate the export portion of a parameter, if it contains one. This will ignore any expressions, etc.",
+      "examples": [
+        "a = op('geo1').par.tx.evalExport()"
+      ]
     },
     {
       "name": "evalOPs",
+      "signature": "evalOPs()",
+      "returns": "List[OP]",
       "parameters": [],
-      "returns": "List[ OP ] :",
-      "signature": "evalOPs()"
+      "description": "Evaluate the parameter as series of operators. This is useful for a custom parameter that specifies a list of operator paths for example.",
+      "examples": [
+        "a = op('base1').par.Paths.evalOPs()"
+      ]
     },
     {
       "name": "evalFile",
+      "signature": "evalFile()",
+      "returns": "tdu.FileInfo",
       "parameters": [],
-      "returns": "tdu.FileInfo :",
-      "signature": "evalFile()"
+      "description": "Evaluate the parameter as a file path. This returns a FileInfo object with the full path.",
+      "examples": [
+        "a = op('moviefilein1').par.file.evalFile()\nprint(a.ext)\nprint(a.baseName)\nprint(a.exists)"
+      ]
     },
     {
       "name": "pulse",
+      "signature": "pulse(value=1, frames=0, seconds=0)",
+      "returns": "None",
       "parameters": [
         {
           "name": "value=1",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) The value to pulse this parameter with, default is 1."
         },
         {
           "name": "frames=0",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) Number of frames before restoring the parameter to its original value."
         },
         {
           "name": "seconds=0",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) Number of seconds before restoring the parameter to its original value."
         }
       ],
-      "returns": "None :",
-      "signature": "pulse(value=1, frames=0, seconds=0)"
-    },
-    {
-      "name": "destroy",
-      "parameters": [],
-      "returns": "None :",
-      "signature": "destroy()"
+      "description": "Pulsing sets a parameter to the specific value, cooks the operator, then restores the parameter to its previous value. For pulse type parameters no value or time is specified or used.",
+      "examples": [
+        "op('moviein1').par.reload.pulse(1) #set the reload toggle, then cook\nop('glsl1').par.loadvariablenames.pulse() #activate the pulse parameter\nop('geo1').par.ty.pulse(2, frames=120) #pulse geometry ty for 120 frames\nop('text1').par.text.pulse('GO!', seconds=3) #pulse text TOP string field, for 3 seconds\nop('noise').par.type.pulse('random', seconds=0.5) #pulse noise meny type for half a second"
+      ]
     },
     {
       "name": "reset",
+      "signature": "reset()",
+      "returns": "bool",
       "parameters": [],
-      "returns": "bool :",
-      "signature": "reset()"
+      "description": "Resets the parameter to its default state. Returns true if anything was changed.",
+      "examples": [
+        "op('geo1').par.tx.reset()"
+      ]
     },
     {
-      "name": "isPar",
+      "name": "copy",
+      "signature": "copy(Par)",
+      "returns": "None",
       "parameters": [
         {
-          "name": "par",
-          "type": "Par"
+          "name": "Par",
+          "type": "Any",
+          "description": "The parameter to copy."
         }
       ],
-      "returns": "bool :",
-      "signature": "isPar(par : Par)"
+      "description": "Copy the specified parameter.",
+      "examples": [
+        "op('geo1').par.tx.copy( op('geo2').par.tx )"
+      ]
+    },
+    {
+      "name": "destroy",
+      "signature": "destroy()",
+      "returns": "None",
+      "parameters": [],
+      "description": "Destroy the parameter referenced by this Par. An exception will be raised if the parameter has already been destroyed. Only custom and sequential parameters can be destroyed. Destroying a sequential parameter will destroy its entire block. Note: When any parameter is destroyed, any existing parameter objects will be invalid and should be re-fetched."
+    },
+    {
+      "name": "isSamePar",
+      "signature": "isSamePar(par : Par)",
+      "returns": "bool",
+      "parameters": [
+        {
+          "name": "par : Par",
+          "type": "Any",
+          "description": "The parameter to compare identity with."
+        }
+      ],
+      "description": "True if the provided Par is the same parameter on the same operator. Because `op('container1').par.x == op('container2').par.x` compares values and `op('container1').par.x is op('container1').par.x` is always False (because of TouchDesigner internals), you must use `isSamePar` to compare parameter objects. Similarly `op('container2').par.Myfloat in op('container2').customPars` will return unreliable results."
     }
   ],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/Par_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Par_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the Par_Class wiki page",
+      "url": "https://docs.derivative.ca/Par_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

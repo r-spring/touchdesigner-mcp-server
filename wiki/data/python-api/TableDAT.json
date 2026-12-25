@@ -2,8 +2,8 @@
   "className": "TableDAT",
   "displayName": "TableDAT",
   "category": "Operator",
-  "description": "",
-  "inherits": "DAT",
+  "description": "References a specific Table DAT. Inherits the members and methods of the DAT and OP classes.",
+  "inherits": "DAT, OP",
   "members": [
     {
       "name": "subRow",
@@ -27,13 +27,13 @@
   "methods": [],
   "url": "https://docs.derivative.ca/TableDAT_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=TableDAT_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the TableDAT Class wiki page",
+      "fact": "scraped from the TableDAT_Class wiki page",
       "url": "https://docs.derivative.ca/TableDAT_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

@@ -3,6 +3,11 @@
   "description": "Per-operator version compatibility tracking. Fields: addedIn (first version available), changedIn (versions with notable changes — only populated where a change is substantiated by an official release note), removedIn (if operator was removed).",
   "_provenance": [
     {
+      "fact": "Bundled Python in the 2025 series moved 3.11.10 -> 3.11.15 (build 2025.33070, Jul 16 2026) -> 3.11.18 (build 2025.33550, Dec 06 2026)",
+      "url": "https://docs.derivative.ca/Release_Notes/2025.30000",
+      "quote": "Upgraded to Python 3.11.15. This provides many security fixes since 3.11.10. / Upgraded to Python 3.11.18"
+    },
+    {
       "fact": "POPs (Point Operators) are the flagship new operator family of the 2025 official release — the first new operator family in over a decade.",
       "url": "https://derivative.ca/community-post/2025-official-update/73153",
       "quote": "This year's release is quite special with the introduction of a completely new family of operators called Point Operators (POPs)... This is the first new operator family we've added in over a decade and it promises to be a game changer for the way you work in TouchDesigner!"
@@ -130,7 +135,7 @@
       "addedIn": "099",
       "changedIn": [],
       "removedIn": null,
-      "notes": "Python scripting CHOP — bundled Python version tracks the TD release (3.7.2 in 2021 official, 3.9.5 from 2022, 3.11.10 in 2025)"
+      "notes": "Python scripting CHOP — bundled Python version tracks the TD release (3.7.2 in 2021 official, 3.9.5 from 2022, 3.11.10 to 3.11.18 across 2025 builds)"
     },
     "movie_file_in_top": {
       "name": "Movie File In TOP",
@@ -372,14 +377,6 @@
       "removedIn": null,
       "notes": "Custom GLSL compute shaders for point data; part of the POP family introduced in the 2025 release"
     },
-    "force_pop": {
-      "name": "Force POP",
-      "category": "POP",
-      "addedIn": "2025",
-      "changedIn": [],
-      "removedIn": null,
-      "notes": "Apply forces to point systems; part of the POP family introduced in the 2025 release"
-    },
     "opencolorio_top": {
       "name": "OpenColorIO TOP",
       "category": "TOP",
@@ -403,6 +400,78 @@
       "changedIn": [],
       "removedIn": null,
       "notes": "Disguise/d3 RenderStream integration"
+    },
+    "script_pop": {
+      "name": "Script POP",
+      "category": "POP",
+      "addedIn": "2025",
+      "changedIn": [],
+      "removedIn": null,
+      "notes": "Build POP geometry and data with Python (added in build 2025.33070)"
+    },
+    "gltf_in_comp": {
+      "name": "glTF In COMP",
+      "category": "COMP",
+      "addedIn": "2025",
+      "changedIn": [],
+      "removedIn": null,
+      "notes": "Load .gltf/.glb files with cameras, lights, animations and materials (added in build 2025.33070)"
+    },
+    "gltf_out_comp": {
+      "name": "glTF Out COMP",
+      "category": "COMP",
+      "addedIn": "2025",
+      "changedIn": [],
+      "removedIn": null,
+      "notes": "Write geometry as .glb or .gltf files (added in build 2025.33070)"
+    },
+    "time_filter_pop": {
+      "name": "Time Filter POP",
+      "category": "POP",
+      "addedIn": "2025",
+      "changedIn": [],
+      "removedIn": null,
+      "notes": "Filter point, primitive or vertex attributes over time (added in build 2025.33230)"
+    },
+    "nuitrack_chop": {
+      "name": "Nuitrack CHOP",
+      "category": "CHOP",
+      "addedIn": "2025",
+      "changedIn": [],
+      "removedIn": null,
+      "notes": "Skeleton tracking with the Nuitrack SDK; Windows only, needs a Nuitrack license (added in build 2025.33230)"
+    },
+    "nuitrack_top": {
+      "name": "Nuitrack TOP",
+      "category": "TOP",
+      "addedIn": "2025",
+      "changedIn": [],
+      "removedIn": null,
+      "notes": "Depth and image streams with the Nuitrack SDK; Windows only, needs a Nuitrack license (added in build 2025.33230)"
+    },
+    "color_mix_pop": {
+      "name": "Color Mix POP",
+      "category": "POP",
+      "addedIn": "2025",
+      "changedIn": [],
+      "removedIn": null,
+      "notes": "Multiple color operations in one operator, laid out like Math Mix POP (added in build 2025.33550)"
+    },
+    "delaunay_pop": {
+      "name": "Delaunay POP",
+      "category": "POP",
+      "addedIn": "2025",
+      "changedIn": [],
+      "removedIn": null,
+      "notes": "Fill the space between points with non-overlapping triangles (added in build 2025.33550)"
+    },
+    "force_radial_pop": {
+      "name": "Force Radial POP",
+      "category": "POP",
+      "addedIn": "2025",
+      "changedIn": [],
+      "removedIn": null,
+      "notes": "Apply forces to point systems; part of the POP family introduced in the 2025 release"
     }
   }
 }

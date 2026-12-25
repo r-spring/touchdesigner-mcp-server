@@ -20,35 +20,50 @@
   "methods": [
     {
       "name": "len",
-      "signature": "lenlen(AttribList)",
+      "signature": "len(AttribList)",
       "returns": "int",
-      "parameters": [],
-      "description": "Returns the total number of values."
+      "parameters": [
+        {
+          "name": "AttribList",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Returns the total number of values.",
+      "examples": [
+        "a = len(op('box1').points(\"P\", delayed=False))"
+      ]
     },
     {
       "name": "[]",
       "signature": "[index]",
       "returns": "int float tuple",
       "parameters": [],
-      "description": "Get a specific attribute value given an integer index."
+      "description": "Get a specific attribute value given an integer index.",
+      "examples": [
+        "n = op('box1').points(\"P\")[0]"
+      ]
     },
     {
       "name": "Iterator",
-      "signature": "IteratorIterator",
+      "signature": "Iterator",
       "returns": "int float tuple",
       "parameters": [],
-      "description": "Iterate over each attribute value."
+      "description": "Iterate over each attribute value.",
+      "examples": [
+        "for p in op('box1').points(\"P\"):\n\t# do something with p, which is a tuple"
+      ]
     }
   ],
   "url": "https://docs.derivative.ca/AttribList_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=AttribList_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the AttribList Class wiki page",
+      "fact": "scraped from the AttribList_Class wiki page",
       "url": "https://docs.derivative.ca/AttribList_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

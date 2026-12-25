@@ -4,9 +4,14 @@
   "_verificationNote": "WP3.5 applied. Every previously-asserted per-method/member 'addedIn' value (e.g. passive=2020, numpyArray=2020, cudaMemory=2021, loadTox-async=2021) and every 'changedIn' record was unverifiable from the authoritative source pages and has therefore been removed (verify-or-omit). Fabricated members App.pythonVersion and App.gpuMemoryUsed were deleted (App class exposes pythonExecutable, not pythonVersion; gpuMemoryUsed is not listed). Entries without an addedIn carry no version claim.",
   "_provenance": [
     {
-      "fact": "Latest TouchDesigner official build is 2025.32820, released 06 May 2026; no 2024 official series exists (timeline goes 2023 -> 2025).",
-      "url": "https://derivative.ca/download/archive",
-      "quote": "2025.32820 ... 06 May, 2026"
+      "fact": "The latest official build is 2025.33550, released Dec 06 2026; the 2025 series is the current official series",
+      "url": "https://docs.derivative.ca/Release_Notes/2025.30000",
+      "quote": "== Build 2025.33550 Dec 06, 2026 == Hotfix for 2025.33500 GLSL COMP bug, please use this build in place of 2025.33500."
+    },
+    {
+      "fact": "Bundled Python in the 2025 series moved 3.11.10 -> 3.11.15 (build 2025.33070, Jul 16 2026) -> 3.11.18 (build 2025.33550, Dec 06 2026)",
+      "url": "https://docs.derivative.ca/Release_Notes/2025.30000",
+      "quote": "Upgraded to Python 3.11.15. This provides many security fixes since 3.11.10. / Upgraded to Python 3.11.18"
     },
     {
       "fact": "TouchDesigner 2025 official core Python version is 3.11.10.",
@@ -168,31 +173,106 @@
         }
       },
       "members": {
-        "name": { "changedIn": [], "description": "Operator name" },
-        "path": { "changedIn": [], "description": "Full path of the operator" },
-        "id": { "changedIn": [], "description": "Unique integer ID" },
-        "valid": { "changedIn": [], "description": "True if operator exists and is valid" },
-        "parent": { "changedIn": [], "description": "Parent component" },
-        "par": { "changedIn": [], "description": "Parameter collection" },
-        "inputs": { "changedIn": [], "description": "List of input connections" },
-        "outputs": { "changedIn": [], "description": "List of output connections" },
-        "tags": { "changedIn": [], "description": "Set of string tags" },
-        "type": { "changedIn": [], "description": "Operator type string" },
-        "family": { "changedIn": [], "description": "Operator family (CHOP, TOP, etc.)" },
-        "isCHOP": { "changedIn": [], "description": "True if operator is a CHOP" },
-        "isTOP": { "changedIn": [], "description": "True if operator is a TOP" },
-        "isDAT": { "changedIn": [], "description": "True if operator is a DAT" },
-        "isSOP": { "changedIn": [], "description": "True if operator is a SOP" },
-        "isCOMP": { "changedIn": [], "description": "True if operator is a COMP" },
-        "isMATERIAL": { "changedIn": [], "description": "True if operator is a MAT" },
-        "storage": { "changedIn": [], "description": "Dictionary of stored values" },
-        "extensions": { "changedIn": [], "description": "List of operator extensions" },
-        "errors": { "changedIn": [], "description": "List of current error strings" },
-        "warnings": { "changedIn": [], "description": "List of current warning strings" },
-        "color": { "changedIn": [], "description": "Operator node color (RGB tuple)" },
-        "comment": { "changedIn": [], "description": "Operator comment string" },
-        "bypass": { "changedIn": [], "description": "True if operator is bypassed" },
-        "lock": { "changedIn": [], "description": "True if operator is locked" },
+        "name": {
+          "changedIn": [],
+          "description": "Operator name"
+        },
+        "path": {
+          "changedIn": [],
+          "description": "Full path of the operator"
+        },
+        "id": {
+          "changedIn": [],
+          "description": "Unique integer ID"
+        },
+        "valid": {
+          "changedIn": [],
+          "description": "True if operator exists and is valid"
+        },
+        "parent": {
+          "changedIn": [],
+          "description": "Parent component"
+        },
+        "par": {
+          "changedIn": [],
+          "description": "Parameter collection"
+        },
+        "inputs": {
+          "changedIn": [],
+          "description": "List of input connections"
+        },
+        "outputs": {
+          "changedIn": [],
+          "description": "List of output connections"
+        },
+        "tags": {
+          "changedIn": [],
+          "description": "Set of string tags"
+        },
+        "type": {
+          "changedIn": [],
+          "description": "Operator type string"
+        },
+        "family": {
+          "changedIn": [],
+          "description": "Operator family (CHOP, TOP, etc.)"
+        },
+        "isCHOP": {
+          "changedIn": [],
+          "description": "True if operator is a CHOP"
+        },
+        "isTOP": {
+          "changedIn": [],
+          "description": "True if operator is a TOP"
+        },
+        "isDAT": {
+          "changedIn": [],
+          "description": "True if operator is a DAT"
+        },
+        "isSOP": {
+          "changedIn": [],
+          "description": "True if operator is a SOP"
+        },
+        "isCOMP": {
+          "changedIn": [],
+          "description": "True if operator is a COMP"
+        },
+        "isMATERIAL": {
+          "changedIn": [],
+          "description": "True if operator is a MAT"
+        },
+        "storage": {
+          "changedIn": [],
+          "description": "Dictionary of stored values"
+        },
+        "extensions": {
+          "changedIn": [],
+          "description": "List of operator extensions"
+        },
+        "errors": {
+          "changedIn": [],
+          "description": "List of current error strings"
+        },
+        "warnings": {
+          "changedIn": [],
+          "description": "List of current warning strings"
+        },
+        "color": {
+          "changedIn": [],
+          "description": "Operator node color (RGB tuple)"
+        },
+        "comment": {
+          "changedIn": [],
+          "description": "Operator comment string"
+        },
+        "bypass": {
+          "changedIn": [],
+          "description": "True if operator is bypassed"
+        },
+        "lock": {
+          "changedIn": [],
+          "description": "True if operator is locked"
+        },
         "viewer": {
           "changedIn": [],
           "description": "Viewer settings for this operator"
@@ -219,13 +299,34 @@
         }
       },
       "members": {
-        "numChans": { "changedIn": [], "description": "Number of channels" },
-        "numSamples": { "changedIn": [], "description": "Number of samples" },
-        "rate": { "changedIn": [], "description": "Sample rate in Hz" },
-        "start": { "changedIn": [], "description": "Start sample index" },
-        "end": { "changedIn": [], "description": "End sample index" },
-        "export": { "changedIn": [], "description": "True if CHOP is being exported" },
-        "isTimeSlice": { "changedIn": [], "description": "True if CHOP is time-sliced" }
+        "numChans": {
+          "changedIn": [],
+          "description": "Number of channels"
+        },
+        "numSamples": {
+          "changedIn": [],
+          "description": "Number of samples"
+        },
+        "rate": {
+          "changedIn": [],
+          "description": "Sample rate in Hz"
+        },
+        "start": {
+          "changedIn": [],
+          "description": "Start sample index"
+        },
+        "end": {
+          "changedIn": [],
+          "description": "End sample index"
+        },
+        "export": {
+          "changedIn": [],
+          "description": "True if CHOP is being exported"
+        },
+        "isTimeSlice": {
+          "changedIn": [],
+          "description": "True if CHOP is time-sliced"
+        }
       }
     },
     "TOP": {
@@ -248,10 +349,22 @@
         }
       },
       "members": {
-        "width": { "changedIn": [], "description": "Texture width in pixels" },
-        "height": { "changedIn": [], "description": "Texture height in pixels" },
-        "depth": { "changedIn": [], "description": "Texture depth (3D textures)" },
-        "format": { "changedIn": [], "description": "Pixel format string" }
+        "width": {
+          "changedIn": [],
+          "description": "Texture width in pixels"
+        },
+        "height": {
+          "changedIn": [],
+          "description": "Texture height in pixels"
+        },
+        "depth": {
+          "changedIn": [],
+          "description": "Texture depth (3D textures)"
+        },
+        "format": {
+          "changedIn": [],
+          "description": "Pixel format string"
+        }
       }
     },
     "DAT": {
@@ -319,9 +432,18 @@
         }
       },
       "members": {
-        "numRows": { "changedIn": [], "description": "Number of rows" },
-        "numCols": { "changedIn": [], "description": "Number of columns" },
-        "text": { "changedIn": [], "description": "Full text content of the DAT" }
+        "numRows": {
+          "changedIn": [],
+          "description": "Number of rows"
+        },
+        "numCols": {
+          "changedIn": [],
+          "description": "Number of columns"
+        },
+        "text": {
+          "changedIn": [],
+          "description": "Full text content of the DAT"
+        }
       }
     },
     "SOP": {
@@ -339,9 +461,18 @@
         }
       },
       "members": {
-        "numPoints": { "changedIn": [], "description": "Total number of points" },
-        "numPrims": { "changedIn": [], "description": "Total number of primitives" },
-        "numVertices": { "changedIn": [], "description": "Total number of vertices" }
+        "numPoints": {
+          "changedIn": [],
+          "description": "Total number of points"
+        },
+        "numPrims": {
+          "changedIn": [],
+          "description": "Total number of primitives"
+        },
+        "numVertices": {
+          "changedIn": [],
+          "description": "Total number of vertices"
+        }
       }
     },
     "COMP": {
@@ -374,11 +505,26 @@
         }
       },
       "members": {
-        "children": { "changedIn": [], "description": "List of all child operators" },
-        "numChildren": { "changedIn": [], "description": "Number of child operators" },
-        "currentChild": { "changedIn": [], "description": "Currently selected child operator" },
-        "selectedChildren": { "changedIn": [], "description": "List of selected child operators" },
-        "extensions": { "changedIn": [], "description": "List of extension class instances" }
+        "children": {
+          "changedIn": [],
+          "description": "List of all child operators"
+        },
+        "numChildren": {
+          "changedIn": [],
+          "description": "Number of child operators"
+        },
+        "currentChild": {
+          "changedIn": [],
+          "description": "Currently selected child operator"
+        },
+        "selectedChildren": {
+          "changedIn": [],
+          "description": "List of selected child operators"
+        },
+        "extensions": {
+          "changedIn": [],
+          "description": "List of extension class instances"
+        }
       }
     },
     "App": {
@@ -391,16 +537,46 @@
         }
       },
       "members": {
-        "version": { "changedIn": [], "description": "TouchDesigner version string" },
-        "build": { "changedIn": [], "description": "Build number string" },
-        "binFolder": { "changedIn": [], "description": "Path to TD binary folder" },
-        "samplesFolder": { "changedIn": [], "description": "Path to TD samples folder" },
-        "userPaletteFolder": { "changedIn": [], "description": "Path to user palette folder" },
-        "desktopFolder": { "changedIn": [], "description": "Path to user desktop" },
-        "product": { "changedIn": [], "description": "Product name string" },
-        "launchTime": { "changedIn": [], "description": "Application launch time" },
-        "osVersion": { "changedIn": [], "description": "Operating system version string" },
-        "pythonExecutable": { "changedIn": [], "description": "Path to the Python executable bundled with this TD build" }
+        "version": {
+          "changedIn": [],
+          "description": "TouchDesigner version string"
+        },
+        "build": {
+          "changedIn": [],
+          "description": "Build number string"
+        },
+        "binFolder": {
+          "changedIn": [],
+          "description": "Path to TD binary folder"
+        },
+        "samplesFolder": {
+          "changedIn": [],
+          "description": "Path to TD samples folder"
+        },
+        "userPaletteFolder": {
+          "changedIn": [],
+          "description": "Path to user palette folder"
+        },
+        "desktopFolder": {
+          "changedIn": [],
+          "description": "Path to user desktop"
+        },
+        "product": {
+          "changedIn": [],
+          "description": "Product name string"
+        },
+        "launchTime": {
+          "changedIn": [],
+          "description": "Application launch time"
+        },
+        "osVersion": {
+          "changedIn": [],
+          "description": "Operating system version string"
+        },
+        "pythonExecutable": {
+          "changedIn": [],
+          "description": "Path to the Python executable bundled with this TD build"
+        }
       }
     },
     "Project": {
@@ -418,11 +594,26 @@
         }
       },
       "members": {
-        "name": { "changedIn": [], "description": "Project file name" },
-        "folder": { "changedIn": [], "description": "Project folder path" },
-        "saveVersion": { "changedIn": [], "description": "TD version when project was last saved" },
-        "cookRate": { "changedIn": [], "description": "Target cook rate in FPS" },
-        "realTime": { "changedIn": [], "description": "True if running in real-time mode" }
+        "name": {
+          "changedIn": [],
+          "description": "Project file name"
+        },
+        "folder": {
+          "changedIn": [],
+          "description": "Project folder path"
+        },
+        "saveVersion": {
+          "changedIn": [],
+          "description": "TD version when project was last saved"
+        },
+        "cookRate": {
+          "changedIn": [],
+          "description": "Target cook rate in FPS"
+        },
+        "realTime": {
+          "changedIn": [],
+          "description": "True if running in real-time mode"
+        }
       }
     }
   }

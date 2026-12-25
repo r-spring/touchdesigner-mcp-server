@@ -3,13 +3,14 @@
   "id": "line_metrics_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "You can add metrics attributes to Line Strips. They can be created as point attribute or the vertex attributes. This gives good information about the points and the context they are in. For each point you can get the direction to the next and previous points, or the distance back to the start of the line strip, or the line strip number it is in… things useful for Math POPs or Lookup POPs. A convenience of the Line Metrics POP is to give nice values to awkward situations like co-incident points (two or more consecutive points in the same location), especially direction vectors. That’s what the Continuous Direction parameter does. It would work with Direction to Next, Direction to Previous, and do nice things to the Tangent vectors by keeping them in line.",
+  "description": "You can add metrics attributes to Line Strips. They can be created as point attribute or the vertex attributes. This gives good information about the points and the context they are in. For each point you can get the direction to the next and previous points, or the distance back to the start of the line strip, or the line strip number it is in… things useful for Math POPs or Lookup POPs. A convenience of the Line Metrics POP is to give nice values to awkward situations like co-incident points (two or more consecutive points in the same location), especially direction vectors. That’s what the Continuous Direction parameter does. It would work with Direction to Next, Direction to Previous, and do nice things to the Tangent vectors by keeping them in line. See also POP Rotations",
   "parameters": [
     {
       "name": "Attribute Class",
       "parName": "attrclass",
       "label": "Attribute Class",
       "type": "Menu",
+      "page": "Neighbor",
       "description": "Makes the POP operate on point attributes, vertex attributes or primitive attributes where applicable.",
       "isReadOnly": false,
       "menuItems": [
@@ -26,15 +27,12 @@
       "parName": "dispnext",
       "label": "Displacement to Next",
       "type": "Toggle",
+      "page": "Neighbor",
       "description": "Whether to output an attribute with the displacement to the next vertex in the line strip.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "dispnext",
         "dispnextname"
-      ],
-      "menuLabels": [
-        "Displacement to Next",
-        "Displacement to Next Attrib Name"
       ]
     },
     {
@@ -42,15 +40,12 @@
       "parName": "dispprev",
       "label": "Displacement to Previous",
       "type": "Toggle",
+      "page": "Neighbor",
       "description": "Whether to output an attribute with the displacement to the previous vertex in the line strip.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "dispprev",
         "dispprevname"
-      ],
-      "menuLabels": [
-        "Displacement to Previous",
-        "Displacement to Previous Attrib Name"
       ]
     },
     {
@@ -58,15 +53,12 @@
       "parName": "distnext",
       "label": "Distance to Next",
       "type": "Toggle",
+      "page": "Neighbor",
       "description": "Whether to output an attribute with the distance to the next vertex in the line strip.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "distnext",
         "distnextname"
-      ],
-      "menuLabels": [
-        "Distance to Next",
-        "Distance to Next Attrib Name"
       ]
     },
     {
@@ -74,15 +66,12 @@
       "parName": "distprev",
       "label": "Distance to Previous",
       "type": "Toggle",
+      "page": "Neighbor",
       "description": "Whether to output an attribute with the distance to the previous vertex in the line strip.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "distprev",
         "distprevname"
-      ],
-      "menuLabels": [
-        "Distance to Previous",
-        "Distance to Previous Attrib Name"
       ]
     },
     {
@@ -90,15 +79,12 @@
       "parName": "dirnext",
       "label": "Direction to Next",
       "type": "Toggle",
+      "page": "Neighbor",
       "description": "Whether to output an attribute with the direction to the next vertex in the line strip.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "dirnext",
         "dirnextname"
-      ],
-      "menuLabels": [
-        "Direction to Next",
-        "Direction to Next Attrib Name"
       ]
     },
     {
@@ -106,15 +92,12 @@
       "parName": "dirprev",
       "label": "Direction to Previous",
       "type": "Toggle",
+      "page": "Neighbor",
       "description": "Whether to output an attribute with the direction to the previous vertex in the line strip.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "dirprev",
         "dirprevname"
-      ],
-      "menuLabels": [
-        "Direction to Previous",
-        "Direction to Previous Attrib Name"
       ]
     },
     {
@@ -122,15 +105,12 @@
       "parName": "tangent",
       "label": "Tangent",
       "type": "Toggle",
+      "page": "Neighbor",
       "description": "Output a tangent attribute for each point.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "tangent",
         "tangentname"
-      ],
-      "menuLabels": [
-        "Tangent",
-        "Tangent Attrib Name"
       ]
     },
     {
@@ -138,15 +118,12 @@
       "parName": "curvature",
       "label": "Curvature",
       "type": "Toggle",
+      "page": "Neighbor",
       "description": "Whether to output an attribute containing the curvature.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "curvature",
         "curvaturename"
-      ],
-      "menuLabels": [
-        "Curvature",
-        "Curvature Attrib Name"
       ]
     },
     {
@@ -154,15 +131,12 @@
       "parName": "angleperdist",
       "label": "Angle per Distance",
       "type": "Toggle",
+      "page": "Neighbor",
       "description": "Whether to output Angle per Distance.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "angleperdist",
         "angleperdistname"
-      ],
-      "menuLabels": [
-        "Angle per Distance",
-        "Angle per Distance Attrib Name"
       ]
     },
     {
@@ -170,6 +144,7 @@
       "parName": "continuousdir",
       "label": "Continuous Direction",
       "type": "Toggle",
+      "page": "Neighbor",
       "description": "Enable returning continuous directions for co-incident points",
       "isReadOnly": false
     },
@@ -178,23 +153,103 @@
       "parName": "maxneighbors",
       "label": "Max Neighbors",
       "type": "Int",
+      "page": "Neighbor",
       "description": "When computing Direction vector, how far to look when points are in same position as next or previous points.",
       "isReadOnly": false
+    },
+    {
+      "name": "Normal",
+      "parName": "normal",
+      "label": "Normal",
+      "type": "Toggle",
+      "page": "Orientation",
+      "description": "Whether to output an attribute containing the normal.",
+      "isReadOnly": false,
+      "components": [
+        "normal",
+        "normalname"
+      ]
+    },
+    {
+      "name": "Binormal",
+      "parName": "binormal",
+      "label": "Binormal",
+      "type": "Toggle",
+      "page": "Orientation",
+      "description": "Whether to output an attribute containing the binormal.",
+      "isReadOnly": false,
+      "components": [
+        "binormal",
+        "binormalname"
+      ]
+    },
+    {
+      "name": "Quaternion",
+      "parName": "quaternion",
+      "label": "Quaternion",
+      "type": "Toggle",
+      "page": "Orientation",
+      "description": "Whether to output an attribute containing the tangent-normal-binormal frame orientation as a quaternion.",
+      "isReadOnly": false,
+      "components": [
+        "quaternion",
+        "quaternionname"
+      ]
+    },
+    {
+      "name": "Rotation Matrix",
+      "parName": "rotmat",
+      "label": "Rotation Matrix",
+      "type": "Toggle",
+      "page": "Orientation",
+      "description": "Whether to output an attribute containing the tangent-normal-binormal frame orientation as a rotation matrix.",
+      "isReadOnly": false,
+      "components": [
+        "rotmat",
+        "rotmatname"
+      ]
+    },
+    {
+      "name": "Transform Matrix",
+      "parName": "transformmat",
+      "label": "Transform Matrix",
+      "type": "Toggle",
+      "page": "Orientation",
+      "description": "Whether to output an attribute containing the tangent-normal-binormal frame orientation as a transform matrix.",
+      "isReadOnly": false,
+      "components": [
+        "transformmat",
+        "transformmatname"
+      ]
+    },
+    {
+      "name": "Input Seed Orientation",
+      "parName": "useinputorient",
+      "label": "Input Seed Orientation",
+      "type": "Toggle",
+      "page": "Orientation",
+      "description": "Enables using an input attribute to define the initial orientation at each line‑strip starting point, using either quaternions or transform matrices.",
+      "isReadOnly": false,
+      "menuItems": [
+        "useinputorient",
+        "inputorientattr"
+      ],
+      "menuLabels": [
+        "Input Seed Orientation",
+        "Input Seed Orientation Attrib Name"
+      ]
     },
     {
       "name": "Distance from Start",
       "parName": "diststart",
       "label": "Distance from Start",
       "type": "Toggle",
+      "page": "Line Strip",
       "description": "Whether to output an attribute with the distance from the start of the line strip.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "diststart",
         "diststartname"
-      ],
-      "menuLabels": [
-        "Distance from Start",
-        "Distance from Start Attrib Name"
       ]
     },
     {
@@ -202,15 +257,12 @@
       "parName": "distend",
       "label": "Distance from End",
       "type": "Toggle",
+      "page": "Line Strip",
       "description": "Whether to output an attribute with the distance from the end of the line strip.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "distend",
         "distendname"
-      ],
-      "menuLabels": [
-        "Distance from End",
-        "Distance from End Attrib Name"
       ]
     },
     {
@@ -218,15 +270,12 @@
       "parName": "diststartnorm",
       "label": "Distance from Start Normalized",
       "type": "Toggle",
+      "page": "Line Strip",
       "description": "Whether to output an attribute with the normalized distance from the start of the line strip.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "diststartnorm",
         "diststartnormname"
-      ],
-      "menuLabels": [
-        "Distance from Start Normalized",
-        "Distance from Start Normalized Attrib Name"
       ]
     },
     {
@@ -234,15 +283,12 @@
       "parName": "distendnorm",
       "label": "Distance from End Normalized",
       "type": "Toggle",
+      "page": "Line Strip",
       "description": "Whether to output an attribute with the normalized distance from the end of the line strip.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "distendnorm",
         "distendnormname"
-      ],
-      "menuLabels": [
-        "Distance from End Normalized",
-        "Distance from End Normalized Attrib Name"
       ]
     },
     {
@@ -250,15 +296,12 @@
       "parName": "primlen",
       "label": "Line Strip Length",
       "type": "Toggle",
+      "page": "Line Strip",
       "description": "Enable addition of line strip length attribute.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "primlen",
         "primlenname"
-      ],
-      "menuLabels": [
-        "Line Strip Length",
-        "Line Strip Length Attrib Name"
       ]
     },
     {
@@ -266,6 +309,7 @@
       "parName": "primlenprim",
       "label": "Length Attrib Primitive Attribute",
       "type": "Toggle",
+      "page": "Line Strip",
       "description": "When on, the attribute created for the length of the line strip is a primitive attribute.",
       "isReadOnly": false
     },
@@ -274,15 +318,12 @@
       "parName": "pointindex",
       "label": "Vert Index in Line Strip",
       "type": "Toggle",
+      "page": "Index",
       "description": "Output the vertex index for each point, assuming unique.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "pointindex",
         "pointindexname"
-      ],
-      "menuLabels": [
-        "Vert Index in Line Strip",
-        "Vert Index Attrib Name"
       ]
     },
     {
@@ -290,15 +331,12 @@
       "parName": "numverts",
       "label": "Number of Verts in Line Strip",
       "type": "Toggle",
+      "page": "Index",
       "description": "Outputs attribute for number of vertices in current point's like strip.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "numverts",
         "numvertsname"
-      ],
-      "menuLabels": [
-        "Number of Verts in Line Strip",
-        "Number of Verts Attrib Name"
       ]
     },
     {
@@ -306,15 +344,12 @@
       "parName": "vertindexnorm",
       "label": "Vert Index in Line Strip Normalized",
       "type": "Toggle",
+      "page": "Index",
       "description": "Output the vertex index normalized to 0-1 for each point, assuming unique.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "vertindexnorm",
         "vertindexnormname"
-      ],
-      "menuLabels": [
-        "Vert Index in Line Strip Normalized",
-        "Vert Index Normalized Attrib Name"
       ]
     },
     {
@@ -322,15 +357,12 @@
       "parName": "linestripindex",
       "label": "Line Strip Index",
       "type": "Toggle",
+      "page": "Index",
       "description": "Enable addition of line strip index attribute.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "linestripindex",
         "linestripindexname"
-      ],
-      "menuLabels": [
-        "Line Strip Index",
-        "Line Strip Index Attrib Name"
       ]
     },
     {
@@ -338,16 +370,40 @@
       "parName": "lsindexnorm",
       "label": "Line Strip Index Normalized",
       "type": "Toggle",
+      "page": "Index",
       "description": "Enable addition of normalized line strip index attribute.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "lsindexnorm",
         "lsindexnormname"
-      ],
-      "menuLabels": [
-        "Line Strip Index Normalized",
-        "Line Strip Index Normalized Attrib Name"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -367,13 +423,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Line_Metrics_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Line_Metrics_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Line_Metrics_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

@@ -5,13 +5,14 @@
   "category": "TOP",
   "subcategory": "",
   "url": "https://docs.derivative.ca/ST2110_Out_TOP",
-  "description": "Support for Blackmagic, AJA and Deltacast ST2110 devices. To obtain the SDPs generated for the output essences, use an [[Info DAT]] and choose which SDP to obtain. See also [[ST2110 In TOP]], [[ST2110 Device CHOP]].",
+  "description": "Support for Blackmagic and AJA ST2110 devices. Note: Support for Deltacast IP devices will be removed in future builds. To obtain the SDPs generated for the output essences, use an Info DAT and choose which SDP to obtain. This operator allows you to inject a Timecode into its output using a Timecode Object parameter. See also ST2110 In TOP, ST2110 Device CHOP.",
   "parameters": [
     {
       "name": "Active",
       "parName": "active",
       "label": "Active",
       "type": "Toggle",
+      "page": "Video",
       "description": "Controls if this node is sending out data over the ST2110 device.",
       "isReadOnly": false
     },
@@ -20,6 +21,7 @@
       "parName": "st2110devicechop",
       "label": "ST2110 Device CHOP",
       "type": "CHOP",
+      "page": "Video",
       "description": "Since a NIC has one set of settings such as DHCP/IP settings, that is controlled for each device using the ST2110 Device CHOP. This node will use that device to discover available output channels, and use the settings configured in that node for it's operation.",
       "isReadOnly": false
     },
@@ -28,6 +30,7 @@
       "parName": "device",
       "label": "Device",
       "type": "Menu",
+      "page": "Video",
       "description": "Will be populated when the ST2110 Device CHOP is active and configured properly. Select which output channel on the device to use.",
       "isReadOnly": false
     },
@@ -36,6 +39,7 @@
       "parName": "videodestip",
       "label": "Video Destination IP",
       "type": "Str",
+      "page": "Video",
       "description": "The multicast IP address that the video essence should be sent on.",
       "isReadOnly": false
     },
@@ -44,6 +48,7 @@
       "parName": "videosourceport",
       "label": "Video Source Port",
       "type": "Int",
+      "page": "Video",
       "description": "The local network port number that the video essence should be sent from. Some devices will auto-select this port.",
       "isReadOnly": false
     },
@@ -52,6 +57,7 @@
       "parName": "videodestport",
       "label": "Video Destination Port",
       "type": "Int",
+      "page": "Video",
       "description": "The destination network port number that the video essence should be sent to.",
       "isReadOnly": false
     },
@@ -60,6 +66,7 @@
       "parName": "videopayloadid",
       "label": "Video Payload Id",
       "type": "Int",
+      "page": "Video",
       "description": "The Payload Id number to assign to the RTP packets for the video essence. Usually 96 for video.",
       "isReadOnly": false
     },
@@ -68,31 +75,36 @@
       "parName": "signalformat",
       "label": "Signal Format",
       "type": "Menu",
+      "page": "Video",
       "description": "The Video Signal Format to send the video as.",
       "isReadOnly": false
     },
     {
-      "name": "Output Pixel Format",
-      "parName": "outputpixelformat",
-      "label": "Output Pixel Format",
+      "name": "Output Bit Depth",
+      "parName": "outputbitdepth",
+      "label": "Output Bit Depth",
       "type": "Menu",
+      "page": "Video",
       "description": "The Pixel Format to send data over the wire as.",
       "isReadOnly": false,
       "menuItems": [
         "fixed8",
+        "fixed8key8",
         "fixed10"
       ],
       "menuLabels": [
         "8-bit",
+        "8-bit + 8-bit Key (Alpha)",
         "10-bit"
       ]
     },
     {
-      "name": "Timecode Object/CHOP/DAT",
-      "parName": "timecodeop",
-      "label": "Timecode Object/CHOP/DAT",
-      "type": "CHOP",
-      "description": "For devices that support timecode, this can point to a [[Timecode]] source to send over the ancillary essence.",
+      "name": "Blackmagic IP10",
+      "parName": "blackmagicip10",
+      "label": "Blackmagic IP10",
+      "type": "Toggle",
+      "page": "Video",
+      "description": "For Blackmagic devices, this causes 59.94 and 60Hz UHD/4K signals to use the IP10 codec, which is a codec that allows the 12G bandwidth requirements of these signals to be sent over 10G wires.",
       "isReadOnly": false
     },
     {
@@ -100,6 +112,7 @@
       "parName": "memorymode",
       "label": "Memory Mode",
       "type": "Menu",
+      "page": "Video",
       "description": "Controls how the video data is copied to the output device.",
       "isReadOnly": false,
       "menuItems": [
@@ -114,10 +127,56 @@
       ]
     },
     {
+      "name": "Timecode Object/CHOP/DAT",
+      "parName": "timecodeop",
+      "label": "Timecode Object/CHOP/DAT",
+      "type": "CHOP",
+      "page": "Video",
+      "description": "For devices that support timecode, this can point to a Timecode source to send over the ancillary essence.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Ancillary Dest IP",
+      "parName": "ancillarydestip",
+      "label": "Ancillary Dest IP",
+      "type": "Str",
+      "page": "Video",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Ancillary Source Port",
+      "parName": "ancillarysourceport",
+      "label": "Ancillary Source Port",
+      "type": "Int",
+      "page": "Video",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Ancillary Destination Port",
+      "parName": "ancillarydestport",
+      "label": "Ancillary Destination Port",
+      "type": "Int",
+      "page": "Video",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Ancillary Payload Id",
+      "parName": "ancillarypayloadid",
+      "label": "Ancillary Payload Id",
+      "type": "Int",
+      "page": "Video",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
       "name": "Audio CHOP",
       "parName": "audiochop",
       "label": "Audio CHOP",
       "type": "CHOP",
+      "page": "Audio",
       "description": "A timesliced audio CHOP that is either 44110 or 48000 Hz, but not all devices support both of those sample rates. This will be sent out over the audio essence.",
       "isReadOnly": false
     },
@@ -126,6 +185,7 @@
       "parName": "audiobufferlength",
       "label": "Audio Buffer Length",
       "type": "Float",
+      "page": "Audio",
       "description": "How long of an audio buffer queue to hold. This helps avoid audio pops in the event video generation stutters.",
       "isReadOnly": false
     },
@@ -134,6 +194,7 @@
       "parName": "audiodestip",
       "label": "Audio Dest IP",
       "type": "Str",
+      "page": "Audio",
       "description": "The multicast IP address that the audio essence should be sent on.",
       "isReadOnly": false
     },
@@ -142,6 +203,7 @@
       "parName": "audiosourceport",
       "label": "Audio Source Port",
       "type": "Int",
+      "page": "Audio",
       "description": "The local network port number that the audio essence should be sent from. Some devices will auto-select this port.",
       "isReadOnly": false
     },
@@ -150,6 +212,7 @@
       "parName": "audiodestport",
       "label": "Audio Destination Port",
       "type": "Int",
+      "page": "Audio",
       "description": "The destination network port number that the audio essence should be sent to.",
       "isReadOnly": false
     },
@@ -158,6 +221,7 @@
       "parName": "audiopayloadid",
       "label": "Audio Payload Id",
       "type": "Int",
+      "page": "Audio",
       "description": "The Payload Id number to assign to the RTP packets for the audio essence. Usually 97 for audio.",
       "isReadOnly": false
     },
@@ -166,6 +230,7 @@
       "parName": "enablesps",
       "label": "Enable SPS",
       "type": "Toggle",
+      "page": "SPS",
       "description": "Controls if the SPS stream is active or not.",
       "isReadOnly": false
     },
@@ -174,6 +239,7 @@
       "parName": "spsvideodestip",
       "label": "SPS Video Destination IP",
       "type": "Str",
+      "page": "SPS",
       "description": "The multicast IP address that the video SPS essence should be sent on.",
       "isReadOnly": false
     },
@@ -182,6 +248,7 @@
       "parName": "spsvideosourceport",
       "label": "SPS Video Source Port",
       "type": "Int",
+      "page": "SPS",
       "description": "The local network port number that the video SPS essence should be sent from. Some devices will auto-select this port.",
       "isReadOnly": false
     },
@@ -190,6 +257,7 @@
       "parName": "spsvideodestport",
       "label": "SPS Video Destination Port",
       "type": "Int",
+      "page": "SPS",
       "description": "The destination network port number that the video SPS essence should be sent to.",
       "isReadOnly": false
     },
@@ -198,6 +266,7 @@
       "parName": "spsvideopayloadid",
       "label": "SPS Video Payload Id",
       "type": "Int",
+      "page": "SPS",
       "description": "The Payload Id number to assign to the RTP packets for the SPS video essence. Usually 96 for video.",
       "isReadOnly": false
     },
@@ -206,6 +275,7 @@
       "parName": "spsaudiodestip",
       "label": "SPS Audio Dest IP",
       "type": "Str",
+      "page": "SPS",
       "description": "The multicast IP address that the audio SPS essence should be sent on.",
       "isReadOnly": false
     },
@@ -214,6 +284,7 @@
       "parName": "spsaudiosourceport",
       "label": "SPS Audio Source Port",
       "type": "Int",
+      "page": "SPS",
       "description": "The local network port number that the audio SPS essence should be sent from. Some devices will auto-select this port.",
       "isReadOnly": false
     },
@@ -222,6 +293,7 @@
       "parName": "spsaudiodestport",
       "label": "SPS Audio Destination Port",
       "type": "Int",
+      "page": "SPS",
       "description": "The destination network port number that the audio SPS essence should be sent to.",
       "isReadOnly": false
     },
@@ -230,8 +302,367 @@
       "parName": "spsaudiopayloadid",
       "label": "SPS Audio Payload Id",
       "type": "Int",
+      "page": "SPS",
       "description": "The Payload Id number to assign to the RTP packets for the audio SPS essence. Usually 97 for audio.",
       "isReadOnly": false
+    },
+    {
+      "name": "Color Space",
+      "parName": "colorspace",
+      "label": "Color Space",
+      "type": "Menu",
+      "page": "Color",
+      "description": "Convert from the working color space to this color space before sending the data over the wire. When possible, this color space information is also included in the output signal.",
+      "isReadOnly": false,
+      "menuItems": [
+        "srgb",
+        "srgblinear",
+        "rec601ntsc",
+        "rec709",
+        "rec2020",
+        "rec2020st2084pq",
+        "rec2020hlg",
+        "dcip3",
+        "dcip3d60",
+        "displayp3d65",
+        "aces2065-1",
+        "acescg",
+        "acesproxy",
+        "passthrough"
+      ],
+      "menuLabels": [
+        "sRGB",
+        "sRGB - Linear",
+        "Rec.601 (NTSC)",
+        "Rec.709",
+        "Rec.2020",
+        "Rec.2020 ST2084PQ",
+        "Rec.2020 HLG",
+        "DCI-P3",
+        "DCI-P3 (D60)",
+        "Display P3 (D65)",
+        "ACES2065-1",
+        "ACEScg",
+        "ACESproxy",
+        "Passthrough"
+      ]
+    },
+    {
+      "name": "Output Reference White",
+      "parName": "outputreferencewhite",
+      "label": "Output Reference White",
+      "type": "Menu",
+      "page": "Color",
+      "description": "When converting the color values from the Working Color Space for output, this controls how they should be treated with respect to Reference White. If the Working Color Space is the same Reference White, then no adjustment is done. If they are different, then the Reference White level (brightness) of the colors will be adjusted to the range expected by the Output Color Space. For example if the project is set to have a SDR Reference White of 120 nits, and the HDR Reference White is 80 nits, and the project Working Color Space is HDR while the Output Color Space is SDR: then a color of (1, 1, 1), which is 80 nits in the HDR color space, will be converted to be (0.66, 0.66, 0.66), which is 80 nits still in the SDR Output Color Space.",
+      "isReadOnly": false,
+      "menuItems": [
+        "default",
+        "sdr",
+        "hdr",
+        "ui"
+      ],
+      "menuLabels": [
+        "Default For Color Space",
+        "Standard (SDR)",
+        "High (HDR)",
+        "UI"
+      ]
+    },
+    {
+      "name": "Output Color Space",
+      "parName": "outputcolorspace",
+      "label": "Output Color Space",
+      "type": "Menu",
+      "page": "Color",
+      "description": "Controls what color space the data will be converted to before output. If the output (file/SDI/ST2110 etc) supports metadata, will also attempt to include the color space in that. Some output forms only support a limited number of color spaces in their metadata. If the color space is unknown to the output form, then no metadata will be included.",
+      "isReadOnly": false,
+      "menuItems": [
+        "srgb",
+        "srgblinear",
+        "rec601ntsc",
+        "rec709",
+        "rec2020",
+        "rec2020st2084pq",
+        "rec2020hlg",
+        "dcip3",
+        "dcip3d60",
+        "displayp3d65",
+        "displayp3d65linear",
+        "aces2065-1",
+        "acescg",
+        "acesproxy",
+        "passthrough"
+      ],
+      "menuLabels": [
+        "sRGB",
+        "sRGB - Linear",
+        "Rec.601 (NTSC)",
+        "Rec.709",
+        "Rec.2020",
+        "Rec.2020 ST2084PQ",
+        "Rec.2020 HLG",
+        "DCI-P3",
+        "DCI-P3 (D60)",
+        "Display-P3 (D65)",
+        "Display-P3 (D65) - Linear",
+        "ACES2065-1",
+        "ACEScg",
+        "ACESproxy",
+        "Passthrough"
+      ]
+    },
+    {
+      "name": "Output Resolution",
+      "parName": "outputresolution",
+      "label": "Output Resolution",
+      "type": "Menu",
+      "page": "Common",
+      "description": "quickly change the resolution of the TOP's data.",
+      "isReadOnly": false,
+      "menuItems": [
+        "useinput",
+        "eighth",
+        "quarter",
+        "half",
+        "2x",
+        "4x",
+        "8x",
+        "fit",
+        "limit",
+        "custom"
+      ],
+      "menuLabels": [
+        "Use Input",
+        "Eighth",
+        "Quarter",
+        "Half",
+        "2X",
+        "4X",
+        "8X",
+        "Fit Resolution",
+        "Limit Resolution",
+        "Custom Resolution"
+      ]
+    },
+    {
+      "name": "Resolution",
+      "parName": "resolution",
+      "label": "Resolution",
+      "type": "Int",
+      "page": "Common",
+      "description": "Enabled only when the Resolution parameter is set to Custom Resolution. Some Generators like Constant and Ramp do not use inputs and only use this field to determine their size. The drop down menu on the right provides some commonly used resolutions.",
+      "isReadOnly": false,
+      "components": [
+        "resolutionw",
+        "resolutionh"
+      ]
+    },
+    {
+      "name": "Resolution Menu",
+      "parName": "resmenu",
+      "label": "Resolution Menu",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "A drop-down menu with some commonly used resolutions.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Use Global Res Multiplier",
+      "parName": "resmult",
+      "label": "Use Global Res Multiplier",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Uses the Global Resolution Multiplier found in Edit&gt;Preferences&gt;TOPs. This multiplies all the TOPs resolutions by the set amount. This is handy when working on computers with different hardware specifications. If a project is designed on a desktop workstation with lots of graphics memory, a user on a laptop with only 64MB VRAM can set the Global Resolution Multiplier to a value of half or quarter so it runs at an acceptable speed. By checking this checkbox on, this TOP is affected by the global multiplier.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Output Aspect",
+      "parName": "outputaspect",
+      "label": "Output Aspect",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Sets the image aspect ratio allowing any textures to be viewed in any size. Watch for unexpected results when compositing TOPs with different aspect ratios. (You can define images with non-square pixels using xres, yres, aspectx, aspecty where xres/yres != aspectx/aspecty.)",
+      "isReadOnly": false,
+      "menuItems": [
+        "useinput",
+        "resolution",
+        "custom"
+      ],
+      "menuLabels": [
+        "Use Input",
+        "Resolution",
+        "Custom Aspect"
+      ]
+    },
+    {
+      "name": "Aspect",
+      "parName": "aspect",
+      "label": "Aspect",
+      "type": "Float",
+      "page": "Common",
+      "description": "Use when Output Aspect parameter is set to Custom Aspect.",
+      "isReadOnly": false,
+      "components": [
+        "aspect1",
+        "aspect2"
+      ]
+    },
+    {
+      "name": "Aspect Menu",
+      "parName": "armenu",
+      "label": "Aspect Menu",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "A drop-down menu with some commonly used aspect ratios.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Input Smoothness",
+      "parName": "inputfiltertype",
+      "label": "Input Smoothness",
+      "type": "Menu",
+      "page": "Common",
+      "description": "This controls pixel filtering on the input image of the TOP.",
+      "isReadOnly": false,
+      "menuItems": [
+        "nearest",
+        "linear",
+        "mipmap"
+      ],
+      "menuLabels": [
+        "Nearest Pixel",
+        "Interpolate Pixels",
+        "Mipmap Pixels"
+      ]
+    },
+    {
+      "name": "Fill Viewer",
+      "parName": "fillmode",
+      "label": "Fill Viewer",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Determine how the TOP image is displayed in the viewer. NOTE:To get an understanding of how TOPs work with images, you will want to set this to Native Resolution as you lay down TOPs when starting out. This will let you see what is actually happening without any automatic viewer resizing.",
+      "isReadOnly": false,
+      "menuItems": [
+        "useinput",
+        "fill",
+        "width",
+        "height",
+        "best",
+        "outside",
+        "nativeres"
+      ],
+      "menuLabels": [
+        "Use Input",
+        "Fill",
+        "Fit Horizontal",
+        "Fit Vertical",
+        "Fit Best",
+        "Fit Outside",
+        "Native Resolution"
+      ]
+    },
+    {
+      "name": "Viewer Smoothness",
+      "parName": "filtertype",
+      "label": "Viewer Smoothness",
+      "type": "Menu",
+      "page": "Common",
+      "description": "This controls pixel filtering in the viewers.",
+      "isReadOnly": false,
+      "menuItems": [
+        "nearest",
+        "linear",
+        "mipmap"
+      ],
+      "menuLabels": [
+        "Nearest Pixel",
+        "Interpolate Pixels",
+        "Mipmap Pixels"
+      ]
+    },
+    {
+      "name": "Passes",
+      "parName": "npasses",
+      "label": "Passes",
+      "type": "Int",
+      "page": "Common",
+      "description": "Duplicates the operation of the TOP the specified number of times. Making this larger than 1 is essentially the same as taking the output from each pass, and passing it into the first input of the node and repeating the process. Other inputs and parameters remain the same for each pass.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Channel Mask",
+      "parName": "chanmask",
+      "label": "Channel Mask",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Allows you to choose which channels (R, G, B, or A) the TOP will operate on. All channels are selected by default.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Pixel Format",
+      "parName": "format",
+      "label": "Pixel Format",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Format used to store data for each channel in the image (ie. R, G, B, and A). Refer to Pixel Formats for more information.",
+      "isReadOnly": false,
+      "menuItems": [
+        "useinput",
+        "rgba8fixed",
+        "srgba8fixed",
+        "rgba16float",
+        "rgba32float",
+        "rgb10a2fixed",
+        "rgba16fixed",
+        "rgba11float",
+        "rgb16float",
+        "rgb32float",
+        "mono8fixed",
+        "mono16fixed",
+        "mono16float",
+        "mono32float",
+        "rg8fixed",
+        "rg16fixed",
+        "rg16float",
+        "rg32float",
+        "a8fixed",
+        "a16fixed",
+        "a16float",
+        "a32float",
+        "monoalpha8fixed",
+        "monoalpha16fixed",
+        "monoalpha16float",
+        "monoalpha32float"
+      ],
+      "menuLabels": [
+        "Use Input",
+        "8-bit fixed (RGBA)",
+        "sRGB 8-bit fixed (RGBA)",
+        "16-bit float (RGBA)",
+        "32-bit float (RGBA)",
+        "10-bit RGB, 2-bit Alpha, fixed (RGBA)",
+        "16-bit fixed (RGBA)",
+        "11-bit float (RGB), Positive Values Only",
+        "16-bit float (RGB)",
+        "32-bit float (RGB)",
+        "8-bit fixed (Mono)",
+        "16-bit fixed (Mono)",
+        "16-bit float (Mono)",
+        "32-bit float (Mono)",
+        "8-bit fixed (RG)",
+        "16-bit fixed (RG)",
+        "16-bit float (RG)",
+        "32-bit float (RG)",
+        "8-bit fixed (A)",
+        "16-bit fixed (A)",
+        "16-bit float (A)",
+        "32-bit float (A)",
+        "8-bit fixed (Mono+Alpha)",
+        "16-bit fixed (Mono+Alpha)",
+        "16-bit float (Mono+Alpha)",
+        "32-bit float (Mono+Alpha)"
+      ]
     }
   ],
   "paramsVerified": true,
@@ -247,13 +678,13 @@
   "pythonExamples": [],
   "codeExamples": [],
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=ST2110_Out_TOP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the live ST2110_Out_TOP wiki page",
+      "fact": "parameters and description scraped from the live ST2110_Out_TOP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=ST2110_Out_TOP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

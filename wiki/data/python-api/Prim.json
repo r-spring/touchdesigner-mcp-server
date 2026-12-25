@@ -1,56 +1,145 @@
 {
   "className": "Prim",
   "displayName": "Prim Class",
-  "description": "A Prim describes an instance to a single geometry primitive.  They are accessible through the SOP.prims member.",
   "category": "General",
-  "fileName": "Prim_Class.htm",
+  "description": "A Prim describes an instance to a single geometry primitive. They are accessible through the SOP.prims member.",
   "members": [
     {
       "name": "center",
-      "id": "content",
+      "returnType": "TDU.Position",
+      "readOnly": false,
+      "description": "Get or set the barycentric coordinate of this primitive. It is expressed as a TDU.Position object."
+    },
+    {
+      "name": "index",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The primitive index in the list."
+    },
+    {
+      "name": "normal",
+      "returnType": "TDU.Vector",
+      "readOnly": true,
+      "description": "The calculated normal vector of this primitive, expressed as a TDU.Vector object."
+    },
+    {
+      "name": "owner",
+      "returnType": "OP",
+      "readOnly": true,
+      "description": "The OP to which this object belongs."
+    },
+    {
+      "name": "weight",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "The associated weight of the primitive. Only certain primitives, such as those created by the Metaball SOP can modify this value from its default of 2.0."
+    },
+    {
+      "name": "direction",
+      "returnType": "TDU.Vector",
+      "readOnly": true,
+      "description": "A normalized vector pointing from the centroid of the SOP to the centroid of this primitive."
+    },
+    {
+      "name": "min",
       "returnType": "TDU.Position",
       "readOnly": true,
-      "description": ""
+      "description": "The minimum coordinates of this primitive along each dimension, expressed as a TDU.Position object."
+    },
+    {
+      "name": "max",
+      "returnType": "TDU.Position",
+      "readOnly": true,
+      "description": "The maximum coordinates of this primitive along each dimension, expressed as a TDU.Position object."
+    },
+    {
+      "name": "size",
+      "returnType": "TDU.Position",
+      "readOnly": true,
+      "description": "The size of this primitive along each dimension, expressed as a TDU.Position object."
     }
   ],
   "methods": [
     {
       "name": "destroy",
+      "signature": "destroy(destroyPoints=True)",
+      "returns": "None",
       "parameters": [
         {
           "name": "destroyPoints=True",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If True, its points are destroyed as well, if false, they are simply detached. The argument is True by default."
         }
       ],
-      "returns": "None :",
-      "signature": "destroy(destroyPoints=True)"
+      "description": "Destroy and remove the actual primitive this object refers to. This operation is only valid when the primitive belongs to a scriptSOP. Note: after this call, other existing Prim objects in this SOP may no longer be valid."
     },
     {
       "name": "eval",
+      "signature": "eval(u, v)",
+      "returns": "TDU.Position",
       "parameters": [
         {
           "name": "u",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "v",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "TDU.Position :",
-      "signature": "eval(u, v)"
+      "description": "Evaluate the position on the primitive given the u,v coordinates. u,v should be in the range [0,1]. Note: Polygons and curves ignore the v parameter.",
+      "examples": [
+        "center = op('box1').prim[0].eval(0.5, 0.5)"
+      ]
     },
     {
       "name": "len",
+      "signature": "len(Prim)",
+      "returns": "int",
       "parameters": [
         {
           "name": "Prim",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "int :",
-      "signature": "len(Prim)"
+      "description": "Returns the total number of vertices.",
+      "examples": [
+        "a = len(op('box1').prim[0])"
+      ]
+    },
+    {
+      "name": "[]",
+      "signature": "[index]",
+      "returns": "td.Vertex",
+      "parameters": [],
+      "description": "Get specific vertex given an integer index",
+      "examples": [
+        "n = op('box1').prims[5][0]"
+      ]
+    },
+    {
+      "name": "Iterator",
+      "signature": "Iterator",
+      "returns": "td.Vertex",
+      "parameters": [],
+      "description": "Iterate over each vertex.",
+      "examples": [
+        "for m in op('box1').prims[5]:\n\t# do something with m, which is a Vertex"
+      ]
     }
   ],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/Prim_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Prim_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the Prim_Class wiki page",
+      "url": "https://docs.derivative.ca/Prim_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

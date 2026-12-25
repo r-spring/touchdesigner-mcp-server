@@ -5,13 +5,14 @@
   "category": "POP",
   "subcategory": "",
   "url": "https://docs.derivative.ca/Triangulate_POP",
-  "description": "The Triangulate POP converts each closed line strip into a set of triangles that fill the interior of the line strip. The default assumes that all line strips are convex. Set Mode to Convex and Concave if you are not certain all line strips are convex. Open line strips and other primitive types are passed through unmodified. It supports inputs with a combination of primitive types and open and close line strips, and everything that is not a closed line strip passes through. Quads pass through by default, however an option triangulates quads. If the Mode menu is Convex Only it runs highly parallel (fast). If it is Convex and Concave - it can get very slow for longer line strips. Max Verts per Input Line Strip need to be set accordingly, Max iterations can be set to limit number of iterations (leaving some closed line strips partially triangulated) '''Note''': A line strip is concave if you can draw a line from one point to another point and cross the line strip. Otherwise it is a convex line strip, for example a circle. See also [[Polygonize POP]], [[Trace POP]]",
+  "description": "The Triangulate POP converts each closed line strip into a set of triangles that fill the interior of the line strip. The default assumes that all line strips are convex. Set Mode to Convex and Concave if you are not certain all line strips are convex. Open line strips and other primitive types are passed through unmodified. It supports inputs with a combination of primitive types and open and close line strips, and everything that is not a closed line strip passes through. Quads pass through by default, however an option triangulates quads. If the Mode menu is Convex Only it runs highly parallel (fast). If it is Convex and Concave - it can get very slow for longer line strips. Max Verts per Input Line Strip need to be set accordingly, Max iterations can be set to limit number of iterations (leaving some closed line strips partially triangulated) Note: A line strip is concave if you can draw a line from one point to another point and cross the line strip. Otherwise it is a convex line strip, for example a circle. See also Polygonize POP, Trace POP",
   "parameters": [
     {
       "name": "Mode",
       "parName": "mode",
       "label": "Mode",
       "type": "Menu",
+      "page": "Triangulate",
       "description": "Sets the mode to use to triangulate closed line strips.",
       "isReadOnly": false,
       "menuItems": [
@@ -24,11 +25,60 @@
       ]
     },
     {
-      "name": "Triangulate Quads",
-      "parName": "triangulatequads",
-      "label": "Triangulate Quads",
+      "name": "Connect Holes",
+      "parName": "connectholes",
+      "label": "Connect Holes",
       "type": "Toggle",
-      "description": "Whether to turn quad primitives into triangles.",
+      "page": "Triangulate",
+      "description": "If the mode is 'Concave', holes line strips can be connected to enclosing line strips for proper triangulation of shapes with holes. There are currently some limitations: all line strips should be in the XY plane, holes line strips should have their winding order be clockwise and enclosing line strips counter clockwise. The default output of the Trace POP respects these conditions.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Hardware Ray Tracing",
+      "parName": "hwraytracing",
+      "label": "Hardware Ray Tracing",
+      "type": "Menu",
+      "page": "Triangulate",
+      "description": "When 'Connect Holes' is enabled, whether to use hardware ray tracing or not for the intersection tests in the algorithm.",
+      "isReadOnly": false,
+      "menuItems": [
+        "off",
+        "fastbuild"
+      ],
+      "menuLabels": [
+        "Off",
+        "Fast Build (Dynamic Geometry)"
+      ]
+    },
+    {
+      "name": "Ray Direction",
+      "parName": "raydir",
+      "label": "Ray Direction",
+      "type": "XYZW",
+      "page": "Triangulate",
+      "description": "When 'Connect Holes' is enabled, the ray direction to use for the intersection tests in the algorithm. In most cases it does not need to be changed, but in some rare cases, changing it can help resolve missed intersections when connecting holes.",
+      "isReadOnly": false,
+      "components": [
+        "raydirx",
+        "raydiry"
+      ]
+    },
+    {
+      "name": "Max Number of Line Strips",
+      "parName": "maxls",
+      "label": "Max Number of Line Strips",
+      "type": "Int",
+      "page": "Triangulate",
+      "description": "When connecting holes, used for temporary memory allocation. It should be bigger or equal to the number of line strips in in the input.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Number of Passes",
+      "parName": "numpasses",
+      "label": "Number of Passes",
+      "type": "Int",
+      "page": "Triangulate",
+      "description": "When connecting holes, the number of passes to perform to resolve to which line strips the holes line strips get connected to.",
       "isReadOnly": false
     },
     {
@@ -36,15 +86,79 @@
       "parName": "lsmaxverts",
       "label": "Max Verts per Input Line Strip",
       "type": "Int",
+      "page": "Triangulate",
       "description": "In convex and concave mode, the maximum number of vertices per closed input line strip. This should be a constant, changing the value causes the compute shader to recompile. Closed line Strips with more vertices will currently be removed from the output.",
       "isReadOnly": false
+    },
+    {
+      "name": "Line Strips Exceeding Max Verts",
+      "parName": "exceedmaxverts",
+      "label": "Line Strips Exceeding Max Verts",
+      "type": "Menu",
+      "page": "Triangulate",
+      "description": "In 'Concave' mode, what to do for line strips exceeding the max verts set. Either the verts of the resulting triangles can be set to 0, to be easily removed, or the line strip length can be clamped to the max number of verts.",
+      "isReadOnly": false,
+      "menuItems": [
+        "zero",
+        "clamp"
+      ],
+      "menuLabels": [
+        "Set resulting triangle vertices to 0",
+        "Clamp line strip number of vertices to max vertices"
+      ]
     },
     {
       "name": "Max Iterations",
       "parName": "maxiter",
       "label": "Max Iterations",
       "type": "Int",
-      "description": "In convex and concave mode, the maximum number of iterations to try to triangulate each closed line strip in input. Currently optional parameter to limit the cook time for very long line strips. If the number is too low, closed line strips will be partially triangulated. Knwown issue: If not set closed line strips self intersecting can cause an infinite loop and freeze TouchDesigner.",
+      "page": "Triangulate",
+      "description": "In convex and concave mode, the maximum number of iterations to try to triangulate each closed line strip in input. If the number is too low, closed line strips will be partially triangulated. This prevents crashes with closed line strips that are self intersecting and would cause an infinite loop and freeze TouchDesigner otherwise.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Triangulate Quads",
+      "parName": "triangulatequads",
+      "label": "Triangulate Quads",
+      "type": "Toggle",
+      "page": "Triangulate",
+      "description": "Whether to turn quad primitives into triangles.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Remove Zero Area Triangles",
+      "parName": "remzerotri",
+      "label": "Remove Zero Area Triangles",
+      "type": "Toggle",
+      "page": "Triangulate",
+      "description": "If enabled, the triangles that have no area (their 3 points are collinear) are removed.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
       "isReadOnly": false
     }
   ],
@@ -61,13 +175,13 @@
   "pythonExamples": [],
   "codeExamples": [],
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Triangulate_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the live Triangulate_POP wiki page",
+      "fact": "parameters and description scraped from the live Triangulate_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Triangulate_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

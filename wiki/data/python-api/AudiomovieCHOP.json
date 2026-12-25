@@ -2,8 +2,8 @@
   "className": "AudiomovieCHOP",
   "displayName": "AudiomovieCHOP",
   "category": "Operator",
-  "description": "",
-  "inherits": "CHOP",
+  "description": "References a specific Audio Movie CHOP. Inherits the members and methods of the CHOP and OP classes.",
+  "inherits": "CHOP, OP",
   "members": [
     {
       "name": "hasAudio",
@@ -18,16 +18,30 @@
       "description": "The current movie playback rate."
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "preload",
+      "signature": "preload(index)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "index",
+          "type": "Any",
+          "description": "(Optional) If specified the movie will be opened at the specified frame index. If not, then the movie will be opened at the index specified by its parameters."
+        }
+      ],
+      "description": "Preloads the audio track in the movie by opening it and pre-reading the first fames. This will also cause preload() to be called on the Movie File In TOP this node references. Use the isFullyPreRead member to see if it's ready to play. This is done in a way to minimize impact on the existing playback of the project. If movies are being loaded on startup it's better to just call cook() on the Audio Movie CHOP instead of preload() since cook() will be more thorough."
+    }
+  ],
   "url": "https://docs.derivative.ca/AudiomovieCHOP_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=AudiomovieCHOP_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the AudiomovieCHOP Class wiki page",
+      "fact": "scraped from the AudiomovieCHOP_Class wiki page",
       "url": "https://docs.derivative.ca/AudiomovieCHOP_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

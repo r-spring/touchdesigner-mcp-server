@@ -1,18 +1,140 @@
 {
   "className": "Segment",
   "displayName": "Segment Class",
-  "description": "A Segment object describes a single segment from a Timer CHOP.",
   "category": "General",
-  "fileName": "Segment_Class.htm",
+  "description": "A Segment object describes a single segment from a Timer CHOP.",
   "members": [
     {
       "name": "beginFrames",
-      "id": "content",
       "returnType": "int",
       "readOnly": true,
-      "description": ""
+      "description": "The beginning point of the segment expressed in frames."
+    },
+    {
+      "name": "beginSamples",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The beginning point of the segment expressed in samples."
+    },
+    {
+      "name": "beginSeconds",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "The beginning point of the segment expressed in seconds."
+    },
+    {
+      "name": "custom",
+      "returnType": "dict",
+      "readOnly": true,
+      "description": "dictionary of all the extra column values associated with the segment."
+    },
+    {
+      "name": "cycle",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "Whether or not the segment will repeat itself."
+    },
+    {
+      "name": "cycleEndAlertFrames",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The amount of time before cycling the callback will be executed, expressed in frames."
+    },
+    {
+      "name": "cycleEndAlertSamples",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The amount of time before cycling the callback will be executed, expressed in samples."
+    },
+    {
+      "name": "cycleEndAlertSeconds",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "The amount of time before cycling the callback will be executed, expressed in seconds."
+    },
+    {
+      "name": "cycleLimit",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "Whether or not the segment will repeat itself indefinitely."
+    },
+    {
+      "name": "delayFrames",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The delay portion of the segment expressed in frames."
+    },
+    {
+      "name": "delaySamples",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The delay portion of the segment expressed in samples."
+    },
+    {
+      "name": "delaySeconds",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "The delay portion of the segment expressed in seconds."
+    },
+    {
+      "name": "lengthFrames",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The length portion of the segment expressed in frames."
+    },
+    {
+      "name": "lengthSamples",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The length portion of the segment expressed in samples."
+    },
+    {
+      "name": "lengthSeconds",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "The length portion of the segment expressed in seconds."
+    },
+    {
+      "name": "maxCycles",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The maximum number of repetitions."
+    },
+    {
+      "name": "owner",
+      "returnType": "OP",
+      "readOnly": true,
+      "description": "The OP to which this object belongs."
+    },
+    {
+      "name": "row",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "Named tuple of all the parameter or column values describing the segment."
+    },
+    {
+      "name": "speed",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "The speed multiplier of the segment."
+    },
+    {
+      "name": "index",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The numeric index of this segment."
     }
   ],
   "methods": [],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/Segment_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Segment_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the Segment_Class wiki page",
+      "url": "https://docs.derivative.ca/Segment_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

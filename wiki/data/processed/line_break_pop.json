@@ -3,13 +3,14 @@
   "id": "line_break_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Line Break POP creates new line strips from the points and line strips of its input. It can create a set of line strips using an attribute, default named <code>LineBreak</code>, where it steps through all the points of the input and a new line strip is started if the <code>LineBreak</code> attribute is 1. If <code>LineBreak</code> is 0, it continues the line to include current point. Alternately, It can use a point attribute <code>LineStripIndex</code> (same attribute name as Line Metrics creates) to make separate line strips. It can also split a line strip based on a point being farther that a specified distance from the previous point. It can split a line strip every N points. It can simply create one line strip from its input points. See also [[Primitive POP]], [[Convert POP]]",
+  "description": "The Line Break POP creates new line strips from the points and line strips of its input. It can create a set of line strips using an attribute, default named `LineBreak`, where it steps through all the points of the input and a new line strip is started if the `LineBreak` attribute is 1. If `LineBreak` is 0, it continues the line to include current point. Alternately, It can use a point attribute `LineStripIndex` (same attribute name as Line Metrics creates) to make separate line strips. It can also split a line strip based on a point being farther that a specified distance from the previous point. It can split a line strip every N points. It can simply create one line strip from its input points. See also Primitive POP, Convert POP",
   "parameters": [
     {
       "name": "Mode",
       "parName": "connecmode",
       "label": "Mode",
       "type": "Menu",
+      "page": "Line Break",
       "description": "When on, use the input line strips' connectivity otherwise use only the input points order.",
       "isReadOnly": false,
       "menuItems": [
@@ -28,6 +29,7 @@
       "parName": "uselinebreak",
       "label": "Line Break Attribute",
       "type": "Toggle",
+      "page": "Line Break",
       "description": "When on, the attribute will contain 1 for line breaks, 0 for non-line breaks.",
       "isReadOnly": false,
       "menuItems": [
@@ -44,6 +46,7 @@
       "parName": "uselinestripindex",
       "label": "Line Strip Index Attribute",
       "type": "Toggle",
+      "page": "Line Break",
       "description": "When on, the attribute will contain integers where points with same integer are part of one line strip..",
       "isReadOnly": false,
       "menuItems": [
@@ -60,6 +63,7 @@
       "parName": "useinputlinebreaks",
       "label": "Use Input Line Breaks",
       "type": "Toggle",
+      "page": "Line Break",
       "description": "Use a line break attribute of teh input to determine breaks between line strips.",
       "isReadOnly": false
     },
@@ -68,6 +72,7 @@
       "parName": "everyn",
       "label": "Every N Points",
       "type": "Toggle",
+      "page": "Line Break",
       "description": "Enable addition on line breaks every N points",
       "isReadOnly": false
     },
@@ -76,6 +81,7 @@
       "parName": "n",
       "label": "N",
       "type": "Int",
+      "page": "Line Break",
       "description": "N value when Every N Points is enabled.",
       "isReadOnly": false
     },
@@ -84,6 +90,7 @@
       "parName": "bydistancethreshold",
       "label": "By Distance Threshold",
       "type": "Toggle",
+      "page": "Line Break",
       "description": "Whether to create line breaks using a distance threshold between two points.",
       "isReadOnly": false
     },
@@ -92,6 +99,7 @@
       "parName": "distancethreshold",
       "label": "Distance Threshold",
       "type": "Float",
+      "page": "Line Break",
       "description": "Determines the minimum distance between points to add new line breaks",
       "isReadOnly": false
     },
@@ -100,6 +108,7 @@
       "parName": "distancethresholdattr",
       "label": "Distance Threshold Attribute",
       "type": "StrMenu",
+      "page": "Line Break",
       "description": "Determines the scope of the attribute used to compute the distances between points",
       "isReadOnly": false
     },
@@ -108,6 +117,7 @@
       "parName": "outputlinebreakattr",
       "label": "Output Line Break Attribute",
       "type": "Toggle",
+      "page": "Line Break",
       "description": "Whether to output a LineBreak attribute.",
       "isReadOnly": false
     },
@@ -116,6 +126,7 @@
       "parName": "outputlines",
       "label": "Output Lines",
       "type": "Toggle",
+      "page": "Line Break",
       "description": "Whether to output Line Strip or Lines primitive (determined by the Line Type menu)",
       "isReadOnly": false
     },
@@ -124,6 +135,7 @@
       "parName": "linetype",
       "label": "Line Type",
       "type": "Menu",
+      "page": "Line Break",
       "description": "Specifies whether lines should be made of line strip primitives or lines primitives.",
       "isReadOnly": false,
       "menuItems": [
@@ -140,7 +152,35 @@
       "parName": "cpureadback",
       "label": "Copy Topology Info Back to CPU",
       "type": "Toggle",
+      "page": "Line Break",
       "description": "Enable copying the point count and topology information held on the GPU to the CPU.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
       "isReadOnly": false
     }
   ],
@@ -161,13 +201,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Line_Break_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Line_Break_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Line_Break_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

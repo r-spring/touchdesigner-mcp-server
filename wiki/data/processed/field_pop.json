@@ -3,13 +3,14 @@
   "id": "field_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Field POP adds a <code>Weight</code> attribute that determines how much each point is within a 3D shape. Fields are bounding regions in 3D space. The shapes include spheres (ellipsoids), cylinders, planes, paraboloids, etc, where all points within the shape (or on one side of the shape) are given a Weight of 1 and all other points are 0. The Field POP is often used to isolate or cut out sections of points in point clouds. It also can output a <code>Dist</code> attribute, which is a distance to the surface for points that are outside the shape. The Transition Range parameter softens the <code>Weight</code> transition from 1 to 0. It is the distance over which the weight goes from 1 to 0. Transition Align determines where the transition from 1 to 0 starts. By default the weight is .5 at the Radius for a sphere field. if Align is -.5 the weight has dropped to 0 at the radius, and if align is .5, the weight is 1 at the radius and drops to 0 outside the radius. Similar for other field shapes. The Transition Type allows for linear, ease-in ease-out, or smooth step transitions from 1 to 0. '''Multiple fields in one Field POP''': A parameter called Specification POP is a pointer to a POP where each point is a specification defining a separate field - one point per field. The attributes of the specification POP are named the same as parameters tokens in the Field POP, and override the parameters for each field. Menus and toggles are represented as integers, starting at 0 for the first menu entry. You need only to create a Point POP with attributes named as the Field POP parameters, and then add a point per field, and set their values. (An attribute <code>sizex</code> will override the Size X (<code>sizex</code>) parameter.) Alternately you can generate points procedurally with attributes that match the Field POP parameter names. The workflow is the same as multiple strings defined in a specification DAT of the [[Geo Text COMP]] and the [[Text COMP]]. '''Using P as field position''': Although the rule is that the attribute name must be the same as the name of the parameter of the Field POP, <code>P</code> (position attribute) is a special case as it overrides <code>tx</code>, <code>ty</code> and <code>tz</code> parameters of the Field POP. If the node <code>point1</code> has attributes <code>radx</code> and <code>P</code>, they override the Field POP's <code>radx</code>, <code>tx</code>, <code>ty</code> and <code>tz</code> parameters. '''Multiple weights raw or mixed''': When you specify multiple fields, their weights are mixed together into the <code>Weight</code> attribute (using a blend mode like Screen of the [[Composite TOP]] - combining multi-fields increase the <code>Weight</code> but it never exceeds 1). Alternately the weight for each field can be output raw in a multi-value <code>Weights</code> array attribute. The <code>Weight</code> or <code>Distance</code> attribute can be added/multiplied with any another attribute, like a <code>PartForce</code> attribute to confine forces to certain regions.",
+  "description": "The Field POP adds a `Weight` attribute that determines how much each point is within a 3D shape. Fields are bounding regions in 3D space. The shapes include spheres (ellipsoids), cylinders, planes, paraboloids, etc, where all points within the shape (or on one side of the shape) are given a Weight of 1 and all other points are 0. The Field POP is often used to isolate or cut out sections of points in point clouds. It also can output a `Dist` attribute, which is a distance to the surface for points that are outside the shape. The Transition Range parameter softens the `Weight` transition from 1 to 0. It is the distance over which the weight goes from 1 to 0. Transition Align determines where the transition from 1 to 0 starts. By default the weight is .5 at the Radius for a sphere field. if Align is -.5 the weight has dropped to 0 at the radius, and if align is .5, the weight is 1 at the radius and drops to 0 outside the radius. Similar for other field shapes. The Transition Type allows for linear, ease-in ease-out, or smooth step transitions from 1 to 0. Multiple fields in one Field POP: A parameter called Specification POP is a pointer to a POP where each point is a specification defining a separate field - one point per field. The attributes of the specification POP are named the same as parameters tokens in the Field POP, and override the parameters for each field. Menus and toggles are represented as integers, starting at 0 for the first menu entry. You need only to create a Point POP with attributes named as the Field POP parameters, and then add a point per field, and set their values. (An attribute `sizex` will override the Size X (`sizex`) parameter.) Alternately you can generate points procedurally with attributes that match the Field POP parameter names. The workflow is the same as multiple strings defined in a specification DAT of the Geo Text COMP and the Text COMP. Using P as field position: Although the rule is that the attribute name must be the same as the name of the parameter of the Field POP, `P` (position attribute) is a special case as it overrides `tx`, `ty` and `tz` parameters of the Field POP. If the node `point1` has attributes `radx` and `P`, they override the Field POP's `radx`, `tx`, `ty` and `tz` parameters. Multiple weights raw or mixed: When you specify multiple fields, their weights are mixed together into the `Weight` attribute (using a blend mode like Screen of the Composite TOP - combining multi-fields increase the `Weight` but it never exceeds 1). Alternately the weight for each field can be output raw in a multi-value `Weights` array attribute. The `Weight` or `Distance` attribute can be added/multiplied with any another attribute, like a `PartForce` attribute to confine forces to certain regions.",
   "parameters": [
     {
       "name": "Attribute Class",
       "parName": "attrclass",
       "label": "Attribute Class",
       "type": "Menu",
+      "page": "Field",
       "description": "Makes the POP operate on point attributes, vertex attributes or primitive attributes where applicable.",
       "isReadOnly": false,
       "menuItems": [
@@ -28,6 +29,7 @@
       "parName": "fieldattrscope",
       "label": "Field Attribute Scope",
       "type": "StrMenu",
+      "page": "Field",
       "description": "Determines the scope of the attribute used to output the weight.",
       "isReadOnly": false
     },
@@ -36,6 +38,7 @@
       "parName": "specpop",
       "label": "Specification POP",
       "type": "POP",
+      "page": "Field",
       "description": "Reference to a POP where each point is a specification defining a separate field.",
       "isReadOnly": false
     },
@@ -44,6 +47,7 @@
       "parName": "mode",
       "label": "Mode",
       "type": "Menu",
+      "page": "Field",
       "description": "Select the shape of the field.",
       "isReadOnly": false,
       "menuItems": [
@@ -80,17 +84,13 @@
       "parName": "size",
       "label": "Size",
       "type": "XYZW",
+      "page": "Field",
       "description": "The geometry 3D size.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "sizex",
         "sizey",
         "sizez"
-      ],
-      "menuLabels": [
-        "Size",
-        "Size",
-        "Size"
       ]
     },
     {
@@ -98,17 +98,13 @@
       "parName": "rad",
       "label": "Radius",
       "type": "XYZW",
+      "page": "Field",
       "description": "Radius of field.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "radx",
         "rady",
         "radz"
-      ],
-      "menuLabels": [
-        "Radius",
-        "Radius",
-        "Radius"
       ]
     },
     {
@@ -116,6 +112,7 @@
       "parName": "height",
       "label": "Height",
       "type": "Float",
+      "page": "Field",
       "description": "The height of the tube.",
       "isReadOnly": false
     },
@@ -124,6 +121,7 @@
       "parName": "roundness",
       "label": "Roundness",
       "type": "Float",
+      "page": "Field",
       "description": "Roundness factor for rounded fields modes.",
       "isReadOnly": false
     },
@@ -132,17 +130,13 @@
       "parName": "pointa",
       "label": "Point A",
       "type": "XYZW",
+      "page": "Field",
       "description": "Shape first point.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "pointax",
         "pointay",
         "pointaz"
-      ],
-      "menuLabels": [
-        "Point A",
-        "Point A",
-        "Point A"
       ]
     },
     {
@@ -150,17 +144,13 @@
       "parName": "pointb",
       "label": "Point B",
       "type": "XYZW",
+      "page": "Field",
       "description": "Shape second point.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "pointbx",
         "pointby",
         "pointbz"
-      ],
-      "menuLabels": [
-        "Point B",
-        "Point B",
-        "Point B"
       ]
     },
     {
@@ -168,15 +158,12 @@
       "parName": "strength",
       "label": "Strength",
       "type": "XYZW",
+      "page": "Field",
       "description": "Sets the field strength.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "strengthx",
         "strengthy"
-      ],
-      "menuLabels": [
-        "Strength",
-        "Strength"
       ]
     },
     {
@@ -184,6 +171,7 @@
       "parName": "exponent",
       "label": "Exponent",
       "type": "Float",
+      "page": "Field",
       "description": "Sets the exponent on parabola fields.",
       "isReadOnly": false
     },
@@ -192,6 +180,7 @@
       "parName": "transitionrange",
       "label": "Transition Range",
       "type": "Float",
+      "page": "Field",
       "description": "Determines a transition range for weights.",
       "isReadOnly": false
     },
@@ -200,6 +189,7 @@
       "parName": "transitionalign",
       "label": "Transition Align",
       "type": "Float",
+      "page": "Field",
       "description": "With Transition Range > 0, by default the weight is .5 at the Radius. if Align is -.5 the weight has dropped to 0 at the radius, and if align is .5, the weight is 1 at the radius and drops to 0 outside the radius.",
       "isReadOnly": false
     },
@@ -208,6 +198,7 @@
       "parName": "transitiontype",
       "label": "Transition Type",
       "type": "Menu",
+      "page": "Field",
       "description": "Determines a transition function for weights.",
       "isReadOnly": false,
       "menuItems": [
@@ -226,6 +217,7 @@
       "parName": "absvalue",
       "label": "Absolute Value",
       "type": "Toggle",
+      "page": "Field",
       "description": "Enable using the absolute value on the transitioned weight.",
       "isReadOnly": false
     },
@@ -234,6 +226,7 @@
       "parName": "invert",
       "label": "Invert",
       "type": "Toggle",
+      "page": "Field",
       "description": "Invert the attribute value resulting from the field.",
       "isReadOnly": false
     },
@@ -242,15 +235,12 @@
       "parName": "torange",
       "label": "To Range",
       "type": "Float",
+      "page": "Field",
       "description": "Sets the output range on the weigths.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "torangemin",
         "torangemax"
-      ],
-      "menuLabels": [
-        "To Range",
-        "To Range"
       ]
     },
     {
@@ -258,6 +248,7 @@
       "parName": "deletezeros",
       "label": "Delete Zeros",
       "type": "Toggle",
+      "page": "Field",
       "description": "Enable removal of points with weigth zero.",
       "isReadOnly": false
     },
@@ -266,6 +257,7 @@
       "parName": "linestripbehavior",
       "label": "Line Strip Behavior",
       "type": "Menu",
+      "page": "Field",
       "description": "What to do when points of a line strip are deleted.",
       "isReadOnly": false,
       "menuItems": [
@@ -284,6 +276,7 @@
       "parName": "xord",
       "label": "Transform Order",
       "type": "Menu",
+      "page": "Transform",
       "description": "Sets the overall transform order for the transformations.",
       "isReadOnly": false,
       "menuItems": [
@@ -308,6 +301,7 @@
       "parName": "rord",
       "label": "Rotate Order",
       "type": "Menu",
+      "page": "Transform",
       "description": "Sets the order of the rotations within the overall transform order.",
       "isReadOnly": false,
       "menuItems": [
@@ -332,17 +326,13 @@
       "parName": "t",
       "label": "Translate",
       "type": "XYZW",
+      "page": "Transform",
       "description": "Translate the field in the three axes.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "tx",
         "ty",
         "tz"
-      ],
-      "menuLabels": [
-        "Translate",
-        "Translate",
-        "Translate"
       ]
     },
     {
@@ -350,17 +340,13 @@
       "parName": "r",
       "label": "Rotate",
       "type": "XYZW",
+      "page": "Transform",
       "description": "Rotate the points around the corresponding X, Y and Z axes. Angles are given in degrees.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "rx",
         "ry",
         "rz"
-      ],
-      "menuLabels": [
-        "Rotate",
-        "Rotate",
-        "Rotate"
       ]
     },
     {
@@ -368,17 +354,13 @@
       "parName": "s",
       "label": "Scale",
       "type": "XYZW",
+      "page": "Transform",
       "description": "These three fields scale the Source geometry in the three axes.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "sx",
         "sy",
         "sz"
-      ],
-      "menuLabels": [
-        "Scale",
-        "Scale",
-        "Scale"
       ]
     },
     {
@@ -386,17 +368,13 @@
       "parName": "p",
       "label": "Pivot",
       "type": "XYZW",
+      "page": "Transform",
       "description": "The pivot point for the transform rotates and scales.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "px",
         "py",
         "pz"
-      ],
-      "menuLabels": [
-        "Pivot",
-        "Pivot",
-        "Pivot"
       ]
     },
     {
@@ -404,6 +382,7 @@
       "parName": "weight",
       "label": "Weight",
       "type": "Toggle",
+      "page": "Output",
       "description": "Output a field weight attribute.",
       "isReadOnly": false,
       "menuItems": [
@@ -420,6 +399,7 @@
       "parName": "signeddistance",
       "label": "Signed Distance",
       "type": "Toggle",
+      "page": "Output",
       "description": "Output a signed distance attribute for each point.",
       "isReadOnly": false,
       "menuItems": [
@@ -436,15 +416,12 @@
       "parName": "perfieldweights",
       "label": "Per-Field Weights",
       "type": "Toggle",
+      "page": "Output",
       "description": "Output an attribute array value for each field in the Specification POP.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "perfieldweights",
         "perfieldweightsoutputattr"
-      ],
-      "menuLabels": [
-        "Per-Field Weights",
-        "Weights"
       ]
     },
     {
@@ -452,15 +429,12 @@
       "parName": "perfielddistances",
       "label": "Per-Field Distances",
       "type": "Toggle",
+      "page": "Output",
       "description": "Output an attribute array value for each field in the Specification POP.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "perfielddistances",
         "perfielddistancesoutputattr"
-      ],
-      "menuLabels": [
-        "Per-Field Distances",
-        "Distances"
       ]
     },
     {
@@ -468,6 +442,7 @@
       "parName": "combineop",
       "label": "Combine Operation",
       "type": "Menu",
+      "page": "Output",
       "description": "Specify how to combine the output value with the combine attribute value.",
       "isReadOnly": false,
       "menuItems": [
@@ -486,6 +461,7 @@
       "parName": "combineentity",
       "label": "Combine Entity",
       "type": "Menu",
+      "page": "Output",
       "description": "Specify which computed value to use for the combine operation.",
       "isReadOnly": false,
       "menuItems": [
@@ -502,6 +478,7 @@
       "parName": "combineattr",
       "label": "Combine Attribute",
       "type": "StrMenu",
+      "page": "Output",
       "description": "Input attribute scope for the combine operation.",
       "isReadOnly": false
     },
@@ -510,6 +487,7 @@
       "parName": "combineoutputattr",
       "label": "Combine Output Attribute",
       "type": "StrMenu",
+      "page": "Output",
       "description": "Output attribute scope for the combine operation.",
       "isReadOnly": false,
       "menuItems": [
@@ -536,6 +514,7 @@
       "parName": "combineoverrideautoattr",
       "label": "Override Automatic Attribute",
       "type": "Toggle",
+      "page": "Output",
       "description": "Whether to override the kind of attribute automatically created based on the POP input and parameters. Allows to specify manually the type and number of components of the new attribute.",
       "isReadOnly": false
     },
@@ -544,6 +523,7 @@
       "parName": "combineattrtype",
       "label": "Attribute Type",
       "type": "Menu",
+      "page": "Output",
       "description": "The combined output attribute's data type, default float.",
       "isReadOnly": false,
       "menuItems": [
@@ -572,6 +552,7 @@
       "parName": "combineattrnumcomps",
       "label": "Components",
       "type": "Menu",
+      "page": "Output",
       "description": "The number of components in the new custom attribute.",
       "isReadOnly": false,
       "menuItems": [
@@ -592,20 +573,42 @@
       "parName": "combineattrdefaultval",
       "label": "Default Value",
       "type": "Float",
+      "page": "Output",
       "description": "Default values of the output attribute components if they cannot be computed.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "combineattrdefaultval0",
         "combineattrdefaultval1",
         "combineattrdefaultval2",
         "combineattrdefaultval3"
-      ],
-      "menuLabels": [
-        "Default Value",
-        "Default Value",
-        "Default Value",
-        "Default Value"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -625,13 +628,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Field_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Field_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Field_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

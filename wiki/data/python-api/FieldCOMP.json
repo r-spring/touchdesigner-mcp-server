@@ -2,27 +2,33 @@
   "className": "FieldCOMP",
   "displayName": "FieldCOMP",
   "category": "Operator",
-  "description": "",
-  "inherits": "PanelCOMP",
+  "description": "References a specific Field COMP. Inherits the members and methods of the COMP and OP classes.",
+  "inherits": "PanelCOMP, COMP, OP",
   "members": [],
   "methods": [
     {
       "name": "setKeyboardFocus",
-      "signature": "setKeyboardFocussetKeyboardFocus(selectAll=False)",
+      "signature": "setKeyboardFocus(selectAll=False)",
       "returns": "None",
-      "parameters": [],
-      "description": "Set keyboard focus. *selectAll - (Keyword, Optional) If True, then all text will be selected."
+      "parameters": [
+        {
+          "name": "selectAll=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If True, then all text will be selected."
+        }
+      ],
+      "description": "Set keyboard focus."
     }
   ],
   "url": "https://docs.derivative.ca/FieldCOMP_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=FieldCOMP_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the FieldCOMP Class wiki page",
+      "fact": "scraped from the FieldCOMP_Class wiki page",
       "url": "https://docs.derivative.ca/FieldCOMP_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

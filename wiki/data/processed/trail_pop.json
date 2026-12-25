@@ -3,13 +3,14 @@
   "id": "trail_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Trail POP captures and retains all the points of the input for the most recent N frames or N \"slices\", being a time-history of the input's points. It then optionally creates primitives that connects the points in various ways. If the number of points of the input is the same for all the slices, then it can easily skin points together using the Connectivity menu, such as maling a line strip for each point over time. If the number of points is changing per-frame, as it would with a particle system, it can still connect time-related dots by using an <code>Id</code> attribute on the points, and making sure the Id of a particle stays the same through its life. You can select which attribute it co-relates to using the Match by Attribute parameter. It ignores and does not use the connectivity (primitives) of the input. If the number of points of the input is the same for all the slices, it adds one new [[Dimension]] whose size is the number of slices. Trail Length can be expressed in Seconds or Frames. Seconds is preferable as it will remain the same if you move the Trail POP to another project with a different frame rate. Trail Increment lets you skip frames - capture a slice every Mth frame. Reset clears and restarts the trail. Oldest Point First reverses the order of the slices. The Trail POP deals with frame drops elegantly by (optionally) filling in data for missing frames and creating stand-in slices, and (optionally) tagging each slice with an <code>Age</code> attribute. This can give smoother frame-drop-resistant trail curves.",
+  "description": "The Trail POP captures and retains all the points of the input for the most recent N frames or N \"slices\", being a time-history of the input's points. It then optionally creates primitives that connects the points in various ways. If the number of points of the input is the same for all the slices, then it can easily skin points together using the Connectivity menu, such as maling a line strip for each point over time. If the number of points is changing per-frame, as it would with a particle system, it can still connect time-related dots by using an `Id` attribute on the points, and making sure the Id of a particle stays the same through its life. You can select which attribute it co-relates to using the Match by Attribute parameter. It ignores and does not use the connectivity (primitives) of the input. If the number of points of the input is the same for all the slices, it adds one new Dimension whose size is the number of slices. Trail Length can be expressed in Seconds or Frames. Seconds is preferable as it will remain the same if you move the Trail POP to another project with a different frame rate. Trail Increment lets you skip frames - capture a slice every Mth frame. Reset clears and restarts the trail. Oldest Point First reverses the order of the slices. The Trail POP deals with frame drops elegantly by (optionally) filling in data for missing frames and creating stand-in slices, and (optionally) tagging each slice with an `Age` attribute. This can give smoother frame-drop-resistant trail curves.",
   "parameters": [
     {
       "name": "Active",
       "parName": "active",
       "label": "Active",
       "type": "Toggle",
+      "page": "Trail",
       "description": "When enabled, the trail POP will append the input POP to the current trails.",
       "isReadOnly": false
     },
@@ -18,6 +19,7 @@
       "parName": "alwayscook",
       "label": "Always Cook",
       "type": "Toggle",
+      "page": "Trail",
       "description": "Forces the operator to cook every frame.",
       "isReadOnly": false
     },
@@ -26,15 +28,12 @@
       "parName": "length",
       "label": "Trail Length",
       "type": "Float",
+      "page": "Trail",
       "description": "Length of trail expressed in time units.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "length",
         "lengthunit"
-      ],
-      "menuLabels": [
-        "Trail Length",
-        "Trail Length Unit"
       ]
     },
     {
@@ -42,15 +41,12 @@
       "parName": "inc",
       "label": "Trail Increment",
       "type": "Float",
+      "page": "Trail",
       "description": "The spacing between trail points.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "inc",
         "incunit"
-      ],
-      "menuLabels": [
-        "Trail Increment",
-        "Trail Increment Unit"
       ]
     },
     {
@@ -58,15 +54,12 @@
       "parName": "reset",
       "label": "Reset",
       "type": "Toggle",
+      "page": "Trail",
       "description": "Resets tail and holds one snapshot.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "reset",
         "resetpulse"
-      ],
-      "menuLabels": [
-        "Reset",
-        "Reset Pulse"
       ]
     },
     {
@@ -74,6 +67,7 @@
       "parName": "ageattr",
       "label": "Age Attribute",
       "type": "Menu",
+      "page": "Trail",
       "description": "Whether to outpt an Age attribute.",
       "isReadOnly": false,
       "menuItems": [
@@ -92,6 +86,7 @@
       "parName": "oldestpointfirst",
       "label": "Oldest Point First",
       "type": "Toggle",
+      "page": "Trail",
       "description": "Changes the point order: older points are first instead of last.",
       "isReadOnly": false
     },
@@ -100,14 +95,43 @@
       "parName": "fillmissedframes",
       "label": "Fill Missed Frames",
       "type": "Toggle",
+      "page": "Trail",
       "description": "Enable frame reconstruction for dropped frames using interpolation.",
       "isReadOnly": false
+    },
+    {
+      "name": "Orientation Attributes",
+      "parName": "orientationattrs",
+      "label": "Orientation Attributes",
+      "type": "Menu",
+      "page": "Trail",
+      "description": "Outputs the tangent–normal–binormal frame orientation along the trail.",
+      "isReadOnly": false,
+      "menuItems": [
+        "none",
+        "tangent",
+        "tangentnormal",
+        "tangentnormalbinormal",
+        "quaternion",
+        "matrix3x3",
+        "matrix4x4"
+      ],
+      "menuLabels": [
+        "None",
+        "Tangent",
+        "Tangent and Normal",
+        "Tangent, Normal and Binormal",
+        "Quaternion",
+        "Matrix 3x3",
+        "Matrix 4x4"
+      ]
     },
     {
       "name": "Match by Attribute",
       "parName": "attrmatch",
       "label": "Match by Attribute",
       "type": "Toggle",
+      "page": "Trail",
       "description": "Connect points sharing the same attribute value.",
       "isReadOnly": false
     },
@@ -116,6 +140,7 @@
       "parName": "attrname",
       "label": "Attribute Name",
       "type": "StrMenu",
+      "page": "Trail",
       "description": "Attribute to use when connecting points by attribute.",
       "isReadOnly": false
     },
@@ -124,6 +149,7 @@
       "parName": "uintmax",
       "label": "Attrib is UInt",
       "type": "Menu",
+      "page": "Trail",
       "description": "When connecting trails by attribute, allows to specify whether the attribute is an unsigned integer and what the max value is. Smaller max UInt require fewer passes for the internal sort.",
       "isReadOnly": false,
       "menuItems": [
@@ -152,6 +178,7 @@
       "parName": "maxls",
       "label": "Max Number of Line Strips",
       "type": "Int",
+      "page": "Trail",
       "description": "Sets the max number of line strips to be allocated. This number should be bigger than the actual number of line strips (visible in info popup) for all the trail line strips to be created.",
       "isReadOnly": false
     },
@@ -160,6 +187,7 @@
       "parName": "surftype",
       "label": "Connectivity",
       "type": "Menu",
+      "page": "Trail",
       "description": "Determines the primitive used to connect the points.",
       "isReadOnly": false,
       "menuItems": [
@@ -188,6 +216,7 @@
       "parName": "closed",
       "label": "Closed",
       "type": "Toggle",
+      "page": "Trail",
       "description": "The last vertex is connected to the first vertex.",
       "isReadOnly": false
     },
@@ -196,6 +225,7 @@
       "parName": "xord",
       "label": "Transform Order",
       "type": "Menu",
+      "page": "Transform",
       "description": "Sets the overall transform order for the transformations.",
       "isReadOnly": false,
       "menuItems": [
@@ -220,6 +250,7 @@
       "parName": "rord",
       "label": "Rotate Order",
       "type": "Menu",
+      "page": "Transform",
       "description": "Sets the order of the rotations within the overall transform order.",
       "isReadOnly": false,
       "menuItems": [
@@ -244,17 +275,13 @@
       "parName": "t",
       "label": "Translate",
       "type": "XYZW",
+      "page": "Transform",
       "description": "Translate the points in the three axes over time.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "tx",
         "ty",
         "tz"
-      ],
-      "menuLabels": [
-        "Translate",
-        "Translate",
-        "Translate"
       ]
     },
     {
@@ -262,17 +289,13 @@
       "parName": "r",
       "label": "Rotate",
       "type": "XYZW",
+      "page": "Transform",
       "description": "Rotate the points around the corresponding X, Y and Z axes. Angles are given in degrees.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "rx",
         "ry",
         "rz"
-      ],
-      "menuLabels": [
-        "Rotate",
-        "Rotate",
-        "Rotate"
       ]
     },
     {
@@ -280,17 +303,13 @@
       "parName": "s",
       "label": "Scale",
       "type": "XYZW",
+      "page": "Transform",
       "description": "These three fields scale the Source geometry in the three axes.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "sx",
         "sy",
         "sz"
-      ],
-      "menuLabels": [
-        "Scale",
-        "Scale",
-        "Scale"
       ]
     },
     {
@@ -298,18 +317,41 @@
       "parName": "p",
       "label": "Pivot",
       "type": "XYZW",
+      "page": "Transform",
       "description": "The pivot point for the transform rotates and scales.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "px",
         "py",
         "pz"
-      ],
-      "menuLabels": [
-        "Pivot",
-        "Pivot",
-        "Pivot"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -329,13 +371,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Trail_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Trail_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Trail_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

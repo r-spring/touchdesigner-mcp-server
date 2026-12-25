@@ -1,0 +1,655 @@
+{
+  "id": "line_thick_pop",
+  "name": "Line Thick POP",
+  "displayName": "Line Thick POP",
+  "category": "POP",
+  "subcategory": "",
+  "url": "https://docs.derivative.ca/Line_Thick_POP",
+  "description": "THis POP has been removed. The Line Thick POP is the engine that generates polygons for the Line MAT before it's rendered. We're not sure how useful it is yet, but Vincent Houze thought we'd make a POP of it and see what happens. It takes line strips or points plus a Camera COMP and generates triangles for the camera-facing distance-dependent thickened, colored lines, the rounded corners at each junction, the optional circles at each point, and vectors that you can create in the Line MAT.",
+  "parameters": [
+    {
+      "name": "Camera Name",
+      "parName": "camera",
+      "label": "Camera Name",
+      "type": "Object",
+      "page": "Setup",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Camera Aspect",
+      "parName": "cameraaspect",
+      "label": "Camera Aspect",
+      "type": "XYZW",
+      "page": "Setup",
+      "description": "",
+      "isReadOnly": false,
+      "components": [
+        "cameraaspectx",
+        "cameraaspecty"
+      ]
+    },
+    {
+      "name": "Depth Interpolation Model",
+      "parName": "depthinterpolationmodel",
+      "label": "Depth Interpolation Model",
+      "type": "Menu",
+      "page": "Setup",
+      "description": "",
+      "isReadOnly": false,
+      "menuItems": [
+        "scurve",
+        "inversedistance"
+      ],
+      "menuLabels": [
+        "S Curve",
+        "Inverse Distance"
+      ]
+    },
+    {
+      "name": "Inverse Distance Exponent",
+      "parName": "inversedistanceexponent",
+      "label": "Inverse Distance Exponent",
+      "type": "Float",
+      "page": "Setup",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Distance Near",
+      "parName": "distancenear",
+      "label": "Distance Near",
+      "type": "Float",
+      "page": "Setup",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Distance Far",
+      "parName": "distancefar",
+      "label": "Distance Far",
+      "type": "Float",
+      "page": "Setup",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Width Near",
+      "parName": "widthnear",
+      "label": "Width Near",
+      "type": "Float",
+      "page": "Setup",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Width Far",
+      "parName": "widthfar",
+      "label": "Width Far",
+      "type": "Float",
+      "page": "Setup",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Width Affected by FOV/OrthoWidth",
+      "parName": "widthaffectedbyfov",
+      "label": "Width Affected by FOV/OrthoWidth",
+      "type": "Toggle",
+      "page": "Setup",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Width Bias",
+      "parName": "widthbias",
+      "label": "Width Bias",
+      "type": "Float",
+      "page": "Setup",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Width Steepness",
+      "parName": "widthsteepness",
+      "label": "Width Steepness",
+      "type": "Float",
+      "page": "Setup",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Width Linearize",
+      "parName": "widthlinearize",
+      "label": "Width Linearize",
+      "type": "Float",
+      "page": "Setup",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Color Bias",
+      "parName": "colorbias",
+      "label": "Color Bias",
+      "type": "Float",
+      "page": "Setup",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Color Steepness",
+      "parName": "colorsteepness",
+      "label": "Color Steepness",
+      "type": "Float",
+      "page": "Setup",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Color Linearize",
+      "parName": "colorlinearize",
+      "label": "Color Linearize",
+      "type": "Float",
+      "page": "Setup",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Lift Direction",
+      "parName": "liftdirection",
+      "label": "Lift Direction",
+      "type": "Menu",
+      "page": "Setup",
+      "description": "",
+      "isReadOnly": false,
+      "menuItems": [
+        "towardcamera",
+        "alongnormal"
+      ],
+      "menuLabels": [
+        "Toward Camera",
+        "Along Normal"
+      ]
+    },
+    {
+      "name": "Lift Scale",
+      "parName": "liftscale",
+      "label": "Lift Scale",
+      "type": "Float",
+      "page": "Setup",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Num Points in Circle",
+      "parName": "numptsincircle",
+      "label": "Num Points in Circle",
+      "type": "Int",
+      "page": "Setup",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Thread Id",
+      "parName": "id",
+      "label": "Thread Id",
+      "type": "Int",
+      "page": "Setup",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Draw Lines",
+      "parName": "drawlines",
+      "label": "Draw Lines",
+      "type": "Toggle",
+      "page": "Line",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Line Joint Type",
+      "parName": "linejointtype",
+      "label": "Line Joint Type",
+      "type": "Menu",
+      "page": "Line",
+      "description": "",
+      "isReadOnly": false,
+      "menuItems": [
+        "round",
+        "miter",
+        "bevel"
+      ],
+      "menuLabels": [
+        "Round",
+        "Miter",
+        "Bevel"
+      ]
+    },
+    {
+      "name": "Miter Threshold (deg)",
+      "parName": "miterthreshold",
+      "label": "Miter Threshold (deg)",
+      "type": "Int",
+      "page": "Line",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Line Start Cap Type",
+      "parName": "linestartcaptype",
+      "label": "Line Start Cap Type",
+      "type": "Menu",
+      "page": "Line",
+      "description": "",
+      "isReadOnly": false,
+      "menuItems": [
+        "round",
+        "square",
+        "triangle",
+        "arrow",
+        "none"
+      ],
+      "menuLabels": [
+        "Round",
+        "Square",
+        "Triangle",
+        "Arrow",
+        "None"
+      ]
+    },
+    {
+      "name": "Line End Cap Type",
+      "parName": "lineendcaptype",
+      "label": "Line End Cap Type",
+      "type": "Menu",
+      "page": "Line",
+      "description": "",
+      "isReadOnly": false,
+      "menuItems": [
+        "round",
+        "square",
+        "triangle",
+        "arrow",
+        "none"
+      ],
+      "menuLabels": [
+        "Round",
+        "Square",
+        "Triangle",
+        "Arrow",
+        "None"
+      ]
+    },
+    {
+      "name": "Line Near Color",
+      "parName": "linenearcolor",
+      "label": "Line Near Color",
+      "type": "RGBA",
+      "page": "Line",
+      "description": "",
+      "isReadOnly": false,
+      "components": [
+        "linenearcolorr",
+        "linenearcolorg",
+        "linenearcolorb"
+      ]
+    },
+    {
+      "name": "Line Near Alpha",
+      "parName": "linenearalpha",
+      "label": "Line Near Alpha",
+      "type": "Float",
+      "page": "Line",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Specify Line Far Color",
+      "parName": "specifylinefarcolor",
+      "label": "Specify Line Far Color",
+      "type": "Toggle",
+      "page": "Line",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Line Far Color",
+      "parName": "linefarcolor",
+      "label": "Line Far Color",
+      "type": "RGBA",
+      "page": "Line",
+      "description": "",
+      "isReadOnly": false,
+      "components": [
+        "linefarcolorr",
+        "linefarcolorg",
+        "linefarcolorb"
+      ]
+    },
+    {
+      "name": "Line Far Alpha",
+      "parName": "linefaralpha",
+      "label": "Line Far Alpha",
+      "type": "Float",
+      "page": "Line",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Draw Vectors",
+      "parName": "drawvectors",
+      "label": "Draw Vectors",
+      "type": "Toggle",
+      "page": "Vector",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Attribute",
+      "parName": "attribute",
+      "label": "Attribute",
+      "type": "StrMenu",
+      "page": "Vector",
+      "description": "",
+      "isReadOnly": false,
+      "menuItems": [
+        "N",
+        "P",
+        "Color",
+        "uv"
+      ],
+      "menuLabels": [
+        "N (Point Normal X, Y, Z)",
+        "P (Point Position X, Y, Z)",
+        "Color (Point Color red, green, blue, alpha)",
+        "uv (Point Texture Coordinates U,V,W)"
+      ]
+    },
+    {
+      "name": "Scale",
+      "parName": "scale",
+      "label": "Scale",
+      "type": "Float",
+      "page": "Vector",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Vector Start Cap Type",
+      "parName": "vectorstartcaptype",
+      "label": "Vector Start Cap Type",
+      "type": "Menu",
+      "page": "Vector",
+      "description": "",
+      "isReadOnly": false,
+      "menuItems": [
+        "round",
+        "square",
+        "triangle",
+        "arrow",
+        "none"
+      ],
+      "menuLabels": [
+        "Round",
+        "Square",
+        "Triangle",
+        "Arrow",
+        "None"
+      ]
+    },
+    {
+      "name": "Vector End Cap Type",
+      "parName": "vectorendcaptype",
+      "label": "Vector End Cap Type",
+      "type": "Menu",
+      "page": "Vector",
+      "description": "",
+      "isReadOnly": false,
+      "menuItems": [
+        "round",
+        "square",
+        "triangle",
+        "arrow",
+        "none"
+      ],
+      "menuLabels": [
+        "Round",
+        "Square",
+        "Triangle",
+        "Arrow",
+        "None"
+      ]
+    },
+    {
+      "name": "Vector Taper Strength",
+      "parName": "vectortaperstrength",
+      "label": "Vector Taper Strength",
+      "type": "Float",
+      "page": "Vector",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Vector Near Color",
+      "parName": "vectornearcolor",
+      "label": "Vector Near Color",
+      "type": "RGBA",
+      "page": "Vector",
+      "description": "",
+      "isReadOnly": false,
+      "components": [
+        "vectornearcolorr",
+        "vectornearcolorg",
+        "vectornearcolorb"
+      ]
+    },
+    {
+      "name": "Vector Near Alpha",
+      "parName": "vectornearalpha",
+      "label": "Vector Near Alpha",
+      "type": "Float",
+      "page": "Vector",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Specify Vector Far Color",
+      "parName": "specifyvectorfarcolor",
+      "label": "Specify Vector Far Color",
+      "type": "Toggle",
+      "page": "Vector",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Vector Far Color",
+      "parName": "vectorfarcolor",
+      "label": "Vector Far Color",
+      "type": "RGBA",
+      "page": "Vector",
+      "description": "",
+      "isReadOnly": false,
+      "components": [
+        "vectorfarcolorr",
+        "vectorfarcolorg",
+        "vectorfarcolorb"
+      ]
+    },
+    {
+      "name": "Vector Far Alpha",
+      "parName": "vectorfaralpha",
+      "label": "Vector Far Alpha",
+      "type": "Float",
+      "page": "Vector",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Round Width",
+      "parName": "roundwidth",
+      "label": "Round Width",
+      "type": "Float",
+      "page": "Caps",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Round Height",
+      "parName": "roundheight",
+      "label": "Round Height",
+      "type": "Float",
+      "page": "Caps",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Square Width",
+      "parName": "squarewidth",
+      "label": "Square Width",
+      "type": "Float",
+      "page": "Caps",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Square Height",
+      "parName": "squareheight",
+      "label": "Square Height",
+      "type": "Float",
+      "page": "Caps",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Triangle Width",
+      "parName": "trianglewidth",
+      "label": "Triangle Width",
+      "type": "Float",
+      "page": "Caps",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Triangle Height",
+      "parName": "triangleheight",
+      "label": "Triangle Height",
+      "type": "Float",
+      "page": "Caps",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Arrow Width",
+      "parName": "arrowwidth",
+      "label": "Arrow Width",
+      "type": "Float",
+      "page": "Caps",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Arrow Height",
+      "parName": "arrowheight",
+      "label": "Arrow Height",
+      "type": "Float",
+      "page": "Caps",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Arrow Tail Length",
+      "parName": "arrowtaillength",
+      "label": "Arrow Tail Length",
+      "type": "Float",
+      "page": "Caps",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "End Cap Width Multiplier",
+      "parName": "endcapwidthmultiplier",
+      "label": "End Cap Width Multiplier",
+      "type": "Float",
+      "page": "Caps",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "End Cap Height Multiplier",
+      "parName": "endcapheightmultiplier",
+      "label": "End Cap Height Multiplier",
+      "type": "Float",
+      "page": "Caps",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Start Caps Pullback",
+      "parName": "startcappullback",
+      "label": "Start Caps Pullback",
+      "type": "Float",
+      "page": "Caps",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "End Caps Pullback",
+      "parName": "endcappullback",
+      "label": "End Caps Pullback",
+      "type": "Float",
+      "page": "Caps",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
+    }
+  ],
+  "paramsVerified": true,
+  "summary": "",
+  "tips": [],
+  "warnings": [],
+  "relatedOperators": [],
+  "commonInputs": [],
+  "commonOutputs": [],
+  "workflowPatterns": [],
+  "keywords": [],
+  "tags": [],
+  "pythonExamples": [],
+  "codeExamples": [],
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Line_Thick_POP&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "parameters and description scraped from the live Line_Thick_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
+      "url": "https://docs.derivative.ca/api.php?action=parse&page=Line_Thick_POP&prop=wikitext",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
+}

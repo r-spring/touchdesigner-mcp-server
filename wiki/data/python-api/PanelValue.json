@@ -1,18 +1,44 @@
 {
   "className": "PanelValue",
   "displayName": "PanelValue Class",
-  "description": "A PanelValue describes an instance to a Panel Value.  They can be accessed through a component's panel member, and are used in the Panel Execute DAT.",
-  "category": "General",
-  "fileName": "PanelValue_Class.htm",
+  "category": "UI",
+  "description": "A PanelValue describes an instance to a Panel Value. They can be accessed through a component's panel member, and are used in the Panel Execute DAT. For a list of available panel values, see: Panel Value.",
   "members": [
     {
       "name": "name",
-      "id": "content",
       "returnType": "str",
       "readOnly": true,
-      "description": ""
+      "description": "The name of the panel value. See Panel Value for the list of possible names. name is a string."
+    },
+    {
+      "name": "owner",
+      "returnType": "OP",
+      "readOnly": true,
+      "description": "The OP to which this object belongs."
+    },
+    {
+      "name": "val",
+      "returnType": "Any",
+      "readOnly": false,
+      "description": "Get or set the panel value."
+    },
+    {
+      "name": "valid",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if the referenced panel value currently exists, False if it has been deleted."
     }
   ],
   "methods": [],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/PanelValue_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=PanelValue_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the PanelValue_Class wiki page",
+      "url": "https://docs.derivative.ca/PanelValue_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }
