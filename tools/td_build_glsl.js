@@ -204,13 +204,13 @@ export async function handler({ technique, parent = DEFAULT_PARENT } = {}) {
   });
   recordStep(steps, bridgeErrors, res, `set ${glslNode.name}.${pixelDatPar} = ${datNode.name}`);
 
-  // 4) Declare uniforms on the GLSL TOP. The GLSL TOP's Vectors page exposes
-  // numbered uniform rows — documented parameter names 'uniname0' (name) and
-  // 'value0x'..'value0w' (components). Scalars go in the x slot.
+  // 4) Declare uniforms on the GLSL TOP. The Vectors page is a parameter sequence:
+  // block N holds 'vecNname' and 'vecNvaluex'..'vecNvaluew'. Scalars go in the x
+  // slot. The bridge adds block N when it does not exist yet.
   let uniIndex = 0;
   for (const u of tech.setup.uniforms) {
-    const namePar = `uniname${uniIndex}`;
-    const valPar = `value${uniIndex}x`; // x slot — scalar/first component
+    const namePar = `vec${uniIndex}name`;
+    const valPar = `vec${uniIndex}valuex`; // x slot — scalar/first component
     // Uniform name.
     res = await sendCommand("set_parameter", {
       path: glslNode.path,

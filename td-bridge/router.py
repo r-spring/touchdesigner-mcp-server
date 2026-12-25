@@ -44,6 +44,7 @@ with the doc page it comes from:
   * Par.name / .label / .menuNames / .menuLabels      — Par_Class
 """
 
+import re
 import json
 import hmac
 import base64
@@ -251,6 +252,39 @@ def _find_par(o, par_name):
     return None
 
 
+# A sequence is never grown past this many blocks by a set_parameter call.
+MAX_SEQUENCE_BLOCKS = 128
+
+
+def _grow_sequence(o, par_name):
+    """
+    Sequential parameters are named <sequence><block index><parameter>, e.g.
+    const1value or vec2name, and exist only once their block does. If par_name
+    names a block that is not there yet, add the missing blocks (Sequence_Class
+    .numBlocks, same as pressing + in the UI) and return the Par, else None.
+    """
+    m = re.match(r'^([A-Za-z]+)(\d+)([A-Za-z]\w*)$', str(par_name))
+    if not m:
+        return None
+    seq_name, index = m.group(1), int(m.group(2))
+    try:
+        seq = o.seq[seq_name]              # OP_Class.seq; None if not found
+    except Exception:
+        return None
+    if seq is None or index < seq.numBlocks:
+        return None                        # the block exists: the name is wrong
+    # Block 0 has the same parameters as every other block, so check the name
+    # there first rather than adding blocks for a misspelt parameter.
+    if seq.numBlocks and getattr(o.par, seq_name + '0' + m.group(3), None) is None:
+        return None
+    limit = min(seq.maxBlocks or MAX_SEQUENCE_BLOCKS, MAX_SEQUENCE_BLOCKS)
+    if index >= limit:
+        raise ValueError("%s: sequence '%s' allows at most %d blocks" % (
+            o.path, seq_name, limit))
+    seq.numBlocks = index + 1              # Sequence_Class.numBlocks (writable)
+    return getattr(o.par, par_name, None)
+
+
 def _par_names_hint(o, limit=40):
     """Up to `limit` parameter scripting-names of o, for error messages."""
     try:
@@ -299,6 +333,8 @@ def _cmd_set_parameter(dat, args):
 
     par_name = args['par']
     par = _find_par(o, par_name)
+    if par is None:                        # not `or`: a Par holding 0 is falsy
+        par = _grow_sequence(o, par_name)
     if par is None:
         raise ValueError(
             "Parameter '%s' not found on %s. Its parameters are: %s" % (

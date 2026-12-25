@@ -2,6 +2,7 @@
 // Returns code examples, Python snippets, and usage patterns for a specific operator
 
 import { z } from "zod";
+import { resolveOpType } from "./td-live/client.js";
 
 // Tool schema
 export const schema = {
@@ -17,7 +18,7 @@ export const schema = {
 /**
  * Generate standard Python examples for common operator operations
  */
-function generateStandardExamples(operator) {
+function generateStandardExamples(operator, createType) {
   const name = operator.name || operator.displayName || 'Unknown';
   const category = (operator.category || '').toUpperCase();
 
@@ -27,53 +28,41 @@ function generateStandardExamples(operator) {
 
   const examples = [];
 
-  // Basic creation example - use proper TD Python class names
-  const classNames = {
-    'CHOP': `${shortName}CHOP`, 'TOP': `${shortName}TOP`,
-    'SOP': `${shortName}SOP`, 'DAT': `${shortName}DAT`,
-    'COMP': `${shortName}COMP`, 'MAT': `${shortName}MAT`
-  };
-  const tdClassName = classNames[category] || shortName;
+  // Basic creation example. createType is the documented COMP.create() token.
+  const createCode = createType
+    ? `\n\n# Or create one programmatically\nnew_op = op('/project1').create(${createType}, '${shortName}1')`
+    : '';
 
   examples.push({
     title: `Create ${name}`,
     language: "python",
-    code: `# Reference an existing ${name}\nmy_op = op('${shortName}1')\n\n# Or create one programmatically\nnew_op = op('/project1').create(${tdClassName})\nnew_op.name = '${shortName}1'`,
+    code: `# Reference an existing ${name}\nmy_op = op('${shortName}1')${createCode}`,
     description: `Basic creation and reference for ${name}`
   });
 
-  // Parameter access example
-  if (operator.parameters && operator.parameters.length > 0) {
-    const sampleParams = operator.parameters
-      .filter(p => p.name && !p.name.startsWith('From') && p.name.length < 30)
-      .slice(0, 5);
-
-    if (sampleParams.length > 0) {
-      let paramCode = `# Access parameters of ${name}\nmy_op = op('${shortName}1')\n\n`;
-      paramCode += `# Read parameters\n`;
-      for (const param of sampleParams) {
-        const paramName = param.name.charAt(0).toLowerCase() + param.name.slice(1).replace(/\s+/g, '');
-        paramCode += `val = my_op.par.${paramName}  # ${param.description ? param.description.substring(0, 60) : param.name}\n`;
-      }
-      paramCode += `\n# Set parameters\n`;
-      for (const param of sampleParams.slice(0, 3)) {
-        const paramName = param.name.charAt(0).toLowerCase() + param.name.slice(1).replace(/\s+/g, '');
-        if (param.type === 'Float' || param.type === 'Int') {
-          paramCode += `my_op.par.${paramName} = ${param.defaultValue || '1'}\n`;
-        } else if (param.type === 'Toggle') {
-          paramCode += `my_op.par.${paramName} = True\n`;
-        } else {
-          paramCode += `my_op.par.${paramName} = '${param.defaultValue || 'value'}'\n`;
-        }
-      }
-
-      examples.push({
-        title: `${name} Parameter Access`,
-        language: "python",
-        code: paramCode,
-        description: `Read and set parameters on ${name}`
-      });
+  // Parameter access example: only parameters with a documented scripting name
+  const sampleParams = (operator.parameters || [])
+    .filter(p => p.parName && p.type !== 'Pulse' && p.type !== 'Sequence' && !p.isReadOnly)
+    .slice(0, 5)
+    .map(p => ({ ...p, scriptName: p.components?.length ? p.components[0] : p.parName }));
+  if (sampleParams.length > 0) {
+    let paramCode = `# Access parameters of ${name}\nmy_op = op('${shortName}1')\n\n# Read parameters\n`;
+    for (const param of sampleParams) {
+      paramCode += `val = my_op.par.${param.scriptName}.eval()  # ${param.name}\n`;
     }
+    const settable = sampleParams.filter(p => p.menuItems?.length || /^(Float|Int|Toggle|XYZW?|UVW?|RGBA?|WH|XY)$/i.test(p.type));
+    if (settable.length) paramCode += `\n# Set parameters\n`;
+    for (const param of settable.slice(0, 3)) {
+      const value = param.menuItems?.length ? `'${param.menuItems[0]}'  # menu: ${param.menuItems.slice(0, 6).join(', ')}`
+        : /toggle/i.test(param.type) ? 'True' : '1';
+      paramCode += `my_op.par.${param.scriptName} = ${value}\n`;
+    }
+    examples.push({
+      title: `${name} Parameter Access`,
+      language: "python",
+      code: paramCode,
+      description: `Read and set parameters on ${name}`
+    });
   }
 
   // Category-specific examples
@@ -102,8 +91,15 @@ function generateStandardExamples(operator) {
     examples.push({
       title: `${name} Geometry Access`,
       language: "python",
-      code: `# Access geometry from ${name}\nmy_op = op('${shortName}1')\n\n# Get point count\nnum_points = my_op.numPoints\n\n# Access points\nfor point in my_op.points():\n    pos = point.P  # Position\n    print(f'Point {point.index}: {pos}')`,
+      code: `# Access geometry from ${name}\nmy_op = op('${shortName}1')\n\n# Get point count\nnum_points = my_op.numPoints\n\n# Access points\nfor point in my_op.points:\n    pos = point.P  # Position\n    print(point.index, pos.x, pos.y, pos.z)`,
       description: `Access SOP geometry data from ${name}`
+    });
+  } else if (category === 'POP') {
+    examples.push({
+      title: `${name} Point Data`,
+      language: "python",
+      code: `# Read point data back from the GPU for ${name}\nmy_op = op('${shortName}1')\n\nprint(my_op.numPoints())\n\n# All point positions. delayed=True avoids stalling the GPU: values arrive on the next call\npositions = my_op.points('P', delayed=True)`,
+      description: `Access POP attributes from ${name}`
     });
   }
 
@@ -184,7 +180,7 @@ export async function handler({ operator, example_type = "all" }, { operatorData
 
     // Generate standard examples if none stored
     if (!hasExamples || example_type === 'all' || example_type === 'usage') {
-      const generated = generateStandardExamples(opData);
+      const generated = generateStandardExamples(opData, await resolveOpType(opData.name || opData.displayName));
       if (generated.length > 0) {
         text += `## Usage Patterns\n\n`;
         generated.forEach(example => {

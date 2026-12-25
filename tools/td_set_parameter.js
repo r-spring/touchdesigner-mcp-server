@@ -32,7 +32,8 @@ export const schema = {
     "live on the bridge (case-insensitive Par.name/Par.label match — an unknown " +
     "parameter errors listing the operator's valid names). Menu parameters " +
     "accept the token or the label ('add' or 'Add'); invalid menu values error " +
-    "with the valid tokens. Use td_get_parameters first to inspect names, " +
+    "with the valid tokens. Sequence blocks are added as needed: setting " +
+    "'const2value' on a Constant CHOP creates blocks 1 and 2. Use td_get_parameters first to inspect names, " +
     "current values and menu options. Provide exactly one of value, expr, or pulse.",
   inputSchema: {
     path: z

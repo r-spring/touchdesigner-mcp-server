@@ -926,6 +926,8 @@ export class OperatorDataManager {
         if (options.show_parameters || options.showParameters || options.parameters) {
             response.parameters = entry.parameters.map(param => ({
                 name: param.name,
+                parName: param.parName,
+                components: param.components,
                 label: param.label || param.name,
                 type: param.type,
                 defaultValue: param.defaultValue,
@@ -935,7 +937,7 @@ export class OperatorDataManager {
                 units: param.units,
                 menuItems: param.menuItems || [],
                 menuLabels: param.menuLabels || [],
-                range: param.minValue !== null || param.maxValue !== null ? {
+                range: (param.minValue ?? null) !== null || (param.maxValue ?? null) !== null ? {
                     min: param.minValue,
                     max: param.maxValue
                 } : null

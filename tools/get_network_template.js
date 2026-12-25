@@ -11,7 +11,7 @@ import { z } from "zod";
 // ---------------------------------------------------------------------------
 // Template definitions
 // ---------------------------------------------------------------------------
-const TEMPLATES = {
+export const TEMPLATES = {
   "video-player": {
     name: "Video Player",
     description: "Plays a video file with basic colour correction and output to a display or container.",
@@ -35,8 +35,8 @@ const TEMPLATES = {
     parameters: [
       { op: "movieIn",    param: "File",         value: "'your_video.mp4'",   note: "Path to video file" },
       { op: "movieIn",    param: "Play",         value: "1",                  note: "Start playback immediately" },
-      { op: "movieIn",    param: "Loop",         value: "1",                  note: "Loop when finished" },
-      { op: "level1",     param: "Brightness",   value: "1.0",                note: "Neutral brightness" },
+      { op: "movieIn",    param: "Extend Right", value: "Cycle",              note: "Loop when finished" },
+      { op: "level1",     param: "Brightness 1", value: "1.0",                note: "Neutral brightness" },
       { op: "level1",     param: "Contrast",     value: "1.0",                note: "Neutral contrast" },
       { op: "transform1", param: "Scale X",      value: "1",                  note: "Identity scale" },
       { op: "transform1", param: "Scale Y",      value: "1",                  note: "Identity scale" }
@@ -105,9 +105,9 @@ def togglePlay(movieOp):
       { op: "transform1",param: "Scale X",    value: "1.01",     note: "Slow zoom in each frame" },
       { op: "transform1",param: "Scale Y",    value: "1.01",     note: "Slow zoom in each frame" },
       { op: "transform1",param: "Rotate",     value: "0.1",      note: "Gentle rotation each frame" },
-      { op: "level1",    param: "Brightness", value: "0.97",     note: "3% decay per frame — tune for longer/shorter trails" },
-      { op: "blur1",     param: "Filter Width",value: "1",       note: "1px blur to soften aliasing" },
-      { op: "composite1",param: "Operand",    value: "Add",      note: "Additive blend for glow effect" }
+      { op: "level1",    param: "Brightness 1", value: "0.97",     note: "3% decay per frame — tune for longer/shorter trails" },
+      { op: "blur1",     param: "Filter Size",value: "1",       note: "1px blur to soften aliasing" },
+      { op: "composite1",param: "Operation",    value: "Add",      note: "Additive blend for glow effect" }
     ],
     pythonScripts: [
       {
@@ -188,12 +188,12 @@ def resetFeedback():
     parameters: [
       { op: "audioIn",   param: "Active",         value: "1",                  note: "Enable audio capture" },
       { op: "audioIn",   param: "Time Slice",     value: "1",                  note: "Time Slice mode for low latency" },
-      { op: "spectrum1", param: "Window Size",    value: "1024",               note: "FFT window — larger = more frequency resolution" },
-      { op: "math1",     param: "To Range Max",   value: "1",                  note: "Normalize frequency data to 0..1" },
-      { op: "lag1",      param: "Lag +",          value: "0.15",               note: "Attack smoothing (seconds)" },
-      { op: "lag1",      param: "Lag -",          value: "0.3",                note: "Decay smoothing (seconds)" },
+      { op: "spectrum1", param: "FFT Size",       value: "1024",               note: "FFT window — larger = more frequency resolution" },
+      { op: "math1",     param: "To Range 2",     value: "1",                  note: "Normalize frequency data to 0..1" },
+      { op: "lag1",      param: "Lag 1",          value: "0.15",               note: "Attack smoothing (seconds)" },
+      { op: "lag1",      param: "Lag 2",          value: "0.3",                note: "Decay smoothing (seconds)" },
       { op: "noiseSop1", param: "Amplitude",      value: "op('null1')['chan1'] * 0.5", note: "Drive deformation amplitude from audio" },
-      { op: "level1",    param: "Brightness",     value: "op('null1')['chan1']",       note: "Pulse brightness with audio peak" }
+      { op: "level1",    param: "Brightness 1",   value: "op('null1')['chan1']",       note: "Pulse brightness with audio peak" }
     ],
     pythonScripts: [
       {
@@ -212,7 +212,7 @@ def onFrameStart(frame):
     op('noiseSop1').par.amp = level * 0.5
 
     # Pulse Level TOP brightness
-    op('level1').par.brightness = 0.5 + level * 0.8
+    op('level1').par.brightness1 = 0.5 + level * 0.8
 
     # Rotate camera slightly with mid-range frequencies
     # Assumes null1 has multiple channels from a multi-band analysis
@@ -288,10 +288,10 @@ def cook(scriptOp):
     parameters: [
       { op: "datToChop1", param: "Output",      value: "Channel per Column", note: "Each column becomes a CHOP channel" },
       { op: "datToChop1", param: "First Row is",value: "Names",              note: "Use first row as channel names" },
-      { op: "math1",      param: "To Range Min", value: "0",                 note: "Normalise minimum" },
-      { op: "math1",      param: "To Range Max", value: "1",                 note: "Normalise maximum" },
-      { op: "chopToTop1", param: "Width",        value: "256",               note: "Width = number of data points" },
-      { op: "chopToTop1", param: "Height",       value: "1",                 note: "1D texture" },
+      { op: "math1",      param: "To Range 1",   value: "0",                 note: "Normalise minimum" },
+      { op: "math1",      param: "To Range 2",   value: "1",                 note: "Normalise maximum" },
+      { op: "chopToTop1", param: "Resolution W",        value: "256",               note: "Width = number of data points" },
+      { op: "chopToTop1", param: "Resolution H",       value: "1",                 note: "1D texture" },
       { op: "ramp1",      param: "Type",         value: "Horizontal",        note: "Gradient left to right" }
     ],
     pythonScripts: [
@@ -416,29 +416,33 @@ def onFrameStart(frame):
     ],
     parameters: [
       { op: "midiIn",    param: "Active",         value: "1",                  note: "Enable MIDI input" },
-      { op: "midiIn",    param: "Device",         value: "0",                  note: "Select MIDI device index" },
+      { op: "midiIn",    param: "Device ID",      value: "1",                  note: "Device number from the MIDI Device Mapper dialog" },
       { op: "audioIn",   param: "Active",         value: "1",                  note: "Enable audio capture" },
       { op: "audioIn",   param: "Time Slice",     value: "1",                  note: "Low-latency mode" },
       { op: "switch1",   param: "Index",          value: "0",                  note: "Start on scene 0; driven by MIDI CC" },
       { op: "crossfade1",param: "Cross",          value: "0",                  note: "0 = full A; 1 = full B; animate to crossfade" },
-      { op: "lfo1",      param: "Rate",           value: "op('beat1')['bpm'] / 60", note: "Sync LFO to detected BPM" },
-      { op: "level1",    param: "Brightness",     value: "1",                  note: "Master brightness — map to MIDI fader" },
+      { op: "lfo1",      param: "Frequency",         value: "op('beat1')['bpm'] / 60", note: "Sync LFO to detected BPM" },
+      { op: "level1",    param: "Brightness 1",   value: "1",                  note: "Master brightness — map to MIDI fader" },
       { op: "videoOut",  param: "Active",         value: "1",                  note: "Enable output to display" }
     ],
     pythonScripts: [
       {
-        location: "MIDI In Map CHOP or Execute DAT",
+        location: "Callbacks DAT of a MIDI Event DAT",
         event: "MIDI CC handling",
         code: `# Live Performance - MIDI CC -> Scene Switcher
-# Wire a MIDI In CHOP and handle CC messages via MIDI Event DAT.
+# Paste into the Callbacks DAT of a MIDI Event DAT (needs an active MIDI In operator).
 
-def onReceiveCC(channel, cc, val, site):
+def onReceiveMIDI(dat, rowIndex, message, channel, index, value, input, bytes):
     \"\"\"
-    Called from MIDI Event DAT.
-    cc 1 -> scene index
-    cc 2 -> crossfade amount
-    cc 7 -> master brightness
+    Documented MIDI Event DAT callback. index is 1-based, so controller 1 arrives as 2.
+    controller 1 -> scene index
+    controller 2 -> crossfade amount
+    controller 7 -> master brightness
     \"\"\"
+    if not input or message != 'Control Change':
+        return
+    cc, val = index - 1, value
+
     if cc == 1:
         scene_idx = int((val / 127) * 2)  # Map 0-127 to 0-2
         op('switch1').par.index = scene_idx
@@ -449,7 +453,7 @@ def onReceiveCC(channel, cc, val, site):
 
     elif cc == 7:
         brightness = val / 127.0
-        op('level1').par.brightness = brightness
+        op('level1').par.brightness1 = brightness
 `
       },
       {
@@ -466,12 +470,12 @@ def onFrameStart(frame):
     # Beat phase 0..1 per bar (4 beats)
     beat_phase = (t * bpm / 60.0) % 4.0 / 4.0
 
-    # Drive LFO rate to BPM
-    op('lfo1').par.rate = bpm / 60.0
+    # Drive LFO frequency (cycles per second) from BPM
+    op('lfo1').par.frequency = bpm / 60.0
 
     # Flash level on every kick (phase near 0)
     flash = max(0, 1 - beat_phase * 8) if beat_phase < 0.125 else 0
-    op('level1').par.brightness = 0.8 + flash * 0.2
+    op('level1').par.brightness1 = 0.8 + flash * 0.2
 `
       },
       {

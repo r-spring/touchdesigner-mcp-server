@@ -124,6 +124,15 @@ export async function handler({ class_name, show_members = true, show_methods = 
 
         text += `## Description\n${classEntry.description}\n\n`;
 
+        // Classes store only their OWN members; say where the rest comes from so nobody
+        // concludes that e.g. a CHOP has no .path or .cook().
+        const parents = String(classEntry.inherits || '').split(',').map(s => s.trim()).filter(Boolean);
+        if (parents.length) {
+            text += `**Inherits from:** ${parents.join(' → ')} — inherited members and methods also work on this class`;
+            text += show_inherited ? ` (listed below).\n\n` : `; use show_inherited: true, or look up ${parents.join(' / ')}.\n\n`;
+        }
+        const codeBlock = examples => (examples || []).map(e => `\`\`\`python\n${e}\n\`\`\`\n`).join('');
+
         // Add members if requested
         if (show_members && classEntry.members) {
             const filteredMembers = classEntry.members.filter(m => isAvailableInVersion(m.name, 'member'));
@@ -138,7 +147,7 @@ export async function handler({ class_name, show_members = true, show_methods = 
                 if (addedIn && addedIn !== '099') {
                     text += ` *(added in TD ${addedIn})*`;
                 }
-                text += `\n  ${member.description}\n\n`;
+                text += `\n  ${member.description}\n${codeBlock(member.examples)}\n`;
             });
             console.error(`[get_python_api] Added ${filteredMembers.length} members`);
         }
@@ -174,13 +183,20 @@ export async function handler({ class_name, show_members = true, show_methods = 
                     });
                     text += `\n`;
                 }
+                if (method.examples && method.examples.length) text += `${codeBlock(method.examples)}\n`;
             });
             console.error(`[get_python_api] Added ${filteredMethods.length} methods`);
         }
 
-        // Add inheritance info if requested and available
-        if (show_inherited && classEntry.inherits) {
-            text += `## Inheritance\n**Inherits from:** ${classEntry.inherits}\n\n`;
+        // Inherited API: names and signatures, grouped by the class that defines them
+        if (show_inherited) {
+            for (const parentName of parents) {
+                const parent = pythonClasses.find(c => c.className.toLowerCase() === parentName.toLowerCase());
+                if (!parent) continue;
+                text += `## Inherited from ${parent.className}\n`;
+                if (parent.members?.length) text += `**Members:** ${parent.members.map(m => `\`${m.name}\``).join(', ')}\n\n`;
+                if (parent.methods?.length) text += `**Methods:** ${parent.methods.map(m => `\`${m.signature}\``).join(', ')}\n\n`;
+            }
         }
 
         // Metadata

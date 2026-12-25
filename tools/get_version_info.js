@@ -25,7 +25,7 @@ export const schema = {
   inputSchema: {
     version: z.string().describe(
       "TouchDesigner stable version to look up (e.g. '2025', '2023', '2022', '2021', '2020', '2019', '099'). " +
-      "For an experimental build series (e.g. '2025.30000') use get_experimental_build instead."
+      "For an experimental build series (e.g. '2026.20000') use get_experimental_build instead."
     ),
     show_new_operators: z.boolean().optional().describe(
       "Include list of operators added in this version (default: true)"
@@ -81,7 +81,7 @@ export async function handler(
           text: `Unrecognised version "${version}".\n\n` +
                 `Supported TouchDesigner versions: 099, 2019, 2020, 2021, 2022, 2023, 2025\n\n` +
                 `Note: there was never a TouchDesigner 2024 official release — the line went 2023 → 2025.\n` +
-                `For experimental builds (e.g. "2025.30000") use get_experimental_build.\n\n` +
+                `For experimental builds (e.g. "2026.20000") use get_experimental_build.\n\n` +
                 `Examples: get_version_info({ version: "2025" }) or get_version_info({ version: "2023" })`
         }]
       };

@@ -47,6 +47,12 @@ port **9981**, active), a `router` Text DAT (the callbacks), a `tokengen`
 Execute DAT (mints the token on project start), a private `token` Text DAT, and
 `/td_mcp/sandbox` (Base COMP) where all live edits land.
 
+### Updating an existing bridge
+
+A project that already has `/td_mcp` keeps the old `router.py` until you replace it.
+Paste `bootstrap.py` into the Textport again (same steps as above): it refreshes the
+callbacks in place and keeps your token and sandbox. If you use a saved `.tox`, save it again.
+
 ### Option B — save a `.tox` and drag it in
 
 After running Option A once, right-click `/td_mcp` → **Save Component .tox**.
@@ -102,13 +108,16 @@ on request, so it is locked down in depth:
    only when the request sets `allow_python: true`. The corresponding MCP tool
    (`td_run_python`) documents this in its schema and is disabled unless you
    opt in. Treat it as full code execution inside TD.
-5. **Bind / network exposure.** ⚠️ The Web Server DAT has **no
-   "local address" parameter** — it binds on `port` and (in current builds)
-   listens on all interfaces, not just loopback. The defences above (token +
-   CSRF guard + sandbox) are what protect the bridge; for belt-and-suspenders,
-   **block port 9981 inbound at your OS firewall** so only this machine can
-   reach it. Leave `secure` (TLS) off for localhost use, or supply a cert if
-   you must expose it.
+5. **Bind / network exposure.** On TouchDesigner **2025.33070 or newer** the
+   bootstrap sets the Web Server DAT's `Local Address` parameter to
+   `127.0.0.1`, so only this machine can reach the bridge. To drive TD from
+   another computer, change `LOCAL_ADDRESS` in `bootstrap.py` (or that
+   parameter) to the IP of the network card to listen on.
+   ⚠️ **Older builds have no such parameter** and listen on all interfaces.
+   There, the token, CSRF guard and sandbox are what protect the bridge:
+   **block port 9981 inbound at your OS firewall**. The bootstrap prints which
+   case applies. Leave `secure` (TLS) off for localhost use, or supply a cert
+   if you must expose it.
 
 ---
 
@@ -140,7 +149,9 @@ All mutating commands accept an `allow_outside_sandbox: true` escape hatch.
 (case-insensitive, via the documented `Par.name` / `Par.label`); an unknown
 parameter errors with the operator's valid parameter names. Menu parameters
 accept the scripting token or the menu label (`Par.menuNames` /
-`Par.menuLabels`); an invalid menu value errors with the valid tokens.
+`Par.menuLabels`); an invalid menu value errors with the valid tokens. Naming a
+sequence block that does not exist yet (`const2value`, `vec1name`) adds the missing
+blocks through the documented `Sequence.numBlocks`, up to 128.
 
 ---
 

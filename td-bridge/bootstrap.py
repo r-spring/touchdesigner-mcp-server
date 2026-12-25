@@ -33,6 +33,10 @@ ROUTER_PY_PATH = 'router.py'   # e.g. 'C:/dev/touchdesigner-mcp-server/td-bridge
 BRIDGE_PATH = '/td_mcp'
 SANDBOX_PATH = '/td_mcp/sandbox'
 WEB_PORT = 9981
+# Address the bridge listens on (builds 2025.33070+). '127.0.0.1' = this machine
+# only. To drive TouchDesigner from another computer, put that network card's IP
+# here (or on the Web Server DAT's 'Local Address' parameter) and keep the token.
+LOCAL_ADDRESS = '127.0.0.1'
 
 
 def _read_router_source():
@@ -132,12 +136,16 @@ def build():
     #   callbacks — DAT holding the callbacks (op reference / path)
     #   active    — start/stop the server
     #   secure    — TLS on/off (left default = off)
-    # NOTE: the Web Server DAT has NO bind-address / "Local Address" parameter on
-    # this build (the wiki-documented 'localaddress' does not exist on the live
-    # operator — confirmed by enumerating its parameters). The server listens on
-    # all interfaces; localhost-only protection therefore relies on the token +
-    # the Origin/Referer CSRF guard in router.py + the OS firewall. See the
-    # security model in td-bridge/README.md.
+    #   localaddress — IP address to listen on; blank means every interface.
+    # 'localaddress' was added in build 2025.33070 (release notes) and does not
+    # exist on 2025.32820, so it is set only when present. On older builds the
+    # server listens on all interfaces, and localhost-only protection relies on
+    # the token + the Origin/Referer CSRF guard in router.py + the OS firewall.
+    # See the security model in td-bridge/README.md.
+    local_only = getattr(web.par, 'localaddress', None)
+    if local_only is not None:
+        if not str(local_only.eval()).strip():          # keep a user's own choice on rebuild
+            local_only.val = LOCAL_ADDRESS
     web.par.port = WEB_PORT                             # Par_Class
     try:
         # callbacks par takes a DAT reference / path. Assign the router DAT.
@@ -151,6 +159,11 @@ def build():
     print('[td_mcp]   bridge   :', bridge.path)
     print('[td_mcp]   sandbox  :', sandbox.path)
     print('[td_mcp]   web server: port', WEB_PORT, '(active =', web.par.active.eval(), ')')
+    if local_only is not None:
+        print('[td_mcp]   listening on:', local_only.eval())
+    else:
+        print('[td_mcp]   listening on: ALL interfaces (this build has no Local Address')
+        print('[td_mcp]                 parameter; 2025.33070 or newer binds to localhost)')
     print('[td_mcp]')
     print('[td_mcp] SET THIS ENV VAR FOR THE MCP SERVER:')
     print('[td_mcp]   TD_MCP_TOKEN =', str(token_dat.text).strip())
