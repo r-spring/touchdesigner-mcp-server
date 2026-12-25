@@ -20,7 +20,7 @@
  */
 
 import { z } from "zod";
-import { sendCommand, mcpText, resolveOpType, resolveParName, resolveMenuValue } from "./td-live/client.js";
+import { sendCommand, connectLabel, mcpText, resolveOpType, resolveParName, resolveMenuValue } from "./td-live/client.js";
 // The template definitions live in get_network_template.js. They are not
 // exported there (the module only exports {schema, handler}), so we keep an
 // independent, equivalent description of the templates here as the build
@@ -254,7 +254,7 @@ export async function handler({ template, parent = DEFAULT_PARENT } = {}) {
       steps,
       bridgeErrors,
       res,
-      `connect ${c.from}[out ${c.fromPort ?? 0}] -> ${c.to}[in ${c.toPort ?? 0}]`
+      connectLabel(c.from, c.fromPort ?? 0, c.to, c.toPort ?? 0, res)
     );
   }
 

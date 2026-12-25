@@ -1,23 +1,21 @@
 /**
- * td_build_pattern — Node-side COMPILER for the linear workflow patterns in
+ * td_build_pattern — Node-side COMPILER for the workflow patterns in
  * data/patterns.json.
  *
  * A "pattern" in patterns.json is an ordered list of human operator names
  * (its `workflow` array), e.g. ["Movie File In", "Transform", "Level", "Out"].
- * This compiler builds that chain in a running TouchDesigner instance:
+ * Without further fields each operator is connected to the next (out 0 -> in 0).
+ * Optional fields, all addressing operators by their index in `workflow`:
  *
- *   - create each operator in order
- *   - wire each operator's output 0 into the NEXT operator's input 0
- *   - layout the network
+ *   wires  : [[from, to], [from, to, 1], [from, to, "camera"]] replaces the straight
+ *            chain. The third item is an input number, or the parameter on `to`
+ *            that refers to `from`.
+ *   set    : [[step, parameter, value]]; value may be {"expr": "..."}. "{3}" stands
+ *            for the name step 3 really got.
+ *   text   : [[step, contents]] for DATs.
+ *   inside : {"1": 0} creates step 1 inside step 0 instead of next to it.
  *
- * IMPORTANT LIMITATION — LINEAR SINGLE-INPUT CHAINS ONLY.
- *   patterns.json describes a flat sequence with no port/branch information, so
- *   this tool can only build a straight chain (out0 -> in0). Patterns whose
- *   operators truly need multiple inputs (Composite, Switch, Lookup, Merge,
- *   Render with separate Geo/Cam/Light, etc.) will be wired naively as a single
- *   chain — the multi-input wiring is NOT inferred. For branched / multi-input
- *   networks, use td_build_template (which carries explicit port-level
- *   connections) instead.
+ * validate.js (C25) checks every wire against TouchDesigner's rules.
  *
  * STRICT: every operator name must resolve to a createType via the operator
  * map; otherwise the tool hard-errors and lists the unresolved names rather
@@ -27,7 +25,7 @@
  */
 
 import { z } from "zod";
-import { sendCommand, mcpText, loadOperatorMap, resolveOpType } from "./td-live/client.js";
+import { sendCommand, connectLabel, mcpText, loadOperatorMap, resolveOpType } from "./td-live/client.js";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -63,14 +61,11 @@ function findPattern(patterns, name) {
 export const schema = {
   title: "TD Build Pattern (live)",
   description:
-    "COMPILE a linear workflow pattern from data/patterns.json into a running " +
-    "TouchDesigner instance via the td_mcp bridge. It creates each operator in " +
-    "the pattern's workflow order and wires them as a STRAIGHT CHAIN " +
-    "(each op's output 0 into the next op's input 0), then lays out the network. " +
-    "LIMITATION: this only builds LINEAR SINGLE-INPUT chains — patterns.json " +
-    "carries no port/branch data, so multi-input nodes (Composite, Switch, " +
-    "Merge, Render, etc.) are NOT branch-wired; use td_build_template for " +
-    "branched networks. Builds into the sandbox COMP by default (" +
+    "Build a ready-made workflow pattern from data/patterns.json in a running " +
+    "TouchDesigner instance via the td_mcp bridge: creates the operators, wires " +
+    "or links them, sets the parameters the pattern needs and lays out the network. " +
+    "Covers video, audio, MIDI/OSC, compositing, particles, 3D rendering, instancing, " +
+    "UI panels and more. Builds into the sandbox COMP by default (" +
     DEFAULT_PARENT + "). STRICT: hard-errors if any operator name has no " +
     "createType in the operator map. Requires the bridge (see td_status).",
   inputSchema: {
@@ -96,11 +91,10 @@ export async function handler({ pattern, parent = DEFAULT_PARENT } = {}) {
   // List mode.
   if (String(pattern).toLowerCase().trim() === "list") {
     if (patterns.length === 0) return mcpText("No patterns found in data/patterns.json.");
-    let t = `# Buildable linear patterns (${patterns.length})\n\n`;
+    let t = `# Buildable patterns (${patterns.length})\n\n`;
     for (const p of patterns) {
-      t += `- ${p.name} [${p.category}] — ${(p.workflow || []).join(" -> ")}\n`;
+      t += `- ${p.name} [${p.category}] — ${chainText(p)}\n`;
     }
-    t += `\nNote: only linear single-input chains build correctly; use td_build_template for branched networks.`;
     return mcpText(t.trimEnd());
   }
 
@@ -186,9 +180,10 @@ export async function handler({ pattern, parent = DEFAULT_PARENT } = {}) {
   // 1) create each operator in order. Track the paths TD ACTUALLY assigned —
   // in a non-empty sandbox TD auto-uniquifies requested names, and wiring must
   // follow the real nodes, not the assumed names.
-  for (const r of resolved) {
+  for (const [i, r] of resolved.entries()) {
+    const within = resolved[pat.inside?.[i]];
     const res = await sendCommand("create_operator", {
-      parent,
+      parent: within ? within.path : parent,
       opType: r.createType,
       name: r.opId
     });
@@ -197,31 +192,40 @@ export async function handler({ pattern, parent = DEFAULT_PARENT } = {}) {
       return finish(pat, parent, steps, bridgeErrors, /*aborted*/ true);
     }
     const rr = res.result || {};
-    r.path = rr.path || `${parent}/${r.opId}`;
+    r.path = rr.path || `${within ? within.path : parent}/${r.opId}`;
+    r.realName = rr.name || r.opId;
     if (rr.name && rr.name !== r.opId) {
       steps.push(`  [note] TD named '${r.opId}' as '${rr.name}' (name was taken)`);
     }
   }
 
-  // 2) wire the linear chain: out0 -> in0 for each adjacent pair.
-  for (let i = 0; i < resolved.length - 1; i++) {
-    const from = resolved[i];
-    const to = resolved[i + 1];
-    const res = await sendCommand("connect", {
-      from: from.path,
-      fromOut: 0,
-      to: to.path,
-      toIn: 0
-    });
-    recordStep(
-      steps,
-      bridgeErrors,
-      res,
-      `connect ${from.opId}[out 0] -> ${to.opId}[in 0]`
-    );
+  // 2) DAT contents and parameters. "{3}" is the name step 3 really got.
+  const real = (v) => typeof v === "string" ? v.replace(/\{(\d+)\}/g, (_, n) => resolved[n].realName) : v;
+  for (const [i, text] of pat.text || []) {
+    const res = await sendCommand("set_text", { path: resolved[i].path, text });
+    recordStep(steps, bridgeErrors, res, `set_text ${resolved[i].opId} (${text.length} chars)`);
+  }
+  for (const [i, par, value] of pat.set || []) {
+    const arg = value && value.expr ? { expr: real(value.expr) } : { value: real(value) };
+    const res = await sendCommand("set_parameter", { path: resolved[i].path, par, ...arg });
+    recordStep(steps, bridgeErrors, res, `set ${resolved[i].opId}.${par} = ${arg.expr ?? arg.value}`);
   }
 
-  // 3) layout.
+  // 3) connect: the pattern's own wires, else each operator to the next.
+  const wires = pat.wires || resolved.slice(1).map((_, i) => [i, i + 1]);
+  for (const [a, b, port = 0] of wires) {
+    const from = resolved[a];
+    const to = resolved[b];
+    if (typeof port === "string") {
+      const res = await sendCommand("set_parameter", { path: to.path, par: port, value: from.realName });
+      recordStep(steps, bridgeErrors, res, `link ${to.opId}.${port} = ${from.opId}`);
+      continue;
+    }
+    const res = await sendCommand("connect", { from: from.path, fromOut: 0, to: to.path, toIn: port });
+    recordStep(steps, bridgeErrors, res, connectLabel(from.opId, 0, to.opId, port, res));
+  }
+
+  // 4) layout.
   const layoutRes = await sendCommand("layout", { parent });
   recordStep(steps, bridgeErrors, layoutRes, `layout '${parent}'`);
 
@@ -231,6 +235,11 @@ export async function handler({ pattern, parent = DEFAULT_PARENT } = {}) {
 // ---------------------------------------------------------------------------
 // helpers
 // ---------------------------------------------------------------------------
+
+/** "A -> B -> C" for straight chains, "A, B, C" when the pattern has its own wiring. */
+function chainText(p) {
+  return (p.workflow || []).join(p.wires ? ", " : " -> ");
+}
 
 /** Turn a human operator name into a safe lowerCamel-ish node id. */
 function sanitizeId(name) {
@@ -261,8 +270,7 @@ function recordStep(steps, bridgeErrors, res, label) {
 /** Render the final step-by-step build report. */
 function finish(pat, parent, steps, bridgeErrors, aborted) {
   let t = `# Build pattern '${pat.name}' -> ${parent}\n`;
-  t += `Chain: ${(pat.workflow || []).join(" -> ")}\n`;
-  t += `(linear single-input wiring only)\n\n`;
+  t += `${pat.wires ? "Operators" : "Chain"}: ${chainText(pat)}\n\n`;
   if (aborted) {
     t += `BUILD ABORTED — a create_operator command failed; remaining steps were skipped.\n\n`;
   }
@@ -271,8 +279,7 @@ function finish(pat, parent, steps, bridgeErrors, aborted) {
     t += `\nBridge errors/warnings (${bridgeErrors.length}):\n`;
     for (const e of bridgeErrors) t += `  ! ${e}\n`;
   } else if (!aborted) {
-    t += `\nNo bridge errors reported. If a multi-input op in this chain looks wrong, ` +
-      `rebuild with td_build_template (it carries explicit port wiring).`;
+    t += `\nNo bridge errors reported.`;
   }
   return mcpText(t.trimEnd());
 }

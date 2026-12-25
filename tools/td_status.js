@@ -12,7 +12,7 @@
  */
 
 // No zod import needed — this tool takes no inputs (empty inputSchema).
-import { sendCommand, mcpText } from "./td-live/client.js";
+import { sendCommand, bridgeNotice, mcpText } from "./td-live/client.js";
 
 // Tool schema — no inputs; this is a pure health probe.
 export const schema = {
@@ -46,18 +46,11 @@ export async function handler() {
   if (r && typeof r === "object") {
     // Surface any well-known status fields if the bridge provides them.
     if (r.tdVersion) text += `TouchDesigner version: ${r.tdVersion}\n`;
-    if (r.build) text += `Build: ${r.build}\n`;
+    if (r.tdBuild) text += `Build: ${r.tdBuild}\n`;
     if (r.bridgeVersion) text += `Bridge version: ${r.bridgeVersion}\n`;
     if (r.sandbox) text += `Sandbox path: ${r.sandbox}\n`;
-    if (typeof r.allowPython === "boolean") {
-      text += `Allow Python: ${r.allowPython ? "enabled" : "disabled"}\n`;
-    }
-    // Fall back to dumping the raw result if none of the known fields matched.
-    const knownKeys = ["tdVersion", "build", "bridgeVersion", "sandbox", "allowPython"];
-    const hasKnown = knownKeys.some((k) => k in r);
-    if (!hasKnown) {
-      text += `Bridge details: ${JSON.stringify(r)}\n`;
-    }
+    const notice = bridgeNotice(r);
+    if (notice) text += `\n${notice}\n`;
   } else if (r !== undefined && r !== null) {
     text += `Bridge details: ${String(r)}\n`;
   }

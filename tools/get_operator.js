@@ -6,6 +6,7 @@
  */
 
 import { z } from "zod";
+import { loadOperatorMap } from "./td-live/client.js";
 import { normalizeVersion, getOperatorCompatInfo, getVersionInfo } from "../wiki/utils/version-filter.js";
 
 // Tool schema
@@ -52,6 +53,12 @@ export async function handler({ name, show_examples = true, show_tips = true, ve
   
   let text = `# ${operator.displayName || operator.name}\n`;
   text += `**Category:** ${operator.category} | **Subcategory:** ${operator.subcategory || 'General'}\n`;
+  const live = (await loadOperatorMap()).operators?.[operator.id];
+  if (live) {
+    const inputs = ['none (nothing can be wired into it; link sources through its parameters)',
+      '1, or any number on operators that combine (Composite, Switch, Merge, ...)'][live.inputs] ?? live.inputs;
+    text += `**Create token:** \`${live.createType}\` | **Inputs:** ${inputs}\n`;
+  }
   if (operator.url) {
     text += `**Docs:** ${operator.url}\n`;
   }

@@ -5,6 +5,8 @@
  * DOCUMENTED map of:
  *   - createType : the COMP.create() token = the Summary {{...|opClass=<token>_Class}} minus "_Class"
  *                  (e.g. Noise TOP -> noiseTOP, Geometry COMP -> geometryCOMP).
+ *   - family     : the ending of that token (CHOP to TOP is a TOP).
+ *   - inputs     : how many inputs the page lists; 0 means it can only be linked, never wired.
  *   - params     : label -> { parName, type, menu: {itemLabel: itemName} } from {{Parameter}}/{{ParameterItem}}.
  * Output: wiki/data/maps/operators.json  (consumed by td_create_operator / td_set_parameter / builders).
  * Deterministic, verify-or-omit: a page that fails to fetch or lacks opClass is logged, never guessed.
@@ -12,7 +14,7 @@
 import { promises as fs } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { fetchWikitext, parseWikitext } from './scrape-operator.js';
+import { fetchWikitext, parseWikitext, countInputs } from './scrape-operator.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PROCESSED = join(__dirname, '..', 'wiki', 'data', 'processed');
@@ -73,7 +75,10 @@ async function main() {
       }
       Object.assign(params, byParName);                   // an exact scripting name always resolves to itself
       map[id] = {
-        name: j.name, family: j.category, createType,
+        name: j.name,
+        family: (String(createType).match(/(CHOP|COMP|TOP|SOP|POP|DAT|MAT)$/) || [])[1] || j.category,
+        createType,
+        inputs: countInputs(wt),
         url: `https://docs.derivative.ca/${title}`,
         params,
       };

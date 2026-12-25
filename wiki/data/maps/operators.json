@@ -5,15 +5,16 @@
     {
       "fact": "createType = wiki Summary opClass minus \"_Class\"; parName = {{Parameter|parName}}",
       "url": "https://docs.derivative.ca/api.php?action=parse&prop=wikitext",
-      "fetchedAt": "2026-12-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T05:31:50.000Z"
     }
   ],
-  "generatedAt": "2026-12-25T00:00:00.000Z",
+  "generatedAt": "2026-12-25T05:31:50.000Z",
   "operators": {
     "ableton_link_chop": {
       "name": "Ableton Link CHOP",
       "family": "CHOP",
       "createType": "abletonlinkCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Ableton_Link_CHOP",
       "params": {
         "Active": {
@@ -288,6 +289,7 @@
       "name": "Accumulate POP",
       "family": "POP",
       "createType": "accumulatePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Accumulate_POP",
       "params": {
         "Attribute Class": {
@@ -497,6 +499,7 @@
       "name": "Actor COMP",
       "family": "COMP",
       "createType": "actorCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Actor_COMP",
       "params": {
         "Initialize Actor": {
@@ -2384,6 +2387,7 @@
       "name": "Add SOP",
       "family": "SOP",
       "createType": "addSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Add_SOP",
       "params": {
         "Points DAT": {
@@ -2589,6 +2593,7 @@
       "name": "Add TOP",
       "family": "TOP",
       "createType": "addTOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Add_TOP",
       "params": {
         "Fixed Layer": {
@@ -3131,6 +3136,7 @@
       "name": "Alembic In POP",
       "family": "POP",
       "createType": "alembicPOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Alembic_In_POP",
       "params": {
         "Alembic File": {
@@ -3528,6 +3534,7 @@
       "name": "Alembic Out POP",
       "family": "POP",
       "createType": "alembicoutPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Alembic_Out_POP",
       "params": {
         "Input": {
@@ -3797,6 +3804,7 @@
       "name": "Alembic SOP",
       "family": "SOP",
       "createType": "alembicSOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Alembic_SOP",
       "params": {
         "Alembic File": {
@@ -3897,6 +3905,7 @@
       "name": "Align SOP",
       "family": "SOP",
       "createType": "alignSOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Align_SOP",
       "params": {
         "Group": {
@@ -4301,6 +4310,7 @@
       "name": "Ambient Light COMP",
       "family": "COMP",
       "createType": "ambientlightCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Ambient_Light_COMP",
       "params": {
         "Light Color Red": {
@@ -4685,6 +4695,7 @@
       "name": "Analyze CHOP",
       "family": "CHOP",
       "createType": "analyzeCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Analyze_CHOP",
       "params": {
         "Function": {
@@ -4857,6 +4868,7 @@
       "name": "Analyze POP",
       "family": "POP",
       "createType": "analyzePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Analyze_POP",
       "params": {
         "Attributes Class": {
@@ -5093,6 +5105,7 @@
       "name": "Analyze TOP",
       "family": "TOP",
       "createType": "analyzeTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Analyze_TOP",
       "params": {
         "Operation": {
@@ -5513,6 +5526,7 @@
       "name": "Angle CHOP",
       "family": "CHOP",
       "createType": "angleCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Angle_CHOP",
       "params": {
         "Input Units": {
@@ -5695,6 +5709,7 @@
       "name": "Animation COMP",
       "family": "COMP",
       "createType": "animationCOMP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Animation_COMP",
       "params": {
         "Time Reference": {
@@ -6157,6 +6172,7 @@
       "name": "Annotate COMP",
       "family": "COMP",
       "createType": "annotateCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Annotate_COMP",
       "params": {
         "Title Text": {
@@ -6726,6 +6742,7 @@
       "name": "Anti Alias TOP",
       "family": "TOP",
       "createType": "antialiasTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Anti_Alias_TOP",
       "params": {
         "Quality": {
@@ -7110,6 +7127,7 @@
       "name": "Arm SOP",
       "family": "SOP",
       "createType": "armSOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Arm_SOP",
       "params": {
         "Capture Type": {
@@ -8118,6 +8136,7 @@
       "name": "Art-Net DAT",
       "family": "DAT",
       "createType": "artnetDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Art-Net_DAT",
       "params": {
         "Callbacks DAT": {
@@ -8210,6 +8229,7 @@
       "name": "Attribute CHOP",
       "family": "CHOP",
       "createType": "attributeCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Attribute_CHOP",
       "params": {
         "Function": {
@@ -8348,6 +8368,7 @@
       "name": "Attribute Combine POP",
       "family": "POP",
       "createType": "attributecombinePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Attribute_Combine_POP",
       "params": {
         "Attribute Class": {
@@ -8484,6 +8505,7 @@
       "name": "Attribute Convert POP",
       "family": "POP",
       "createType": "attributeconvertPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Attribute_Convert_POP",
       "params": {
         "Convert Operation": {
@@ -8598,6 +8620,7 @@
       "name": "Attribute Create SOP",
       "family": "SOP",
       "createType": "attributecreateSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Attribute_Create_SOP",
       "params": {
         "Compute Normals": {
@@ -8630,6 +8653,7 @@
       "name": "Attribute POP",
       "family": "POP",
       "createType": "attributePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Attribute_POP",
       "params": {
         "Attribute Class": {
@@ -9047,6 +9071,7 @@
       "name": "Attribute SOP",
       "family": "SOP",
       "createType": "attributeSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Attribute_SOP",
       "params": {
         "Delete Attributes": {
@@ -9172,6 +9197,7 @@
       "name": "Audio Band EQ CHOP",
       "family": "CHOP",
       "createType": "audiobandeqCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Audio_Band_EQ_CHOP",
       "params": {
         "Dry / Wet Mix": {
@@ -9402,6 +9428,7 @@
       "name": "Audio Binaural CHOP",
       "family": "CHOP",
       "createType": "audiobinauralCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Audio_Binaural_CHOP",
       "params": {
         "Active": {
@@ -9552,6 +9579,7 @@
       "name": "Audio Device In CHOP",
       "family": "CHOP",
       "createType": "audiodeviceinCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Audio_Device_In_CHOP",
       "params": {
         "Active": {
@@ -9870,6 +9898,7 @@
       "name": "Audio Device Out CHOP",
       "family": "CHOP",
       "createType": "audiodeviceoutCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Audio_Device_Out_CHOP",
       "params": {
         "Active": {
@@ -10212,6 +10241,7 @@
       "name": "Audio Devices DAT",
       "family": "DAT",
       "createType": "audiodevicesDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Audio_Devices_DAT",
       "params": {
         "Driver": {
@@ -10336,6 +10366,7 @@
       "name": "Audio Dynamics CHOP",
       "family": "CHOP",
       "createType": "audiodynamicsCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Audio_Dynamics_CHOP",
       "params": {
         "Input Gain (dB)": {
@@ -10546,6 +10577,7 @@
       "name": "Audio File In CHOP",
       "family": "CHOP",
       "createType": "audiofileinCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Audio_File_In_CHOP",
       "params": {
         "File": {
@@ -10828,6 +10860,7 @@
       "name": "Audio File Out CHOP",
       "family": "CHOP",
       "createType": "audiofileoutCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Audio_File_Out_CHOP",
       "params": {
         "File Type": {
@@ -11014,6 +11047,7 @@
       "name": "Audio Filter CHOP",
       "family": "CHOP",
       "createType": "audiofilterCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Audio_Filter_CHOP",
       "params": {
         "Filter": {
@@ -11184,6 +11218,7 @@
       "name": "Audio Movie CHOP",
       "family": "CHOP",
       "createType": "audiomovieCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Audio_Movie_CHOP",
       "params": {
         "Play": {
@@ -11342,6 +11377,7 @@
       "name": "Audio NDI CHOP",
       "family": "CHOP",
       "createType": "audiondiCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Audio_NDI_CHOP",
       "params": {
         "Play": {
@@ -11436,6 +11472,7 @@
       "name": "Audio Oscillator CHOP",
       "family": "CHOP",
       "createType": "audiooscillatorCHOP",
+      "inputs": 3,
       "url": "https://docs.derivative.ca/Audio_Oscillator_CHOP",
       "params": {
         "Type": {
@@ -11640,6 +11677,7 @@
       "name": "Audio Para EQ CHOP",
       "family": "CHOP",
       "createType": "audioparaeqCHOP",
+      "inputs": 4,
       "url": "https://docs.derivative.ca/Audio_Para_EQ_CHOP",
       "params": {
         "Frequency Units": {
@@ -11878,6 +11916,7 @@
       "name": "Audio Play CHOP",
       "family": "CHOP",
       "createType": "audioplayCHOP",
+      "inputs": 3,
       "url": "https://docs.derivative.ca/Audio_Play_CHOP",
       "params": {
         "Device": {
@@ -12182,6 +12221,7 @@
       "name": "Audio Render CHOP",
       "family": "CHOP",
       "createType": "audiorenderCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Audio_Render_CHOP",
       "params": {
         "Active": {
@@ -12774,6 +12814,7 @@
       "name": "Audio Spectrum CHOP",
       "family": "CHOP",
       "createType": "audiospectrumCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Audio_Spectrum_CHOP",
       "params": {
         "Mode": {
@@ -12956,6 +12997,7 @@
       "name": "Audio Stream In CHOP",
       "family": "CHOP",
       "createType": "audiostreaminCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Audio_Stream_In_CHOP",
       "params": {
         "Source Type": {
@@ -13140,6 +13182,7 @@
       "name": "Audio Stream Out CHOP",
       "family": "CHOP",
       "createType": "audiostreamoutCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Audio_Stream_Out_CHOP",
       "params": {
         "Active": {
@@ -13298,6 +13341,7 @@
       "name": "Audio VST CHOP",
       "family": "CHOP",
       "createType": "audiovstCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Audio_VST_CHOP",
       "params": {
         "File": {
@@ -13584,6 +13628,7 @@
       "name": "Audio Web Render CHOP",
       "family": "CHOP",
       "createType": "audiowebrenderCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Audio_Web_Render_CHOP",
       "params": {
         "Active": {
@@ -13678,6 +13723,7 @@
       "name": "Base COMP",
       "family": "COMP",
       "createType": "baseCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Base_COMP",
       "params": {
         "Re-Init Extensions": {
@@ -13892,6 +13938,7 @@
       "name": "Basis SOP",
       "family": "SOP",
       "createType": "basisSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Basis_SOP",
       "params": {
         "Group": {
@@ -14153,6 +14200,7 @@
       "name": "Beat CHOP",
       "family": "CHOP",
       "createType": "beatCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Beat_CHOP",
       "params": {
         "Reference Operator": {
@@ -14461,6 +14509,7 @@
       "name": "Bind CHOP",
       "family": "CHOP",
       "createType": "bindCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Bind_CHOP",
       "params": {
         "Match by": {
@@ -14587,6 +14636,7 @@
       "name": "BlackTrax CHOP",
       "family": "CHOP",
       "createType": "blacktraxCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/BlackTrax_CHOP",
       "params": {
         "Active": {
@@ -14793,6 +14843,7 @@
       "name": "Blend CHOP",
       "family": "CHOP",
       "createType": "blendCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Blend_CHOP",
       "params": {
         "Method": {
@@ -14923,6 +14974,7 @@
       "name": "Blend COMP",
       "family": "COMP",
       "createType": "blendCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Blend_COMP",
       "params": {
         "Type": {
@@ -15943,6 +15995,7 @@
       "name": "Blend POP",
       "family": "POP",
       "createType": "blendPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Blend_POP",
       "params": {
         "Blend Type": {
@@ -16169,6 +16222,7 @@
       "name": "Blend SOP",
       "family": "SOP",
       "createType": "blendSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Blend_SOP",
       "params": {
         "Group": {
@@ -16251,6 +16305,7 @@
       "name": "Blob Track CHOP",
       "family": "CHOP",
       "createType": "blobtrackCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Blob_Track_CHOP",
       "params": {
         "Active": {
@@ -16541,6 +16596,7 @@
       "name": "Blob Track TOP",
       "family": "TOP",
       "createType": "blobtrackTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Blob_Track_TOP",
       "params": {
         "Reset": {
@@ -17099,6 +17155,7 @@
       "name": "Bloom TOP",
       "family": "TOP",
       "createType": "bloomTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Bloom_TOP",
       "params": {
         "Pre-Black Level": {
@@ -17493,6 +17550,7 @@
       "name": "Blur TOP",
       "family": "TOP",
       "createType": "blurTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Blur_TOP",
       "params": {
         "Type": {
@@ -18019,6 +18077,7 @@
       "name": "Body Track CHOP",
       "family": "CHOP",
       "createType": "bodytrackCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Body_Track_CHOP",
       "params": {
         "Active": {
@@ -18233,6 +18292,7 @@
       "name": "Bone COMP",
       "family": "COMP",
       "createType": "boneCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Bone_COMP",
       "params": {
         "Transform Order": {
@@ -19435,6 +19495,7 @@
       "name": "Bone Group SOP",
       "family": "SOP",
       "createType": "bonegroupSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Bone_Group_SOP",
       "params": {
         "Max Bones per Point": {
@@ -19459,6 +19520,7 @@
       "name": "Boolean SOP",
       "family": "SOP",
       "createType": "booleanSOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Boolean_SOP",
       "params": {
         "Operation": {
@@ -19523,6 +19585,7 @@
       "name": "Box POP",
       "family": "POP",
       "createType": "boxPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Box_POP",
       "params": {
         "Connectivity": {
@@ -19839,6 +19902,7 @@
       "name": "Box SOP",
       "family": "SOP",
       "createType": "boxSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Box_SOP",
       "params": {
         "Orient Bounds": {
@@ -20177,6 +20241,7 @@
       "name": "Bridge SOP",
       "family": "SOP",
       "createType": "bridgeSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Bridge_SOP",
       "params": {
         "Group": {
@@ -20435,6 +20500,7 @@
       "name": "Bullet Solver CHOP",
       "family": "CHOP",
       "createType": "bulletsolverCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Bullet_Solver_CHOP",
       "params": {
         "Solver or Actor COMP": {
@@ -20595,6 +20661,7 @@
       "name": "Bullet Solver COMP",
       "family": "COMP",
       "createType": "bulletsolverCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Bullet_Solver_COMP",
       "params": {
         "Actors": {
@@ -21751,6 +21818,7 @@
       "name": "Button COMP",
       "family": "COMP",
       "createType": "buttonCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Button_COMP",
       "params": {
         "Label": {
@@ -23689,6 +23757,7 @@
       "name": "Cache Blend POP",
       "family": "POP",
       "createType": "cacheblendPOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Cache_Blend_POP",
       "params": {
         "Cache POP": {
@@ -23833,6 +23902,7 @@
       "name": "Cache POP",
       "family": "POP",
       "createType": "cachePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Cache_POP",
       "params": {
         "Active Active Pulse": {
@@ -24005,6 +24075,7 @@
       "name": "Cache Select POP",
       "family": "POP",
       "createType": "cacheselectPOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Cache_Select_POP",
       "params": {
         "Cache POP": {
@@ -24069,6 +24140,7 @@
       "name": "Cache Select TOP",
       "family": "TOP",
       "createType": "cacheselectTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Cache_Select_TOP",
       "params": {
         "Cache TOP": {
@@ -24391,6 +24463,7 @@
       "name": "Cache SOP",
       "family": "SOP",
       "createType": "cacheSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Cache_SOP",
       "params": {
         "Active": {
@@ -24471,6 +24544,7 @@
       "name": "Cache TOP",
       "family": "TOP",
       "createType": "cacheTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Cache_TOP",
       "params": {
         "Active": {
@@ -24901,6 +24975,7 @@
       "name": "Camera Blend COMP",
       "family": "COMP",
       "createType": "camerablendCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Camera_Blend_COMP",
       "params": {
         "Type": {
@@ -26264,6 +26339,7 @@
       "name": "Camera COMP",
       "family": "COMP",
       "createType": "cameraCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Camera_COMP",
       "params": {
         "Transform Order": {
@@ -27627,6 +27703,7 @@
       "name": "Cap SOP",
       "family": "SOP",
       "createType": "capSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Cap_SOP",
       "params": {
         "Group": {
@@ -27787,6 +27864,7 @@
       "name": "Capture Region SOP",
       "family": "SOP",
       "createType": "captureregionSOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Capture_Region_SOP",
       "params": {
         "Orientation": {
@@ -28067,6 +28145,7 @@
       "name": "Capture SOP",
       "family": "SOP",
       "createType": "captureSOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Capture_SOP",
       "params": {
         "Group": {
@@ -28171,6 +28250,7 @@
       "name": "Carve SOP",
       "family": "SOP",
       "createType": "carveSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Carve_SOP",
       "params": {
         "Group": {
@@ -28341,6 +28421,7 @@
       "name": "Channel Mix TOP",
       "family": "TOP",
       "createType": "channelmixTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Channel_Mix_TOP",
       "params": {
         "Red 1": {
@@ -28945,8 +29026,9 @@
     },
     "chop_execute_dat": {
       "name": "CHOP Execute DAT",
-      "family": "CHOP",
+      "family": "DAT",
       "createType": "chopexecuteDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/CHOP_Execute_DAT",
       "params": {
         "Active": {
@@ -29175,8 +29257,9 @@
     },
     "chop_to_dat": {
       "name": "CHOP to DAT",
-      "family": "CHOP",
+      "family": "DAT",
       "createType": "choptoDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/CHOP_to_DAT",
       "params": {
         "CHOP": {
@@ -29285,6 +29368,7 @@
       "name": "CHOP to POP",
       "family": "POP",
       "createType": "choptoPOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/CHOP_to_POP",
       "params": {
         "CHOP": {
@@ -29627,8 +29711,9 @@
     },
     "chop_to_sop": {
       "name": "CHOP to SOP",
-      "family": "CHOP",
+      "family": "SOP",
       "createType": "choptoSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/CHOP_to_SOP",
       "params": {
         "Group": {
@@ -29803,8 +29888,9 @@
     },
     "chop_to_top": {
       "name": "CHOP to TOP",
-      "family": "CHOP",
+      "family": "TOP",
       "createType": "choptoTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/CHOP_to_TOP",
       "params": {
         "CHOP": {
@@ -30244,6 +30330,7 @@
       "name": "Chroma Key TOP",
       "family": "TOP",
       "createType": "chromakeyTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Chroma_Key_TOP",
       "params": {
         "Hue Min": {
@@ -30686,6 +30773,7 @@
       "name": "Circle POP",
       "family": "POP",
       "createType": "circlePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Circle_POP",
       "params": {
         "Connectivity": {
@@ -31000,6 +31088,7 @@
       "name": "Circle SOP",
       "family": "SOP",
       "createType": "circleSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Circle_SOP",
       "params": {
         "Primitive Type": {
@@ -31246,6 +31335,7 @@
       "name": "Circle TOP",
       "family": "TOP",
       "createType": "circleTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Circle_TOP",
       "params": {
         "Radius X": {
@@ -32070,6 +32160,7 @@
       "name": "Clay SOP",
       "family": "SOP",
       "createType": "claySOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Clay_SOP",
       "params": {
         "Group": {
@@ -32566,6 +32657,7 @@
       "name": "Clip Blender CHOP",
       "family": "CHOP",
       "createType": "clipblenderCHOP",
+      "inputs": 3,
       "url": "https://docs.derivative.ca/Clip_Blender_CHOP",
       "params": {
         "Default Clip CHOP": {
@@ -33012,6 +33104,7 @@
       "name": "Clip CHOP",
       "family": "CHOP",
       "createType": "clipCHOP",
+      "inputs": 3,
       "url": "https://docs.derivative.ca/Clip_CHOP",
       "params": {
         "Rule DAT": {
@@ -33284,6 +33377,7 @@
       "name": "Clip DAT",
       "family": "DAT",
       "createType": "clipDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Clip_DAT",
       "params": {
         "Edit..": {
@@ -33442,6 +33536,7 @@
       "name": "Clip SOP",
       "family": "SOP",
       "createType": "clipSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Clip_SOP",
       "params": {
         "Group": {
@@ -33556,6 +33651,7 @@
       "name": "Clock CHOP",
       "family": "CHOP",
       "createType": "clockCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Clock_CHOP",
       "params": {
         "Output": {
@@ -33924,6 +34020,7 @@
       "name": "Color Mix POP",
       "family": "POP",
       "createType": "colormixPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Color_Mix_POP",
       "params": {
         "Attribute Class": {
@@ -34398,6 +34495,7 @@
       "name": "Composite CHOP",
       "family": "CHOP",
       "createType": "compositeCHOP",
+      "inputs": 3,
       "url": "https://docs.derivative.ca/Composite_CHOP",
       "params": {
         "Base Hold": {
@@ -34692,6 +34790,7 @@
       "name": "Composite TOP",
       "family": "TOP",
       "createType": "compositeTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Composite_TOP",
       "params": {
         "TOP": {
@@ -35422,6 +35521,7 @@
       "name": "Connectivity POP",
       "family": "POP",
       "createType": "connectivityPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Connectivity_POP",
       "params": {
         "Connectivity": {
@@ -35526,6 +35626,7 @@
       "name": "Constant CHOP",
       "family": "CHOP",
       "createType": "constantCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Constant_CHOP",
       "params": {
         "Constant": {
@@ -35776,6 +35877,7 @@
       "name": "Constant MAT",
       "family": "MAT",
       "createType": "constantMAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Constant_MAT",
       "params": {
         "Apply Projection Maps": {
@@ -36572,6 +36674,7 @@
       "name": "Constant TOP",
       "family": "TOP",
       "createType": "constantTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Constant_TOP",
       "params": {
         "Color Red": {
@@ -37116,6 +37219,7 @@
       "name": "Constraint COMP",
       "family": "COMP",
       "createType": "constraintCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Constraint_COMP",
       "params": {
         "Active": {
@@ -37676,6 +37780,7 @@
       "name": "Container COMP",
       "family": "COMP",
       "createType": "containerCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Container_COMP",
       "params": {
         "X": {
@@ -39426,6 +39531,7 @@
       "name": "Convert DAT",
       "family": "DAT",
       "createType": "convertDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Convert_DAT",
       "params": {
         "How": {
@@ -39554,6 +39660,7 @@
       "name": "Convert POP",
       "family": "POP",
       "createType": "convertPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Convert_POP",
       "params": {
         "Convert": {
@@ -39620,6 +39727,7 @@
       "name": "Convert SOP",
       "family": "SOP",
       "createType": "convertSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Convert_SOP",
       "params": {
         "Group": {
@@ -39816,6 +39924,7 @@
       "name": "Convolve TOP",
       "family": "TOP",
       "createType": "convolveTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Convolve_TOP",
       "params": {
         "Coefficients DAT": {
@@ -40170,6 +40279,7 @@
       "name": "Copy CHOP",
       "family": "CHOP",
       "createType": "copyCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Copy_CHOP",
       "params": {
         "Copy Method": {
@@ -40366,6 +40476,7 @@
       "name": "Copy POP",
       "family": "POP",
       "createType": "copyPOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Copy_POP",
       "params": {
         "Number of Copies": {
@@ -41038,6 +41149,7 @@
       "name": "Copy SOP",
       "family": "SOP",
       "createType": "copySOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Copy_SOP",
       "params": {
         "Source Group": {
@@ -41634,6 +41746,7 @@
       "name": "Corner Pin TOP",
       "family": "TOP",
       "createType": "cornerpinTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Corner_Pin_TOP",
       "params": {
         "Bottom Left 1": {
@@ -42329,6 +42442,7 @@
       "name": "Count CHOP",
       "family": "CHOP",
       "createType": "countCHOP",
+      "inputs": 3,
       "url": "https://docs.derivative.ca/Count_CHOP",
       "params": {
         "Release = Trigger Threshold": {
@@ -42659,6 +42773,7 @@
       "name": "CPlusPlus CHOP",
       "family": "CHOP",
       "createType": "cplusplusCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/CPlusPlus_CHOP",
       "params": {
         "Plugin Path": {
@@ -42781,6 +42896,7 @@
       "name": "CPlusPlus DAT",
       "family": "DAT",
       "createType": "cplusplusDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/CPlusPlus_DAT",
       "params": {
         "Plugin Path": {
@@ -42897,6 +43013,7 @@
       "name": "CPlusPlus POP",
       "family": "POP",
       "createType": "cplusplusPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/CPlusPlus_POP",
       "params": {
         "Plugin Path": {
@@ -42968,6 +43085,7 @@
       "name": "CPlusPlus SOP",
       "family": "SOP",
       "createType": "cplusplusSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/CPlusPlus_SOP",
       "params": {
         "Plugin Path": {
@@ -43004,6 +43122,7 @@
       "name": "CPlusPlus TOP",
       "family": "TOP",
       "createType": "cplusplusTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/CPlusPlus_TOP",
       "params": {
         "Plugin Path": {
@@ -43396,6 +43515,7 @@
       "name": "Creep SOP",
       "family": "SOP",
       "createType": "creepSOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Creep_SOP",
       "params": {
         "Reset": {
@@ -43572,6 +43692,7 @@
       "name": "Crop TOP",
       "family": "TOP",
       "createType": "cropTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Crop_TOP",
       "params": {
         "Crop Left": {
@@ -43962,6 +44083,7 @@
       "name": "Cross CHOP",
       "family": "CHOP",
       "createType": "crossCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Cross_CHOP",
       "params": {
         "Cross": {
@@ -44064,6 +44186,7 @@
       "name": "Cross TOP",
       "family": "TOP",
       "createType": "crossTOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Cross_TOP",
       "params": {
         "Cross": {
@@ -44614,6 +44737,7 @@
       "name": "Cube Map TOP",
       "family": "TOP",
       "createType": "cubemapTOP",
+      "inputs": 6,
       "url": "https://docs.derivative.ca/Cube_Map_TOP",
       "params": {
         "Mode": {
@@ -44942,6 +45066,7 @@
       "name": "Curve POP",
       "family": "POP",
       "createType": "curvePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Curve_POP",
       "params": {
         "Total Length": {
@@ -45435,6 +45560,7 @@
       "name": "Curveclay SOP",
       "family": "SOP",
       "createType": "curveclaySOP",
+      "inputs": 3,
       "url": "https://docs.derivative.ca/Curveclay_SOP",
       "params": {
         "Face Group": {
@@ -45629,6 +45755,7 @@
       "name": "Curvesect SOP",
       "family": "SOP",
       "createType": "curvesectSOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Curvesect_SOP",
       "params": {
         "Face Group": {
@@ -45759,6 +45886,7 @@
       "name": "Cycle CHOP",
       "family": "CHOP",
       "createType": "cycleCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Cycle_CHOP",
       "params": {
         "Cycles Before": {
@@ -45969,6 +46097,7 @@
       "name": "DAT Execute DAT",
       "family": "DAT",
       "createType": "datexecuteDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/DAT_Execute_DAT",
       "params": {
         "Active": {
@@ -46189,8 +46318,9 @@
     },
     "dat_to_chop": {
       "name": "DAT to CHOP",
-      "family": "DAT",
+      "family": "CHOP",
       "createType": "dattoCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/DAT_to_CHOP",
       "params": {
         "DAT": {
@@ -46497,6 +46627,7 @@
       "name": "DAT to POP",
       "family": "POP",
       "createType": "dattoPOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/DAT_to_POP",
       "params": {
         "Points DAT": {
@@ -46899,8 +47030,9 @@
     },
     "dat_to_sop": {
       "name": "DAT to SOP",
-      "family": "DAT",
+      "family": "SOP",
       "createType": "dattoSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/DAT_to_SOP",
       "params": {
         "Points DAT": {
@@ -47083,6 +47215,7 @@
       "name": "Deform SOP",
       "family": "SOP",
       "createType": "deformSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Deform_SOP",
       "params": {
         "Group": {
@@ -47131,6 +47264,7 @@
       "name": "Delaunay POP",
       "family": "POP",
       "createType": "delaunayPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Delaunay_POP",
       "params": {
         "Flatten Input Points": {
@@ -47195,6 +47329,7 @@
       "name": "Delay CHOP",
       "family": "CHOP",
       "createType": "delayCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Delay_CHOP",
       "params": {
         "Delay": {
@@ -47321,6 +47456,7 @@
       "name": "Delete CHOP",
       "family": "CHOP",
       "createType": "deleteCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Delete_CHOP",
       "params": {
         "Delete Channels": {
@@ -47675,6 +47811,7 @@
       "name": "Delete POP",
       "family": "POP",
       "createType": "deletePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Delete_POP",
       "params": {
         "Operation": {
@@ -48148,6 +48285,7 @@
       "name": "Delete SOP",
       "family": "SOP",
       "createType": "deleteSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Delete_SOP",
       "params": {
         "Group": {
@@ -48549,6 +48687,7 @@
       "name": "Depth MAT",
       "family": "MAT",
       "createType": "depthMAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Depth_MAT",
       "params": {
         "Deform": {
@@ -49067,6 +49206,7 @@
       "name": "Depth TOP",
       "family": "TOP",
       "createType": "depthTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Depth_TOP",
       "params": {
         "Render TOP": {
@@ -49519,6 +49659,7 @@
       "name": "Difference TOP",
       "family": "TOP",
       "createType": "differenceTOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Difference_TOP",
       "params": {
         "Fixed Layer": {
@@ -50053,6 +50194,7 @@
       "name": "Dimension POP",
       "family": "POP",
       "createType": "dimensionPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Dimension_POP",
       "params": {
         "Mode": {
@@ -50127,6 +50269,7 @@
       "name": "Direct Display Out TOP",
       "family": "TOP",
       "createType": "directdisplayoutTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Direct_Display_Out_TOP",
       "params": {
         "Active": {
@@ -50457,6 +50600,7 @@
       "name": "DirectX In TOP",
       "family": "TOP",
       "createType": "directxinTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/DirectX_In_TOP",
       "params": {
         "Handle": {
@@ -50771,6 +50915,7 @@
       "name": "DirectX Out TOP",
       "family": "TOP",
       "createType": "directxoutTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/DirectX_Out_TOP",
       "params": {
         "Active": {
@@ -51093,6 +51238,7 @@
       "name": "Displace TOP",
       "family": "TOP",
       "createType": "displaceTOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Displace_TOP",
       "params": {
         "Resolution Source": {
@@ -51669,6 +51815,7 @@
       "name": "Divide SOP",
       "family": "SOP",
       "createType": "divideSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Divide_SOP",
       "params": {
         "Group": {
@@ -51929,6 +52076,7 @@
       "name": "DMX Fixture POP",
       "family": "POP",
       "createType": "dmxfixturePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/DMX_Fixture_POP",
       "params": {
         "Active": {
@@ -52238,6 +52386,7 @@
       "name": "DMX In CHOP",
       "family": "CHOP",
       "createType": "dmxinCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/DMX_In_CHOP",
       "params": {
         "Active": {
@@ -52494,6 +52643,7 @@
       "name": "DMX Map DAT",
       "family": "DAT",
       "createType": "dmxmapDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/DMX_Map_DAT",
       "params": {
         "Active": {
@@ -52634,6 +52784,7 @@
       "name": "DMX Out CHOP",
       "family": "CHOP",
       "createType": "dmxoutCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/DMX_Out_CHOP",
       "params": {
         "Active": {
@@ -52988,6 +53139,7 @@
       "name": "DMX Out POP",
       "family": "POP",
       "createType": "dmxoutPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/DMX_Out_POP",
       "params": {
         "Active": {
@@ -53297,6 +53449,7 @@
       "name": "Edge TOP",
       "family": "TOP",
       "createType": "edgeTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Edge_TOP",
       "params": {
         "Select": {
@@ -53909,6 +54062,7 @@
       "name": "Emboss TOP",
       "family": "TOP",
       "createType": "embossTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Emboss_TOP",
       "params": {
         "Select": {
@@ -54327,6 +54481,7 @@
       "name": "Engine COMP",
       "family": "COMP",
       "createType": "engineCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Engine_COMP",
       "params": {
         "Tox File": {
@@ -54825,6 +54980,7 @@
       "name": "Envelope CHOP",
       "family": "CHOP",
       "createType": "envelopeCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Envelope_CHOP",
       "params": {
         "Type": {
@@ -55013,6 +55169,7 @@
       "name": "Environment Light COMP",
       "family": "COMP",
       "createType": "environmentlightCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Environment_Light_COMP",
       "params": {
         "Light Color Red": {
@@ -55501,6 +55658,7 @@
       "name": "Error DAT",
       "family": "DAT",
       "createType": "errorDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Error_DAT",
       "params": {
         "Active": {
@@ -55675,6 +55833,7 @@
       "name": "EtherDream CHOP",
       "family": "CHOP",
       "createType": "etherdreamCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/EtherDream_CHOP",
       "params": {
         "Active": {
@@ -55849,6 +56008,7 @@
       "name": "EtherDream DAT",
       "family": "DAT",
       "createType": "etherdreamDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/EtherDream_DAT",
       "params": {
         "Callbacks DAT": {
@@ -55941,6 +56101,7 @@
       "name": "Evaluate DAT",
       "family": "DAT",
       "createType": "evaluateDAT",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Evaluate_DAT",
       "params": {
         "Input Data DAT": {
@@ -56263,6 +56424,7 @@
       "name": "Event CHOP",
       "family": "CHOP",
       "createType": "eventCHOP",
+      "inputs": 3,
       "url": "https://docs.derivative.ca/Event_CHOP",
       "params": {
         "ID": {
@@ -56569,6 +56731,7 @@
       "name": "Examine DAT",
       "family": "DAT",
       "createType": "examineDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Examine_DAT",
       "params": {
         "Operator": {
@@ -56787,6 +56950,7 @@
       "name": "Execute DAT",
       "family": "DAT",
       "createType": "executeDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Execute_DAT",
       "params": {
         "Active": {
@@ -57001,6 +57165,7 @@
       "name": "Expression CHOP",
       "family": "CHOP",
       "createType": "expressionCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Expression_CHOP",
       "params": {
         "Channels per Expr": {
@@ -57132,6 +57297,7 @@
       "name": "Extend CHOP",
       "family": "CHOP",
       "createType": "extendCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Extend_CHOP",
       "params": {
         "Left Behavior": {
@@ -57282,6 +57448,7 @@
       "name": "Extrude POP",
       "family": "POP",
       "createType": "extrudePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Extrude_POP",
       "params": {
         "Group": {
@@ -57466,6 +57633,7 @@
       "name": "Extrude SOP",
       "family": "SOP",
       "createType": "extrudeSOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Extrude_SOP",
       "params": {
         "Source Group": {
@@ -57686,6 +57854,7 @@
       "name": "Face Track CHOP",
       "family": "CHOP",
       "createType": "facetrackCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Face_Track_CHOP",
       "params": {
         "Active": {
@@ -57862,6 +58031,7 @@
       "name": "Face Track SOP",
       "family": "SOP",
       "createType": "facetrackSOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Face_Track_SOP",
       "params": {
         "Face Track CHOP": {
@@ -57902,6 +58072,7 @@
       "name": "Facet POP",
       "family": "POP",
       "createType": "facetPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Facet_POP",
       "params": {
         "Group": {
@@ -58062,6 +58233,7 @@
       "name": "Facet SOP",
       "family": "SOP",
       "createType": "facetSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Facet_SOP",
       "params": {
         "Group": {
@@ -58180,6 +58352,7 @@
       "name": "Fan CHOP",
       "family": "CHOP",
       "createType": "fanCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Fan_CHOP",
       "params": {
         "Operation": {
@@ -58340,6 +58513,7 @@
       "name": "FBX COMP",
       "family": "COMP",
       "createType": "fbxCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/FBX_COMP",
       "params": {
         "FBX File": {
@@ -59650,6 +59824,7 @@
       "name": "Feedback CHOP",
       "family": "CHOP",
       "createType": "feedbackCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Feedback_CHOP",
       "params": {
         "Output": {
@@ -59786,6 +59961,7 @@
       "name": "Feedback POP",
       "family": "POP",
       "createType": "feedbackPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Feedback_POP",
       "params": {
         "Target POP": {
@@ -59913,6 +60089,7 @@
       "name": "Feedback TOP",
       "family": "TOP",
       "createType": "feedbackTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Feedback_TOP",
       "params": {
         "Target TOP": {
@@ -60243,6 +60420,7 @@
       "name": "Field COMP",
       "family": "COMP",
       "createType": "fieldCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Field_COMP",
       "params": {
         "Field Type": {
@@ -62115,6 +62293,7 @@
       "name": "Field POP",
       "family": "POP",
       "createType": "fieldPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Field_POP",
       "params": {
         "Attribute Class": {
@@ -62951,6 +63130,7 @@
       "name": "FIFO DAT",
       "family": "DAT",
       "createType": "fifoDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/FIFO_DAT",
       "params": {
         "Callbacks DAT": {
@@ -63085,6 +63265,7 @@
       "name": "File In CHOP",
       "family": "CHOP",
       "createType": "fileinCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/File_In_CHOP",
       "params": {
         "Channel File": {
@@ -63327,6 +63508,7 @@
       "name": "File In DAT",
       "family": "DAT",
       "createType": "fileinDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/File_In_DAT",
       "params": {
         "File": {
@@ -63427,6 +63609,7 @@
       "name": "File In POP",
       "family": "POP",
       "createType": "fileinPOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/File_In_POP",
       "params": {
         "Geometry File": {
@@ -63570,6 +63753,7 @@
       "name": "File In SOP",
       "family": "SOP",
       "createType": "fileinSOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/File_In_SOP",
       "params": {
         "Geometry File": {
@@ -63618,6 +63802,7 @@
       "name": "File Out CHOP",
       "family": "CHOP",
       "createType": "fileoutCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/File_Out_CHOP",
       "params": {
         "Active": {
@@ -63744,6 +63929,7 @@
       "name": "File Out DAT",
       "family": "DAT",
       "createType": "fileoutDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/File_Out_DAT",
       "params": {
         "File": {
@@ -63864,6 +64050,7 @@
       "name": "File Out POP",
       "family": "POP",
       "createType": "fileoutPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/File_Out_POP",
       "params": {
         "Type": {
@@ -64137,6 +64324,7 @@
       "name": "Fillet SOP",
       "family": "SOP",
       "createType": "filletSOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Fillet_SOP",
       "params": {
         "Group": {
@@ -64445,6 +64633,7 @@
       "name": "Filter CHOP",
       "family": "CHOP",
       "createType": "filterCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Filter_CHOP",
       "params": {
         "Type": {
@@ -64673,6 +64862,7 @@
       "name": "Fit SOP",
       "family": "SOP",
       "createType": "fitSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Fit_SOP",
       "params": {
         "Group": {
@@ -64891,6 +65081,7 @@
       "name": "Fit TOP",
       "family": "TOP",
       "createType": "fitTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Fit_TOP",
       "params": {
         "Fit": {
@@ -65504,6 +65695,7 @@
       "name": "Flip TOP",
       "family": "TOP",
       "createType": "flipTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Flip_TOP",
       "params": {
         "Flip X": {
@@ -65860,6 +66052,7 @@
       "name": "Folder DAT",
       "family": "DAT",
       "createType": "folderDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Folder_DAT",
       "params": {
         "Active": {
@@ -66198,6 +66391,7 @@
       "name": "Font SOP",
       "family": "SOP",
       "createType": "fontSOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Font_SOP",
       "params": {
         "Primitive Type": {
@@ -66416,6 +66610,7 @@
       "name": "Force COMP",
       "family": "COMP",
       "createType": "forceCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Force_COMP",
       "params": {
         "Active": {
@@ -66834,6 +67029,7 @@
       "name": "Force Radial POP",
       "family": "POP",
       "createType": "forceradialPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Force_Radial_POP",
       "params": {
         "Specification POP": {
@@ -67316,6 +67512,7 @@
       "name": "Force SOP",
       "family": "SOP",
       "createType": "forceSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Force_SOP",
       "params": {
         "Radial Force": {
@@ -67420,6 +67617,7 @@
       "name": "Fractal SOP",
       "family": "SOP",
       "createType": "fractalSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Fractal_SOP",
       "params": {
         "Group": {
@@ -67532,6 +67730,7 @@
       "name": "FreeD In CHOP",
       "family": "CHOP",
       "createType": "freedCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/FreeD_In_CHOP",
       "params": {
         "Active": {
@@ -67674,6 +67873,7 @@
       "name": "FreeD Out CHOP",
       "family": "CHOP",
       "createType": "freedoutCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/FreeD_Out_CHOP",
       "params": {
         "Active": {
@@ -67816,6 +68016,7 @@
       "name": "Function CHOP",
       "family": "CHOP",
       "createType": "functionCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Function_CHOP",
       "params": {
         "Function": {
@@ -68072,6 +68273,7 @@
       "name": "Function TOP",
       "family": "TOP",
       "createType": "functionTOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Function_TOP",
       "params": {
         "Re-Range Integers Re-Range Integers": {
@@ -68884,6 +69086,7 @@
       "name": "Geo Text COMP",
       "family": "COMP",
       "createType": "geotextCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Geo_Text_COMP",
       "params": {
         "Mode": {
@@ -71591,6 +71794,7 @@
       "name": "Geometry COMP",
       "family": "COMP",
       "createType": "geometryCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Geometry_COMP",
       "params": {
         "Transform Order": {
@@ -73062,6 +73266,7 @@
       "name": "Gesture CHOP",
       "family": "CHOP",
       "createType": "gestureCHOP",
+      "inputs": 3,
       "url": "https://docs.derivative.ca/Gesture_CHOP",
       "params": {
         "Play Mode": {
@@ -73280,6 +73485,7 @@
       "name": "GLSL Advanced POP",
       "family": "POP",
       "createType": "glsladvancedPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/GLSL_Advanced_POP",
       "params": {
         "Compute Shader": {
@@ -74663,6 +74869,7 @@
       "name": "GLSL COMP",
       "family": "COMP",
       "createType": "glslCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/GLSL_COMP",
       "params": {
         "Vertex Shader": {
@@ -76623,6 +76830,7 @@
       "name": "GLSL Copy POP",
       "family": "POP",
       "createType": "glslcopyPOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/GLSL_Copy_POP",
       "params": {
         "Number of Copies": {
@@ -77415,6 +77623,7 @@
       "name": "GLSL Create POP",
       "family": "POP",
       "createType": "glslcreatePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/GLSL_Create_POP",
       "params": {
         "Compute Shader": {
@@ -77894,6 +78103,7 @@
       "name": "GLSL MAT",
       "family": "MAT",
       "createType": "glslMAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/GLSL_MAT",
       "params": {
         "GLSL Version": {
@@ -78981,6 +79191,7 @@
       "name": "GLSL Multi TOP",
       "family": "TOP",
       "createType": "glslmultiTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/GLSL_Multi_TOP",
       "params": {
         "GLSL Version": {
@@ -79824,6 +80035,7 @@
       "name": "GLSL POP",
       "family": "POP",
       "createType": "glslPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/GLSL_POP",
       "params": {
         "Compute Shader": {
@@ -80697,6 +80909,7 @@
       "name": "GLSL Select POP",
       "family": "POP",
       "createType": "glslselectPOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/GLSL_Select_POP",
       "params": {
         "POP": {
@@ -80745,6 +80958,7 @@
       "name": "GLSL TOP",
       "family": "TOP",
       "createType": "glslTOP",
+      "inputs": 3,
       "url": "https://docs.derivative.ca/GLSL_TOP",
       "params": {
         "GLSL Version": {
@@ -81776,6 +81990,7 @@
       "name": "GlTF In COMP",
       "family": "COMP",
       "createType": "gltfinCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/GlTF_In_COMP",
       "params": {
         "glTF File": {
@@ -83112,6 +83327,7 @@
       "name": "GlTF Out COMP",
       "family": "COMP",
       "createType": "gltfoutCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/GlTF_Out_COMP",
       "params": {
         "Extension": {
@@ -84078,6 +84294,7 @@
       "name": "Grid POP",
       "family": "POP",
       "createType": "gridPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Grid_POP",
       "params": {
         "Connectivity": {
@@ -84510,6 +84727,7 @@
       "name": "Grid SOP",
       "family": "SOP",
       "createType": "gridSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Grid_SOP",
       "params": {
         "Primitive Type": {
@@ -84768,6 +84986,7 @@
       "name": "Group POP",
       "family": "POP",
       "createType": "groupPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Group_POP",
       "params": {
         "Group Name": {
@@ -85272,6 +85491,7 @@
       "name": "Group SOP",
       "family": "SOP",
       "createType": "groupSOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Group_SOP",
       "params": {
         "Group Name": {
@@ -85873,6 +86093,7 @@
       "name": "Handle CHOP",
       "family": "CHOP",
       "createType": "handleCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Handle_CHOP",
       "params": {
         "Source": {
@@ -85999,6 +86220,7 @@
       "name": "Handle COMP",
       "family": "COMP",
       "createType": "handleCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Handle_COMP",
       "params": {
         "Target": {
@@ -86539,6 +86761,7 @@
       "name": "Helios DAC CHOP",
       "family": "CHOP",
       "createType": "heliosdacCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Helios_DAC_CHOP",
       "params": {
         "Active": {
@@ -86705,6 +86928,7 @@
       "name": "Histogram POP",
       "family": "POP",
       "createType": "histogramPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Histogram_POP",
       "params": {
         "Attribute Class": {
@@ -86871,6 +87095,7 @@
       "name": "Hog CHOP",
       "family": "CHOP",
       "createType": "hogCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Hog_CHOP",
       "params": {
         "Active": {
@@ -86981,6 +87206,7 @@
       "name": "Hokuyo CHOP",
       "family": "CHOP",
       "createType": "hokuyoCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Hokuyo_CHOP",
       "params": {
         "Active": {
@@ -87147,6 +87373,7 @@
       "name": "Hold CHOP",
       "family": "CHOP",
       "createType": "holdCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Hold_CHOP",
       "params": {
         "Sample": {
@@ -87287,6 +87514,7 @@
       "name": "Hole SOP",
       "family": "SOP",
       "createType": "holeSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Hole_SOP",
       "params": {
         "Group": {
@@ -87335,6 +87563,7 @@
       "name": "HSV Adjust TOP",
       "family": "TOP",
       "createType": "hsvadjustTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/HSV_Adjust_TOP",
       "params": {
         "Start Color Red": {
@@ -87771,6 +88000,7 @@
       "name": "HSV to RGB TOP",
       "family": "TOP",
       "createType": "hsvtorgbTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/HSV_to_RGB_TOP",
       "params": {
         "Output Resolution": {
@@ -88077,6 +88307,7 @@
       "name": "Import Select CHOP",
       "family": "CHOP",
       "createType": "importselectCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Import_Select_CHOP",
       "params": {
         "Import Parent": {
@@ -88451,6 +88682,7 @@
       "name": "Import Select POP",
       "family": "POP",
       "createType": "importselectPOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Import_Select_POP",
       "params": {
         "Import Parent": {
@@ -88812,6 +89044,7 @@
       "name": "Import Select SOP",
       "family": "SOP",
       "createType": "importselectSOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Import_Select_SOP",
       "params": {
         "Import Parent": {
@@ -89114,6 +89347,7 @@
       "name": "Import Select TOP",
       "family": "TOP",
       "createType": "importselectTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Import_Select_TOP",
       "params": {
         "Import Parent": {
@@ -89444,6 +89678,7 @@
       "name": "Impulse Force COMP",
       "family": "COMP",
       "createType": "impulseforceCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Impulse_Force_COMP",
       "params": {
         "Pulse Force": {
@@ -89804,6 +90039,7 @@
       "name": "In CHOP",
       "family": "CHOP",
       "createType": "inCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/In_CHOP",
       "params": {
         "Label": {
@@ -89922,6 +90158,7 @@
       "name": "In DAT",
       "family": "DAT",
       "createType": "inDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/In_DAT",
       "params": {
         "Label": {
@@ -90018,6 +90255,7 @@
       "name": "In MAT",
       "family": "MAT",
       "createType": "inMAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/In_MAT",
       "params": {
         "Label": {
@@ -90382,6 +90620,7 @@
       "name": "In POP",
       "family": "POP",
       "createType": "inPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/In_POP",
       "params": {
         "Label": {
@@ -90430,6 +90669,7 @@
       "name": "In SOP",
       "family": "SOP",
       "createType": "inSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/In_SOP",
       "params": {
         "Label": {
@@ -90446,6 +90686,7 @@
       "name": "In TOP",
       "family": "TOP",
       "createType": "inTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/In_TOP",
       "params": {
         "Label": {
@@ -90760,6 +91001,7 @@
       "name": "Indices DAT",
       "family": "DAT",
       "createType": "indicesDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Indices_DAT",
       "params": {
         "Start": {
@@ -90860,6 +91102,7 @@
       "name": "Info CHOP",
       "family": "CHOP",
       "createType": "infoCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Info_CHOP",
       "params": {
         "Operator": {
@@ -91039,6 +91282,7 @@
       "name": "Info DAT",
       "family": "DAT",
       "createType": "infoDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Info_DAT",
       "params": {
         "Operator": {
@@ -91123,6 +91367,7 @@
       "name": "Insert DAT",
       "family": "DAT",
       "createType": "insertDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Insert_DAT",
       "params": {
         "Insert": {
@@ -91327,6 +91572,7 @@
       "name": "Inside TOP",
       "family": "TOP",
       "createType": "insideTOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Inside_TOP",
       "params": {
         "Fixed Layer": {
@@ -91869,6 +92115,7 @@
       "name": "Interpolate CHOP",
       "family": "CHOP",
       "createType": "interpolateCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Interpolate_CHOP",
       "params": {
         "Shape": {
@@ -92023,6 +92270,7 @@
       "name": "Inverse Curve CHOP",
       "family": "CHOP",
       "createType": "inversecurveCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Inverse_Curve_CHOP",
       "params": {
         "Guide Components": {
@@ -92243,6 +92491,7 @@
       "name": "Inverse Curve SOP",
       "family": "SOP",
       "createType": "inversecurveSOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Inverse_Curve_SOP",
       "params": {
         "CHOP": {
@@ -92259,6 +92508,7 @@
       "name": "Inverse Kin CHOP",
       "family": "CHOP",
       "createType": "inversekinCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Inverse_Kin_CHOP",
       "params": {
         "Solver Type": {
@@ -92417,6 +92667,7 @@
       "name": "Iso Surface SOP",
       "family": "SOP",
       "createType": "isosurfaceSOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Iso_Surface_SOP",
       "params": {
         "Implicit Function": {
@@ -92585,6 +92836,7 @@
       "name": "Join CHOP",
       "family": "CHOP",
       "createType": "joinCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Join_CHOP",
       "params": {
         "Method": {
@@ -92851,6 +93103,7 @@
       "name": "Join SOP",
       "family": "SOP",
       "createType": "joinSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Join_SOP",
       "params": {
         "Group": {
@@ -92965,6 +93218,7 @@
       "name": "Joint SOP",
       "family": "SOP",
       "createType": "jointSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Joint_SOP",
       "params": {
         "Group": {
@@ -93117,6 +93371,7 @@
       "name": "Joystick CHOP",
       "family": "CHOP",
       "createType": "joystickCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Joystick_CHOP",
       "params": {
         "Active": {
@@ -93407,6 +93662,7 @@
       "name": "JSON DAT",
       "family": "DAT",
       "createType": "jsonDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/JSON_DAT",
       "params": {
         "Filter": {
@@ -93555,6 +93811,7 @@
       "name": "Keyboard In CHOP",
       "family": "CHOP",
       "createType": "keyboardinCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Keyboard_In_CHOP",
       "params": {
         "Active": {
@@ -93773,6 +94030,7 @@
       "name": "Keyboard In DAT",
       "family": "DAT",
       "createType": "keyboardinDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Keyboard_In_DAT",
       "params": {
         "Active": {
@@ -93947,6 +94205,7 @@
       "name": "Keyframe CHOP",
       "family": "CHOP",
       "createType": "keyframeCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Keyframe_CHOP",
       "params": {
         "Animation Component": {
@@ -94093,6 +94352,7 @@
       "name": "Kinect Azure CHOP",
       "family": "CHOP",
       "createType": "kinectazureCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Kinect_Azure_CHOP",
       "params": {
         "Active": {
@@ -94283,6 +94543,7 @@
       "name": "Kinect Azure Select TOP",
       "family": "TOP",
       "createType": "kinectazureselectTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Kinect_Azure_Select_TOP",
       "params": {
         "Active": {
@@ -94661,6 +94922,7 @@
       "name": "Kinect Azure TOP",
       "family": "TOP",
       "createType": "kinectazureTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Kinect_Azure_TOP",
       "params": {
         "Active": {
@@ -95327,6 +95589,7 @@
       "name": "Kinect CHOP",
       "family": "CHOP",
       "createType": "kinectCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Kinect_CHOP",
       "params": {
         "Active": {
@@ -95623,6 +95886,7 @@
       "name": "Kinect SOP",
       "family": "SOP",
       "createType": "kinectSOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Kinect_SOP",
       "params": {
         "Hardware Version": {
@@ -95685,6 +95949,7 @@
       "name": "Kinect TOP",
       "family": "TOP",
       "createType": "kinectTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Kinect_TOP",
       "params": {
         "Active": {
@@ -96145,6 +96410,7 @@
       "name": "Lag CHOP",
       "family": "CHOP",
       "createType": "lagCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Lag_CHOP",
       "params": {
         "Method": {
@@ -96475,6 +96741,7 @@
       "name": "Laser CHOP",
       "family": "CHOP",
       "createType": "laserCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Laser_CHOP",
       "params": {
         "Active": {
@@ -96843,6 +97110,7 @@
       "name": "Laser Device CHOP",
       "family": "CHOP",
       "createType": "laserdeviceCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Laser_Device_CHOP",
       "params": {
         "Active": {
@@ -97077,6 +97345,7 @@
       "name": "Lattice SOP",
       "family": "SOP",
       "createType": "latticeSOP",
+      "inputs": 3,
       "url": "https://docs.derivative.ca/Lattice_SOP",
       "params": {
         "Group": {
@@ -97185,6 +97454,7 @@
       "name": "Layer Mix TOP",
       "family": "TOP",
       "createType": "layermixTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Layer_Mix_TOP",
       "params": {
         "Background": {
@@ -97801,6 +98071,7 @@
       "name": "Layer TOP",
       "family": "TOP",
       "createType": "layerTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Layer_TOP",
       "params": {
         "Fixed Layer": {
@@ -98475,6 +98746,7 @@
       "name": "Layout TOP",
       "family": "TOP",
       "createType": "layoutTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Layout_TOP",
       "params": {
         "TOP": {
@@ -99257,6 +99529,7 @@
       "name": "Leap Motion CHOP",
       "family": "CHOP",
       "createType": "leapmotionCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Leap_Motion_CHOP",
       "params": {
         "Active": {
@@ -99553,6 +99826,7 @@
       "name": "Leap Motion TOP",
       "family": "TOP",
       "createType": "leapmotionTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Leap_Motion_TOP",
       "params": {
         "Active": {
@@ -99941,6 +100215,7 @@
       "name": "Lens Distort TOP",
       "family": "TOP",
       "createType": "lensdistortTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Lens_Distort_TOP",
       "params": {
         "Invert Distortion": {
@@ -100705,6 +100980,7 @@
       "name": "Leuze ROD4 CHOP",
       "family": "CHOP",
       "createType": "leuzerod4CHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Leuze_ROD4_CHOP",
       "params": {
         "Active": {
@@ -101001,6 +101277,7 @@
       "name": "Level TOP",
       "family": "TOP",
       "createType": "levelTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Level_TOP",
       "params": {
         "Clamp Input": {
@@ -101557,6 +101834,7 @@
       "name": "LFO CHOP",
       "family": "CHOP",
       "createType": "lfoCHOP",
+      "inputs": 3,
       "url": "https://docs.derivative.ca/LFO_CHOP",
       "params": {
         "Type": {
@@ -101759,6 +102037,7 @@
       "name": "Light COMP",
       "family": "COMP",
       "createType": "lightCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Light_COMP",
       "params": {
         "Transform Order": {
@@ -103306,6 +103585,7 @@
       "name": "Limit CHOP",
       "family": "CHOP",
       "createType": "limitCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Limit_CHOP",
       "params": {
         "Type": {
@@ -103546,6 +103826,7 @@
       "name": "Limit POP",
       "family": "POP",
       "createType": "limitPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Limit_POP",
       "params": {
         "Attribute Class": {
@@ -103897,6 +104178,7 @@
       "name": "Limit SOP",
       "family": "SOP",
       "createType": "limitSOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Limit_SOP",
       "params": {
         "CHOP": {
@@ -104463,6 +104745,7 @@
       "name": "Limit TOP",
       "family": "TOP",
       "createType": "limitTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Limit_TOP",
       "params": {
         "Minimum Function": {
@@ -104929,6 +105212,7 @@
       "name": "Line Break POP",
       "family": "POP",
       "createType": "linebreakPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Line_Break_POP",
       "params": {
         "Mode": {
@@ -105095,6 +105379,7 @@
       "name": "Line Divide POP",
       "family": "POP",
       "createType": "linedividePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Line_Divide_POP",
       "params": {
         "Divisions Method": {
@@ -105389,6 +105674,7 @@
       "name": "Line MAT",
       "family": "MAT",
       "createType": "lineMAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Line_MAT",
       "params": {
         "Depth Interpolation Model": {
@@ -106801,6 +107087,7 @@
       "name": "Line Metrics POP",
       "family": "POP",
       "createType": "linemetricsPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Line_Metrics_POP",
       "params": {
         "Attribute Class": {
@@ -107633,6 +107920,7 @@
       "name": "Line POP",
       "family": "POP",
       "createType": "linePOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Line_POP",
       "params": {
         "Output": {
@@ -108094,6 +108382,7 @@
       "name": "Line Resample POP",
       "family": "POP",
       "createType": "lineresamplePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Line_Resample_POP",
       "params": {
         "Resample Method": {
@@ -108252,6 +108541,7 @@
       "name": "Line Smooth POP",
       "family": "POP",
       "createType": "linesmoothPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Line_Smooth_POP",
       "params": {
         "Attribute Class": {
@@ -108630,6 +108920,7 @@
       "name": "Line SOP",
       "family": "SOP",
       "createType": "lineSOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Line_SOP",
       "params": {
         "Point A X": {
@@ -108758,6 +109049,7 @@
       "name": "Line Thick POP",
       "family": "POP",
       "createType": "linethickPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Line_Thick_POP",
       "params": {
         "Camera Name": {
@@ -109432,6 +109724,7 @@
       "name": "Line Thick SOP",
       "family": "SOP",
       "createType": "linethickSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Line_Thick_SOP",
       "params": {
         "Group": {
@@ -109602,6 +109895,7 @@
       "name": "List COMP",
       "family": "COMP",
       "createType": "listCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/List_COMP",
       "params": {
         "Callbacks": {
@@ -111424,6 +111718,7 @@
       "name": "LOD SOP",
       "family": "SOP",
       "createType": "lodSOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/LOD_SOP",
       "params": {
         "Step %": {
@@ -111496,6 +111791,7 @@
       "name": "Logic CHOP",
       "family": "CHOP",
       "createType": "logicCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Logic_CHOP",
       "params": {
         "Convert Input": {
@@ -111782,6 +112078,7 @@
       "name": "Lookup Attribute POP",
       "family": "POP",
       "createType": "lookupattributePOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Lookup_Attribute_POP",
       "params": {
         "Attribute Class": {
@@ -112022,6 +112319,7 @@
       "name": "Lookup Channel POP",
       "family": "POP",
       "createType": "lookupchannelPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Lookup_Channel_POP",
       "params": {
         "Attribute Class": {
@@ -112343,6 +112641,7 @@
       "name": "Lookup CHOP",
       "family": "CHOP",
       "createType": "lookupCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Lookup_CHOP",
       "params": {
         "Index Range 1": {
@@ -112583,6 +112882,7 @@
       "name": "Lookup DAT",
       "family": "DAT",
       "createType": "lookupDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Lookup_DAT",
       "params": {
         "Index": {
@@ -112731,6 +113031,7 @@
       "name": "Lookup Texture POP",
       "family": "POP",
       "createType": "lookuptexturePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Lookup_Texture_POP",
       "params": {
         "Attribute Class": {
@@ -113257,6 +113558,7 @@
       "name": "Lookup TOP",
       "family": "TOP",
       "createType": "lookupTOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Lookup_TOP",
       "params": {
         "Method": {
@@ -113791,6 +114093,7 @@
       "name": "LSystem SOP",
       "family": "SOP",
       "createType": "lsystemSOP",
+      "inputs": 4,
       "url": "https://docs.derivative.ca/LSystem_SOP",
       "params": {
         "Type": {
@@ -114107,6 +114410,7 @@
       "name": "LTC In CHOP",
       "family": "CHOP",
       "createType": "ltcinCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/LTC_In_CHOP",
       "params": {
         "Input Frame Rate": {
@@ -114241,6 +114545,7 @@
       "name": "LTC Out CHOP",
       "family": "CHOP",
       "createType": "ltcoutCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/LTC_Out_CHOP",
       "params": {
         "Play Mode": {
@@ -114503,6 +114808,7 @@
       "name": "Luma Blur TOP",
       "family": "TOP",
       "createType": "lumablurTOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Luma_Blur_TOP",
       "params": {
         "Type": {
@@ -114913,6 +115219,7 @@
       "name": "Luma Level TOP",
       "family": "TOP",
       "createType": "lumalevelTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Luma_Level_TOP",
       "params": {
         "Source": {
@@ -115381,6 +115688,7 @@
       "name": "Magnet SOP",
       "family": "SOP",
       "createType": "magnetSOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Magnet_SOP",
       "params": {
         "Deform Group": {
@@ -115677,6 +115985,7 @@
       "name": "Material SOP",
       "family": "SOP",
       "createType": "materialSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Material_SOP",
       "params": {
         "Material": {
@@ -115693,6 +116002,7 @@
       "name": "Math CHOP",
       "family": "CHOP",
       "createType": "mathCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Math_CHOP",
       "params": {
         "Channel Pre OP": {
@@ -116067,6 +116377,7 @@
       "name": "Math Combine POP",
       "family": "POP",
       "createType": "mathcombinePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Math_Combine_POP",
       "params": {
         "Attribute Class": {
@@ -116948,6 +117259,7 @@
       "name": "Math Mix POP",
       "family": "POP",
       "createType": "mathmixPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Math_Mix_POP",
       "params": {
         "Length Mismatch": {
@@ -117498,6 +117810,7 @@
       "name": "Math POP",
       "family": "POP",
       "createType": "mathPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Math_POP",
       "params": {
         "Attribute Class": {
@@ -118006,6 +118319,7 @@
       "name": "Math TOP",
       "family": "TOP",
       "createType": "mathTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Math_TOP",
       "params": {
         "Channel Pre OP": {
@@ -118830,6 +119144,7 @@
       "name": "Matte TOP",
       "family": "TOP",
       "createType": "matteTOP",
+      "inputs": 3,
       "url": "https://docs.derivative.ca/Matte_TOP",
       "params": {
         "Switch Inputs": {
@@ -119174,6 +119489,7 @@
       "name": "Media File Info DAT",
       "family": "DAT",
       "createType": "mediafileinfoDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Media_File_Info_DAT",
       "params": {
         "File": {
@@ -119282,6 +119598,7 @@
       "name": "Merge CHOP",
       "family": "CHOP",
       "createType": "mergeCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Merge_CHOP",
       "params": {
         "Align": {
@@ -119428,6 +119745,7 @@
       "name": "Merge DAT",
       "family": "DAT",
       "createType": "mergeDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Merge_DAT",
       "params": {
         "DAT": {
@@ -119574,6 +119892,7 @@
       "name": "Merge POP",
       "family": "POP",
       "createType": "mergePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Merge_POP",
       "params": {
         "Unique Group Name": {
@@ -119671,6 +119990,7 @@
       "name": "Merge SOP",
       "family": "SOP",
       "createType": "mergeSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Merge_SOP",
       "params": {}
     },
@@ -119678,6 +119998,7 @@
       "name": "Metaball SOP",
       "family": "SOP",
       "createType": "metaballSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Metaball_SOP",
       "params": {
         "Modify Bounds": {
@@ -119830,6 +120151,7 @@
       "name": "MIDI Event DAT",
       "family": "DAT",
       "createType": "midieventDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/MIDI_Event_DAT",
       "params": {
         "Active": {
@@ -120036,6 +120358,7 @@
       "name": "MIDI In CHOP",
       "family": "CHOP",
       "createType": "midiinCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/MIDI_In_CHOP",
       "params": {
         "Active": {
@@ -120734,6 +121057,7 @@
       "name": "MIDI In DAT",
       "family": "DAT",
       "createType": "midiinDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/MIDI_In_DAT",
       "params": {
         "Active": {
@@ -120956,6 +121280,7 @@
       "name": "MIDI In Map CHOP",
       "family": "CHOP",
       "createType": "midiinmapCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/MIDI_In_Map_CHOP",
       "params": {
         "Device Table": {
@@ -121142,6 +121467,7 @@
       "name": "MIDI Out CHOP",
       "family": "CHOP",
       "createType": "midioutCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/MIDI_Out_CHOP",
       "params": {
         "Active": {
@@ -121490,6 +121816,7 @@
       "name": "Mirror TOP",
       "family": "TOP",
       "createType": "mirrorTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Mirror_TOP",
       "params": {
         "Pivot X": {
@@ -121894,6 +122221,7 @@
       "name": "Model SOP",
       "family": "SOP",
       "createType": "modelSOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Model_SOP",
       "params": {}
     },
@@ -121901,6 +122229,7 @@
       "name": "Monitors DAT",
       "family": "DAT",
       "createType": "monitorsDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Monitors_DAT",
       "params": {
         "Callbacks DAT": {
@@ -122023,6 +122352,7 @@
       "name": "Monochrome TOP",
       "family": "TOP",
       "createType": "monochromeTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Monochrome_TOP",
       "params": {
         "Monochrome": {
@@ -122389,6 +122719,7 @@
       "name": "MoSys CHOP",
       "family": "CHOP",
       "createType": "mosysCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/MoSys_CHOP",
       "params": {
         "Active": {
@@ -122531,6 +122862,7 @@
       "name": "MoSys TOP",
       "family": "TOP",
       "createType": "mosysTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/MoSys_TOP",
       "params": {
         "CHOP Node": {
@@ -122845,6 +123177,7 @@
       "name": "Mouse In CHOP",
       "family": "CHOP",
       "createType": "mouseinCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Mouse_In_CHOP",
       "params": {
         "Active": {
@@ -123091,6 +123424,7 @@
       "name": "Mouse Out CHOP",
       "family": "CHOP",
       "createType": "mouseoutCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Mouse_Out_CHOP",
       "params": {
         "Position U": {
@@ -123233,6 +123567,7 @@
       "name": "Movie File In TOP",
       "family": "TOP",
       "createType": "moviefileinTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Movie_File_In_TOP",
       "params": {
         "File": {
@@ -124255,6 +124590,7 @@
       "name": "Movie File Out TOP",
       "family": "TOP",
       "createType": "moviefileoutTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Movie_File_Out_TOP",
       "params": {
         "Type": {
@@ -125274,6 +125610,7 @@
       "name": "MPCDI DAT",
       "family": "DAT",
       "createType": "mpcdiDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/MPCDI_DAT",
       "params": {
         "Configuration File": {
@@ -125406,6 +125743,7 @@
       "name": "MPCDI TOP",
       "family": "TOP",
       "createType": "mpcdiTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/MPCDI_TOP",
       "params": {
         "Configuration File": {
@@ -125822,6 +126160,7 @@
       "name": "MQTT Client DAT",
       "family": "DAT",
       "createType": "mqttclientDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/MQTT_Client_DAT",
       "params": {
         "Active": {
@@ -126044,6 +126383,7 @@
       "name": "Multi Touch In DAT",
       "family": "DAT",
       "createType": "multitouchinDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Multi_Touch_In_DAT",
       "params": {
         "Active": {
@@ -126282,6 +126622,7 @@
       "name": "Multiply TOP",
       "family": "TOP",
       "createType": "multiplyTOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Multiply_TOP",
       "params": {
         "Fixed Layer": {
@@ -126824,6 +127165,7 @@
       "name": "Ncam CHOP",
       "family": "CHOP",
       "createType": "ncamCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Ncam_CHOP",
       "params": {
         "Active": {
@@ -127020,6 +127362,7 @@
       "name": "Ncam TOP",
       "family": "TOP",
       "createType": "ncamTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Ncam_TOP",
       "params": {
         "Active": {
@@ -127364,6 +127707,7 @@
       "name": "NDI DAT",
       "family": "DAT",
       "createType": "ndiDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/NDI_DAT",
       "params": {
         "Callbacks DAT": {
@@ -127476,6 +127820,7 @@
       "name": "NDI In TOP",
       "family": "TOP",
       "createType": "ndiinTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/NDI_In_TOP",
       "params": {
         "Active": {
@@ -127924,6 +128269,7 @@
       "name": "NDI Out TOP",
       "family": "TOP",
       "createType": "ndioutTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/NDI_Out_TOP",
       "params": {
         "Active": {
@@ -128386,6 +128732,7 @@
       "name": "Neighbor POP",
       "family": "POP",
       "createType": "neighborPOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Neighbor_POP",
       "params": {
         "Neighbors Type": {
@@ -128598,6 +128945,7 @@
       "name": "Noise CHOP",
       "family": "CHOP",
       "createType": "noiseCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Noise_CHOP",
       "params": {
         "Type": {
@@ -129182,6 +129530,7 @@
       "name": "Noise POP",
       "family": "POP",
       "createType": "noisePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Noise_POP",
       "params": {
         "Noise Lookup Attribute": {
@@ -129948,6 +130297,7 @@
       "name": "Noise SOP",
       "family": "SOP",
       "createType": "noiseSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Noise_SOP",
       "params": {
         "Group": {
@@ -130324,6 +130674,7 @@
       "name": "Noise TOP",
       "family": "TOP",
       "createType": "noiseTOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Noise_TOP",
       "params": {
         "Type": {
@@ -131104,6 +131455,7 @@
       "name": "Normal Map TOP",
       "family": "TOP",
       "createType": "normalmapTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Normal_Map_TOP",
       "params": {
         "Source": {
@@ -131506,6 +131858,7 @@
       "name": "Normal POP",
       "family": "POP",
       "createType": "normalPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Normal_POP",
       "params": {
         "Normals Action": {
@@ -131915,6 +132268,7 @@
       "name": "Normalize POP",
       "family": "POP",
       "createType": "normalizePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Normalize_POP",
       "params": {
         "Attribute Class": {
@@ -132316,6 +132670,7 @@
       "name": "Notch TOP",
       "family": "TOP",
       "createType": "notchTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Notch_TOP",
       "params": {
         "Active": {
@@ -132786,6 +133141,7 @@
       "name": "Nuitrack CHOP",
       "family": "CHOP",
       "createType": "nuitrackCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Nuitrack_CHOP",
       "params": {
         "Active": {
@@ -132912,6 +133268,7 @@
       "name": "Nuitrack TOP",
       "family": "TOP",
       "createType": "nuitrackTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Nuitrack_TOP",
       "params": {
         "Image": {
@@ -133262,6 +133619,7 @@
       "name": "Null CHOP",
       "family": "CHOP",
       "createType": "nullCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Null_CHOP",
       "params": {
         "Cook Type": {
@@ -133398,6 +133756,7 @@
       "name": "Null COMP",
       "family": "COMP",
       "createType": "nullCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Null_COMP",
       "params": {
         "Transform Order": {
@@ -134296,6 +134655,7 @@
       "name": "Null DAT",
       "family": "DAT",
       "createType": "nullDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Null_DAT",
       "params": {
         "Language": {
@@ -134384,6 +134744,7 @@
       "name": "Null MAT",
       "family": "MAT",
       "createType": "nullMAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Null_MAT",
       "params": {
         "Deform": {
@@ -134740,6 +135101,7 @@
       "name": "Null POP",
       "family": "POP",
       "createType": "nullPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Null_POP",
       "params": {
         "Bypass": {
@@ -134756,6 +135118,7 @@
       "name": "Null SOP",
       "family": "SOP",
       "createType": "nullSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Null_SOP",
       "params": {}
     },
@@ -134763,6 +135126,7 @@
       "name": "Null TOP",
       "family": "TOP",
       "createType": "nullTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Null_TOP",
       "params": {
         "Output Resolution": {
@@ -135069,6 +135433,7 @@
       "name": "Nvidia Background TOP",
       "family": "TOP",
       "createType": "nvidiabackgroundTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Nvidia_Background_TOP",
       "params": {
         "Mode": {
@@ -135407,6 +135772,7 @@
       "name": "Nvidia Denoise TOP",
       "family": "TOP",
       "createType": "nvidiadenoiseTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Nvidia_Denoise_TOP",
       "params": {
         "Mode": {
@@ -135745,6 +136111,7 @@
       "name": "Nvidia Flex Solver COMP",
       "family": "COMP",
       "createType": "nvidiaflexsolverCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Nvidia_Flex_Solver_COMP",
       "params": {
         "Actors": {
@@ -137137,6 +137504,7 @@
       "name": "Nvidia Flex TOP",
       "family": "TOP",
       "createType": "flexTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Nvidia_Flex_TOP",
       "params": {
         "Actor COMP": {
@@ -137467,6 +137835,7 @@
       "name": "Nvidia Flow Emitter COMP",
       "family": "COMP",
       "createType": "flowEmitterCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Nvidia_Flow_Emitter_COMP",
       "params": {
         "Active": {
@@ -139518,6 +139887,7 @@
       "name": "Nvidia Flow TOP",
       "family": "TOP",
       "createType": "flowTOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Nvidia_Flow_TOP",
       "params": {
         "Initialize": {
@@ -140416,6 +140786,7 @@
       "name": "Nvidia Upscaler TOP",
       "family": "TOP",
       "createType": "nvidiaupscalerTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Nvidia_Upscaler_TOP",
       "params": {
         "Mode": {
@@ -140770,6 +141141,7 @@
       "name": "OAK Device CHOP",
       "family": "CHOP",
       "createType": "oakdeviceCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/OAK_Device_CHOP",
       "params": {
         "Active": {
@@ -141034,6 +141406,7 @@
       "name": "OAK Select CHOP",
       "family": "CHOP",
       "createType": "oakselectCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/OAK_Select_CHOP",
       "params": {
         "Active": {
@@ -141200,6 +141573,7 @@
       "name": "OAK Select POP",
       "family": "POP",
       "createType": "oakselectPOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/OAK_Select_POP",
       "params": {
         "Active": {
@@ -141264,6 +141638,7 @@
       "name": "OAK Select TOP",
       "family": "TOP",
       "createType": "oakselectTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/OAK_Select_TOP",
       "params": {
         "Active": {
@@ -141652,6 +142027,7 @@
       "name": "Object CHOP",
       "family": "CHOP",
       "createType": "objectCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Object_CHOP",
       "params": {
         "DAT Table": {
@@ -142140,6 +142516,7 @@
       "name": "Object Merge SOP",
       "family": "SOP",
       "createType": "objectmergeSOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Object_Merge_SOP",
       "params": {
         "Transform Object": {
@@ -142174,6 +142551,7 @@
       "name": "Oculus Audio CHOP",
       "family": "CHOP",
       "createType": "oculusaudioCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Oculus_Audio_CHOP",
       "params": {
         "Active": {
@@ -142472,6 +142850,7 @@
       "name": "Oculus Rift CHOP",
       "family": "CHOP",
       "createType": "oculusriftCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Oculus_Rift_CHOP",
       "params": {
         "Active": {
@@ -142636,6 +143015,7 @@
       "name": "Oculus Rift SOP",
       "family": "SOP",
       "createType": "oculusriftSOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Oculus_Rift_SOP",
       "params": {
         "Model": {
@@ -142660,6 +143040,7 @@
       "name": "Oculus Rift TOP",
       "family": "TOP",
       "createType": "oculusriftTOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Oculus_Rift_TOP",
       "params": {
         "Active": {
@@ -142992,6 +143373,7 @@
       "name": "OP Execute DAT",
       "family": "DAT",
       "createType": "opexecuteDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/OP_Execute_DAT",
       "params": {
         "Active": {
@@ -143254,6 +143636,7 @@
       "name": "OP Find DAT",
       "family": "DAT",
       "createType": "opfindDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/OP_Find_DAT",
       "params": {
         "Active Cook": {
@@ -143780,6 +144163,7 @@
       "name": "OP Viewer COMP",
       "family": "COMP",
       "createType": "opviewerCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/OP_Viewer_COMP",
       "params": {
         "Operator Viewer": {
@@ -145602,6 +145986,7 @@
       "name": "OP Viewer TOP",
       "family": "TOP",
       "createType": "opviewerTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/OP_Viewer_TOP",
       "params": {
         "Operator Viewer": {
@@ -145932,6 +146317,7 @@
       "name": "OpenColorIO TOP",
       "family": "TOP",
       "createType": "opencolorioTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/OpenColorIO_TOP",
       "params": {
         "Configuration File": {
@@ -146560,6 +146946,7 @@
       "name": "OpenVR CHOP",
       "family": "CHOP",
       "createType": "openvrCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/OpenVR_CHOP",
       "params": {
         "Active": {
@@ -146766,6 +147153,7 @@
       "name": "OpenVR SOP",
       "family": "SOP",
       "createType": "openvrSOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/OpenVR_SOP",
       "params": {
         "Model": {
@@ -146782,6 +147170,7 @@
       "name": "OpenVR TOP",
       "family": "TOP",
       "createType": "openvrTOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/OpenVR_TOP",
       "params": {
         "Active": {
@@ -147096,6 +147485,7 @@
       "name": "Optical Flow TOP",
       "family": "TOP",
       "createType": "opticalflowTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Optical_Flow_TOP",
       "params": {
         "Grid Size": {
@@ -147490,6 +147880,7 @@
       "name": "OptiTrack In CHOP",
       "family": "CHOP",
       "createType": "optitrackinCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/OptiTrack_In_CHOP",
       "params": {
         "Active": {
@@ -147640,6 +148031,7 @@
       "name": "Orbbec Select TOP",
       "family": "TOP",
       "createType": "orbbecselectTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Orbbec_Select_TOP",
       "params": {
         "Active": {
@@ -147982,6 +148374,7 @@
       "name": "Orbbec TOP",
       "family": "TOP",
       "createType": "orbbecTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Orbbec_TOP",
       "params": {
         "Active": {
@@ -148494,6 +148887,7 @@
       "name": "OSC In CHOP",
       "family": "CHOP",
       "createType": "oscinCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/OSC_In_CHOP",
       "params": {
         "Active": {
@@ -148752,6 +149146,7 @@
       "name": "OSC In DAT",
       "family": "DAT",
       "createType": "oscinDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/OSC_In_DAT",
       "params": {
         "Active": {
@@ -148984,6 +149379,7 @@
       "name": "OSC Out CHOP",
       "family": "CHOP",
       "createType": "oscoutCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/OSC_Out_CHOP",
       "params": {
         "Active": {
@@ -149206,6 +149602,7 @@
       "name": "OSC Out DAT",
       "family": "DAT",
       "createType": "oscoutDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/OSC_Out_DAT",
       "params": {
         "Active": {
@@ -149438,6 +149835,7 @@
       "name": "Ouster Select TOP",
       "family": "TOP",
       "createType": "ousterselectTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Ouster_Select_TOP",
       "params": {
         "Ouster TOP": {
@@ -149904,6 +150302,7 @@
       "name": "Ouster TOP",
       "family": "TOP",
       "createType": "ousterTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Ouster_TOP",
       "params": {
         "Active": {
@@ -150690,6 +151089,7 @@
       "name": "Out CHOP",
       "family": "CHOP",
       "createType": "outCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Out_CHOP",
       "params": {
         "Label": {
@@ -150792,6 +151192,7 @@
       "name": "Out DAT",
       "family": "DAT",
       "createType": "outDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Out_DAT",
       "params": {
         "Label": {
@@ -150888,6 +151289,7 @@
       "name": "Out MAT",
       "family": "MAT",
       "createType": "outMAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Out_MAT",
       "params": {
         "Label": {
@@ -151414,6 +151816,7 @@
       "name": "Out POP",
       "family": "POP",
       "createType": "outPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Out_POP",
       "params": {
         "Select POP": {
@@ -151470,6 +151873,7 @@
       "name": "Out SOP",
       "family": "SOP",
       "createType": "outSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Out_SOP",
       "params": {
         "Label": {
@@ -151486,6 +151890,7 @@
       "name": "Out TOP",
       "family": "TOP",
       "createType": "outTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Out_TOP",
       "params": {
         "Label": {
@@ -151800,6 +152205,7 @@
       "name": "Outside TOP",
       "family": "TOP",
       "createType": "outsideTOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Outside_TOP",
       "params": {
         "Fixed Layer": {
@@ -152342,6 +152748,7 @@
       "name": "Over TOP",
       "family": "TOP",
       "createType": "overTOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Over_TOP",
       "params": {
         "Fixed Layer": {
@@ -152884,6 +153291,7 @@
       "name": "Override CHOP",
       "family": "CHOP",
       "createType": "overrideCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Override_CHOP",
       "params": {
         "Match by": {
@@ -153018,6 +153426,7 @@
       "name": "Pack TOP",
       "family": "TOP",
       "createType": "packTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Pack_TOP",
       "params": {
         "Pack Type": {
@@ -153346,6 +153755,7 @@
       "name": "Pan Tilt CHOP",
       "family": "CHOP",
       "createType": "pantiltCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Pan_Tilt_CHOP",
       "params": {
         "Reset": {
@@ -153532,6 +153942,7 @@
       "name": "Panel CHOP",
       "family": "CHOP",
       "createType": "panelCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Panel_CHOP",
       "params": {
         "Component": {
@@ -153650,6 +154061,7 @@
       "name": "Panel Execute DAT",
       "family": "DAT",
       "createType": "panelexecuteDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Panel_Execute_DAT",
       "params": {
         "Active": {
@@ -153864,6 +154276,7 @@
       "name": "Pangolin CHOP",
       "family": "CHOP",
       "createType": "pangolinCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Pangolin_CHOP",
       "params": {
         "Active": {
@@ -154078,6 +154491,7 @@
       "name": "Parameter CHOP",
       "family": "CHOP",
       "createType": "parameterCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Parameter_CHOP",
       "params": {
         "Operators": {
@@ -154254,6 +154668,7 @@
       "name": "Parameter COMP",
       "family": "COMP",
       "createType": "parameterCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Parameter_COMP",
       "params": {
         "Operator": {
@@ -156224,6 +156639,7 @@
       "name": "Parameter DAT",
       "family": "DAT",
       "createType": "parameterDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Parameter_DAT",
       "params": {
         "Operators": {
@@ -156524,6 +156940,7 @@
       "name": "Parameter Execute DAT",
       "family": "DAT",
       "createType": "parameterexecuteDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Parameter_Execute_DAT",
       "params": {
         "Active": {
@@ -156770,6 +157187,7 @@
       "name": "ParGroup Execute DAT",
       "family": "DAT",
       "createType": "pargroupexecuteDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/ParGroup_Execute_DAT",
       "params": {
         "Active": {
@@ -156998,6 +157416,7 @@
       "name": "Particle POP",
       "family": "POP",
       "createType": "particlePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Particle_POP",
       "params": {
         "Target Feedback Loop POP": {
@@ -157544,6 +157963,7 @@
       "name": "Particle SOP",
       "family": "SOP",
       "createType": "particleSOP",
+      "inputs": 4,
       "url": "https://docs.derivative.ca/Particle_SOP",
       "params": {
         "Source Group": {
@@ -158230,6 +158650,7 @@
       "name": "Pattern CHOP",
       "family": "CHOP",
       "createType": "patternCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Pattern_CHOP",
       "params": {
         "Type": {
@@ -158670,6 +159091,7 @@
       "name": "Pattern POP",
       "family": "POP",
       "createType": "patternPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Pattern_POP",
       "params": {
         "Number of Points": {
@@ -159375,6 +159797,7 @@
       "name": "PBR MAT",
       "family": "MAT",
       "createType": "pbrMAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/PBR_MAT",
       "params": {
         "Base Color Red": {
@@ -161855,6 +162278,7 @@
       "name": "Perform CHOP",
       "family": "CHOP",
       "createType": "performCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Perform_CHOP",
       "params": {
         "Frames per Second": {
@@ -162141,6 +162565,7 @@
       "name": "Perform DAT",
       "family": "DAT",
       "createType": "performDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Perform_DAT",
       "params": {
         "Active Active Pulse": {
@@ -162383,6 +162808,7 @@
       "name": "Phaser CHOP",
       "family": "CHOP",
       "createType": "phaserCHOP",
+      "inputs": 3,
       "url": "https://docs.derivative.ca/Phaser_CHOP",
       "params": {
         "Edge": {
@@ -162531,6 +162957,7 @@
       "name": "Phaser POP",
       "family": "POP",
       "createType": "phaserPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Phaser_POP",
       "params": {
         "Phase Attribute Scope": {
@@ -162813,6 +163240,7 @@
       "name": "Phong MAT",
       "family": "MAT",
       "createType": "phongMAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Phong_MAT",
       "params": {
         "Ambient uses Diffuse": {
@@ -165765,6 +166193,7 @@
       "name": "Photoshop In TOP",
       "family": "TOP",
       "createType": "photoshopinTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Photoshop_In_TOP",
       "params": {
         "Active": {
@@ -166167,6 +166596,7 @@
       "name": "Pipe In CHOP",
       "family": "CHOP",
       "createType": "pipeinCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Pipe_In_CHOP",
       "params": {
         "Connection Mode": {
@@ -166399,6 +166829,7 @@
       "name": "Pipe Out CHOP",
       "family": "CHOP",
       "createType": "pipeoutCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Pipe_Out_CHOP",
       "params": {
         "Connection Mode": {
@@ -166621,6 +167052,7 @@
       "name": "Plane POP",
       "family": "POP",
       "createType": "planePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Plane_POP",
       "params": {
         "Connectivity": {
@@ -166895,6 +167327,7 @@
       "name": "Point File In POP",
       "family": "POP",
       "createType": "pointfileinPOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Point_File_In_POP",
       "params": {
         "File": {
@@ -167436,6 +167869,7 @@
       "name": "Point File In TOP",
       "family": "TOP",
       "createType": "pointfileinTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Point_File_In_TOP",
       "params": {
         "File": {
@@ -168268,6 +168702,7 @@
       "name": "Point File Select TOP",
       "family": "TOP",
       "createType": "pointfileselectTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Point_File_Select_TOP",
       "params": {
         "Point File In TOP": {
@@ -168614,6 +169049,7 @@
       "name": "Point Generator POP",
       "family": "POP",
       "createType": "pointgeneratorPOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Point_Generator_POP",
       "params": {
         "Shape": {
@@ -169196,6 +169632,7 @@
       "name": "Point POP",
       "family": "POP",
       "createType": "pointPOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Point_POP",
       "params": {
         "Create P Attribute": {
@@ -169384,6 +169821,7 @@
       "name": "Point SOP",
       "family": "SOP",
       "createType": "pointSOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Point_SOP",
       "params": {
         "Group": {
@@ -170104,6 +170542,7 @@
       "name": "Point Sprite MAT",
       "family": "MAT",
       "createType": "pointspriteMAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Point_Sprite_MAT",
       "params": {
         "Color Red": {
@@ -170902,6 +171341,7 @@
       "name": "Point Transform TOP",
       "family": "TOP",
       "createType": "pointtransformTOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Point_Transform_TOP",
       "params": {
         "Input Type": {
@@ -171840,6 +172280,7 @@
       "name": "Polygonize POP",
       "family": "POP",
       "createType": "polygonizePOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Polygonize_POP",
       "params": {
         "Input Attribute Scope": {
@@ -172112,6 +172553,7 @@
       "name": "Polyloft SOP",
       "family": "SOP",
       "createType": "polyloftSOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Polyloft_SOP",
       "params": {
         "Connect Closest Ends": {
@@ -172257,6 +172699,7 @@
       "name": "Polypatch SOP",
       "family": "SOP",
       "createType": "polypatchSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Polypatch_SOP",
       "params": {
         "Group": {
@@ -172467,6 +172910,7 @@
       "name": "Polyreduce SOP",
       "family": "SOP",
       "createType": "polyreduceSOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Polyreduce_SOP",
       "params": {
         "Polygons": {
@@ -172605,6 +173049,7 @@
       "name": "Polyspline SOP",
       "family": "SOP",
       "createType": "polysplineSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Polyspline_SOP",
       "params": {
         "Group": {
@@ -172735,6 +173180,7 @@
       "name": "Polystitch SOP",
       "family": "SOP",
       "createType": "polystitchSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Polystitch_SOP",
       "params": {
         "Polygons to Stitch": {
@@ -172791,6 +173237,7 @@
       "name": "POP to CHOP",
       "family": "CHOP",
       "createType": "poptoCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/POP_to_CHOP",
       "params": {
         "Active": {
@@ -173031,6 +173478,7 @@
       "name": "POP to DAT",
       "family": "DAT",
       "createType": "poptoDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/POP_to_DAT",
       "params": {
         "Active": {
@@ -173259,6 +173707,7 @@
       "name": "POP to SOP",
       "family": "SOP",
       "createType": "poptoSOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/POP_to_SOP",
       "params": {
         "POP": {
@@ -173291,6 +173740,7 @@
       "name": "POP to TOP",
       "family": "TOP",
       "createType": "poptoTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/POP_to_TOP",
       "params": {
         "POP": {
@@ -173747,6 +174197,7 @@
       "name": "PosiStageNet CHOP",
       "family": "CHOP",
       "createType": "posistagenetCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/PosiStageNet_CHOP",
       "params": {
         "Active": {
@@ -173921,6 +174372,7 @@
       "name": "PreFilter Map TOP",
       "family": "TOP",
       "createType": "prefiltermapTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/PreFilter_Map_TOP",
       "params": {
         "Output": {
@@ -174243,6 +174695,7 @@
       "name": "Primitive POP",
       "family": "POP",
       "createType": "primitivePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Primitive_POP",
       "params": {
         "Delete Primitives and Keep Points": {
@@ -174614,6 +175067,7 @@
       "name": "Primitive SOP",
       "family": "SOP",
       "createType": "primitiveSOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Primitive_SOP",
       "params": {
         "Source Group": {
@@ -175333,6 +175787,7 @@
       "name": "Profile SOP",
       "family": "SOP",
       "createType": "profileSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Profile_SOP",
       "params": {
         "Group": {
@@ -175517,6 +175972,7 @@
       "name": "Project SOP",
       "family": "SOP",
       "createType": "projectSOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Project_SOP",
       "params": {
         "Face Group": {
@@ -175853,6 +176309,7 @@
       "name": "Projection POP",
       "family": "POP",
       "createType": "projectionPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Projection_POP",
       "params": {
         "Attribute Class": {
@@ -176186,6 +176643,7 @@
       "name": "Projection TOP",
       "family": "TOP",
       "createType": "projectionTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Projection_TOP",
       "params": {
         "Input": {
@@ -176586,6 +177044,7 @@
       "name": "Proximity POP",
       "family": "POP",
       "createType": "proximityPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Proximity_POP",
       "params": {
         "Maximum Distance": {
@@ -176802,6 +177261,7 @@
       "name": "Pulse CHOP",
       "family": "CHOP",
       "createType": "pulseCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Pulse_CHOP",
       "params": {
         "Number of Pulses": {
@@ -177166,6 +177626,7 @@
       "name": "Quantize POP",
       "family": "POP",
       "createType": "quantizePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Quantize_POP",
       "params": {
         "Attribute Class": {
@@ -177461,6 +177922,7 @@
       "name": "Rails SOP",
       "family": "SOP",
       "createType": "railsSOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Rails_SOP",
       "params": {
         "X-Section Groups": {
@@ -177667,6 +178129,7 @@
       "name": "Ramp TOP",
       "family": "TOP",
       "createType": "rampTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Ramp_TOP",
       "params": {
         "DAT": {
@@ -178341,6 +178804,7 @@
       "name": "Random POP",
       "family": "POP",
       "createType": "randomPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Random_POP",
       "params": {
         "Extra Points per Source Point": {
@@ -178853,6 +179317,7 @@
       "name": "Raster SOP",
       "family": "SOP",
       "createType": "rasterSOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Raster_SOP",
       "params": {
         "TOP": {
@@ -178901,6 +179366,7 @@
       "name": "Ray POP",
       "family": "POP",
       "createType": "rayPOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Ray_POP",
       "params": {
         "Ray Attribute": {
@@ -179322,6 +179788,7 @@
       "name": "Ray SOP",
       "family": "SOP",
       "createType": "raySOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Ray_SOP",
       "params": {
         "Group": {
@@ -179468,6 +179935,7 @@
       "name": "RealSense CHOP",
       "family": "CHOP",
       "createType": "realsenseCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/RealSense_CHOP",
       "params": {
         "Active": {
@@ -179602,6 +180070,7 @@
       "name": "RealSense TOP",
       "family": "TOP",
       "createType": "realsenseTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/RealSense_TOP",
       "params": {
         "Active": {
@@ -180076,6 +180545,7 @@
       "name": "Record CHOP",
       "family": "CHOP",
       "createType": "recordCHOP",
+      "inputs": 3,
       "url": "https://docs.derivative.ca/Record_CHOP",
       "params": {
         "Record": {
@@ -180318,6 +180788,7 @@
       "name": "Rectangle POP",
       "family": "POP",
       "createType": "rectanglePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Rectangle_POP",
       "params": {
         "Connectivity": {
@@ -180642,6 +181113,7 @@
       "name": "Rectangle SOP",
       "family": "SOP",
       "createType": "rectangleSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Rectangle_SOP",
       "params": {
         "Orientation": {
@@ -180862,6 +181334,7 @@
       "name": "Rectangle TOP",
       "family": "TOP",
       "createType": "rectangleTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Rectangle_TOP",
       "params": {
         "Size X": {
@@ -181670,6 +182143,7 @@
       "name": "Refine SOP",
       "family": "SOP",
       "createType": "refineSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Refine_SOP",
       "params": {
         "Group": {
@@ -181814,6 +182288,7 @@
       "name": "Remap TOP",
       "family": "TOP",
       "createType": "remapTOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Remap_TOP",
       "params": {
         "Resolution Source": {
@@ -182278,6 +182753,7 @@
       "name": "Rename CHOP",
       "family": "CHOP",
       "createType": "renameCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Rename_CHOP",
       "params": {
         "From": {
@@ -182388,6 +182864,7 @@
       "name": "Render Pass TOP",
       "family": "TOP",
       "createType": "renderpassTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Render_Pass_TOP",
       "params": {
         "Render/RenderPass TOP": {
@@ -183269,6 +183746,7 @@
       "name": "Render Pick CHOP",
       "family": "CHOP",
       "createType": "renderpickCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Render_Pick_CHOP",
       "params": {
         "Strategy": {
@@ -183667,6 +184145,7 @@
       "name": "Render Pick DAT",
       "family": "DAT",
       "createType": "renderpickDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Render_Pick_DAT",
       "params": {
         "Strategy": {
@@ -184015,6 +184494,7 @@
       "name": "Render Select TOP",
       "family": "TOP",
       "createType": "renderselectTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Render_Select_TOP",
       "params": {
         "TOP": {
@@ -184361,6 +184841,7 @@
       "name": "Render Simple TOP",
       "family": "TOP",
       "createType": "rendersimpleTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Render_Simple_TOP",
       "params": {
         "Orthographic": {
@@ -184973,6 +185454,7 @@
       "name": "Render TOP",
       "family": "TOP",
       "createType": "renderTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Render_TOP",
       "params": {
         "Camera(s)": {
@@ -186180,6 +186662,7 @@
       "name": "RenderStream In CHOP",
       "family": "CHOP",
       "createType": "renderstreaminCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/RenderStream_In_CHOP",
       "params": {
         "Active": {
@@ -186381,6 +186864,7 @@
       "name": "RenderStream In TOP",
       "family": "TOP",
       "createType": "renderstreaminTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/RenderStream_In_TOP",
       "params": {
         "Active": {
@@ -186703,6 +187187,7 @@
       "name": "RenderStream Out TOP",
       "family": "TOP",
       "createType": "renderstreamoutTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/RenderStream_Out_TOP",
       "params": {
         "Active": {
@@ -187033,6 +187518,7 @@
       "name": "Reorder CHOP",
       "family": "CHOP",
       "createType": "reorderCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Reorder_CHOP",
       "params": {
         "Method": {
@@ -187239,6 +187725,7 @@
       "name": "Reorder DAT",
       "family": "DAT",
       "createType": "reorderDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Reorder_DAT",
       "params": {
         "Reorder": {
@@ -187401,6 +187888,7 @@
       "name": "Reorder TOP",
       "family": "TOP",
       "createType": "reorderTOP",
+      "inputs": 4,
       "url": "https://docs.derivative.ca/Reorder_TOP",
       "params": {
         "Output Red": {
@@ -187771,6 +188259,7 @@
       "name": "Replace CHOP",
       "family": "CHOP",
       "createType": "replaceCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Replace_CHOP",
       "params": {
         "Length": {
@@ -187889,6 +188378,7 @@
       "name": "Replicator COMP",
       "family": "COMP",
       "createType": "replicatorCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Replicator_COMP",
       "params": {
         "Replication Method": {
@@ -188321,6 +188811,7 @@
       "name": "ReRange POP",
       "family": "POP",
       "createType": "rerangePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/ReRange_POP",
       "params": {
         "Attribute Class": {
@@ -188592,6 +189083,7 @@
       "name": "Resample CHOP",
       "family": "CHOP",
       "createType": "resampleCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Resample_CHOP",
       "params": {
         "Method": {
@@ -188826,6 +189318,7 @@
       "name": "Resample SOP",
       "family": "SOP",
       "createType": "resampleSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Resample_SOP",
       "params": {
         "Group": {
@@ -188934,6 +189427,7 @@
       "name": "Resolution TOP",
       "family": "TOP",
       "createType": "resolutionTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Resolution_TOP",
       "params": {
         "High Quality Resize": {
@@ -189248,6 +189742,7 @@
       "name": "Revolve POP",
       "family": "POP",
       "createType": "revolvePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Revolve_POP",
       "params": {
         "Axis": {
@@ -189414,6 +189909,7 @@
       "name": "Revolve SOP",
       "family": "SOP",
       "createType": "revolveSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Revolve_SOP",
       "params": {
         "Group": {
@@ -189624,6 +190120,7 @@
       "name": "RGB Key TOP",
       "family": "TOP",
       "createType": "rgbkeyTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/RGB_Key_TOP",
       "params": {
         "Red Min": {
@@ -190066,6 +190563,7 @@
       "name": "RGB to HSV TOP",
       "family": "TOP",
       "createType": "rgbtohsvTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/RGB_to_HSV_TOP",
       "params": {
         "Output Resolution": {
@@ -190372,6 +190870,7 @@
       "name": "S Curve CHOP",
       "family": "CHOP",
       "createType": "scurveCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/S_Curve_CHOP",
       "params": {
         "Curve Type": {
@@ -190656,6 +191155,7 @@
       "name": "Scalable Display TOP",
       "family": "TOP",
       "createType": "scalabledisplayTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Scalable_Display_TOP",
       "params": {
         "Configuration File": {
@@ -191020,6 +191520,7 @@
       "name": "Scan CHOP",
       "family": "CHOP",
       "createType": "scanCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Scan_CHOP",
       "params": {
         "Source OP": {
@@ -191366,6 +191867,7 @@
       "name": "Screen Grab TOP",
       "family": "TOP",
       "createType": "screengrabTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Screen_Grab_TOP",
       "params": {
         "Active": {
@@ -191776,6 +192278,7 @@
       "name": "Screen TOP",
       "family": "TOP",
       "createType": "screenTOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Screen_TOP",
       "params": {
         "Fixed Layer": {
@@ -192318,6 +192821,7 @@
       "name": "Script CHOP",
       "family": "CHOP",
       "createType": "scriptCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Script_CHOP",
       "params": {
         "Callbacks DAT": {
@@ -192420,6 +192924,7 @@
       "name": "Script DAT",
       "family": "DAT",
       "createType": "scriptDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Script_DAT",
       "params": {
         "Callbacks DAT": {
@@ -192504,6 +193009,7 @@
       "name": "Script POP",
       "family": "POP",
       "createType": "scriptPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Script_POP",
       "params": {
         "Callbacks DAT": {
@@ -192552,6 +193058,7 @@
       "name": "Script SOP",
       "family": "SOP",
       "createType": "scriptSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Script_SOP",
       "params": {
         "Callbacks DAT": {
@@ -192576,6 +193083,7 @@
       "name": "Script TOP",
       "family": "TOP",
       "createType": "scriptTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Script_TOP",
       "params": {
         "Callbacks DAT": {
@@ -192906,6 +193414,7 @@
       "name": "Select CHOP",
       "family": "CHOP",
       "createType": "selectCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Select_CHOP",
       "params": {
         "CHOP": {
@@ -193080,6 +193589,7 @@
       "name": "Select COMP",
       "family": "COMP",
       "createType": "selectCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Select_COMP",
       "params": {
         "Select Panel": {
@@ -194540,6 +195050,7 @@
       "name": "Select DAT",
       "family": "DAT",
       "createType": "selectDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Select_DAT",
       "params": {
         "DAT": {
@@ -194834,6 +195345,7 @@
       "name": "Select MAT",
       "family": "MAT",
       "createType": "selectMAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Select_MAT",
       "params": {
         "Select MAT": {
@@ -195360,6 +195872,7 @@
       "name": "Select POP",
       "family": "POP",
       "createType": "selectPOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Select_POP",
       "params": {
         "POP": {
@@ -195442,6 +195955,7 @@
       "name": "Select SOP",
       "family": "SOP",
       "createType": "selectSOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Select_SOP",
       "params": {
         "SOP": {
@@ -195458,6 +195972,7 @@
       "name": "Select TOP",
       "family": "TOP",
       "createType": "selectTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Select_TOP",
       "params": {
         "TOP": {
@@ -195772,6 +196287,7 @@
       "name": "Sequence Blend SOP",
       "family": "SOP",
       "createType": "sequenceblendSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Sequence_Blend_SOP",
       "params": {
         "Blend Factor": {
@@ -195828,6 +196344,7 @@
       "name": "Sequencer CHOP",
       "family": "CHOP",
       "createType": "sequencerCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Sequencer_CHOP",
       "params": {
         "DAT List": {
@@ -195962,6 +196479,7 @@
       "name": "Serial CHOP",
       "family": "CHOP",
       "createType": "serialCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Serial_CHOP",
       "params": {
         "Active": {
@@ -196214,6 +196732,7 @@
       "name": "Serial DAT",
       "family": "DAT",
       "createType": "serialDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Serial_DAT",
       "params": {
         "Active": {
@@ -196508,6 +197027,7 @@
       "name": "Serial Devices DAT",
       "family": "DAT",
       "createType": "serialdevicesDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Serial_Devices_DAT",
       "params": {
         "Callbacks DAT": {
@@ -196626,6 +197146,7 @@
       "name": "Shared Mem In CHOP",
       "family": "CHOP",
       "createType": "sharedmeminCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Shared_Mem_In_CHOP",
       "params": {
         "Active": {
@@ -196736,6 +197257,7 @@
       "name": "Shared Mem In COMP",
       "family": "COMP",
       "createType": "sharedmeminCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Shared_Mem_In_COMP",
       "params": {
         "Shared Mem Name": {
@@ -196974,6 +197496,7 @@
       "name": "Shared Mem In TOP",
       "family": "TOP",
       "createType": "sharedmeminTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Shared_Mem_In_TOP",
       "params": {
         "Shared Mem Name": {
@@ -197304,6 +197827,7 @@
       "name": "Shared Mem Out CHOP",
       "family": "CHOP",
       "createType": "sharedmemoutCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Shared_Mem_Out_CHOP",
       "params": {
         "Active": {
@@ -197430,6 +197954,7 @@
       "name": "Shared Mem Out COMP",
       "family": "COMP",
       "createType": "sharedmemoutCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Shared_Mem_Out_COMP",
       "params": {
         "Active": {
@@ -197676,6 +198201,7 @@
       "name": "Shared Mem Out TOP",
       "family": "TOP",
       "createType": "sharedmemoutTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Shared_Mem_Out_TOP",
       "params": {
         "Active": {
@@ -198030,6 +198556,7 @@
       "name": "Shift CHOP",
       "family": "CHOP",
       "createType": "shiftCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Shift_CHOP",
       "params": {
         "Reference": {
@@ -198206,6 +198733,7 @@
       "name": "Shuffle CHOP",
       "family": "CHOP",
       "createType": "shuffleCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Shuffle_CHOP",
       "params": {
         "Method": {
@@ -198348,6 +198876,7 @@
       "name": "SICK TOP",
       "family": "TOP",
       "createType": "sickTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/SICK_TOP",
       "params": {
         "Active": {
@@ -198734,6 +199263,7 @@
       "name": "Skin Deform POP",
       "family": "POP",
       "createType": "skindeformPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Skin_Deform_POP",
       "params": {
         "Mode": {
@@ -198987,6 +199517,7 @@
       "name": "Skin POP",
       "family": "POP",
       "createType": "skinPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Skin_POP",
       "params": {
         "Skin": {
@@ -199061,6 +199592,7 @@
       "name": "Skin SOP",
       "family": "SOP",
       "createType": "skinSOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Skin_SOP",
       "params": {
         "U Cross Sections": {
@@ -199193,6 +199725,7 @@
       "name": "Slider COMP",
       "family": "COMP",
       "createType": "sliderCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Slider_COMP",
       "params": {
         "Label": {
@@ -201049,6 +201582,7 @@
       "name": "Slope CHOP",
       "family": "CHOP",
       "createType": "slopeCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Slope_CHOP",
       "params": {
         "Type": {
@@ -201187,6 +201721,7 @@
       "name": "Slope TOP",
       "family": "TOP",
       "createType": "slopeTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Slope_TOP",
       "params": {
         "Red": {
@@ -201843,6 +202378,7 @@
       "name": "SocketIO DAT",
       "family": "DAT",
       "createType": "socketioDAT",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/SocketIO_DAT",
       "params": {
         "Active": {
@@ -202015,8 +202551,9 @@
     },
     "sop_to_chop": {
       "name": "SOP to CHOP",
-      "family": "SOP",
+      "family": "CHOP",
       "createType": "soptoCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/SOP_to_CHOP",
       "params": {
         "SOP": {
@@ -202213,8 +202750,9 @@
     },
     "sop_to_dat": {
       "name": "SOP to DAT",
-      "family": "SOP",
+      "family": "DAT",
       "createType": "soptoDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/SOP_to_DAT",
       "params": {
         "SOP": {
@@ -202335,6 +202873,7 @@
       "name": "SOP to POP",
       "family": "POP",
       "createType": "soptoPOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/SOP_to_POP",
       "params": {
         "SOP": {
@@ -202481,6 +203020,7 @@
       "name": "Sort CHOP",
       "family": "CHOP",
       "createType": "sortCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Sort_CHOP",
       "params": {
         "Sorting Method": {
@@ -202641,6 +203181,7 @@
       "name": "Sort DAT",
       "family": "DAT",
       "createType": "sortDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Sort_DAT",
       "params": {
         "Sort": {
@@ -202839,6 +203380,7 @@
       "name": "Sort POP",
       "family": "POP",
       "createType": "sortPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Sort_POP",
       "params": {
         "Point Method": {
@@ -203154,6 +203696,7 @@
       "name": "Sort SOP",
       "family": "SOP",
       "createType": "sortSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Sort_SOP",
       "params": {
         "Point Sort": {
@@ -203506,6 +204049,7 @@
       "name": "Spectrum TOP",
       "family": "TOP",
       "createType": "spectrumTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Spectrum_TOP",
       "params": {
         "Mode": {
@@ -203872,6 +204416,7 @@
       "name": "Speed CHOP",
       "family": "CHOP",
       "createType": "speedCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Speed_CHOP",
       "params": {
         "Order": {
@@ -204126,6 +204671,7 @@
       "name": "Sphere POP",
       "family": "POP",
       "createType": "spherePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Sphere_POP",
       "params": {
         "Type": {
@@ -204608,6 +205154,7 @@
       "name": "Sphere SOP",
       "family": "SOP",
       "createType": "sphereSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Sphere_SOP",
       "params": {
         "Primitive Type": {
@@ -204992,6 +205539,7 @@
       "name": "Splice CHOP",
       "family": "CHOP",
       "createType": "spliceCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Splice_CHOP",
       "params": {
         "Output Trimmed Section": {
@@ -205248,6 +205796,7 @@
       "name": "Spring CHOP",
       "family": "CHOP",
       "createType": "springCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Spring_CHOP",
       "params": {
         "Spring Constant": {
@@ -205422,6 +205971,7 @@
       "name": "Spring SOP",
       "family": "SOP",
       "createType": "springSOP",
+      "inputs": 3,
       "url": "https://docs.derivative.ca/Spring_SOP",
       "params": {
         "Preroll Time": {
@@ -205862,6 +206412,7 @@
       "name": "Sprinkle POP",
       "family": "POP",
       "createType": "sprinklePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Sprinkle_POP",
       "params": {
         "Create Point Primitives": {
@@ -206056,6 +206607,7 @@
       "name": "Sprinkle SOP",
       "family": "SOP",
       "createType": "sprinkleSOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Sprinkle_SOP",
       "params": {
         "Seed": {
@@ -206118,6 +206670,7 @@
       "name": "Sprite SOP",
       "family": "SOP",
       "createType": "spriteSOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Sprite_SOP",
       "params": {
         "XYZ CHOP": {
@@ -206214,6 +206767,7 @@
       "name": "SSAO TOP",
       "family": "TOP",
       "createType": "ssaoTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/SSAO_TOP",
       "params": {
         "Quality": {
@@ -206634,6 +207188,7 @@
       "name": "ST2110 Device CHOP",
       "family": "CHOP",
       "createType": "st2110deviceCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/ST2110_Device_CHOP",
       "params": {
         "Active": {
@@ -206866,6 +207421,7 @@
       "name": "ST2110 In TOP",
       "family": "TOP",
       "createType": "st2110inTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/ST2110_In_TOP",
       "params": {
         "Active": {
@@ -207400,6 +207956,7 @@
       "name": "ST2110 Out TOP",
       "family": "TOP",
       "createType": "st2110outTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/ST2110_Out_TOP",
       "params": {
         "Active": {
@@ -208076,6 +208633,7 @@
       "name": "Stitch SOP",
       "family": "SOP",
       "createType": "stitchSOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Stitch_SOP",
       "params": {
         "Group": {
@@ -208330,6 +208888,7 @@
       "name": "Stretch CHOP",
       "family": "CHOP",
       "createType": "stretchCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Stretch_CHOP",
       "params": {
         "Interpolation": {
@@ -208548,6 +209107,7 @@
       "name": "Stype In CHOP",
       "family": "CHOP",
       "createType": "stypeCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Stype_In_CHOP",
       "params": {
         "Protocol": {
@@ -208684,6 +209244,7 @@
       "name": "Stype Out CHOP",
       "family": "CHOP",
       "createType": "stypeoutCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Stype_Out_CHOP",
       "params": {
         "Active": {
@@ -208850,6 +209411,7 @@
       "name": "Stype TOP",
       "family": "TOP",
       "createType": "stypeTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Stype_TOP",
       "params": {
         "CHOP Node": {
@@ -209172,6 +209734,7 @@
       "name": "Subdivide POP",
       "family": "POP",
       "createType": "subdividePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Subdivide_POP",
       "params": {
         "Depth": {
@@ -209236,6 +209799,7 @@
       "name": "Subdivide SOP",
       "family": "SOP",
       "createType": "subdivideSOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Subdivide_SOP",
       "params": {
         "Group": {
@@ -209344,6 +209908,7 @@
       "name": "Substance Select TOP",
       "family": "TOP",
       "createType": "substanceselectTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Substance_Select_TOP",
       "params": {
         "Substance TOP": {
@@ -209666,6 +210231,7 @@
       "name": "Substance TOP",
       "family": "TOP",
       "createType": "substanceTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Substance_TOP",
       "params": {
         "Substance Designer File": {
@@ -210028,6 +210594,7 @@
       "name": "Substitute DAT",
       "family": "DAT",
       "createType": "substituteDAT",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Substitute_DAT",
       "params": {
         "Before": {
@@ -210364,6 +210931,7 @@
       "name": "Subtract TOP",
       "family": "TOP",
       "createType": "subtractTOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Subtract_TOP",
       "params": {
         "Fixed Layer": {
@@ -210906,6 +211474,7 @@
       "name": "Superquad SOP",
       "family": "SOP",
       "createType": "superquadSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Superquad_SOP",
       "params": {
         "Primitive Type": {
@@ -211188,6 +211757,7 @@
       "name": "Surfsect SOP",
       "family": "SOP",
       "createType": "surfsectSOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Surfsect_SOP",
       "params": {
         "Group A": {
@@ -211348,6 +211918,7 @@
       "name": "SVG TOP",
       "family": "TOP",
       "createType": "svgTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/SVG_TOP",
       "params": {
         "File": {
@@ -211994,6 +212565,7 @@
       "name": "Sweep SOP",
       "family": "SOP",
       "createType": "sweepSOP",
+      "inputs": 3,
       "url": "https://docs.derivative.ca/Sweep_SOP",
       "params": {
         "X-Section Group": {
@@ -212158,6 +212730,7 @@
       "name": "Switch CHOP",
       "family": "CHOP",
       "createType": "switchCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Switch_CHOP",
       "params": {
         "First Input is Index": {
@@ -212286,6 +212859,7 @@
       "name": "Switch DAT",
       "family": "DAT",
       "createType": "switchDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Switch_DAT",
       "params": {
         "Index": {
@@ -212400,6 +212974,7 @@
       "name": "Switch MAT",
       "family": "MAT",
       "createType": "switchMAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Switch_MAT",
       "params": {
         "Index": {
@@ -212782,6 +213357,7 @@
       "name": "Switch POP",
       "family": "POP",
       "createType": "switchPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Switch_POP",
       "params": {
         "Index": {
@@ -212924,6 +213500,7 @@
       "name": "Switch SOP",
       "family": "SOP",
       "createType": "switchSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Switch_SOP",
       "params": {
         "Select Input": {
@@ -212958,6 +213535,7 @@
       "name": "Switch TOP",
       "family": "TOP",
       "createType": "switchTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Switch_TOP",
       "params": {
         "Index": {
@@ -213298,6 +213876,7 @@
       "name": "Sync In CHOP",
       "family": "CHOP",
       "createType": "syncinCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Sync_In_CHOP",
       "params": {
         "Active": {
@@ -213408,6 +213987,7 @@
       "name": "Sync Out CHOP",
       "family": "CHOP",
       "createType": "syncoutCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Sync_Out_CHOP",
       "params": {
         "Active": {
@@ -213598,6 +214178,7 @@
       "name": "Syphon Spout In TOP",
       "family": "TOP",
       "createType": "syphonspoutinTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Syphon_Spout_In_TOP",
       "params": {
         "Use Spout Active Sender": {
@@ -213920,6 +214501,7 @@
       "name": "Syphon Spout Out TOP",
       "family": "TOP",
       "createType": "syphonspoutoutTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Syphon_Spout_Out_TOP",
       "params": {
         "Active": {
@@ -214242,6 +214824,7 @@
       "name": "Table COMP",
       "family": "COMP",
       "createType": "tableCOMP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Table_COMP",
       "params": {
         "Cell Attributes DAT": {
@@ -216144,6 +216727,7 @@
       "name": "Table DAT",
       "family": "DAT",
       "createType": "tableDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Table_DAT",
       "params": {
         "Edit..": {
@@ -216359,6 +216943,7 @@
       "name": "Tablet CHOP",
       "family": "CHOP",
       "createType": "tabletCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Tablet_CHOP",
       "params": {
         "X Coordinate": {
@@ -216619,6 +217204,7 @@
       "name": "TCP/IP DAT",
       "family": "DAT",
       "createType": "tcpipDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/TCP/IP_DAT",
       "params": {
         "Active": {
@@ -216827,6 +217413,7 @@
       "name": "Text COMP",
       "family": "COMP",
       "createType": "textCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Text_COMP",
       "params": {
         "Mode": {
@@ -219915,6 +220502,7 @@
       "name": "Text DAT",
       "family": "DAT",
       "createType": "textDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Text_DAT",
       "params": {
         "Edit..": {
@@ -220039,6 +220627,7 @@
       "name": "Text POP",
       "family": "POP",
       "createType": "textPOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Text_POP",
       "params": {
         "Connectivity": {
@@ -220575,6 +221164,7 @@
       "name": "Text SOP",
       "family": "SOP",
       "createType": "textSOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Text_SOP",
       "params": {
         "Font": {
@@ -221033,6 +221623,7 @@
       "name": "Text TOP",
       "family": "TOP",
       "createType": "textTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Text_TOP",
       "params": {
         "Field Component": {
@@ -222283,6 +222874,7 @@
       "name": "Texture 3D TOP",
       "family": "TOP",
       "createType": "texture3dTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Texture_3D_TOP",
       "params": {
         "Type": {
@@ -222685,6 +223277,7 @@
       "name": "Texture Map POP",
       "family": "POP",
       "createType": "texturemapPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Texture_Map_POP",
       "params": {
         "Primitive Group": {
@@ -223286,6 +223879,7 @@
       "name": "Texture SOP",
       "family": "SOP",
       "createType": "textureSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Texture_SOP",
       "params": {
         "Primitive Group": {
@@ -223730,6 +224324,7 @@
       "name": "Threshold TOP",
       "family": "TOP",
       "createType": "thresholdTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Threshold_TOP",
       "params": {
         "Comparator": {
@@ -224122,6 +224717,7 @@
       "name": "Tile TOP",
       "family": "TOP",
       "createType": "tileTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Tile_TOP",
       "params": {
         "Crop Left": {
@@ -224600,6 +225196,7 @@
       "name": "Time COMP",
       "family": "COMP",
       "createType": "timeCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Time_COMP",
       "params": {
         "Play": {
@@ -224938,6 +225535,7 @@
       "name": "Time Filter POP",
       "family": "POP",
       "createType": "timefilterPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Time_Filter_POP",
       "params": {
         "Active Active Pulse": {
@@ -225619,6 +226217,7 @@
       "name": "Time Machine TOP",
       "family": "TOP",
       "createType": "timemachineTOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Time_Machine_TOP",
       "params": {
         "Black Offset": {
@@ -225957,6 +226556,7 @@
       "name": "Time Slice CHOP",
       "family": "CHOP",
       "createType": "timesliceCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Time_Slice_CHOP",
       "params": {
         "Method": {
@@ -226077,6 +226677,7 @@
       "name": "Timecode CHOP",
       "family": "CHOP",
       "createType": "timecodeCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Timecode_CHOP",
       "params": {
         "SMPTE": {
@@ -226485,6 +227086,7 @@
       "name": "Timeline CHOP",
       "family": "CHOP",
       "createType": "timelineCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Timeline_CHOP",
       "params": {
         "Reference Operator": {
@@ -226667,6 +227269,7 @@
       "name": "Timer CHOP",
       "family": "CHOP",
       "createType": "timerCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Timer_CHOP",
       "params": {
         "Active": {
@@ -227658,6 +228261,7 @@
       "name": "Tone Map TOP",
       "family": "TOP",
       "createType": "tonemapTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Tone_Map_TOP",
       "params": {
         "Type": {
@@ -228020,8 +228624,9 @@
     },
     "top_to_chop": {
       "name": "TOP to CHOP",
-      "family": "TOP",
+      "family": "CHOP",
       "createType": "toptoCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/TOP_to_CHOP",
       "params": {
         "TOP": {
@@ -228584,6 +229189,7 @@
       "name": "TOP to POP",
       "family": "POP",
       "createType": "toptoPOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/TOP_to_POP",
       "params": {
         "First RGBA Contains": {
@@ -229334,6 +229940,7 @@
       "name": "Topology POP",
       "family": "POP",
       "createType": "topologyPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Topology_POP",
       "params": {
         "Max Points": {
@@ -229894,6 +230501,7 @@
       "name": "Torus POP",
       "family": "POP",
       "createType": "torusPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Torus_POP",
       "params": {
         "Connectivity": {
@@ -230220,6 +230828,7 @@
       "name": "Torus SOP",
       "family": "SOP",
       "createType": "torusSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Torus_SOP",
       "params": {
         "Primitive Type": {
@@ -230550,6 +231159,7 @@
       "name": "Touch In CHOP",
       "family": "CHOP",
       "createType": "touchinCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Touch_In_CHOP",
       "params": {
         "Protocol": {
@@ -230758,6 +231368,7 @@
       "name": "Touch In DAT",
       "family": "DAT",
       "createType": "touchinDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Touch_In_DAT",
       "params": {
         "Protocol": {
@@ -230876,6 +231487,7 @@
       "name": "Touch In TOP",
       "family": "TOP",
       "createType": "touchinTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Touch_In_TOP",
       "params": {
         "Computer Name / IP": {
@@ -231238,6 +231850,7 @@
       "name": "Touch Out CHOP",
       "family": "CHOP",
       "createType": "touchoutCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Touch_Out_CHOP",
       "params": {
         "Protocol": {
@@ -231422,6 +232035,7 @@
       "name": "Touch Out DAT",
       "family": "DAT",
       "createType": "touchoutDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Touch_Out_DAT",
       "params": {
         "Protocol": {
@@ -231576,6 +232190,7 @@
       "name": "Touch Out TOP",
       "family": "TOP",
       "createType": "touchoutTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Touch_Out_TOP",
       "params": {
         "Network Port": {
@@ -231932,6 +232547,7 @@
       "name": "Trace POP",
       "family": "POP",
       "createType": "tracePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Trace_POP",
       "params": {
         "Input Attribute Scope": {
@@ -232272,6 +232888,7 @@
       "name": "Trace SOP",
       "family": "SOP",
       "createType": "traceSOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Trace_SOP",
       "params": {
         "TOP Name": {
@@ -232400,6 +233017,7 @@
       "name": "Trail CHOP",
       "family": "CHOP",
       "createType": "trailCHOP",
+      "inputs": 4,
       "url": "https://docs.derivative.ca/Trail_CHOP",
       "params": {
         "Active": {
@@ -232586,6 +233204,7 @@
       "name": "Trail POP",
       "family": "POP",
       "createType": "trailPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Trail_POP",
       "params": {
         "Active": {
@@ -233059,6 +233678,7 @@
       "name": "Trail SOP",
       "family": "SOP",
       "createType": "trailSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Trail_SOP",
       "params": {
         "Result Type": {
@@ -233175,6 +233795,7 @@
       "name": "Transform CHOP",
       "family": "CHOP",
       "createType": "transformCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Transform_CHOP",
       "params": {
         "Custom Input Orders": {
@@ -233901,6 +234522,7 @@
       "name": "Transform POP",
       "family": "POP",
       "createType": "transformPOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Transform_POP",
       "params": {
         "Mode": {
@@ -234766,6 +235388,7 @@
       "name": "Transform SOP",
       "family": "SOP",
       "createType": "transformSOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Transform_SOP",
       "params": {
         "Group": {
@@ -235344,6 +235967,7 @@
       "name": "Transform TOP",
       "family": "TOP",
       "createType": "transformTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Transform_TOP",
       "params": {
         "Transform Order": {
@@ -236041,6 +236665,7 @@
       "name": "Transform XYZ CHOP",
       "family": "CHOP",
       "createType": "transformxyzCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Transform_XYZ_CHOP",
       "params": {
         "Input 0 Type": {
@@ -236497,6 +237122,7 @@
       "name": "Transpose DAT",
       "family": "DAT",
       "createType": "transposeDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Transpose_DAT",
       "params": {
         "Language": {
@@ -236585,6 +237211,7 @@
       "name": "Triangulate POP",
       "family": "POP",
       "createType": "triangulatePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Triangulate_POP",
       "params": {
         "Mode": {
@@ -236749,6 +237376,7 @@
       "name": "Trig POP",
       "family": "POP",
       "createType": "trigPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Trig_POP",
       "params": {
         "Attribute Class": {
@@ -237028,6 +237656,7 @@
       "name": "Trigger CHOP",
       "family": "CHOP",
       "createType": "triggerCHOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Trigger_CHOP",
       "params": {
         "Release = Trigger Threshold": {
@@ -237610,6 +238239,7 @@
       "name": "Trim CHOP",
       "family": "CHOP",
       "createType": "trimCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Trim_CHOP",
       "params": {
         "Unit Values": {
@@ -237772,6 +238402,7 @@
       "name": "Trim SOP",
       "family": "SOP",
       "createType": "trimSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Trim_SOP",
       "params": {
         "Group": {
@@ -237831,6 +238462,7 @@
       "name": "Tristrip SOP",
       "family": "SOP",
       "createType": "tristripSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Tristrip_SOP",
       "params": {
         "Source Group": {
@@ -237863,6 +238495,7 @@
       "name": "Tube POP",
       "family": "POP",
       "createType": "tubePOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Tube_POP",
       "params": {
         "Connectivity": {
@@ -238183,6 +238816,7 @@
       "name": "Tube SOP",
       "family": "SOP",
       "createType": "tubeSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Tube_SOP",
       "params": {
         "Primitive Type": {
@@ -238525,6 +239159,7 @@
       "name": "TUIO In DAT",
       "family": "DAT",
       "createType": "tuioinDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/TUIO_In_DAT",
       "params": {
         "Protocol": {
@@ -238677,6 +239312,7 @@
       "name": "Twist POP",
       "family": "POP",
       "createType": "twistPOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Twist_POP",
       "params": {
         "Attribute Class": {
@@ -238988,6 +239624,7 @@
       "name": "Twist SOP",
       "family": "SOP",
       "createType": "twistSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Twist_SOP",
       "params": {
         "Group": {
@@ -239128,6 +239765,7 @@
       "name": "UDP In DAT",
       "family": "DAT",
       "createType": "udpinDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/UDP_In_DAT",
       "params": {
         "Active": {
@@ -239336,6 +239974,7 @@
       "name": "UDP Out DAT",
       "family": "DAT",
       "createType": "udpoutDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/UDP_Out_DAT",
       "params": {
         "Active": {
@@ -239568,6 +240207,7 @@
       "name": "UDT In DAT",
       "family": "DAT",
       "createType": "udtinDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/UDT_In_DAT",
       "params": {
         "Protocol": {
@@ -239768,6 +240408,7 @@
       "name": "UDT Out DAT",
       "family": "DAT",
       "createType": "udtoutDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/UDT_Out_DAT",
       "params": {
         "Protocol": {
@@ -239960,6 +240601,7 @@
       "name": "Under TOP",
       "family": "TOP",
       "createType": "underTOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Under_TOP",
       "params": {
         "Fixed Layer": {
@@ -240502,6 +241144,7 @@
       "name": "USD COMP",
       "family": "COMP",
       "createType": "usdCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/USD_COMP",
       "params": {
         "USD File": {
@@ -241794,6 +242437,7 @@
       "name": "Vertex SOP",
       "family": "SOP",
       "createType": "vertexSOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Vertex_SOP",
       "params": {
         "Group": {
@@ -242029,6 +242673,7 @@
       "name": "Video Device In TOP",
       "family": "TOP",
       "createType": "videodeviceinTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Video_Device_In_TOP",
       "params": {
         "Active": {
@@ -242857,6 +243502,7 @@
       "name": "Video Device Out TOP",
       "family": "TOP",
       "createType": "videodeviceoutTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Video_Device_Out_TOP",
       "params": {
         "Active": {
@@ -243443,6 +244089,7 @@
       "name": "Video Devices DAT",
       "family": "DAT",
       "createType": "videodevicesDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Video_Devices_DAT",
       "params": {
         "Driver": {
@@ -243583,6 +244230,7 @@
       "name": "Video Stream In TOP",
       "family": "TOP",
       "createType": "videostreaminTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Video_Stream_In_TOP",
       "params": {
         "Active": {
@@ -244077,6 +244725,7 @@
       "name": "Video Stream Out TOP",
       "family": "TOP",
       "createType": "videostreamoutTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Video_Stream_Out_TOP",
       "params": {
         "Active": {
@@ -244743,6 +245392,7 @@
       "name": "Vioso TOP",
       "family": "TOP",
       "createType": "viosoTOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Vioso_TOP",
       "params": {
         "Configuration File": {
@@ -245065,6 +245715,7 @@
       "name": "Warp CHOP",
       "family": "CHOP",
       "createType": "warpCHOP",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Warp_CHOP",
       "params": {
         "Method": {
@@ -245183,6 +245834,7 @@
       "name": "Wave CHOP",
       "family": "CHOP",
       "createType": "waveCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Wave_CHOP",
       "params": {
         "Type": {
@@ -245477,6 +246129,7 @@
       "name": "Web Client DAT",
       "family": "DAT",
       "createType": "webclientDAT",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Web_Client_DAT",
       "params": {
         "Active": {
@@ -245761,6 +246414,7 @@
       "name": "Web DAT",
       "family": "DAT",
       "createType": "webDAT",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/Web_DAT",
       "params": {
         "URL": {
@@ -245907,6 +246561,7 @@
       "name": "Web Render TOP",
       "family": "TOP",
       "createType": "webrenderTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Web_Render_TOP",
       "params": {
         "Active": {
@@ -246423,6 +247078,7 @@
       "name": "Web Server DAT",
       "family": "DAT",
       "createType": "webserverDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Web_Server_DAT",
       "params": {
         "Active": {
@@ -246595,6 +247251,7 @@
       "name": "WebRTC DAT",
       "family": "DAT",
       "createType": "webrtcDAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/WebRTC_DAT",
       "params": {
         "Active": {
@@ -246773,6 +247430,7 @@
       "name": "WebSocket DAT",
       "family": "DAT",
       "createType": "websocketDAT",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/WebSocket_DAT",
       "params": {
         "Active": {
@@ -246939,6 +247597,7 @@
       "name": "Widget COMP",
       "family": "COMP",
       "createType": "widgetCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Widget_COMP",
       "params": {
         "X": {
@@ -248689,6 +249348,7 @@
       "name": "Window COMP",
       "family": "COMP",
       "createType": "windowCOMP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Window_COMP",
       "params": {
         "Window Operator": {
@@ -249371,6 +250031,7 @@
       "name": "Wireframe MAT",
       "family": "MAT",
       "createType": "wireframeMAT",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/Wireframe_MAT",
       "params": {
         "Color Red": {
@@ -249975,6 +250636,7 @@
       "name": "Wireframe SOP",
       "family": "SOP",
       "createType": "wireframeSOP",
+      "inputs": 1,
       "url": "https://docs.derivative.ca/Wireframe_SOP",
       "params": {
         "Group": {
@@ -250031,6 +250693,7 @@
       "name": "WrnchAI CHOP",
       "family": "CHOP",
       "createType": "wrnchaiCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/WrnchAI_CHOP",
       "params": {
         "wrnchAI License": {
@@ -250219,6 +250882,7 @@
       "name": "XML DAT",
       "family": "DAT",
       "createType": "xmlDAT",
+      "inputs": 2,
       "url": "https://docs.derivative.ca/XML_DAT",
       "params": {
         "Parse SGML/HTML": {
@@ -250477,6 +251141,7 @@
       "name": "ZED CHOP",
       "family": "CHOP",
       "createType": "zedCHOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/ZED_CHOP",
       "params": {
         "Active": {
@@ -250745,6 +251410,7 @@
       "name": "ZED POP",
       "family": "POP",
       "createType": "zedPOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/ZED_POP",
       "params": {
         "Active": {
@@ -251121,6 +251787,7 @@
       "name": "ZED Select TOP",
       "family": "TOP",
       "createType": "zedselectTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/ZED_Select_TOP",
       "params": {
         "Active": {
@@ -251515,6 +252182,7 @@
       "name": "ZED SOP",
       "family": "SOP",
       "createType": "zedSOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/ZED_SOP",
       "params": {
         "ZED TOP": {
@@ -251639,6 +252307,7 @@
       "name": "ZED TOP",
       "family": "TOP",
       "createType": "zedTOP",
+      "inputs": 0,
       "url": "https://docs.derivative.ca/ZED_TOP",
       "params": {
         "Active": {

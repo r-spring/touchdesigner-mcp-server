@@ -55,6 +55,7 @@ import traceback
 # '/td_mcp'. bootstrap.py stores the auth token on it (custom par or private
 # Text DAT) — see _get_token() for the lookup order.
 # ----------------------------------------------------------------------------
+BRIDGE_VERSION = '3.1.0'           # raise with the one in tools/td-live/client.js
 SANDBOX_ROOT = '/td_mcp/sandbox'   # all mutations confined here by default
 TOKEN_PAR_NAME = 'Token'           # optional custom par on the bridge COMP
 TOKEN_DAT_NAME = 'token'           # private Text DAT fallback (inside bridge COMP)
@@ -201,6 +202,7 @@ def _cmd_status(dat, args):
     sandbox = _resolve(SANDBOX_ROOT)
     return {
         'bridge': comp.path if comp else None,
+        'bridgeVersion': BRIDGE_VERSION,
         'sandbox': SANDBOX_ROOT,
         'sandboxExists': sandbox is not None,
         'tdVersion': app.version,        # td.app — application version string
@@ -417,11 +419,39 @@ def _cmd_get_parameters(dat, args):
             'parameters': out, 'count': len(out)}
 
 
+# Parameters that point at an operator of another family and are not simply named
+# after that family. Keys: (source OPType or family, destination OPType).
+_LINK_PARS = {
+    ('geometryCOMP', 'renderTOP'): 'geometry',
+    ('cameraCOMP', 'renderTOP'): 'camera',
+    ('lightCOMP', 'renderTOP'): 'lights',
+    ('MAT', 'geometryCOMP'): 'material',
+    ('TOP', 'windowCOMP'): 'winop',
+    ('COMP', 'windowCOMP'): 'winop',
+}
+
+
+def _link_par(src, dst):
+    """The parameter on dst that refers to src, or None. Most are named after the
+    source's family: chop, dat, sop, pop, top, mat."""
+    for name in (_LINK_PARS.get((src.OPType, dst.OPType)),
+                 _LINK_PARS.get((src.family, dst.OPType)),
+                 src.family.lower()):
+        par = getattr(dst.par, name, None) if name else None
+        if par is not None:                # not `or`: a Par holding 0 is falsy
+            return par
+    return None
+
+
 def _cmd_connect(dat, args):
     """
     connect{from, fromOut=0, to, toIn=0}
     Documented: op(to).inputConnectors[toIn].connect(op(from).outputConnectors[fromOut])
     — Connector.connect / OP.inputConnectors / OP.outputConnectors.
+
+    "Wires always connect nodes in the same Family" (docs: Wire). Operators of two
+    families are linked instead: a parameter on the destination names the source
+    (docs: Link), e.g. CHOP to TOP's `chop`. The reply then says {'linked': <par>}.
     """
     src = _resolve(args['from'])
     dst = _resolve(args['to'])
@@ -437,6 +467,22 @@ def _cmd_connect(dat, args):
 
     out_conns = src.outputConnectors      # OP_Class
     in_conns = dst.inputConnectors        # OP_Class
+    # COMPs take wires of any family through the In/Out operators inside them, so
+    # look for a link only when there is no connector to wire into.
+    comp = 'COMP' in (src.family, dst.family)
+    if src.family != dst.family and not (
+            comp and from_out < len(out_conns) and to_in < len(in_conns)):
+        par = _link_par(src, dst)
+        if par is None:
+            raise ValueError(
+                "%s is a %s and %s is a %s (%s). Only operators of the same family can "
+                "be wired, and %s has no parameter that refers to a %s. Put a converter "
+                "in between, e.g. a '%s to %s'." % (
+                    src.path, src.family, dst.path, dst.family, dst.OPType, dst.name,
+                    src.family, src.family, dst.family))
+        par.val = src.name if src.parent() == dst.parent() else src.path
+        return {'from': src.path, 'to': dst.path, 'linked': par.name,
+                'connected': True}
     if from_out >= len(out_conns):
         raise ValueError("Source %s has no output #%d" % (src.path, from_out))
     if to_in >= len(in_conns):
