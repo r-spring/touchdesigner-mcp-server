@@ -80,6 +80,18 @@ export function isComponentList(parType, parName, itemNames) {
   return itemNames.every(n => n.startsWith(parName)) && itemNames.some(n => n !== parName);
 }
 
+/**
+ * How many inputs the page lists. 0: nothing can be wired into this operator, it is linked through
+ * parameters instead. The docs list one entry for operators that take any number (Composite, Merge).
+ */
+export function countInputs(wikitext) {
+  const seen = new Set();
+  for (const block of findTemplateBlocks(wikitext, 'InputsPage')) {
+    for (const m of block.matchAll(/inputIndex\s*=\s*(\d+)/g)) seen.add(m[1]);
+  }
+  return seen.size;
+}
+
 /** Parse a full wikitext page into { description, parameters[] }. */
 export function parseWikitext(wikitext) {
   const result = { description: '', parameters: [] };

@@ -191,6 +191,63 @@ check('C5: accumulate_pop paramsVerified', accum.paramsVerified === true);
   check('C19c: menu labels resolve to tokens', (await resolveMenuValue('Composite TOP', 'operand', 'Add')) === 'add');
 }
 
+// C25 — every connection we ship is one TouchDesigner accepts: a wire within one family into an
+// operator that has inputs, or a parameter that refers to the source. 14 of 32 patterns once failed this.
+{
+  const { loadOperatorMap, resolveOpType, linkParam } = await import('../tools/td-live/client.js');
+  const { BUILD_TEMPLATES } = await import('../tools/td-live/templates.js');
+  const byType = Object.fromEntries(Object.values((await loadOperatorMap()).operators).map(o => [o.createType, o]));
+  const par = (o, n) => Object.values(o.params).find(p => p.parName === n);
+  const problem = (a, b, port = 0) => {
+    if (typeof port === 'string') return par(b, port) ? null : `${b.createType} has no parameter ${port}`;
+    if (a.family !== b.family) return linkParam(a, b) ? null : `${a.createType} can be neither wired nor linked to ${b.createType}`;
+    if (!b.inputs) return `${b.createType} has no inputs`;
+    return b.inputs > 1 && port >= b.inputs ? `${b.createType} has no input ${port}` : null;
+  };
+  const bad = [];
+  const note = (where, p) => { if (p) bad.push(`${where}: ${p}`); };
+  for (const [key, tpl] of Object.entries(BUILD_TEMPLATES)) {
+    const at = {};
+    for (const o of tpl.operators) at[o.id] = byType[await resolveOpType(o.type)];
+    for (const c of tpl.connections) note(key, problem(at[c.from], at[c.to], c.toPort));
+  }
+  const { patterns } = JSON.parse(await fs.readFile(join(d, 'data/patterns.json'), 'utf8'));
+  const FAMILIES = ['TOP', 'CHOP', 'SOP', 'DAT', 'MAT', 'COMP', 'POP'];
+  for (const pat of patterns) {
+    const fams = pat.category.split('_').filter(f => FAMILIES.includes(f));
+    const at = [];
+    for (const name of pat.workflow) {
+      let t = null;
+      for (const c of [at.length && `${name} ${at.at(-1).family}`, ...fams.map(f => `${name} ${f}`), name]) if (c && (t = await resolveOpType(c))) break;
+      at.push(byType[t]);
+    }
+    for (const [a, b, port] of pat.wires || at.slice(1).map((_, i) => [i, i + 1])) note(pat.name, problem(at[a], at[b], port));
+    for (const [i, name, value] of pat.set || []) {
+      const p = par(at[i], name);
+      if (!p) note(pat.name, `${at[i].createType} has no parameter ${name}`);
+      else if (p.menu && !Object.values(p.menu).includes(value)) note(pat.name, `${name} has no menu item ${value}`);
+      for (const r of JSON.stringify(value).matchAll(/\{(\d+)\}/g)) if (!at[r[1]]) note(pat.name, `no step ${r[1]}`);
+    }
+    for (const [i] of pat.text || []) if (at[i].family !== 'DAT') note(pat.name, `step ${i} is not a DAT`);
+    for (const [i, box] of Object.entries(pat.inside || {})) if (box >= i || at[box].family !== 'COMP') note(pat.name, `step ${i} cannot be inside step ${box}`);
+  }
+  check('C25: every shipped connection is allowed by TouchDesigner', bad.length === 0);
+  if (bad.length) fails[fails.length - 1] += ' -> ' + bad.join('; ');
+  check('C25b: families follow the create token', Object.values(byType).every(o => o.createType.endsWith(o.family)));
+
+  // C26 — td_build_glsl wires nothing into the GLSL TOP, so its shader may not read an input.
+  const { techniques } = JSON.parse(await fs.readFile(join(d, 'wiki/data/experimental/glsl.json'), 'utf8'));
+  const reads = techniques.filter(t => t.setup?.uniforms?.length && t.setup.operators_needed?.length && /s?TD2D(Inputs|Infos)\s*\[/.test(t.code.snippet));
+  check('C26: buildable shaders do not read inputs they do not have', reads.length === 0);
+
+  // C27 — an outdated bridge is only noticed when both sides carry the same version.
+  const { BRIDGE_VERSION, bridgeNotice } = await import('../tools/td-live/client.js');
+  const router = await fs.readFile(join(d, 'td-bridge/router.py'), 'utf8');
+  check('C27: server and bridge agree on the bridge version', router.includes(`BRIDGE_VERSION = '${BRIDGE_VERSION}'`)
+    && !bridgeNotice({ bridgeVersion: BRIDGE_VERSION }) && !bridgeNotice({ bridgeVersion: '99.0.0' })
+    && !!bridgeNotice({ bridgeVersion: '3.0.9' }) && !!bridgeNotice({}));
+}
+
 // C20 — get_network_template only names parameters that exist: the parameter
 // table, and every op('x').par.y in its Python snippets.
 {

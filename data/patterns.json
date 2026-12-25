@@ -4,425 +4,253 @@
       "name": "Basic Video Input Chain",
       "description": "Standard video input and basic processing",
       "category": "TOP",
-      "workflow": [
-        "Movie File In",
-        "Transform",
-        "Level",
-        "Out"
-      ],
+      "workflow": ["Movie File In", "Transform", "Level", "Out"],
       "use_case": "Load and adjust video files with basic transformations"
     },
     {
       "name": "Video Device Input Chain",
       "description": "Live video input processing",
       "category": "TOP",
-      "workflow": [
-        "Video Device In",
-        "Crop",
-        "Fit",
-        "Level",
-        "Out"
-      ],
+      "workflow": ["Video Device In", "Crop", "Fit", "Level", "Out"],
       "use_case": "Process live camera input with cropping and fitting"
     },
     {
       "name": "Image Filter Chain",
       "description": "Multi-stage image filtering workflow",
       "category": "TOP",
-      "workflow": [
-        "Movie File In",
-        "Blur",
-        "Level",
-        "HSV Adjust",
-        "Composite",
-        "Out"
-      ],
+      "workflow": ["Movie File In", "Blur", "Level", "HSV Adjust", "Composite", "Out"],
       "use_case": "Apply multiple image filters for visual effects"
     },
     {
       "name": "Advanced Image Effects",
       "description": "Complex image processing with multiple effects",
       "category": "TOP",
-      "workflow": [
-        "Movie File In",
-        "Blur",
-        "Luma Blur",
-        "Bloom",
-        "Edge",
-        "Composite",
-        "Level",
-        "Out"
-      ],
+      "workflow": ["Movie File In", "Blur", "Luma Blur", "Bloom", "Edge", "Composite", "Level", "Out"],
       "use_case": "Create sophisticated visual effects with multiple processing stages"
     },
     {
       "name": "Feedback Loop Effect",
       "description": "Video feedback processing for recursive effects",
       "category": "TOP",
-      "workflow": [
-        "Movie File In",
-        "Transform",
-        "Feedback",
-        "Composite",
-        "Level",
-        "Out"
-      ],
+      "workflow": ["Movie File In", "Feedback", "Transform", "Level", "Composite", "Out"],
+      "wires": [[0, 1], [1, 2], [2, 3], [3, 4, 0], [0, 4, 1], [4, 5]],
+      "set": [[1, "top", "{4}"], [2, "sx", 1.02], [2, "sy", 1.02], [3, "brightness1", 0.95], [4, "operand", "maximum"]],
       "use_case": "Create recursive video feedback effects"
     },
     {
       "name": "Audio Analysis Chain",
       "description": "Audio input with spectrum analysis",
       "category": "CHOP",
-      "workflow": [
-        "Audio Device In",
-        "Audio Spectrum",
-        "Math",
-        "Lag",
-        "Null"
-      ],
+      "workflow": ["Audio Device In", "Audio Spectrum", "Math", "Lag", "Null"],
       "use_case": "Analyze audio input for reactive visuals"
     },
     {
       "name": "Audio Processing Chain",
       "description": "Audio filtering and effects processing",
       "category": "CHOP",
-      "workflow": [
-        "Audio Device In",
-        "Audio Filter",
-        "Audio Dynamics",
-        "Math",
-        "Audio Device Out"
-      ],
+      "workflow": ["Audio Device In", "Audio Filter", "Audio Dynamics", "Math", "Audio Device Out"],
       "use_case": "Process audio with filtering and dynamics"
     },
     {
       "name": "MIDI Control Chain",
       "description": "MIDI input processing for control",
       "category": "CHOP",
-      "workflow": [
-        "MIDI In",
-        "Select",
-        "Math",
-        "Lag",
-        "Null"
-      ],
+      "workflow": ["MIDI In", "Select", "Math", "Lag", "Null"],
       "use_case": "Process MIDI input for parameter control"
     },
     {
       "name": "Audio Reactive Visuals",
       "description": "Audio-driven visual generation",
       "category": "CHOP_TOP",
-      "workflow": [
-        "Audio Device In",
-        "Audio Spectrum",
-        "Math",
-        "CHOP to",
-        "Noise",
-        "Level",
-        "Out"
-      ],
+      "workflow": ["Audio Device In", "Analyze", "Lag", "Null", "Noise TOP", "Level", "Out"],
+      "wires": [[0, 1], [1, 2], [2, 3], [4, 5], [5, 6]],
+      "set": [[1, "function", "rmspower"], [4, "tz", {"expr": "absTime.seconds * 0.2"}], [5, "brightness1", {"expr": "0.5 + op('{3}')[0] * 4"}]],
       "use_case": "Create visuals that react to audio input"
     },
     {
       "name": "Basic 3D Geometry",
       "description": "Simple 3D object creation and rendering",
-      "category": "SOP_TOP",
-      "workflow": [
-        "Sphere",
-        "Transform",
-        "Material",
-        "Render"
-      ],
+      "category": "POP_TOP",
+      "workflow": ["Sphere", "Transform", "Render Simple", "Out"],
       "use_case": "Create and render basic 3D objects"
     },
     {
       "name": "Complex 3D Scene",
-      "description": "Multi-object 3D scene with lighting",
-      "category": "SOP_COMP_TOP",
-      "workflow": [
-        "Box",
-        "Sphere",
-        "Merge",
-        "Transform",
-        "Material",
-        "Light",
-        "Render"
-      ],
-      "use_case": "Build complex 3D scenes with multiple objects and lighting"
+      "description": "Lit 3D scene with a camera, a light and a material",
+      "category": "COMP_MAT_TOP",
+      "workflow": ["Camera", "Light", "Phong", "Geometry", "Render", "Out"],
+      "wires": [[2, 3, "material"], [0, 4, "camera"], [1, 4, "lights"], [3, 4, "geometry"], [4, 5]],
+      "use_case": "Render geometry with full control over camera, lighting and material"
     },
     {
       "name": "Procedural Geometry",
       "description": "Algorithmic geometry generation",
       "category": "SOP",
-      "workflow": [
-        "Grid",
-        "Noise",
-        "Point",
-        "Copy",
-        "Transform",
-        "Material"
-      ],
+      "workflow": ["Grid", "Noise", "Point", "Copy", "Transform", "Material"],
       "use_case": "Generate procedural 3D geometry using algorithms"
     },
     {
       "name": "Particle System Basic",
       "description": "Simple particle generation and forces",
       "category": "POP_TOP",
-      "workflow": [
-        "Particle",
-        "Force Radial",
-        "Render"
-      ],
+      "workflow": ["Sphere", "Particle", "Force Radial", "Null", "Render Simple", "Out"],
+      "set": [[1, "targetpop", "{3}"], [1, "createpointprim", 1]],
       "use_case": "Create basic particle effects with physics"
     },
     {
       "name": "Advanced Particle System",
       "description": "Complex particle system with multiple forces and interactions",
       "category": "POP_TOP",
-      "workflow": [
-        "Particle",
-        "Force Radial",
-        "Noise",
-        "Proximity",
-        "Limit",
-        "Render"
-      ],
+      "workflow": ["Sphere", "Particle", "Force Radial", "Noise", "Limit", "Null", "Proximity", "Render Simple", "Out"],
+      "set": [[1, "targetpop", "{5}"], [1, "createpointprim", 1]],
       "use_case": "Create sophisticated particle behaviors with multiple physics forces"
     },
     {
       "name": "Data Visualization",
       "description": "Convert data to visual representation",
-      "category": "DAT_SOP_TOP",
-      "workflow": [
-        "Table",
-        "DAT to",
-        "Point",
-        "Copy",
-        "Material",
-        "Render"
-      ],
-      "use_case": "Visualize data as 3D geometry"
+      "category": "DAT_CHOP_TOP",
+      "workflow": ["Table", "DAT to CHOP", "Math", "CHOP to TOP", "Ramp", "Lookup", "Out"],
+      "wires": [[0, 1, "dat"], [1, 2], [2, 3, "chop"], [3, 5, 0], [4, 5, 1], [5, 6]],
+      "set": [[1, "output", "chanpercol"], [1, "firstrow", "values"], [1, "firstcolumn", "values"], [3, "dataformat", "r"], [4, "type", "horizontal"], [5, "channel", "red"], [5, "outputresolution", "custom"], [5, "resolutionw", 1280], [5, "resolutionh", 720], [5, "inputfiltertype", "nearest"]],
+      "text": [[0, "0.2\n0.5\n0.9\n0.4\n0.7\n0.3"]],
+      "use_case": "Turn table data into a colour-mapped picture"
     },
     {
       "name": "UI Panel Creation",
       "description": "Interactive user interface elements",
       "category": "COMP",
-      "workflow": [
-        "Container",
-        "Button",
-        "Slider",
-        "Field"
-      ],
+      "workflow": ["Container", "Button", "Slider", "Field"],
+      "inside": {"1": 0, "2": 0, "3": 0},
+      "wires": [],
+      "set": [[0, "align", "verttb"]],
       "use_case": "Build interactive control interfaces"
     },
     {
       "name": "Generative Pattern",
       "description": "Algorithmic pattern generation",
       "category": "TOP",
-      "workflow": [
-        "Noise",
-        "Math",
-        "Ramp",
-        "Composite",
-        "Transform",
-        "Feedback"
-      ],
+      "workflow": ["Noise", "Ramp", "Lookup", "Transform", "Out"],
+      "wires": [[0, 2, 0], [1, 2, 1], [2, 3], [3, 4]],
+      "set": [[0, "type", "simplex3d"], [0, "tz", {"expr": "absTime.seconds * 0.2"}], [1, "type", "horizontal"]],
       "use_case": "Generate complex algorithmic visual patterns"
     },
     {
       "name": "Motion Graphics",
       "description": "Animated graphics and text",
       "category": "TOP",
-      "workflow": [
-        "Text",
-        "Transform",
-        "Level",
-        "Composite",
-        "Movie File Out"
-      ],
+      "workflow": ["Text", "Transform", "Level", "Composite", "Movie File Out"],
       "use_case": "Create animated text and motion graphics"
     },
     {
       "name": "Real-time Compositing",
       "description": "Multi-layer video compositing",
       "category": "TOP",
-      "workflow": [
-        "Movie File In",
-        "Video Device In",
-        "Chroma Key",
-        "Composite",
-        "Over",
-        "Level",
-        "Out"
-      ],
+      "workflow": ["Movie File In", "Video Device In", "Chroma Key", "Over", "Level", "Out"],
+      "wires": [[1, 2], [2, 3, 0], [0, 3, 1], [3, 4], [4, 5]],
       "use_case": "Composite multiple video sources in real-time"
     },
     {
       "name": "OSC Control Network",
       "description": "OSC communication for external control",
-      "category": "DAT_CHOP",
-      "workflow": [
-        "OSC In",
-        "Convert",
-        "Math",
-        "Null"
-      ],
+      "category": "CHOP",
+      "workflow": ["OSC In", "Math", "Lag", "Null"],
       "use_case": "Receive OSC messages for remote control"
     },
     {
       "name": "GLSL Shader Pipeline",
       "description": "Custom GLSL shader rendering pipeline",
-      "category": "TOP",
-      "workflow": [
-        "Noise",
-        "GLSL",
-        "Level",
-        "Composite",
-        "Out"
-      ],
+      "category": "TOP_DAT",
+      "workflow": ["Noise", "Text DAT", "GLSL", "Level", "Out"],
+      "wires": [[0, 2], [1, 2, "pixeldat"], [2, 3], [3, 4]],
+      "text": [[1, "// Colours the picture from input 0. Edit this text and the GLSL TOP updates.\nout vec4 fragColor;\nvoid main()\n{\n\tfloat v = texture(sTD2DInputs[0], vUV.st).r;\n\tvec3 color = 0.5 + 0.5 * cos(6.28318 * (v + vec3(0.0, 0.33, 0.67)));\n\tfragColor = TDOutputSwizzle(vec4(color, 1.0));\n}\n"]],
       "use_case": "Apply custom GLSL shaders for advanced visual effects"
     },
     {
       "name": "Instanced Geometry",
       "description": "GPU-instanced geometry rendering",
-      "category": "SOP_COMP_TOP",
-      "workflow": [
-        "Box",
-        "Noise",
-        "Geometry",
-        "Material",
-        "Render"
-      ],
+      "category": "CHOP_COMP_MAT_TOP",
+      "workflow": ["Noise CHOP", "Phong", "Geometry", "Camera", "Light", "Render", "Out"],
+      "wires": [[0, 2, "instanceop"], [1, 2, "material"], [3, 5, "camera"], [4, 5, "lights"], [2, 5, "geometry"], [5, 6]],
+      "set": [[0, "channelname", "tx ty tz"], [0, "amp", 2], [2, "instancing", 1], [2, "instancetx", "tx"], [2, "instancety", "ty"], [2, "instancetz", "tz"], [2, "scale", 0.1], [2, "instanceorder", "worldinstance"]],
       "use_case": "Render thousands of instances efficiently using GPU instancing"
     },
     {
       "name": "Texture Lookup Chain",
       "description": "Color lookup table processing",
       "category": "TOP",
-      "workflow": [
-        "Movie File In",
-        "Ramp",
-        "Lookup",
-        "Level",
-        "Out"
-      ],
+      "workflow": ["Movie File In", "Ramp", "Lookup", "Level", "Out"],
+      "wires": [[0, 2, 0], [1, 2, 1], [2, 3], [3, 4]],
+      "set": [[1, "type", "horizontal"], [2, "channel", "luminance"]],
       "use_case": "Apply color grading using lookup tables"
     },
     {
       "name": "Multi-Screen Output",
       "description": "Multi-display output configuration",
       "category": "TOP_COMP",
-      "workflow": [
-        "Composite",
-        "Level",
-        "Null",
-        "Window"
-      ],
+      "workflow": ["Movie File In", "Fit", "Null", "Window"],
+      "wires": [[0, 1], [1, 2], [2, 3, "winop"]],
       "use_case": "Output to multiple displays or projectors"
     },
     {
       "name": "Sensor Data Processing",
       "description": "Sensor input smoothing and mapping",
       "category": "CHOP",
-      "workflow": [
-        "Serial",
-        "Select",
-        "Filter",
-        "Math",
-        "Lag",
-        "Null"
-      ],
+      "workflow": ["Serial", "Select", "Filter", "Math", "Lag", "Null"],
       "use_case": "Process sensor data with smoothing and range mapping"
     },
     {
       "name": "NDI Video Streaming",
       "description": "NDI network video input/output",
       "category": "TOP",
-      "workflow": [
-        "NDI In",
-        "Level",
-        "Transform",
-        "NDI Out"
-      ],
+      "workflow": ["NDI In", "Level", "Transform", "NDI Out"],
       "use_case": "Receive and send video over NDI network"
     },
     {
       "name": "Timer-Based Animation",
       "description": "Timer-driven animation and sequencing",
       "category": "CHOP",
-      "workflow": [
-        "Timer",
-        "Math",
-        "Pattern",
-        "Lag",
-        "Null"
-      ],
+      "workflow": ["Timer", "Math", "Pattern", "Lag", "Null"],
       "use_case": "Create timed animations and sequences"
     },
     {
       "name": "Replicator Pattern",
       "description": "Dynamic component replication from data",
-      "category": "COMP",
-      "workflow": [
-        "Table",
-        "Replicator",
-        "Container"
-      ],
+      "category": "DAT_COMP",
+      "workflow": ["Table", "Container", "Replicator"],
+      "wires": [[0, 2, "template"], [1, 2, "master"]],
+      "set": [[2, "method", "bytable"], [2, "ignorefirstrow", 1], [2, "namefromtable", "colbyname"], [2, "colname", "name"]],
+      "text": [[0, "name\nred\ngreen\nblue"]],
       "use_case": "Dynamically replicate components based on table data"
     },
     {
       "name": "SOP to TOP Rendering",
       "description": "3D geometry with texture rendering",
-      "category": "SOP_TOP",
-      "workflow": [
-        "Circle",
-        "Extrude",
-        "Transform",
-        "Phong MAT",
-        "Render",
-        "Level",
-        "Out"
-      ],
+      "category": "SOP_POP_TOP",
+      "workflow": ["Circle", "Extrude", "Transform", "SOP to POP", "Render Simple", "Level", "Out"],
       "use_case": "Model 3D geometry and render to texture"
     },
     {
       "name": "Switch-Based Scene System",
       "description": "Scene switching for live performance",
       "category": "TOP",
-      "workflow": [
-        "Noise",
-        "Movie File In",
-        "Switch",
-        "Level",
-        "Out"
-      ],
+      "workflow": ["Noise", "Movie File In", "Switch", "Level", "Out"],
+      "wires": [[0, 2, 0], [1, 2, 1], [2, 3], [3, 4]],
       "use_case": "Switch between scenes for live visual performance"
     },
     {
       "name": "Python Script Automation",
       "description": "Python-driven automation pipeline",
       "category": "DAT",
-      "workflow": [
-        "Text",
-        "Script",
-        "Table",
-        "Null"
-      ],
+      "workflow": ["Table", "Script", "Null"],
       "use_case": "Automate TouchDesigner operations using Python scripts"
     },
     {
       "name": "Audio Reactive Geometry",
       "description": "Audio-driven 3D geometry deformation",
-      "category": "CHOP_SOP_TOP",
-      "workflow": [
-        "Audio Device In",
-        "Audio Spectrum",
-        "Math",
-        "SOP to",
-        "Noise",
-        "Transform",
-        "Render"
-      ],
+      "category": "CHOP_POP_TOP",
+      "workflow": ["Audio Device In", "Analyze", "Lag", "Null", "Sphere", "Noise", "Render Simple", "Out"],
+      "wires": [[0, 1], [1, 2], [2, 3], [4, 5], [5, 6, "pop"], [6, 7]],
+      "set": [[1, "function", "rmspower"], [5, "outputattrscope", "P"], [5, "combineop", "add"], [5, "amp", {"expr": "0.1 + op('{3}')[0] * 4"}]],
       "use_case": "Deform 3D geometry based on audio input"
     }
   ],

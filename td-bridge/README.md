@@ -143,7 +143,7 @@ on request, so it is locked down in depth:
 | `set_parameter`   | `{path, par, value?\|expr?\|pulse?}`                        |   yes    |
 | `set_text`        | `{path, text}` — DAT contents (the documented `DAT.text` member) |   yes    |
 | `get_parameters`  | `{path, pattern='*'}` — names, labels, values, exprs, menu tokens |    no    |
-| `connect`         | `{from, fromOut=0, to, toIn=0}`                             |   yes    |
+| `connect`         | `{from, fromOut=0, to, toIn=0}` — sets a parameter instead of wiring when the families differ, and returns it as `linked` |   yes    |
 | `delete`          | `{path}`                                                     |   yes    |
 | `clear`           | `{parent}`                                                   |   yes    |
 | `layout`          | `{parent}`                                                   |   yes    |

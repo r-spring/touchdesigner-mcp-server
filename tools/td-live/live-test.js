@@ -11,7 +11,7 @@ import { promises as fs } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { createInterface } from 'readline/promises';
-import { sendCommand, loadOperatorMap } from './client.js';
+import { sendCommand, loadOperatorMap, bridgeNotice } from './client.js';
 import { BUILD_TEMPLATES } from './templates.js';
 import { handler as buildTemplate } from '../td_build_template.js';
 import { handler as buildPattern } from '../td_build_pattern.js';
@@ -48,6 +48,8 @@ export async function run(argv = process.argv.slice(3)) {
   const { tdVersion, tdBuild } = status.result;
   const build = Number(String(tdBuild).split('.').pop()) || 0;
   console.log(`TouchDesigner ${tdVersion} build ${tdBuild}\n`);
+  const outdated = bridgeNotice(status.result);
+  if (outdated) { console.log(`${outdated}\n\nThen run the live test again.`); return 1; }
 
   const create = (parent, opType, name) => sendCommand('create_operator', { parent, opType, name });
   const home = await create(SANDBOX, 'baseCOMP', 'live_test');
@@ -85,6 +87,11 @@ export async function run(argv = process.argv.slice(3)) {
     const net = await sendCommand('list_network', { parent });
     const nodes = (net.ok && net.result.nodes) || [];
     await compareNames(nodes);
+    for (const n of nodes.filter(n => n.OPType === 'glslTOP' && n.name === renderName)) {
+      const g = await sendCommand('get_errors', { path: n.path, recurse: false });
+      const said = g.ok ? [...g.result.errors, ...g.result.warnings] : [g.error];
+      check(!said.length, `${label}: compiles`, said.join(' | '));
+    }
     if (renderName) {
       const target = nodes.find(n => n.name === renderName);
       const r = target ? await sendCommand('render', { path: target.path, filetype: '.png' }, { timeoutMs: 20000 }) : { ok: false, error: `${renderName} was not created` };
@@ -113,6 +120,11 @@ export async function run(argv = process.argv.slice(3)) {
       const r = await create(base, type, `new_${type}`);
       check(r.ok, `create ${type}`, r.error);
     }
+
+    // Operators of two families cannot be wired; the bridge has to link them instead.
+    const src = await create(base, 'nullCHOP', 'link_src'), dst = await create(base, 'choptoTOP', 'link_dst');
+    const l = src.ok && dst.ok ? await sendCommand('connect', { from: src.result.path, to: dst.result.path }) : dst;
+    check(l.ok && l.result.linked === 'chop', 'link a CHOP to a TOP', l.error || 'it was not linked');
 
     // Naming a sequence block that does not exist yet has to add it.
     const k = await create(base, 'constantCHOP', 'seq');

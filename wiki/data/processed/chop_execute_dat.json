@@ -2,7 +2,7 @@
   "id": "chop_execute_dat",
   "name": "CHOP Execute DAT",
   "displayName": "CHOP Execute DAT",
-  "category": "CHOP",
+  "category": "DAT",
   "subcategory": "Generators",
   "version": "",
   "lastUpdated": "2026-12-25T00:00:00.000Z",

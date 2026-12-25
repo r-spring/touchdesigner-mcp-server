@@ -19,7 +19,11 @@ export const schema = {
     "Connect one operator's output to another operator's input in a running " +
     "TouchDesigner instance (live control via the td_mcp bridge). Wraps the " +
     "documented Connector.connect() call " +
-    "(op(to).inputConnectors[toIn].connect(op(from).outputConnectors[fromOut])).",
+    "(op(to).inputConnectors[toIn].connect(op(from).outputConnectors[fromOut])). " +
+    "TouchDesigner only wires operators of the same family (TOP to TOP, CHOP to CHOP). " +
+    "Across families this sets the parameter that refers to the source instead, e.g. " +
+    "'chop' on a CHOP to TOP, 'pop' on a Render Simple TOP, 'camera' on a Render TOP, " +
+    "and the reply names it as 'linked'.",
   inputSchema: {
     from_path: z
       .string()

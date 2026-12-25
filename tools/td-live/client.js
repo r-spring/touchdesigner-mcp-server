@@ -19,6 +19,20 @@ import { randomUUID } from 'crypto';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const MAP_PATH = join(__dirname, '..', '..', 'wiki', 'data', 'maps', 'operators.json');
 
+/** The bridge this server needs: BRIDGE_VERSION in td-bridge/router.py. Raise both when router.py changes. */
+export const BRIDGE_VERSION = '3.1.0';
+
+/** What to tell the user when the bridge that answered `status` is older than this server needs, else ''. */
+export function bridgeNotice(status) {
+  const num = v => String(v || '0').split('.').map(Number);
+  const [have, need] = [num(status && status.bridgeVersion), num(BRIDGE_VERSION)];
+  const i = need.findIndex((n, k) => n !== (have[k] || 0));
+  if (i < 0 || (have[i] || 0) > need[i]) return '';
+  return 'The bridge inside TouchDesigner is out of date, so some tools will fail. To update it, press Alt+T in ' +
+    'TouchDesigner, paste this line and press Enter. The token and the networks stay as they are.\n\n' +
+    "import urllib.request as u; exec(u.urlopen('https://raw.githubusercontent.com/r-spring/touchdesigner-mcp-server/main/td-bridge/bootstrap.py').read().decode())";
+}
+
 function cfg() {
   return {
     host: process.env.TD_MCP_HOST || '127.0.0.1',
@@ -110,6 +124,25 @@ function safeStringify(obj) {
       return v;
     }, 2);
   } catch { return String(obj); }
+}
+
+// Same table as _LINK_PARS in td-bridge/router.py.
+const LINK_PARS = {
+  'geometryCOMP>renderTOP': 'geometry', 'cameraCOMP>renderTOP': 'camera', 'lightCOMP>renderTOP': 'lights',
+  'MAT>geometryCOMP': 'material', 'TOP>windowCOMP': 'winop', 'COMP>windowCOMP': 'winop',
+};
+
+/** The parameter on `dst` that refers to `src` (operator-map entries), for operators that cannot be wired. */
+export function linkParam(src, dst) {
+  const have = new Set(Object.values(dst.params).map(p => p.parName));
+  return [LINK_PARS[`${src.createType}>${dst.createType}`], LINK_PARS[`${src.family}>${dst.createType}`], src.family.toLowerCase()]
+    .find(n => n && have.has(n)) || null;
+}
+
+/** Step label for a connect command. Across families the bridge sets a parameter instead of wiring. */
+export function connectLabel(from, fromPort, to, toPort, res) {
+  const par = res && res.ok && res.result && res.result.linked;
+  return par ? `link ${to}.${par} = ${from}` : `connect ${from}[out ${fromPort}] -> ${to}[in ${toPort}]`;
 }
 
 /** Render a command response envelope as a readable MCP text result. */

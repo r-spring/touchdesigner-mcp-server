@@ -30,6 +30,10 @@ line in `td-bridge/README.md`.
 - `get_operator` shows each parameter's scripting name. `get_python_api` shows the
   inheritance chain, argument descriptions and the docs' code samples; `show_inherited`
   now lists the inherited members and methods.
+- `get_operator` shows an operator's create token and how many inputs it has, and
+  `get_network_template` says which connections are links rather than wires.
+- The bridge reports its version. `td_status` and `live-test` say when it is out of date and show
+  the line that updates it.
 - `td_set_parameter` adds sequence blocks as needed, so `const2value` on a Constant CHOP or
   `vec1name` on a GLSL TOP works without pressing + in TouchDesigner first.
 - The bridge installs and updates with one line in the Textport. `bootstrap.py` downloads
@@ -40,6 +44,18 @@ line in `td-bridge/README.md`.
   next TouchDesigner release can be picked up with one command each.
 
 **Fixed**
+- 14 of the 32 workflow patterns and the data-visualization template asked for wires that
+  TouchDesigner refuses, such as a SOP into a Render TOP or a CHOP into a CHOP to TOP. Only
+  operators of one family can be wired; across families a parameter has to name the source.
+  `td_connect` now sets that parameter itself and reports it as `linked`. The patterns were
+  rewritten with real 3D, particle, instancing, UI and compositing wiring, and
+  `validate.js` checks every shipped connection against the documented rules.
+- The raymarching shader read the size of an input it does not have, so it did not compile.
+- Patterns and templates that built without errors but showed nothing useful: data-visualization
+  was a 6-pixel picture with its label behind it, Lookup read a vertical ramp sideways (one flat
+  grey), "Audio Reactive Visuals" never used the sound, and "Feedback Loop Effect" had no target.
+- 8 converters (CHOP to TOP, DAT to CHOP, ...) and CHOP Execute DAT were filed under the family
+  they convert from.
 - `td_run_python` could never run: it waited for a bridge flag that does not exist. It is
   still off by default, and `TD_MCP_ALLOW_PYTHON=1` in the server's environment turns it on.
 - Install instructions named an npm package that was never published (`@r-spring/td-mcp`).
@@ -65,7 +81,7 @@ line in `td-bridge/README.md`.
 - Dependency lockfile updated within the existing version ranges, which clears the `npm audit`
   findings for the MCP SDK (1.29.0 to 1.32.3), cross-spawn and body-parser. Those left need a
   major upgrade of cheerio (offline doc processors only) or zod.
-- validate.js grew to 52 checks, including doc counts versus data.
+- validate.js grew to 56 checks, including doc counts versus data and the wiring rules above.
 
 ### Live Control
 

@@ -391,7 +391,7 @@ port at your firewall there. Last verified in-app against TouchDesigner **2025.3
 | `td_set_parameter` | Set value / expression / pulse; labels + menu labels accepted |
 | `td_get_parameters` | Read names, labels, values, expressions, valid menu tokens |
 | `td_set_text` | Set DAT contents (Python, tables, GLSL) via `DAT.text` |
-| `td_connect` | Wire outputs to inputs (port-level) |
+| `td_connect` | Wire outputs to inputs (port-level). Operators of different families cannot be wired, so it sets the parameter that refers to the source instead |
 | `td_delete` / `td_clear` | Remove one operator / all children of a COMP |
 | `td_list_network` | Enumerate operators + wiring under a COMP |
 | `td_get_errors` | Read errors / warnings / script errors |
@@ -400,7 +400,7 @@ port at your firewall there. Last verified in-app against TouchDesigner **2025.3
 | `td_render` | Render a TOP frame and return the image to the assistant |
 | `td_sample` | Read a single TOP pixel or CHOP channel value |
 | `td_build_template` | Compile a named multi-branch network template |
-| `td_build_pattern` | Compile a linear workflow pattern from patterns.json |
+| `td_build_pattern` | Build one of the 32 workflow patterns from patterns.json |
 | `td_build_glsl` | Build a GLSL technique (shader DAT + GLSL TOP + uniforms) |
 | `td_run_python` | Free-form Python (off unless `TD_MCP_ALLOW_PYTHON=1`) |
 

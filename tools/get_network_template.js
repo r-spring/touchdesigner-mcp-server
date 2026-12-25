@@ -7,6 +7,7 @@
  */
 
 import { z } from "zod";
+import { loadOperatorMap, linkParam } from "./td-live/client.js";
 
 // ---------------------------------------------------------------------------
 // Template definitions
@@ -281,8 +282,8 @@ def cook(scriptOp):
       { from: "null1",     fromPort: 0, to: "chopToTop1", toPort: 0, note: "Channel data -> 1D texture" },
       { from: "chopToTop1",fromPort: 0, to: "lookup1",    toPort: 0, note: "Data texture -> colour lookup" },
       { from: "ramp1",     fromPort: 0, to: "lookup1",    toPort: 1, note: "Gradient -> lookup table for colour mapping" },
-      { from: "lookup1",   fromPort: 0, to: "composite1", toPort: 0, note: "Colour-mapped data -> base layer" },
-      { from: "text1",     fromPort: 0, to: "composite1", toPort: 1, note: "Labels -> overlay layer" },
+      { from: "text1",     fromPort: 0, to: "composite1", toPort: 0, note: "Labels -> on top ('Over' puts input 1 over input 2)" },
+      { from: "lookup1",   fromPort: 0, to: "composite1", toPort: 1, note: "Colour-mapped data -> base layer" },
       { from: "composite1",fromPort: 0, to: "out1",       toPort: 0, note: "Final visualisation -> output" }
     ],
     parameters: [
@@ -292,7 +293,12 @@ def cook(scriptOp):
       { op: "math1",      param: "To Range 2",   value: "1",                 note: "Normalise maximum" },
       { op: "chopToTop1", param: "Resolution W",        value: "256",               note: "Width = number of data points" },
       { op: "chopToTop1", param: "Resolution H",       value: "1",                 note: "1D texture" },
-      { op: "ramp1",      param: "Type",         value: "Horizontal",        note: "Gradient left to right" }
+      { op: "ramp1",      param: "Type",         value: "Horizontal",        note: "Lookup reads its table from left to right" },
+      { op: "lookup1",    param: "Index Channel", value: "Red",              note: "A single CHOP channel arrives as red only" },
+      { op: "lookup1",    param: "Input Smoothness", value: "Nearest Pixel", note: "Separate bars instead of a blur" },
+      { op: "lookup1",    param: "Resolution W",  value: "1280",             note: "Set Output Resolution to Custom Resolution first" },
+      { op: "lookup1",    param: "Resolution H",  value: "720",              note: "Scale the 1D texture up to a picture" },
+      { op: "composite1", param: "Operation",     value: "Over",             note: "Labels over the data" }
     ],
     pythonScripts: [
       {
@@ -627,7 +633,18 @@ export async function handler({ template, show_python = true }, _context) {
 
   // Connections
   text += `## Connections (port-level wiring)\n\n`;
+  const byName = Object.fromEntries(Object.values((await loadOperatorMap()).operators).map(o => [o.name, o]));
+  const typeOf = id => byName[tpl.operators.find(o => o.id === id)?.type];
   tpl.connections.forEach(conn => {
+    const [a, b] = [typeOf(conn.from), typeOf(conn.to)];
+    if (a && b && a.family !== b.family) {
+      // Only one family can be wired together. COMPs take wires through In/Out operators inside them.
+      const how = [a.family, b.family].includes('COMP')
+        ? `wire it, with an ${a.family === 'COMP' ? `Out ${b.family} inside \`${conn.from}\`` : `In ${a.family} inside \`${conn.to}\``}`
+        : `a link, not a wire: set \`${conn.to}\`.par.${linkParam(a, b)} = '${conn.from}'`;
+      text += `- **\`${conn.from}\`** -> **\`${conn.to}\`** (${how}) — ${conn.note}\n`;
+      return;
+    }
     text += `- **\`${conn.from}\` output ${conn.fromPort}** -> **\`${conn.to}\` input ${conn.toPort}** — ${conn.note}\n`;
   });
   text += "\n";

@@ -155,15 +155,32 @@ export const BUILD_TEMPLATES = {
       { from: "null1", fromPort: 0, to: "chopToTop1", toPort: 0 },
       { from: "chopToTop1", fromPort: 0, to: "lookup1", toPort: 0 },
       { from: "ramp1", fromPort: 0, to: "lookup1", toPort: 1 },
-      { from: "lookup1", fromPort: 0, to: "composite1", toPort: 0 },
-      { from: "text1", fromPort: 0, to: "composite1", toPort: 1 },
+      // 'Over' puts input 1 on top of input 2, so the label comes first.
+      { from: "text1", fromPort: 0, to: "composite1", toPort: 0 },
+      { from: "lookup1", fromPort: 0, to: "composite1", toPort: 1 },
       { from: "composite1", fromPort: 0, to: "out1", toPort: 0 }
     ],
     parameters: [
+      // The table holds numbers only (no header row or column); its one column becomes one channel.
+      { op: "datToChop1", parName: "output", value: "chanpercol" },
+      { op: "datToChop1", parName: "firstrow", value: "values" },
+      { op: "datToChop1", parName: "firstcolumn", value: "values" },
       // Math CHOP range mapping — documented Range-page tuple components
       // torange1 / torange2 (the map lists only the tuple label).
       { op: "math1", parName: "torange1", value: "0" },
       { op: "math1", parName: "torange2", value: "1" },
+      // CHOP to TOP makes one red pixel per value. Colour it by that channel along the ramp
+      // (which has to run left to right) and scale it up to a picture of bars.
+      { op: "chopToTop1", parName: "dataformat", value: "r" },
+      { op: "ramp1", parName: "type", value: "horizontal" },
+      { op: "lookup1", parName: "channel", value: "red" },
+      { op: "lookup1", parName: "inputfiltertype", value: "nearest" },
+      { op: "lookup1", parName: "outputresolution", value: "custom" },
+      { op: "lookup1", parName: "resolutionw", value: "1280" },
+      { op: "lookup1", parName: "resolutionh", value: "720" },
+      { op: "text1", parName: "outputresolution", value: "custom" },
+      { op: "text1", parName: "resolutionw", value: "1280" },
+      { op: "text1", parName: "resolutionh", value: "720" },
       // Composite TOP operand — scripting token (menu label 'Over').
       { op: "composite1", param: "Operand", value: "over" }
     ],
