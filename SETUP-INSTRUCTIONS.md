@@ -117,7 +117,7 @@ TouchDesigner MCP Server for VS Code/Codium
 [Patterns] Loaded 32 workflow patterns
 
 [Server] TD MCP v3.0.0 initialized successfully
-[Server] Ready with 661 operators, 14 tutorials, and 214 Python classes
+[Server] Ready with 669 operators, 14 tutorials, and 209 Python classes
 [Server] All 21 tools registered
 ```
 

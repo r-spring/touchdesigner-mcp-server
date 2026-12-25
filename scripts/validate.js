@@ -91,10 +91,11 @@ for (const [name, mod] of Object.entries(T)) {
 
 // --- Per-critical regression matrix ---
 const stats = m.getSystemStats();
-check('C2: banner count 661', stats.totalEntries === 661);                               // C2 stats bug
+const opFiles = (await fs.readdir(join(d, 'wiki/data/processed'))).filter(f => f.endsWith('.json'));
+check(`C2: banner count = operator files (${opFiles.length})`, stats.totalEntries === opFiles.length && opFiles.length >= 669);
 check('C6: get_python_api shows Returns', /\*\*Returns:\*\*/.test(out.get_python_api));   // C6 returns bug
 check('C6b: list_python_classes >= 200', /\b2\d\d\b/.test(out.list_python_classes));       // OP dedupe + class expansion
-check('C8: version 2025 -> Python 3.11.10', /3\.11\.10/.test(out.get_version_info));      // 2025 stable
+check('C8: version 2025 -> build 2025.33550, Python 3.11.18', /2025\.33550/.test(out.get_version_info) && /3\.11\.18/.test(out.get_version_info));
 check('C8b: list_versions mentions 2025', /2025/.test(out.list_versions));
 check('C11: experimental build 2025.30000 + POP', /2025\.30/.test(out.get_experimental_build) && /POP/i.test(out.get_experimental_build));
 
@@ -109,7 +110,11 @@ const manifest = JSON.parse(await fs.readFile(join(d, 'wiki/data/versions/versio
 check('C7: currentStable=2025', manifest.currentStable === '2025');
 check('C7b: no phantom 2024 version', !manifest.versions.some(v => v.id === '2024'));
 const expb = JSON.parse(await fs.readFile(join(d, 'wiki/data/versions/experimental-builds.json'), 'utf8'));
-check('C11b: currentExperimentalSeries 2025.30000', String(expb.currentExperimentalSeries).startsWith('2025.30'));
+check('C11b: currentExperimentalSeries 2026.20000', expb.currentExperimentalSeries === '2026.20000');
+{
+  const latest = (await T.get_experimental_build.handler({}, {})).content[0].text;
+  check('C11c: latest experimental -> 2026.20987, Python 3.14', /2026\.20987/.test(latest) && /3\.14/.test(latest));
+}
 
 // C4/C5 POP params (accumulate_pop re-scraped, no flattened menu values)
 const accum = JSON.parse(await fs.readFile(join(d, 'wiki/data/processed/accumulate_pop.json'), 'utf8'));
@@ -163,6 +168,82 @@ check('C5: accumulate_pop paramsVerified', accum.paramsVerified === true);
   }
   check('C18: all ' + pdata.patterns.length + ' workflow patterns resolve', badPatterns.length === 0);
   if (badPatterns.length) fails[fails.length - 1] += ' -> ' + badPatterns.join('; ');
+}
+
+// C19 — every operator has a create token, and parameters from the docs' shared
+// (transcluded) pages are present. Geometry COMP once had 0 mapped parameters.
+{
+  const { loadOperatorMap, resolveParName, resolveMenuValue } = await import('../tools/td-live/client.js');
+  const ops = Object.values((await loadOperatorMap()).operators);
+  check(`C19: all ${ops.length} operators have a create token`, ops.length === opFiles.length && ops.every(o => o.createType && /^[A-Za-z0-9]+(CHOP|TOP|SOP|DAT|MAT|COMP|POP)$/.test(o.createType)));
+  const want = [['Geometry COMP', 'Translate X', 'tx'], ['Geometry COMP', 'Material', 'material'], ['Geometry COMP', 'Instancing', 'instancing'],
+    ['Container COMP', 'Width', 'w'], ['Noise TOP', 'resolutionw', 'resolutionw'], ['Noise TOP', 'Pixel Format', 'format'],
+    ['Level TOP', 'Brightness 1', 'brightness1'], ['Web Server DAT', 'Local Address', 'localaddress'],
+    ['Lag CHOP', 'Lag 2', 'lag2'], ['Movie File In TOP', 'Cue Pulse', 'cuepulse'],
+    // parameters inside sequence blocks
+    ['GLSL TOP', 'vec0name', 'vec0name'], ['GLSL TOP', 'vec0valuex', 'vec0valuex'], ['Constant CHOP', 'const0value', 'const0value']];
+  const bad = [];
+  for (const [op, label, par] of want) if ((await resolveParName(op, label)) !== par) bad.push(`${op}.${label}`);
+  check('C19b: shared-page parameters resolve', bad.length === 0);
+  if (bad.length) fails[fails.length - 1] += ' -> ' + bad.join(', ');
+  const glslSrc = await fs.readFile(join(d, 'tools', 'td_build_glsl.js'), 'utf8');
+  check('C19d: td_build_glsl uses documented uniform names', /`vec\$\{uniIndex\}name`/.test(glslSrc) && /`vec\$\{uniIndex\}valuex`/.test(glslSrc));
+  check('C19c: menu labels resolve to tokens', (await resolveMenuValue('Composite TOP', 'operand', 'Add')) === 'add');
+}
+
+// C20 — get_network_template only names parameters that exist: the parameter
+// table, and every op('x').par.y in its Python snippets.
+{
+  const { resolveParName } = await import('../tools/td-live/client.js');
+  const { TEMPLATES } = await import('../tools/get_network_template.js');
+  const bad = [];
+  for (const [key, tpl] of Object.entries(TEMPLATES)) {
+    const typeOf = id => tpl.operators.find(o => o.id === id)?.type;
+    for (const p of tpl.parameters || []) if (!await resolveParName(typeOf(p.op), p.param)) bad.push(`${key}: ${p.op}.${p.param}`);
+    for (const { code } of tpl.pythonScripts || []) {
+      const vars = {};
+      for (const v of code.matchAll(/(\w+) = op\('(\w+)'\)/g)) vars[v[1]] = v[2];
+      for (const u of code.matchAll(/(?:op\('(\w+)'\)|\b(\w+))\.par\.(\w+)/g)) {
+        const type = typeOf(u[1] || vars[u[2]]);
+        if (type && !await resolveParName(type, u[3])) bad.push(`${key}: script ${u[1] || u[2]}.par.${u[3]}`);
+      }
+    }
+  }
+  check('C20: network template parameters exist', bad.length === 0);
+  if (bad.length) fails[fails.length - 1] += ' -> ' + bad.join('; ');
+}
+
+// C21 — Python classes mirror the docs: core members present, invented classes gone.
+{
+  const cls = n => m.getPythonClasses().find(c => c.className === n);
+  const has = (c, n) => cls(c) && [...cls(c).members, ...cls(c).methods].some(x => x.name === n);
+  check('C21: core Python API present', has('OP', 'path') && has('OP', 'cook') && has('COMP', 'create') && has('Par', 'expr')
+    && has('POP', 'saveByteArray') && has('ScriptPOP', 'loadByteArray') && has('App', 'build'));
+  check('C21b: undocumented classes absent', !cls('PythonOp') && !cls('ScriptOp'));
+  check('C21c: every class cites its docs page', m.getPythonClasses().every(c => /^https:\/\/docs\.derivative\.ca\//.test(c.url)));
+  const chop = (await T.get_python_api.handler({ class_name: 'CHOP', show_inherited: true }, ctxOps)).content[0].text;
+  check('C21d: inherited API is shown', /Inherits from:\*\* OP/.test(chop) && /Inherited from OP/.test(chop) && /`path`/.test(chop));
+}
+
+// C22 — operator output carries scripting names, and generated examples use them.
+{
+  const geo = (await T.get_operator.handler({ name: 'Geometry COMP', show_parameters: true }, ctxOps)).content[0].text;
+  check('C22: get_operator shows scripting names', /`tx` `ty` `tz`/.test(geo) && !/Range: -?∞ to ∞/.test(geo));
+  const ex = (await T.get_operator_examples.handler({ operator: 'Movie File In TOP' }, ctxOps)).content[0].text;
+  check('C22b: examples use the create token', /create\(moviefileinTOP/.test(ex));
+}
+
+// C23 — counts quoted in the docs match the data.
+{
+  const pyCount = m.getPythonClasses().length;
+  const stale = [];
+  for (const f of ['README.md', 'package.json', 'MCP-ARCHITECTURE.md']) {
+    const t = await fs.readFile(join(d, f), 'utf8');
+    if (!t.includes(String(opFiles.length))) stale.push(`${f} (operators ${opFiles.length})`);
+    if (!t.includes(String(pyCount))) stale.push(`${f} (classes ${pyCount})`);
+  }
+  check('C23: documented counts match data', stale.length === 0);
+  if (stale.length) fails[fails.length - 1] += ' -> ' + stale.join('; ');
 }
 
 // C14 GLSL output declarations

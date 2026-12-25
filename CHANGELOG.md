@@ -5,7 +5,56 @@ All notable changes to the TouchDesigner MCP Server will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased] — Live Control
+## [Unreleased]
+
+### TouchDesigner 2025.33550 refresh (2026-12-25)
+
+Brings every data file up to the current official build, **2025.33550** (Dec 6 2026, Python
+3.11.18), and tracks the active experimental series, **2026.20000** (build 2026.20987, Python
+3.14.3 free-threading). All data comes from docs.derivative.ca; nothing was tested inside a
+running copy of 2025.33550. If your project already has the bridge, paste `bootstrap.py` into
+the Textport again to update it (see `td-bridge/README.md`).
+
+**Added**
+- 16 newly mapped operators. New to the catalog: Script POP, glTF In COMP, glTF Out COMP
+  (2025.33070), Time Filter POP, Nuitrack CHOP, Nuitrack TOP (2025.33230), Color Mix POP,
+  Delaunay POP (2025.33550) and Line Thick POP. The 7 NVIDIA operators had no create token
+  because their docs pages were renamed; they can be created now.
+- The bridge listens on `127.0.0.1` only, through the Web Server DAT's `Local Address`
+  parameter, on build 2025.33070 or newer. Older builds still listen on every interface.
+- `get_operator` shows each parameter's scripting name. `get_python_api` shows the
+  inheritance chain, argument descriptions and the docs' code samples; `show_inherited`
+  now lists the inherited members and methods.
+- `td_set_parameter` adds sequence blocks as needed, so `const2value` on a Constant CHOP or
+  `vec1name` on a GLSL TOP works without pressing + in TouchDesigner first.
+- `scripts/rescrape-operators.js` (all families) and `scrape-python-class.js --refresh`, so the
+  next TouchDesigner release can be picked up with one command each.
+
+**Fixed**
+- Parameters documented on shared wiki pages were missing everywhere: Geometry COMP had 0
+  mapped parameters (now 113), and COMPs lacked translate/size, TOPs lacked
+  resolution/pixel format. All 669 operators now carry documented parameters and scripting names
+  where the docs list any, and all 669 have a create token (was 653 of 661).
+- Parameters inside sequence blocks (`const0value`, `vec0name`, ...) were missing from 117
+  operators. `td_build_glsl` set `uniname0`/`value0x`, which the GLSL TOP does not have, so
+  shaders were built without their uniforms; it now sets `vec0name`/`vec0valuex`.
+- Python classes were far from the docs: `OP` had 1 of its 107 members. All 209 classes were
+  rebuilt from their pages (1,107 members, 690 methods). The method total is lower than before
+  because inherited methods are no longer copied into every subclass.
+- Removed invented or non-class entries: `PythonOp`, `ScriptOp`, `Node`, `Network`, `Parameter`,
+  `Parent`, `Stype`, plus made-up members of `MOD`. Removed `Force POP`, which the docs redirect
+  to Force Radial POP.
+- `get_operator_examples` guessed parameter names from labels and create tokens from operator
+  names; both now come from the docs. SOP sample code called `points()`, which is a member.
+- `get_network_template` named parameters that do not exist (`brightness`, `Filter Width`,
+  `To Range Max`, ...), drove the LFO's sample rate instead of its frequency, and used a MIDI
+  callback that does not exist (`onReceiveCC`, now `onReceiveMIDI`).
+- Dependency lockfile updated within the existing version ranges, which clears the `npm audit`
+  findings for the MCP SDK (1.29.0 to 1.32.3), cross-spawn and body-parser. Those left need a
+  major upgrade of cheerio (offline doc processors only) or zod.
+- validate.js grew to 51 checks, including doc counts versus data.
+
+### Live Control
 
 Adds the ability to **drive a running TouchDesigner 2025 instance** to build operator
 networks and create visuals, using only documented TouchDesigner APIs. Researched, critiqued,
@@ -78,8 +127,7 @@ MCP) all confirmed working.
   including the rebuild path.
 - `td_build_glsl` loaded the shader via a nonexistent Text DAT `text` *parameter* (DAT
   contents are the `DAT.text` member) — now uses the new `set_text` command; uniform value
-  parameters corrected from `uniformvalue0` (not a TD parameter) to the documented
-  `value0x` slots.
+  parameters corrected from `uniformvalue0` (not a TD parameter).
 - Composite templates set menu values by label ('Add') which TD rejects — templates now
   carry scripting tokens ('add'), with label→token translation as a second line of defense.
 - validate.js exercised 3 of 21 knowledge tools only on their error paths (wrong fixture

@@ -108,7 +108,7 @@ The 3.0.0 release reworked several boot- and packaging-level concerns:
   loaded at startup nor shipped in the npm tarball; search runs entirely through the direct
   in-memory algorithm. Server boot and package size both shrink substantially.
 - **Accurate system stats** — `getSystemStats()` now reports the **real** operator count
-  (661) derived from the loaded data, fixing the prior "Ready with 0 operators" boot message.
+  (669) derived from the loaded data, fixing the prior "Ready with 0 operators" boot message.
 - **Correct npm `files` allowlist** — The package's `files` allowlist now ships the wiki JS
   data layer (`operator-data-manager.js`, `operator-data-python-api.js`, `version-filter.js`),
   fixing the published-package crash where those modules were omitted from the tarball.
@@ -152,7 +152,7 @@ td-mcp/
 │   ├── utils/
 │   │   └── version-filter.js              # Version utilities + experimental support
 │   └── data/
-│       ├── processed/                     # 661 operator JSON files
+│       ├── processed/                     # 669 operator JSON files
 │       ├── tutorials/                     # 14 tutorial JSON files
 │       ├── python-api/                    # 209 Python class JSON files
 │       ├── experimental/                  # 7 advanced technique JSON files
@@ -169,34 +169,34 @@ td-mcp/
 | Resource                  | Count  | Notes                                      |
 |---------------------------|--------|--------------------------------------------|
 | MCP Tools                 | 21     | Across 5 functional groups                 |
-| Operator JSON files       | 661    | All families: CHOP 170, TOP 147, SOP 113, POP 102, DAT 75, COMP 41, MAT 13 |
-| Python API classes        | 209    | 1,674 methods documented                   |
+| Operator JSON files       | 669    | All families: CHOP 171, TOP 148, SOP 113, POP 106, DAT 75, COMP 43, MAT 13 |
+| Python API classes        | 209    | 1,107 members, 690 methods (own, not inherited) |
 | Tutorials                 | 14     | Core, advanced dev, IPC, video/integration |
 | Workflow patterns         | 32     | With 72 common transitions                 |
 | Experimental technique files | 7   | 2,000+ lines of documented code snippets   |
 | Stable TD versions        | 7      | 099, 2019, 2020, 2021, 2022, 2023, 2025 (no official TD 2024) |
-| Experimental build series | 2      | 2025.30000 (POPs, Python 3.11.10) and 2021 Vulkan build |
+| Experimental build series | 3      | 2026.20000 (active, Python 3.14.3), 2025.30000 (POPs) and 2021 Vulkan build |
 
 ### Data Inventory
 
-#### wiki/data/processed/ (661 operator JSON files)
+#### wiki/data/processed/ (669 operator JSON files)
 
 Each operator file follows a standard schema with fields: `id`, `name`, `displayName`,
 `category`, `subcategory`, `description`, `parameters`, `tips`, `warnings`,
 `pythonExamples`, `codeExamples`, and `version`.
 
-Operator families and counts (sum = 661):
+Operator families and counts (sum = 669):
 
 | Family | Count | Description                                          |
 |--------|-------|------------------------------------------------------|
-| CHOP   | 170   | Channel Operators — audio, control signals, data streams |
-| TOP    | 147   | Texture Operators — 2D image and video processing    |
+| CHOP   | 171   | Channel Operators — audio, control signals, data streams |
+| TOP    | 148   | Texture Operators — 2D image and video processing    |
 | SOP    | 113   | Surface Operators — 3D geometry creation/manipulation |
-| POP    | 102   | Point Operators — point/particle geometry (new in TD 2025) |
+| POP    | 106   | Point Operators — point/particle geometry (new in TD 2025) |
 | DAT    | 75    | Data Operators — text, tables, and data handling     |
-| COMP   | 41    | Component Operators — UI elements and containers     |
+| COMP   | 43    | Component Operators — UI elements and containers     |
 | MAT    | 13    | Material Operators — 3D rendering materials/shaders  |
-| **Total** | **661** | All seven operator families                       |
+| **Total** | **669** | All seven operator families                       |
 
 #### wiki/data/tutorials/ (14 tutorial JSON files)
 
@@ -211,7 +211,7 @@ Operator families and counts (sum = 661):
 
 Core operator classes (CHOP, TOP, SOP, DAT, MAT, COMP), utility classes (Channel, Cell,
 Page), system classes (App, Project, Monitor), UI classes (Panel, Widget), and advanced
-feature classes (WebRTC, NDI, MIDI, OSC). Total: 209 classes, 1,674 methods. (The prior
+feature classes (WebRTC, NDI, MIDI, OSC). Total: 209 classes, 1,107 members, 690 methods; each class stores only its own API and names its parents in `inherits`. (The prior
 count of 69 double-counted the `OP` base class.)
 
 #### wiki/data/versions/ (5 JSON files)
@@ -220,7 +220,7 @@ count of 69 double-counted the `OP` base class.)
 - **operator-compatibility.json** — Per-operator addedIn/changedIn/removedIn fields
 - **python-api-compatibility.json** — Method-level version tracking
 - **release-highlights.json** — Key features and breaking changes per release, sourced from live Derivative release notes with provenance
-- **experimental-builds.json** — Experimental build series (2025.30000 POPs/Python 3.11.10 and the 2021 Vulkan build), with source provenance
+- **experimental-builds.json** — Experimental build series (the active 2026.20000 series, 2025.30000 POPs, and the 2021 Vulkan build), with source provenance
 
 #### wiki/data/experimental/ (7 JSON files)
 
@@ -239,7 +239,7 @@ Advanced TouchDesigner technique library with working code:
 #### OperatorDataManager
 
 Central documentation engine (wiki/operator-data-manager.js) that:
-- Loads 661 operator JSON files from wiki/data/processed/ at startup
+- Loads 669 operator JSON files from wiki/data/processed/ at startup
 - Manages tutorial content from wiki/data/tutorials/
 - Coordinates the Python API data manager
 - Provides the direct search algorithm (no external index dependency; the ~56 MB search index is no longer loaded at boot)
@@ -753,7 +753,7 @@ Operator data lives in `wiki/data/processed/` as JSON files. Each file follows t
 ```bash
 npx @r-spring/td-mcp
 # Expected output (on stderr) includes:
-# Ready with 661 operators, 14 tutorials, and 209 Python classes
+# Ready with 669 operators, 14 tutorials, and 209 Python classes
 # All 39 tools registered (21 knowledge + 18 live-control)
 ```
 
@@ -791,7 +791,7 @@ assistants. The separation between documentation (21 knowledge tools) and live c
 5. **Flexibility**: Support multiple transport and deployment options
 
 The TD-MCP documentation server (v3.0.0) covers the complete TouchDesigner ecosystem and is
-current with TouchDesigner 2025 (Python 3.11.10) plus the 2025.30000 experimental series:
-stable operator documentation (661 operators), Python scripting reference (209 classes),
+current with TouchDesigner 2025 (build 2025.33550, Python 3.11.18) plus the 2026.20000 experimental series:
+stable operator documentation (669 operators), Python scripting reference (209 classes),
 interactive tutorials, version history, advanced technique patterns, and experimental build
 tracking — all accessible through 39 MCP tools with no external dependencies (live control needs only a running TouchDesigner with the td-bridge component).

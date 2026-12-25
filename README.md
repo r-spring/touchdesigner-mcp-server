@@ -19,20 +19,20 @@ Right now, I'm focused on ensuring the server returns useful and accurate Python
 
 **My ultimate dream**, however, is full integration directly into TouchDesigner itself. I experimented with a web server and WebSocket approach, which sort of worked, but since the LLMs I was testing weren't generating correct Python code and kept hallucinating information while not utilizing the MCP server to its fullest potential, I've temporarily shelved this part of the project. Once it's working reliably and generating solid visualizations or networks, then full integration will be the final step!
 
-> **Update:** that integration now exists — see [Live-Control Tools](#live-control-tools-18-total). A small bridge component (`td-bridge/`) turns a running TouchDesigner into a controllable target, and 18 `td_*` MCP tools create operators, set parameters, wire connections, and render frames back to the assistant. Verified end-to-end against TouchDesigner 2025.32820.
+> **Update:** that integration now exists — see [Live-Control Tools](#live-control-tools-18-total). A small bridge component (`td-bridge/`) turns a running TouchDesigner into a controllable target, and 18 `td_*` MCP tools create operators, set parameters, wire connections, and render frames back to the assistant. Last verified in-app against TouchDesigner 2025.32820.
 
 ## Features
 
-- **661 TouchDesigner Operators** - Comprehensive documentation including 102 POP (Point Operator) entries
+- **669 TouchDesigner Operators** - Every documented parameter with its scripting name (16,000+), including 106 POP (Point Operator) entries
 - **14 Interactive Tutorials** - Comprehensive TouchDesigner learning guides
-- **209 Python API Classes** - Full Python scripting documentation with 1,674 methods
+- **209 Python API Classes** - Members, methods, arguments and code samples from the official class pages (1,107 members, 690 methods, plus inheritance)
 - **39 MCP Tools** - 21 knowledge tools (operator reference, tutorials, Python API, version system, experimental content) + 18 live-control tools that drive a running TouchDesigner
 - **32 Workflow Patterns** - Curated operator chain patterns with 72 common transitions
 
-> **Current with TouchDesigner 2025** (latest official build 2025.32820, bundled Python 3.11.10) and the **2025.30000 experimental series** (Python 3.11.10). POPs (Point Operators) are the flagship new operator family in the 2025 release — the first new operator family in over a decade.
+> **Current with TouchDesigner 2025** (latest official build 2025.33550, December 2026, bundled Python 3.11.18) and the **2026.20000 experimental series** (build 2026.20987, Python 3.14.3 free-threading). POPs (Point Operators) are the flagship new operator family in the 2025 release — the first new operator family in over a decade.
 
 ### Version System
-- **Version History** - All stable TD releases documented from 099 through 2025 (latest official build 2025.32820, Python 3.11.10)
+- **Version History** - All stable TD releases documented from 099 through 2025 (latest official build 2025.33550, Python 3.11.18)
 - **Compatibility Tracking** - Per-operator and per-method version compatibility data
 - **Python Timeline** - Full Python version history bundled with each TD release
 - **Release Highlights** - Key features and breaking changes per major release, rewritten from live Derivative sources with provenance
@@ -50,7 +50,7 @@ Right now, I'm focused on ensuring the server returns useful and accurate Python
 - **Smart Workflow Suggestions** - Port wiring, complexity ratings, and node count estimates
 
 ### Experimental Build Support
-- **Experimental Build Series** - The 2025.30000 series (POPs, Python 3.11.10) and the 2021 Vulkan experimental build, sourced from live Derivative release notes
+- **Experimental Build Series** - The active 2026.20000 series (Python 3.14.3), the 2025.30000 series that introduced POPs, and the 2021 Vulkan experimental build, sourced from live Derivative release notes
 - **Feature Flag Tables** - Opt-in/opt-out flags for each experimental series
 - **Graduation Tracking** - Which experimental features graduated into stable releases
 - **Breaking Change Logs** - Per-series breaking changes versus the stable baseline
@@ -434,7 +434,7 @@ Get detailed information about a specific experimental TD build series or the la
 
 ```
 Example: "What new features are in the latest experimental TouchDesigner build?"
-Example: "Get breaking changes for experimental series 2025.30000"
+Example: "Get breaking changes for experimental series 2026.20000"
 ```
 
 #### list_experimental_builds
@@ -457,10 +457,11 @@ Example: "Which experimental build series introduced POPs?"
 
 | Series ID | Year | Status | Headline Feature |
 |-----------|------|--------|-----------------|
+| 2026.20000 | 2026 | **Active experimental** (build 2026.20987) | Python 3.14.3 free-threading, sRGB Linear default, better POP instancing |
 | 2025.30000 | 2025 | Graduated (TD 2025) | POPs (Point Operators) flagship family, Python 3.11.10 |
 | 2021.30000 | 2021 | Graduated (TD 2022) | Vulkan becomes sole graphics API (OpenGL retired), Python 3.9.5 |
 
-Both series are sourced from the live Derivative release notes (provenance recorded in
+All series are sourced from the live Derivative release notes (provenance recorded in
 `wiki/data/versions/experimental-builds.json`). The 2025.30000 series led into the official
 2025 release; the 2021 experimental build first moved TouchDesigner to Vulkan, which became
 the default in the 2022 release.
@@ -481,7 +482,9 @@ textport once), then set the environment variables it prints:
 | `TD_MCP_TIMEOUT_MS` | `8000` | Per-request timeout (renders default to 20000) |
 
 All mutations are confined to the `/td_mcp/sandbox` COMP unless explicitly
-overridden. Verified end-to-end against TouchDesigner **2025.32820**.
+overridden. On TouchDesigner 2025.33070 or newer the bridge listens on `127.0.0.1`
+only; older builds have no such setting and listen on every interface, so block the
+port at your firewall there. Last verified in-app against TouchDesigner **2025.32820**.
 
 | Tool | Purpose |
 |------|---------|
@@ -507,14 +510,14 @@ overridden. Verified end-to-end against TouchDesigner **2025.32820**.
 
 | Category | Count | Description |
 |----------|-------|-------------|
-| **CHOP** | 170 | Channel Operators - Audio, control signals, and data streams |
-| **TOP** | 147 | Texture Operators - 2D image and video processing |
+| **CHOP** | 171 | Channel Operators - Audio, control signals, and data streams |
+| **TOP** | 148 | Texture Operators - 2D image and video processing |
 | **SOP** | 113 | Surface Operators - 3D geometry creation and manipulation |
-| **POP** | 102 | Point Operators - Point/particle geometry (new in TD 2025) |
+| **POP** | 106 | Point Operators - Point/particle geometry (new in TD 2025) |
 | **DAT** | 75 | Data Operators - Text, tables, and data handling |
-| **COMP** | 41 | Component Operators - UI elements and containers |
+| **COMP** | 43 | Component Operators - UI elements and containers |
 | **MAT** | 13 | Material Operators - 3D rendering materials and shaders |
-| **Total** | **661** | All seven operator families |
+| **Total** | **669** | All seven operator families |
 
 ## Available Tutorials
 
@@ -542,7 +545,7 @@ overridden. Verified end-to-end against TouchDesigner **2025.32820**.
 
 ## Python API Documentation
 
-The server includes documentation for **209 Python API classes** with **1,674 methods** covering:
+The server includes documentation for **209 Python API classes** with **1,107 members and 690 methods** covering:
 
 - Core operator classes (CHOP, TOP, SOP, DAT, MAT, COMP)
 - Utility classes (Channel, Cell, Page, etc.)
@@ -555,7 +558,7 @@ The server includes documentation for **209 Python API classes** with **1,674 me
 The TD-MCP server is built with:
 - **Pure MCP Implementation** - Clean stdio-based server following MCP standards
 - **Direct Search Algorithm** - Fast, reliable search without external index dependencies
-- **OperatorDataManager** - Centralized data management with 661 operators loaded into memory
+- **OperatorDataManager** - Centralized data management with 669 operators loaded into memory
 - **Local Data Processing** - All operator data is processed and served locally
 - **Modular Tool System** - Each of the 39 MCP tools is independently maintained
 - **Dual Release Track Support** - Stable releases (099–2025) and experimental build series both fully documented
@@ -589,7 +592,7 @@ td-mcp/
 │   └── list_experimental_builds.js  # List experimental series by area
 ├── wiki/                            # Documentation system
 │   ├── data/
-│   │   ├── processed/               # 661 operator JSON files
+│   │   ├── processed/               # 669 operator JSON files
 │   │   ├── tutorials/               # 14 tutorial JSON files
 │   │   ├── python-api/              # 209 Python class JSON files
 │   │   ├── experimental/            # 7 advanced technique JSON files
@@ -694,10 +697,10 @@ MIT License - See [LICENSE](LICENSE) file for details.
 ---
 
 **Current Version**: 3.0.0
-**Operators**: 661 (CHOP 170, TOP 147, SOP 113, POP 102, DAT 75, COMP 41, MAT 13)
+**Operators**: 669 (CHOP 171, TOP 148, SOP 113, POP 106, DAT 75, COMP 43, MAT 13)
 **Tutorials**: 14
 **Python API Classes**: 209
 **MCP Tools**: 39 (21 knowledge + 18 live-control)
 **Workflow Patterns**: 32
-**TouchDesigner Currency**: 2025 official (build 2025.32820, Python 3.11.10) + 2025.30000 experimental
+**TouchDesigner Currency**: 2025 official (build 2025.33550, Python 3.11.18) + 2026.20000 experimental
 **Last Updated**: August 2026
