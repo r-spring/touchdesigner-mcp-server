@@ -356,7 +356,11 @@ process.on('SIGTERM', async () => {
 });
 
 // Start the server
-main().catch(error => {
+// `td-mcp live-test` checks the live-control tools against a running TouchDesigner; anything else serves MCP.
+const start = process.argv[2] === 'live-test'
+  ? async () => { process.exitCode = await (await import('./tools/td-live/live-test.js')).run(); }
+  : main;
+start().catch(error => {
   console.error('Server failed to start:', error);
   process.exit(1);
 });
