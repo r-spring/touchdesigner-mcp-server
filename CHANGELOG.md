@@ -5,6 +5,12 @@ All notable changes to the TouchDesigner MCP Server will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+**Changed**
+- `zod` 4.6.7 and `@modelcontextprotocol/sdk` 1.32.3. This clears the zod advisory
+  (GHSA-mrhx-c7xc-m3w5). The tools and their answers are unchanged.
+
 ## [3.1.0] - 2026-12-25
 
 The first GitHub release since 2.6.1. It also carries everything listed under 3.0.0, 2.8.0 and
