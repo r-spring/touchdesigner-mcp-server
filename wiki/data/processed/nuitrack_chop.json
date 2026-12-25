@@ -1,0 +1,163 @@
+{
+  "id": "nuitrack_chop",
+  "name": "Nuitrack CHOP",
+  "displayName": "Nuitrack CHOP",
+  "category": "CHOP",
+  "subcategory": "",
+  "url": "https://docs.derivative.ca/Nuitrack_CHOP",
+  "description": "This CHOP and the Nuitrack TOP allow for depth and skeleton tracking using a variety of sensors employing the Nuitrack SDK. Refer to the Nuitrack TOP page for more information about licensing and the sensors. This CHOP provides the skeleton tracking results from the sensors.",
+  "parameters": [
+    {
+      "name": "Active",
+      "parName": "active",
+      "label": "Active",
+      "type": "Toggle",
+      "page": "Setup",
+      "description": "Make this node active or inactive for it's processing.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Sensor Name",
+      "parName": "sensor",
+      "label": "Sensor Name",
+      "type": "Menu",
+      "page": "Setup",
+      "description": "Select which sensor to connect to.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Restart",
+      "parName": "restart",
+      "label": "Restart",
+      "type": "Pulse",
+      "page": "Setup",
+      "description": "Force the sensor to restart.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Output Positions",
+      "parName": "positions",
+      "label": "Output Positions",
+      "type": "Toggle",
+      "page": "Setup",
+      "description": "Output the position values of the joints. The values are in meters.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Output Rotations",
+      "parName": "rotations",
+      "label": "Output Rotations",
+      "type": "Toggle",
+      "page": "Setup",
+      "description": "Output the absolute (not relative) rotation values of each joint.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Max Users",
+      "parName": "count",
+      "label": "Max Users",
+      "type": "Int",
+      "page": "Setup",
+      "description": "The maximum number of players that are tracked.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Time Slice",
+      "parName": "timeslice",
+      "label": "Time Slice",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Turning this on forces the channels to be \"Time Sliced\". A Time Slice is the time between the last cook frame and the current cook frame.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Scope",
+      "parName": "scope",
+      "label": "Scope",
+      "type": "StrMenu",
+      "page": "Common",
+      "description": "To determine which channels get affected, some CHOPs use a Scope string on the Common page.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Sample Rate Match",
+      "parName": "srselect",
+      "label": "Sample Rate Match",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.",
+      "isReadOnly": false,
+      "menuItems": [
+        "first",
+        "max",
+        "min",
+        "err"
+      ],
+      "menuLabels": [
+        "Resample At First Input's Rate",
+        "Resample At Maximum Rate",
+        "Resample At Minimum Rate",
+        "Error If Rates Differ"
+      ]
+    },
+    {
+      "name": "Export Method",
+      "parName": "exportmethod",
+      "label": "Export Method",
+      "type": "Menu",
+      "page": "Common",
+      "description": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.",
+      "isReadOnly": false,
+      "menuItems": [
+        "datindex",
+        "datname",
+        "autoname"
+      ],
+      "menuLabels": [
+        "DAT Table by Index",
+        "DAT Table by Name",
+        "Channel Name is Path:Parameter"
+      ]
+    },
+    {
+      "name": "Export Root",
+      "parName": "autoexportroot",
+      "label": "Export Root",
+      "type": "OP",
+      "page": "Common",
+      "description": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Export Table",
+      "parName": "exporttable",
+      "label": "Export Table",
+      "type": "DAT",
+      "page": "Common",
+      "description": "The DAT used to hold the export information when using the DAT Table Export Methods (See above).",
+      "isReadOnly": false
+    }
+  ],
+  "paramsVerified": true,
+  "summary": "",
+  "tips": [],
+  "warnings": [],
+  "relatedOperators": [],
+  "commonInputs": [],
+  "commonOutputs": [],
+  "workflowPatterns": [],
+  "keywords": [],
+  "tags": [],
+  "pythonExamples": [],
+  "codeExamples": [],
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Nuitrack_CHOP&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "parameters and description scraped from the live Nuitrack_CHOP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
+      "url": "https://docs.derivative.ca/api.php?action=parse&page=Nuitrack_CHOP&prop=wikitext",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
+}

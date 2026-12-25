@@ -3,13 +3,14 @@
   "id": "histogram_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Histogram POP takes an attribute from its input, creates an output with one attribute (Count attribute) and a specified number of points (Number of Bins parameter), and for each input point, adds 1 to one of the bins. This gives a \"frequency distribution\". It divides the entire range of values (Input Range parameter) into a series of intervals, and then counts how many values fall into each interval (bin). Values of the input that are outside the lower and upper range of the bins can be ignored, clamped to the min or max, or added to two extra bins that count values out of range. It can also output the interval start values into a separate attribute <code>BinValue</code>. By it nature, it works on a single component of a vector attribute, such as <code>P(1)</code>. You may want to first convert a vector to a float using length() in an Math POP. You can histogram point attributes or primitive attributes. The result is often viewed with a [[POP to CHOP]], or with the popViewer component which can show an attribute as a graph. The Histogram POP takes all the values of a single component attribute, for example <code>P(1)</code> and for each input point, adds 1 to a bin of the output. The output has N bins which is actually N points with one attribute <code>Count</code>. The user specifies the value that the first bin represents, and the value that the last bin represents, and using N, the Histogram POP determines the low and high values represented by each bin. Count starts at 0 for all bins, and the appropriate bin gets incremented by 1 for each input points. See also: [[Accumulate POP]], [[Analyze POP]], [[ReRange POP]]",
+  "description": "The Histogram POP takes an attribute from its input, creates an output with one attribute (Count attribute) and a specified number of points (Number of Bins parameter), and for each input point, adds 1 to one of the bins. This gives a \"frequency distribution\". It divides the entire range of values (Input Range parameter) into a series of intervals, and then counts how many values fall into each interval (bin). Values of the input that are outside the lower and upper range of the bins can be ignored, clamped to the min or max, or added to two extra bins that count values out of range. It can also output the interval start values into a separate attribute `BinValue`. By it nature, it works on a single component of a vector attribute, such as `P(1)`. You may want to first convert a vector to a float using length() in an Math POP. You can histogram point attributes or primitive attributes. The result is often viewed with a POP to CHOP, or with the popViewer component which can show an attribute as a graph. The Histogram POP takes all the values of a single component attribute, for example `P(1)` and for each input point, adds 1 to a bin of the output. The output has N bins which is actually N points with one attribute `Count`. The user specifies the value that the first bin represents, and the value that the last bin represents, and using N, the Histogram POP determines the low and high values represented by each bin. Count starts at 0 for all bins, and the appropriate bin gets incremented by 1 for each input points. See also: Accumulate POP, Analyze POP, ReRange POP",
   "parameters": [
     {
       "name": "Attribute Class",
       "parName": "attrclass",
       "label": "Attribute Class",
       "type": "Menu",
+      "page": "Histogram",
       "description": "Makes the POP operate on point attributes, vertex attributes or primitive attributes where applicable.",
       "isReadOnly": false,
       "menuItems": [
@@ -28,6 +29,7 @@
       "parName": "inputattrscope",
       "label": "Input Attribute Scope",
       "type": "StrMenu",
+      "page": "Histogram",
       "description": "Scalar input attribute or vector attribute component.",
       "isReadOnly": false
     },
@@ -36,6 +38,7 @@
       "parName": "useinputrange",
       "label": "Use Input Range",
       "type": "Toggle",
+      "page": "Histogram",
       "description": "Specify teh range of the input attribute values. Default range is 0 to the number of bins.",
       "isReadOnly": false
     },
@@ -44,19 +47,14 @@
       "parName": "inputrange",
       "label": "Input Range",
       "type": "Float",
+      "page": "Histogram",
       "description": "When used, the input range gets divided in to Number of Bins.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "inputrange1",
         "inputrange2",
         "inputrangemin",
         "inputrangemax"
-      ],
-      "menuLabels": [
-        "Input Range",
-        "Input Range",
-        "Input Range",
-        "Input Range"
       ]
     },
     {
@@ -64,6 +62,7 @@
       "parName": "outputbinval",
       "label": "Output Bin Value",
       "type": "Toggle",
+      "page": "Histogram",
       "description": "Whether to output a separate attribute with the bin values, when using an input range.",
       "isReadOnly": false
     },
@@ -72,6 +71,7 @@
       "parName": "quantize",
       "label": "Quantize",
       "type": "Menu",
+      "page": "Histogram",
       "description": "Convert values into a finite set of discrete levels.",
       "isReadOnly": false,
       "menuItems": [
@@ -90,6 +90,7 @@
       "parName": "outsiderange",
       "label": "Outside Range",
       "type": "Menu",
+      "page": "Histogram",
       "description": "Determines the behavior outside the input range.",
       "isReadOnly": false,
       "menuItems": [
@@ -108,6 +109,7 @@
       "parName": "numbins",
       "label": "Number of Bins",
       "type": "Int",
+      "page": "Histogram",
       "description": "The number of bins to sort the attribute values in.",
       "isReadOnly": false
     },
@@ -116,7 +118,35 @@
       "parName": "countattr",
       "label": "Count Attribute",
       "type": "Str",
+      "page": "Histogram",
       "description": "Sets the attribute scope when outputting the count attribute",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
       "isReadOnly": false
     }
   ],
@@ -137,13 +167,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Histogram_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Histogram_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Histogram_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

@@ -3,13 +3,14 @@
   "id": "extrude_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Extrude POP is a gives apparent \"thickness\" to line strips, triangles or quads. It copies the line strip, triangle or quad at a specifiable separation (Distance), optionally shrinks it to give a taper (Inset), and adds quads for the sides. You must pass it to a [[Normal POP]] to render it with faceted shading. Each point of the line strips can have a unique corresponding Distance of the extrusion via the Map page. See also [[Triangulate POP]].",
+  "description": "The Extrude POP is a gives apparent \"thickness\" to line strips, triangles or quads. It copies the line strip, triangle or quad at a specifiable separation (Distance), optionally shrinks it to give a taper (Inset), and adds quads for the sides. You must pass it to a Normal POP to render it with faceted shading. Each point of the line strips can have a unique corresponding Distance of the extrusion via the Map page. See also Triangulate POP.",
   "parameters": [
     {
       "name": "Group",
       "parName": "group",
       "label": "Group",
       "type": "StrMenu",
+      "page": "Extrude",
       "description": "If there are input groups, specifying a group name in this field will cause this POP to act only upon the group specified.",
       "isReadOnly": false
     },
@@ -18,6 +19,7 @@
       "parName": "axis",
       "label": "Axis",
       "type": "Menu",
+      "page": "Extrude",
       "description": "",
       "isReadOnly": false,
       "menuItems": [
@@ -38,6 +40,7 @@
       "parName": "distance",
       "label": "Distance",
       "type": "Float",
+      "page": "Extrude",
       "description": "Sets the distance to extrude",
       "isReadOnly": false
     },
@@ -46,6 +49,7 @@
       "parName": "taper",
       "label": "Taper",
       "type": "Float",
+      "page": "Extrude",
       "description": "Applies a scaling factor to extruded geometry.",
       "isReadOnly": false
     },
@@ -54,6 +58,7 @@
       "parName": "peredge",
       "label": "Per Edge",
       "type": "Toggle",
+      "page": "Extrude",
       "description": "When on, faces are extruded as a group instead of individually. Useful in particular when extruding an input group.",
       "isReadOnly": false
     },
@@ -62,6 +67,7 @@
       "parName": "maxprimsperpoint",
       "label": "Max Primitives per Point",
       "type": "Int",
+      "page": "Extrude",
       "description": "Used to allocate temporary storage when Keep Faces Connected is on, it should be set to the maximum number a primitives a point can be a part of in the input geometry.",
       "isReadOnly": false
     },
@@ -70,6 +76,7 @@
       "parName": "normal",
       "label": "Normal",
       "type": "Menu",
+      "page": "Extrude",
       "description": "",
       "isReadOnly": false,
       "menuItems": [
@@ -88,6 +95,7 @@
       "parName": "cpureadback",
       "label": "Copy Topology Info Back to CPU",
       "type": "Toggle",
+      "page": "Extrude",
       "description": "Enable copying the point count and topology information held on the GPU to the CPU.",
       "isReadOnly": false
     },
@@ -96,22 +104,94 @@
       "parName": "map",
       "label": "Mapping",
       "type": "Sequence",
+      "page": "Map",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "OP",
+      "parName": "map0op",
+      "label": "OP",
+      "type": "POP",
+      "page": "Map",
       "description": "",
       "isReadOnly": false,
+      "sequence": "map"
+    },
+    {
+      "name": "Element",
+      "parName": "map0element",
+      "label": "Element",
+      "type": "StrMenu",
+      "page": "Map",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "map"
+    },
+    {
+      "name": "Target Parameter",
+      "parName": "map0parm",
+      "label": "Target Parameter",
+      "type": "StrMenu",
+      "page": "Map",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "map",
       "menuItems": [
         "distance",
-        "taper",
+        "taper"
+      ],
+      "menuLabels": [
+        "distance (Distance)",
+        "taper (Taper)"
+      ]
+    },
+    {
+      "name": "Combine Operation",
+      "parName": "map0combineop",
+      "label": "Combine Operation",
+      "type": "Menu",
+      "page": "Map",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "map",
+      "menuItems": [
         "set",
         "mult",
         "add"
       ],
       "menuLabels": [
-        "distance (Distance)",
-        "taper (Taper)",
         "Set",
         "Multiply",
         "Add"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -131,13 +211,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Extrude_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Extrude_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Extrude_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

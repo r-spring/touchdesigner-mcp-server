@@ -3,13 +3,14 @@
   "id": "projection_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Projection POP takes a float3 3D spatial attribute, like <code>P</code>, and outputs to a float3 attribute, transforming the attribute between cartesian (orthographic), polar, cylindrical, and perspective coordinate systems. For example, all the the points in cartesian X, Y and Z format can be converted into a polar longitude/latitude/radius format. The menu From Coordinate System lets you choose how to interpret the 3 numbers of the input attribute: * Cartesian treats the 3 numbers of the float3 attribute as X, Y and Z in the usual 3D \"orthogonal\" coordinate space. (In TouchDesigner X is horizontal left-to-right, Y is vertical bottom to top. Z is along line of sight distant to near.) * Spherical treats the three numbers of the attribute as longitude, latitude and radius, assuming the axis is the vertical Y axis. * Cylindrical treats the 3 numbers of the attribute as latitude (angle around Y), Y value and a radius. * Screen Space is a perspective form along the Z axis - you need to specify additional camera/perspective info. 0,0 is the bottom left corner, 1, 1 is top right. * Normalized Device Coordinates (NDC) - For points within the field of view, the first and second components are between -1 and 1 where 0,0 is at the center. The third component is between 0 and 1 (as re-ranged to the Near and Far distances). The menu To Coordinate System lets you choose what form you want the 3 numbers of the output attribute to be in. The angles can be expressed in * Degrees in the usual graphics standard (360 is a full rotation), or * Radians (Pi 3.14157 is one full rotation) * Cycles (value of 1 means one full 360 degrees rotation) * Normalized - a 0-1 normalized form which, like Spherical longitude is like a wraparound: looking along the -Z axis, the value is 0 at the back, .25 the left, .5 is face-on, .75 at the right, and 1 at the back. For latitude the value goes from 0 at the south pole and 1 at the north pole. This is used for mapping a texture on a sphere sometimes. See also tbe [[Sphere POP]], [[Tube POP]], [[Normalize POP]] and the [[Texture Map POP]].",
+  "description": "The Projection POP takes a float3 3D spatial attribute, like `P`, and outputs to a float3 attribute, transforming the attribute between cartesian (orthographic), polar, cylindrical, and perspective coordinate systems. For example, all the the points in cartesian X, Y and Z format can be converted into a polar longitude/latitude/radius format. The menu From Coordinate System lets you choose how to interpret the 3 numbers of the input attribute: * Cartesian treats the 3 numbers of the float3 attribute as X, Y and Z in the usual 3D \"orthogonal\" coordinate space. (In TouchDesigner X is horizontal left-to-right, Y is vertical bottom to top. Z is along line of sight distant to near.) * Spherical treats the three numbers of the attribute as longitude, latitude and radius, assuming the axis is the vertical Y axis. * Cylindrical treats the 3 numbers of the attribute as latitude (angle around Y), Y value and a radius. * Screen Space is a perspective form along the Z axis - you need to specify additional camera/perspective info. 0,0 is the bottom left corner, 1, 1 is top right. * Normalized Device Coordinates (NDC) - For points within the field of view, the first and second components are between -1 and 1 where 0,0 is at the center. The third component is between 0 and 1 (as re-ranged to the Near and Far distances). The menu To Coordinate System lets you choose what form you want the 3 numbers of the output attribute to be in. The angles can be expressed in * Degrees in the usual graphics standard (360 is a full rotation), or * Radians (Pi 3.14157 is one full rotation) * Cycles (value of 1 means one full 360 degrees rotation) * Normalized - a 0-1 normalized form which, like Spherical longitude is like a wraparound: looking along the -Z axis, the value is 0 at the back, .25 the left, .5 is face-on, .75 at the right, and 1 at the back. For latitude the value goes from 0 at the south pole and 1 at the north pole. This is used for mapping a texture on a sphere sometimes. See also tbe Sphere POP, Tube POP, Normalize POP and the Texture Map POP.",
   "parameters": [
     {
       "name": "Attribute Class",
       "parName": "attrclass",
       "label": "Attribute Class",
       "type": "Menu",
+      "page": "Projection",
       "description": "Makes the POP operate on point attributes, vertex attributes or primitive attributes where applicable.",
       "isReadOnly": false,
       "menuItems": [
@@ -28,6 +29,7 @@
       "parName": "group",
       "label": "Group",
       "type": "StrMenu",
+      "page": "Projection",
       "description": "If there are input groups, specifying a group name in this field will cause this POP to act only upon the group specified.",
       "isReadOnly": false
     },
@@ -36,6 +38,7 @@
       "parName": "inputattrscope",
       "label": "Input Attribute Scope",
       "type": "StrMenu",
+      "page": "Projection",
       "description": "Input's attributes you want to affect within the chosen attribute class, or attribute components.",
       "isReadOnly": false
     },
@@ -44,6 +47,7 @@
       "parName": "fromcoordsys",
       "label": "From Coordinate System",
       "type": "Menu",
+      "page": "Projection",
       "description": "The coordinate system to convert from.",
       "isReadOnly": false,
       "menuItems": [
@@ -66,6 +70,7 @@
       "parName": "tocoordsys",
       "label": "To Coordinate System",
       "type": "Menu",
+      "page": "Projection",
       "description": "Specifies the target coordinate system for the operation.",
       "isReadOnly": false,
       "menuItems": [
@@ -88,6 +93,7 @@
       "parName": "angunit",
       "label": "Angle Units",
       "type": "Menu",
+      "page": "Projection",
       "description": "The unit for the angles, when some of the coordinates are angles in the source or destination coordinate system.",
       "isReadOnly": false,
       "menuItems": [
@@ -108,6 +114,7 @@
       "parName": "camera",
       "label": "Camera",
       "type": "Object",
+      "page": "Projection",
       "description": "Specify the camera component.",
       "isReadOnly": false
     },
@@ -116,6 +123,7 @@
       "parName": "aspectcorrectuv",
       "label": "Aspect Correct UVs",
       "type": "Toggle",
+      "page": "Projection",
       "description": "Whether respect the aspec ratio for the projection.",
       "isReadOnly": false
     },
@@ -124,15 +132,12 @@
       "parName": "aspect",
       "label": "Aspect Ratio",
       "type": "XYZW",
+      "page": "Projection",
       "description": "The aspect ratio of the camera projection.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "aspectx",
         "aspecty"
-      ],
-      "menuLabels": [
-        "Aspect Ratio",
-        "Aspect Ratio"
       ]
     },
     {
@@ -140,6 +145,7 @@
       "parName": "fov",
       "label": "Horizontal FOV",
       "type": "Float",
+      "page": "Projection",
       "description": "Horizontal field of view when source or destination coordinate system is screen space or normalized device coordinates.",
       "isReadOnly": false
     },
@@ -148,6 +154,7 @@
       "parName": "depthnear",
       "label": "Near Depth",
       "type": "Float",
+      "page": "Projection",
       "description": "Depth of the near clipping plane.",
       "isReadOnly": false
     },
@@ -156,6 +163,7 @@
       "parName": "depthfar",
       "label": "Far Depth",
       "type": "Float",
+      "page": "Projection",
       "description": "Depth of the far clipping plane.",
       "isReadOnly": false
     },
@@ -164,6 +172,7 @@
       "parName": "outputattrscope",
       "label": "Output Attribute Scope",
       "type": "StrMenu",
+      "page": "Projection",
       "description": "Name of attribute to output (can choose components of attribute), can choose from menu.",
       "isReadOnly": false,
       "menuItems": [
@@ -216,6 +225,33 @@
         "Default Value",
         "Default Value"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -235,13 +271,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Projection_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Projection_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Projection_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

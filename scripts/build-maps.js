@@ -10,9 +10,9 @@
  * Deterministic, verify-or-omit: a page that fails to fetch or lacks opClass is logged, never guessed.
  */
 import { promises as fs } from 'fs';
-import { join, dirname, basename } from 'path';
+import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { fetchWikitext, findTemplateBlocks, parseFields } from './scrape-operator.js';
+import { fetchWikitext, parseWikitext } from './scrape-operator.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PROCESSED = join(__dirname, '..', 'wiki', 'data', 'processed');
@@ -21,7 +21,7 @@ const STAMP = process.argv[2] || '2026-06-26T00:00:00.000Z';
 const CONCURRENCY = 8;
 
 function titleFor(j) {
-  if (j.sourceFile) return basename(j.sourceFile).replace(/\.html?$/i, '').replace(/^Experimental[-:]/i, '');
+  if (j.sourceFile) return j.sourceFile.split(/[\\/]/).pop().replace(/\.html?$/i, '').replace(/^Experimental[-:]/i, '');
   if (j.name) return j.name.trim().replace(/^Experimental[-:]\s*/i, '').replace(/\s+/g, '_');
   return null;
 }
@@ -39,31 +39,39 @@ async function main() {
     if (!title) { report.failed.push(f + ' (no title)'); return; }
     try {
       const wt = await fetchWikitext(title);
-      const opClass = (wt.match(/\|\s*opClass\s*=\s*([A-Za-z0-9_]+)/) || [])[1];
+      const opClass = (wt.match(/\|\s*opClass\s*=\s*(?:Experimental:)?([A-Za-z0-9_]+)/) || [])[1];
       const createType = opClass ? opClass.replace(/_Class$/, '') : null;
       if (!createType) report.noOpClass.push(id);
-      // parameters: label -> {parName, type, menu}
+      // label -> {parName, type, menu}; also indexed by parName. The operator's own pages come
+      // before shared ones, so on a duplicate label the first definition wins.
       const params = {};
-      for (const block of findTemplateBlocks(wt, 'Parameter')) {
-        const pf = parseFields(block);
-        const parName = (pf.parName || '').trim();
-        if (!parName) continue;
-        const label = (pf.parLabel || parName).trim();
-        const entry = { parName, type: (pf.parType || '').trim() };
-        const items = findTemplateBlocks(block, 'ParameterItem');
-        if (items.length) {
+      const parsed = parseWikitext(wt).parameters;
+      const byParName = {};
+      const addLabel = (label, entry) => { if (label && !params[label]) params[label] = entry; };
+      // Parameters inside sequence blocks have generic labels ("Name", "Value"), so they claim labels last.
+      for (const p of [...parsed.filter(q => !q.sequence), ...parsed.filter(q => q.sequence)]) {
+        const label = p.label || p.name;
+        const entry = { parName: p.name, type: p.type };
+        if (p.sequence) entry.sequence = p.sequence;
+        if (p.menuItems) {
           entry.menu = {};
-          for (const it of items) {
-            const itf = parseFields(it);
-            const il = (itf.itemLabel || itf.itemName || '').trim();
-            const iv = (itf.itemName || '').trim();
-            if (iv) entry.menu[il || iv] = iv;
+          for (const mi of p.menuItems) if (mi.name) entry.menu[mi.label || mi.name] = mi.name;
+        }
+        if (p.components) {
+          entry.components = p.components.map(c => c.name);
+          for (const c of p.components) {
+            if (c.name === p.name) continue;                // compound lists may repeat the parameter itself
+            const ce = { parName: c.name, type: p.type, componentOf: p.name };
+            if (p.sequence) ce.sequence = p.sequence;
+            byParName[c.name] = ce;
+            addLabel(`${label} ${c.label || c.name.slice(p.name.length).toUpperCase()}`, ce);
+            if (c.label && c.label.length > 3) addLabel(c.label, ce);
           }
         }
-        params[label] = entry;
-        // also index by parName so either resolves
-        if (parName !== label) params[parName] = entry;
+        byParName[p.name] = entry;
+        addLabel(label, entry);
       }
+      Object.assign(params, byParName);                   // an exact scripting name always resolves to itself
       map[id] = {
         name: j.name, family: j.category, createType,
         url: `https://docs.derivative.ca/${title}`,

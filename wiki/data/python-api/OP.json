@@ -1,584 +1,1333 @@
 {
   "className": "OP",
   "displayName": "OP Class",
-  "description": "The OP class defines a reference to a single operator.",
   "category": "General",
-  "fileName": "OP_Class.htm",
+  "description": "The OP class defines a reference to a single operator.",
   "members": [
     {
+      "name": "name",
+      "returnType": "str",
+      "readOnly": false,
+      "description": "Get or set the operator name."
+    },
+    {
+      "name": "base",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Returns the beginning portion of the name occurring before any digits."
+    },
+    {
+      "name": "digits",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "Returns the numeric value of the last consecutive group of digits in the name, or None if not found. The digits can be in the middle of the name if there are none at the end of the name."
+    },
+    {
+      "name": "path",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Full path to the operator."
+    },
+    {
+      "name": "id",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "Unique id for the operator. This id can also be passed to the op() and ops() shortcuts. Id's are not consistent when a file is re-opened, and will change if the OP is copied/pasted, changes OP types, deleted/undone. The id will not change if the OP is renamed though. Its data type is integer."
+    },
+    {
+      "name": "op",
+      "returnType": "OPShortcut",
+      "readOnly": true,
+      "description": "The operator finder object, for accessing operators through paths or shortcuts. Note: a version of this method that searches relative to '/' is also in the global td module. `op(pattern1, pattern2..., includeUtility=False)` &rarr; OP or None Returns the first OP whose path matches the given pattern, relative to the inside of this operator. Will return None if nothing is found. Multiple patterns may be specified which are all added to the search. Numeric OP ids may also be used. * `pattern` - Can be string following the Pattern Matching rules, specifying which OP to return, or an integer, which must be an OP Id. Multiple patterns can be given, the first matching OP will be returned. * `includeUtility` (Optional) - if True, allow Utility nodes to be returned. If False, Utility operators will be ignored. `op.shortcut` &rarr; `OP` :An operator specified with by a Global OP Shortcut. If no operator exists an exception is raised. These shortcuts are global, and must be unique. That is, cutting and pasting an operator with a Global OP Shortcut specified will lead to a name conflict. One shortcut must be renamed in that case. Furthermore, only components can be given Global OP Shortcuts. :*`shortcut` - Corresponds to the Global OP Shortcut parameter specified in the target operator. To list all Global OP Shortcuts:",
+      "examples": [
+        "b = op('project1')\nb = op('foot*', 'hand*') #comma separated\nb = op('foot* hand*')  #space separated\nb = op(154)",
+        "b = op.Videoplayer",
+        "for x in op:\n\tprint(x)"
+      ]
+    },
+    {
+      "name": "opex",
+      "returnType": "OPEXShortcut",
+      "readOnly": true,
+      "description": "An operator finder object, for accessing operators through paths or shortcuts. Works like the op() shortcut method, except it will raise an exception if it fails to find the node instead of returning None as op() does. This is now the recommended way to get nodes in parameter expressions, as the error will be more useful than, for example, `NoneType has no attribute \"par\"`, that is often seen when using op(). Note: a version of this method that searches relative to '/' is also in the global td module. `op(pattern1, pattern2..., includeUtility=False)` &rarr; OP Returns the first OP whose path matches the given pattern, relative to the inside of this operator. Will return None if nothing is found. Multiple patterns may be specified which are all added to the search. Numeric OP ids may also be used. * `pattern` - Can be string following the Pattern Matching rules, specifying which OP to return, or an integer, which must be an OP Id. Multiple patterns can be given, the first matching OP will be returned. * `includeUtility` (Optional) - if True, allow Utility nodes to be returned. If False, Utility operators will be ignored."
+    },
+    {
+      "name": "parent",
+      "returnType": "ParentShortcut",
+      "readOnly": true,
+      "description": "The Parent Shortcut object, for accessing parent components through indices or shortcuts. Note: a version of this method that searches relative to the current operator is also in the global td module. parent(n) &rarr; OP or None The nth parent of this operator. If n not specified, returns the parent. If n = 2, returns the parent of the parent, etc. If no parent exists at that level, None is returned. *n - (Optional) n is the number of levels up to climb. When n = 1 it will return the operator's parent. parent.shortcut &rarr; OP A parent component specified with a shortcut. If no parent exists an exception is raised. *shortcut - Corresponds to the Parent Shortcut parameter specified in the target parent. See also Parent Shortcut for more examples.",
+      "examples": [
+        "p = parent(2) #grandfather",
+        "n = parent.Videoplayer"
+      ]
+    },
+    {
+      "name": "iop",
+      "returnType": "IOPShortcut",
+      "readOnly": true,
+      "description": "The Internal Operator Shortcut object, for accessing internal shortcuts. See also Internal Operators. Note: a version of this method that searches relative to the current operator is also in the global td Module."
+    },
+    {
+      "name": "ipar",
+      "returnType": "IparShortcut",
+      "readOnly": true,
+      "description": "The Internal Operator Parameter Shortcut object, for accessing internal shortcuts. See also Internal Parameters. Note: a version of this method that searches relative to the current operator is also in the global td Module."
+    },
+    {
       "name": "valid",
-      "id": "content",
       "returnType": "bool",
       "readOnly": true,
-      "description": ""
+      "description": "True if the referenced operator currently exists, False if it has been deleted."
+    },
+    {
+      "name": "supported",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if supported on the current Operating System."
+    },
+    {
+      "name": "passive",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "If true, operator will not cook before its access methods are called. To use a passive version of an operator n, use passive(n)."
+    },
+    {
+      "name": "time",
+      "returnType": "OP",
+      "readOnly": true,
+      "description": "Time Component that defines the operator's time reference."
+    },
+    {
+      "name": "ext",
+      "returnType": "Ext",
+      "readOnly": true,
+      "description": "Object that searches for parent extensions.",
+      "examples": [
+        "me.ext.MyClass"
+      ]
+    },
+    {
+      "name": "mod",
+      "returnType": "MOD",
+      "readOnly": true,
+      "description": "Get a module on demand object that searches for DAT modules relative to this operator."
+    },
+    {
+      "name": "fileFolder",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Returns the folder where this node is saved."
+    },
+    {
+      "name": "filePath",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Returns the file location of this node."
+    },
+    {
+      "name": "replicator",
+      "returnType": "OP|None",
+      "readOnly": true,
+      "description": "The replicatorCOMP that created this operator, if any."
+    },
+    {
+      "name": "storage",
+      "returnType": "dict",
+      "readOnly": true,
+      "description": "Storage is dictionary associated with this operator. Values stored in this dictionary are persistent, and saved with the operator. The dictionary attribute is read only, but not its contents. Its contents may be manipulated directly with methods such as OP.fetch() or OP.store() described below, or examined with an Examine DAT."
+    },
+    {
+      "name": "tags",
+      "returnType": "set",
+      "readOnly": false,
+      "description": "Get or set a set of user defined strings. Tags can be searched using OP.findChildren() and the OP Find DAT. The set is a regular python set, and can be accessed accordingly:",
+      "examples": [
+        "n.tags = ['effect', 'image filter']\nn.tags.add('darken')"
+      ]
+    },
+    {
+      "name": "children",
+      "returnType": "List[OP]",
+      "readOnly": true,
+      "description": "A list of operators contained within this operator. Only component operators have children, otherwise an empty list is returned."
+    },
+    {
+      "name": "numChildren",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "Returns the number of children contained within the operator. Only component operators have children."
+    },
+    {
+      "name": "numChildrenRecursive",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "Returns the number of operators contained recursively within this operator. Only component operators have children."
+    },
+    {
+      "name": "enclosedBy",
+      "returnType": "List[annotateCOMP]",
+      "readOnly": true,
+      "description": "The (possibly empty) list of Annotate operators enclosing this node. See also AnnotateCOMP.enclosedOPs."
+    },
+    {
+      "name": "par",
+      "returnType": "ParCollection",
+      "readOnly": true,
+      "description": "An intermediate parameter collection object, from which a specific parameter can be found.",
+      "examples": [
+        "n.par.tx\n# or\nn.par['tx']"
+      ]
+    },
+    {
+      "name": "parGroup",
+      "returnType": "ParGroupCollection",
+      "readOnly": true,
+      "description": "An intermediate parameter collection object, from which a specific parameter group can be found.",
+      "examples": [
+        "n.parGroup.t\n# or\nn.parGroup['t']"
+      ]
+    },
+    {
+      "name": "curPar",
+      "returnType": "Par",
+      "readOnly": true,
+      "description": "The parameter currently being evaluated. Can be used in a parameter expression to reference itself. An easy way to see this is to put the expression `curPar.name` in any string parameter."
+    },
+    {
+      "name": "builtinPars",
+      "returnType": "List[Par]",
+      "readOnly": true,
+      "description": "A list of all built-in parameters."
+    },
+    {
+      "name": "customPars",
+      "returnType": "List[Par]",
+      "readOnly": true,
+      "description": "A list of all custom parameters."
+    },
+    {
+      "name": "customParGroups",
+      "returnType": "List[ParGroup]",
+      "readOnly": true,
+      "description": "A list of all ParGroups, where a ParGroup is a set of parameters all drawn on the same line of a dialog, sharing the same label."
+    },
+    {
+      "name": "seq",
+      "returnType": "SequenceCollection",
+      "readOnly": true,
+      "description": "An intermediate sequence collection object, from which a specific sequence can be found.",
+      "examples": [
+        "comp.seq.ext\n# or\ncomp.seq['ext']"
+      ]
+    },
+    {
+      "name": "curBlock",
+      "returnType": "SequenceBlock",
+      "readOnly": true,
+      "description": "The SequenceBlock of the parameter currently being evaluated. Can be used in a parameter expression to reference itself."
+    },
+    {
+      "name": "curSeq",
+      "returnType": "Sequence",
+      "readOnly": true,
+      "description": "The Sequence of the parameter currently being evaluated. Can be used in a parameter expression to reference itself."
+    },
+    {
+      "name": "pages",
+      "returnType": "List[Page]",
+      "readOnly": true,
+      "description": "A list of all built-in pages."
+    },
+    {
+      "name": "customPages",
+      "returnType": "List[Page]",
+      "readOnly": true,
+      "description": "A list of all custom pages."
+    },
+    {
+      "name": "currentPage",
+      "returnType": "Page",
+      "readOnly": false,
+      "description": "Get or set the currently displayed parameter page. It can be set by setting it to another page or a string label.",
+      "examples": [
+        "n.currentPage = 'Common'"
+      ]
+    },
+    {
+      "name": "customTuplets",
+      "returnType": "List[Tuple[Par]]",
+      "readOnly": true,
+      "description": "A list of all parameter tuplets, where a tuplet is a set of parameters all drawn on the same line of a dialog, sharing the same label."
+    },
+    {
+      "name": "activeViewer",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set Viewer Active Flag."
+    },
+    {
+      "name": "allowCooking",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set Cooking Flag. Only COMPs can disable this flag."
+    },
+    {
+      "name": "bypass",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set Bypass Flag."
+    },
+    {
+      "name": "cloneImmune",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set Clone Immune Flag."
+    },
+    {
+      "name": "current",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set Current Flag."
+    },
+    {
+      "name": "display",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set Display Flag."
+    },
+    {
+      "name": "expose",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set the Expose Flag which hides a node from view in a network."
+    },
+    {
+      "name": "lock",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set Lock Flag."
+    },
+    {
+      "name": "selected",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set Selected Flag. This controls if the node is part of the network selection. (yellow box around it)."
+    },
+    {
+      "name": "python",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set parameter expression language as python."
+    },
+    {
+      "name": "render",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set Render Flag."
+    },
+    {
+      "name": "showCustomOnly",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set the Show Custom Only Flag which controls whether or not non custom parameters are display in parameter dialogs."
+    },
+    {
+      "name": "showDocked",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set Show Docked Flag. This controls whether this node is visible or hidden when it is docked to another node."
+    },
+    {
+      "name": "viewer",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set Viewer Flag."
+    },
+    {
+      "name": "color",
+      "returnType": "tuple[float, float, float]",
+      "readOnly": false,
+      "description": "Get or set color value, expressed as a 3-tuple, representing its red, green, blue values. To convert between color spaces, use the built in colorsys module."
+    },
+    {
+      "name": "comment",
+      "returnType": "str",
+      "readOnly": false,
+      "description": "Get or set comment string."
+    },
+    {
+      "name": "nodeHeight",
+      "returnType": "int",
+      "readOnly": false,
+      "description": "Get or set node height, expressed in network editor units."
+    },
+    {
+      "name": "nodeWidth",
+      "returnType": "int",
+      "readOnly": false,
+      "description": "Get or set node width, expressed in network editor units."
+    },
+    {
+      "name": "nodeX",
+      "returnType": "int",
+      "readOnly": false,
+      "description": "Get or set node X value, expressed in network editor units, measured from its left edge."
+    },
+    {
+      "name": "nodeY",
+      "returnType": "int",
+      "readOnly": false,
+      "description": "Get or set node Y value, expressed in network editor units, measured from its bottom edge."
+    },
+    {
+      "name": "nodeCenterX",
+      "returnType": "int",
+      "readOnly": false,
+      "description": "Get or set node X value, expressed in network editor units, measured from its center."
+    },
+    {
+      "name": "nodeCenterY",
+      "returnType": "int",
+      "readOnly": false,
+      "description": "Get or set node Y value, expressed in network editor units, measured from its center."
+    },
+    {
+      "name": "dock",
+      "returnType": "OP",
+      "readOnly": false,
+      "description": "Get or set the operator this operator is docked to. To clear docking, set this member to None."
+    },
+    {
+      "name": "docked",
+      "returnType": "List[OP]",
+      "readOnly": true,
+      "description": "The (possibly empty) list of operators docked to this node."
+    },
+    {
+      "name": "inputs",
+      "returnType": "List[OP]",
+      "readOnly": true,
+      "description": "List of input operators (via left side connectors) to this operator. To get the number of inputs, use len(OP.inputs)."
+    },
+    {
+      "name": "outputs",
+      "returnType": "List[OP]",
+      "readOnly": true,
+      "description": "List of output operators (via right side connectors) from this operator."
+    },
+    {
+      "name": "inputConnectors",
+      "returnType": "List[Connector]",
+      "readOnly": true,
+      "description": "List of input connectors (on the left side) associated with this operator."
+    },
+    {
+      "name": "outputConnectors",
+      "returnType": "List[Connector]",
+      "readOnly": true,
+      "description": "List of output connectors (on the right side) associated with this operator."
+    },
+    {
+      "name": "cookFrame",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "Last frame at which this operator cooked."
+    },
+    {
+      "name": "cookTime",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "Deprecated Duration of the last measured cook (in milliseconds)."
+    },
+    {
+      "name": "cpuCookTime",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "Duration of the last measured cook in CPU time (in milliseconds)."
+    },
+    {
+      "name": "cookAbsFrame",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "Last absolute frame at which this operator cooked."
+    },
+    {
+      "name": "cookStartTime",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "Last offset from frame start at which this operator cook began, expressed in milliseconds."
+    },
+    {
+      "name": "cookEndTime",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "Last offset from frame start at which this operator cook ended, expressed in milliseconds. Other operators may have cooked between the start and end time. See the cookTime member for this operator's specific cook duration."
+    },
+    {
+      "name": "cookedThisFrame",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True when this operator has cooked this frame."
+    },
+    {
+      "name": "cookedPreviousFrame",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True when this operator has cooked the previous frame."
+    },
+    {
+      "name": "childrenCookTime",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "Deprecated The total accumulated cook time of all children of this operator during the last frame. Zero if the operator is not a COMP and/or has no children."
+    },
+    {
+      "name": "childrenCPUCookTime",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "The total accumulated cook time of all children of this operator during the last frame. Zero if the operator is not a COMP and/or has no children."
+    },
+    {
+      "name": "childrenCookAbsFrame",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "Deprecated The absolute frame on which childrenCookTime is based."
+    },
+    {
+      "name": "childrenCPUCookAbsFrame",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "The absolute frame on which childrenCPUCookTime is based."
+    },
+    {
+      "name": "gpuCookTime",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "Duration of GPU operations during the last measured cook (in milliseconds)."
+    },
+    {
+      "name": "childrenGPUCookTime",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "The total accumulated GPU cook time of all children of this operator during the last frame. Zero if the operator is not a COMP and/or has no children."
+    },
+    {
+      "name": "childrenGPUCookAbsFrame",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "The absolute frame on which childrenGPUCookTime is based."
+    },
+    {
+      "name": "totalCooks",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "Number of times the operator has cooked."
+    },
+    {
+      "name": "cpuMemory",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The approximate amount of CPU memory this Operator is using, in bytes."
+    },
+    {
+      "name": "gpuMemory",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The amount of GPU memory this OP is using, in bytes."
+    },
+    {
+      "name": "type",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Operator type as a string. Example: 'oscin'."
+    },
+    {
+      "name": "subType",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Operator subtype. Currently only implemented for components. May be one of: 'panel', 'object', or empty string in the case of base components."
+    },
+    {
+      "name": "opType",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Python operator class type, as a string. Example: 'oscinCHOP'. Can be used with COMP.create() method."
+    },
+    {
+      "name": "label",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Operator type label. Example: 'OSC In'."
+    },
+    {
+      "name": "icon",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Get the letters used to create the operator's icon."
+    },
+    {
+      "name": "family",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Operator family. Example: CHOP. Use the global dictionary families for a list of each operator type."
+    },
+    {
+      "name": "isFilter",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if operator is a filter, false if it is a generator."
+    },
+    {
+      "name": "minInputs",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "Minimum number of inputs to the operator."
+    },
+    {
+      "name": "maxInputs",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "Maximum number of inputs to the operator."
+    },
+    {
+      "name": "isMultiInputs",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if inputs are ordered, false otherwise. Operators with an arbitrary number of inputs have unordered inputs, example Merge CHOP."
+    },
+    {
+      "name": "visibleLevel",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "Visibility level of the operator. For example, expert operators have visibility level 1, regular operators have visibility level 0."
+    },
+    {
+      "name": "isBase",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if the operator is a Base (miscellaneous) component."
+    },
+    {
+      "name": "isCHOP",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if the operator is a CHOP."
+    },
+    {
+      "name": "isCOMP",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if the operator is a component."
+    },
+    {
+      "name": "isDAT",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if the operator is a DAT."
+    },
+    {
+      "name": "isMAT",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if the operator is a Material."
+    },
+    {
+      "name": "isObject",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if the operator is an object."
+    },
+    {
+      "name": "isPanel",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if the operator is a Panel."
+    },
+    {
+      "name": "isSOP",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if the operator is a SOP."
+    },
+    {
+      "name": "isTOP",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if the operators is a TOP."
+    },
+    {
+      "name": "isPOP",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if the operators is a POP."
+    },
+    {
+      "name": "isCustom",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if the operators is a Custom Operator."
+    },
+    {
+      "name": "licenseType",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Type of License required for the operator."
     }
   ],
   "methods": [
     {
-      "name": "op",
-      "parameters": [
-        {
-          "name": "pattern1",
-          "type": "Any"
-        },
-        {
-          "name": "pattern2...",
-          "type": "Any"
-        },
-        {
-          "name": "includeUtility=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "OP  or None ",
-      "signature": "op(pattern1, pattern2..., includeUtility=False)"
-    },
-    {
-      "name": "parent",
-      "parameters": [
-        {
-          "name": "n",
-          "type": "Any"
-        }
-      ],
-      "returns": "OP or None ",
-      "signature": "parent(n)"
-    },
-    {
       "name": "pars",
+      "signature": "pars(pattern)",
+      "returns": "list[Par]",
       "parameters": [
         {
           "name": "pattern",
-          "type": "Any"
+          "type": "Any",
+          "description": "Is a string following the Pattern Matching rules, specifying which parameters to return."
         }
       ],
-      "returns": "list :",
-      "signature": "pars(pattern)"
+      "description": "Returns a (possibly empty) list of parameter objects that match the pattern. Note: If searching for a single parameter given a name, it's much more efficient to use the subscript operator. For example:",
+      "examples": [
+        "newlist = op('geo1').pars('t?', 'r?', 's?') #translate/rotate/scale parameters",
+        "name = 'MyName1'\nop('geo1').par[name]"
+      ]
     },
     {
-      "name": "cook",
+      "name": "parGroups",
+      "signature": "parGroups(pattern)",
+      "returns": "list[Par]",
       "parameters": [
         {
-          "name": "force=False",
-          "type": "Any"
-        },
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        },
-        {
-          "name": "includeUtility=False",
-          "type": "Any"
+          "name": "pattern",
+          "type": "Any",
+          "description": "Is a string following the Pattern Matching rules, specifying which parameters to return."
         }
       ],
-      "returns": "None :",
-      "signature": "cook(force=False, recurse=False, includeUtility=False)"
-    },
-    {
-      "name": "copyParameters",
-      "parameters": [
-        {
-          "name": "OP",
-          "type": "Any"
-        },
-        {
-          "name": "custom=True",
-          "type": "Any"
-        },
-        {
-          "name": "builtin=True",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "copyParameters( OP , custom=True, builtin=True)"
-    },
-    {
-      "name": "changeType",
-      "parameters": [
-        {
-          "name": "OPtype",
-          "type": "Any"
-        }
-      ],
-      "returns": "OP  :",
-      "signature": "changeType(OPtype)"
-    },
-    {
-      "name": "dependenciesTo",
-      "parameters": [
-        {
-          "name": "OP",
-          "type": "Any"
-        }
-      ],
-      "returns": "list :",
-      "signature": "dependenciesTo( OP )"
-    },
-    {
-      "name": "evalExpression",
-      "parameters": [
-        {
-          "name": "str",
-          "type": "Any"
-        }
-      ],
-      "returns": "value :",
-      "signature": "evalExpression(str)"
-    },
-    {
-      "name": "destroy",
-      "parameters": [],
-      "returns": "None :",
-      "signature": "destroy()"
-    },
-    {
-      "name": "var",
-      "parameters": [
-        {
-          "name": "name",
-          "type": "Any"
-        },
-        {
-          "name": "search=True",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "var(name, search=True)"
-    },
-    {
-      "name": "openMenu",
-      "parameters": [
-        {
-          "name": "x=None",
-          "type": "Any"
-        },
-        {
-          "name": "y=None",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "openMenu(x=None, y=None)"
-    },
-    {
-      "name": "relativePath",
-      "parameters": [
-        {
-          "name": "OP",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "relativePath( OP )"
-    },
-    {
-      "name": "setInputs",
-      "parameters": [
-        {
-          "name": "listOfOPs",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "setInputs(listOfOPs)"
-    },
-    {
-      "name": "shortcutPath",
-      "parameters": [
-        {
-          "name": "OP",
-          "type": "Any"
-        },
-        {
-          "name": "toParName=None",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "shortcutPath( OP , toParName=None)"
+      "description": "Returns a (possibly empty) list of parGroup objects that match the pattern. Note: If searching for a single ParGroup given a name, it's much more efficient to use the subscript operator. For example: or even:",
+      "examples": [
+        "debug(op('geo1').parGroups('p*'))",
+        "name = 'MyColor'\nop('geo1').parGroup[name]",
+        "op('geo1').parGroup.MyColor"
+      ]
     },
     {
       "name": "ops",
+      "signature": "ops(*patterns, includeUtility=False)",
+      "returns": "List[OP]",
       "parameters": [
         {
-          "name": "pattern1",
-          "type": "Any"
-        },
-        {
-          "name": "pattern2..",
-          "type": "Any"
+          "name": "*patterns",
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "includeUtility=False",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "list of OPs :",
-      "signature": "ops(pattern1, pattern2.., includeUtility=False)"
+      "description": "Returns a (possibly empty) list of OPs that match the patterns, relative to the inside of this OP. Multiple patterns may be provided. Numeric OP ids may also be used. The `ops` member is technically a Python Shortcut Object, not a true method. *`pattern` - Can be string following the Pattern Matching rules, specifying which OPs to return, or an integer, which must be an OP Id. Multiple patterns can be given and all matched OPs will be returned. *`includeUtility` - (Keyword, Optional) If specified, controls whether or not utility components (eg Comments) are included in the results. Note: a version of this method that searches relative to '/' is also in the global td module.",
+      "examples": [
+        "newlist = n.ops('arm*', 'leg*', 'leg5/foot*')"
+      ]
     },
     {
-      "name": "resetPars",
+      "name": "cook",
+      "signature": "cook(force=False, recurse=False, includeUtility=False)",
+      "returns": "None",
       "parameters": [
         {
-          "name": "parNames='*'",
-          "type": "Any"
+          "name": "force=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If True, the operator will always cook, even if it wouldn't under normal circumstances."
         },
-        {
-          "name": "parGroupNames='*'",
-          "type": "Any"
-        },
-        {
-          "name": "pageNames='*'",
-          "type": "Any"
-        },
-        {
-          "name": "includeBuiltin=True",
-          "type": "Any"
-        },
-        {
-          "name": "includeCustom=True",
-          "type": "Any"
-        }
-      ],
-      "returns": "bool :",
-      "signature": "resetPars(parNames='*', parGroupNames='*', pageNames='*', includeBuiltin=True, includeCustom=True)"
-    },
-    {
-      "name": "addScriptError",
-      "parameters": [
-        {
-          "name": "msg",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "addScriptError(msg)"
-    },
-    {
-      "name": "addError",
-      "parameters": [
-        {
-          "name": "msg",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "addError(msg)"
-    },
-    {
-      "name": "addWarning",
-      "parameters": [
-        {
-          "name": "msg",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "addWarning(msg)"
-    },
-    {
-      "name": "errors",
-      "parameters": [
         {
           "name": "recurse=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "errors(recurse=False)"
-    },
-    {
-      "name": "warnings",
-      "parameters": [
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "warnings(recurse=False)"
-    },
-    {
-      "name": "scriptErrors",
-      "parameters": [
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "scriptErrors(recurse=False)"
-    },
-    {
-      "name": "clearScriptErrors",
-      "parameters": [
-        {
-          "name": "recurse=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If True, all children and sub-children of the operator will be cooked."
         },
         {
-          "name": "error='*'",
-          "type": "Any"
+          "name": "includeUtility=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If specified, controls whether or not utility components (eg Comments) are included in the results."
         }
       ],
-      "returns": "None :",
-      "signature": "clearScriptErrors(recurse=False, error='*')"
+      "description": "Cook the contents of the operator if required."
     },
     {
-      "name": "childrenCPUMemory",
+      "name": "copyParameters",
+      "signature": "copyParameters(OP, custom=True, builtin=True)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "OP",
+          "type": "Any",
+          "description": "The operator to copy."
+        },
+        {
+          "name": "custom=True",
+          "type": "Any",
+          "description": "(Keyword, Optional) When True, custom parameters will be copied."
+        },
+        {
+          "name": "builtin=True",
+          "type": "Any",
+          "description": "(Keyword, Optional) When True, built in parameters will be copied."
+        }
+      ],
+      "description": "Copy all of the parameters from the specified operator. Both operators should be the same type.",
+      "examples": [
+        "op('geo1').copyParameters( op('geo2') )"
+      ]
+    },
+    {
+      "name": "changeType",
+      "signature": "changeType(OPtype)",
+      "returns": "OP",
+      "parameters": [
+        {
+          "name": "OPtype",
+          "type": "Any",
+          "description": "The python class name of the operator type you want to change this operator to. This is not a string, but instead is a class defined in the global td module."
+        }
+      ],
+      "description": "Change referenced operator to a new operator type. After this call, this OP object should no longer be referenced. Instead use the returned OP object.",
+      "examples": [
+        "n = op('wave1').changeType(nullCHOP) #changes 'wave1' into a Null CHOP\nn = op('text1').changeType(tcpipDAT) #changes 'text1' operator into a TCPIP DAT"
+      ]
+    },
+    {
+      "name": "dependenciesTo",
+      "signature": "dependenciesTo(OP)",
+      "returns": "list",
+      "parameters": [
+        {
+          "name": "OP",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Returns a (possibly empty) list of operator dependency paths between this operator and the specified operator. Multiple paths may be found."
+    },
+    {
+      "name": "evalExpression",
+      "signature": "evalExpression(str)",
+      "returns": "Any",
+      "parameters": [
+        {
+          "name": "str",
+          "type": "Any",
+          "description": "The expression to evaluate."
+        }
+      ],
+      "description": "Evaluate the expression from the context of this OP. Can be used to evaluate arbitrary snippets of code from arbitrary locations. If the expression already resides in a parameter, use that parameters evalExpression() method instead.",
+      "examples": [
+        "op('wave1').evalExpression('me.digits')  #returns 1"
+      ]
+    },
+    {
+      "name": "destroy",
+      "signature": "destroy()",
+      "returns": "None",
       "parameters": [],
-      "returns": "int :",
-      "signature": "childrenCPUMemory()"
+      "description": "Destroy the operator referenced by this OP. An exception will be raised if the OP's operator has already been destroyed."
     },
     {
-      "name": "childrenGPUMemory",
-      "parameters": [],
-      "returns": "int :",
-      "signature": "childrenGPUMemory()"
-    },
-    {
-      "name": "resetNodeSize",
-      "parameters": [],
-      "returns": "None :",
-      "signature": "resetNodeSize()"
-    },
-    {
-      "name": "closeViewer",
+      "name": "var",
+      "signature": "var(name, search=True)",
+      "returns": "str",
       "parameters": [
         {
-          "name": "topMost=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "closeViewer(topMost=False)"
-    },
-    {
-      "name": "openViewer",
-      "parameters": [
-        {
-          "name": "unique=False",
-          "type": "Any"
-        },
-        {
-          "name": "borders=True",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "openViewer(unique=False, borders=True)"
-    },
-    {
-      "name": "resetViewer",
-      "parameters": [
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "resetViewer(recurse=False)"
-    },
-    {
-      "name": "openParameters",
-      "parameters": [],
-      "returns": "None :",
-      "signature": "openParameters()"
-    },
-    {
-      "name": "fetch",
-      "parameters": [
-        {
-          "name": "key",
-          "type": "Any"
-        },
-        {
-          "name": "default",
-          "type": "Any"
+          "name": "name",
+          "type": "Any",
+          "description": "The variable name to search for."
         },
         {
           "name": "search=True",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If set to True (which is default) the operator hierarchy is searched until a variable matching that name is found. If false, the search is constrained to the operator."
+        }
+      ],
+      "description": "Evaluate a variable. This will return the empty string, if not found. Most information obtained from variables (except for Root and Component variables) are accessible through other means in Python, usually in the global td module."
+    },
+    {
+      "name": "openMenu",
+      "signature": "openMenu(x=None, y=None)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "x=None",
+          "type": "Any",
+          "description": "(Keyword, Optional) The X coordinate of the menu, measured in screen pixels."
+        },
+        {
+          "name": "y=None",
+          "type": "Any",
+          "description": "(Keyword, Optional) The Y coordinate of the menu, measured in screen pixels."
+        }
+      ],
+      "description": "Open a node menu for the operator at x, y. Opens at mouse if x & y are not specified."
+    },
+    {
+      "name": "relativePath",
+      "signature": "relativePath(OP)",
+      "returns": "str",
+      "parameters": [
+        {
+          "name": "OP",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Returns the relative path from this operator to the OP that is passed as the argument. See OP.shortcutPath for a version using expressions."
+    },
+    {
+      "name": "setInputs",
+      "signature": "setInputs(listOfOPs)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "listOfOPs",
+          "type": "Any",
+          "description": "A list containing one or more OPs. Entries in the list can be None to disconnect specific inputs. An empty list disconnects all inputs."
+        }
+      ],
+      "description": "Set all the operator inputs to the specified list."
+    },
+    {
+      "name": "shortcutPath",
+      "signature": "shortcutPath(OP, toParName=None)",
+      "returns": "str",
+      "parameters": [
+        {
+          "name": "OP",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "toParName=None",
+          "type": "Any",
+          "description": "(Keyword, Optional) Return an expression to this parameter instead of its operator."
+        }
+      ],
+      "description": "Returns an expression from this operator to the OP that is passed as the argument. See OP.relativePath for a version using relative path constants."
+    },
+    {
+      "name": "resetPars",
+      "signature": "resetPars(parNames='*', parGroupNames='*', pageNames='*', includeBuiltin=True, includeCustom=True)",
+      "returns": "bool",
+      "parameters": [
+        {
+          "name": "parNames='*'",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "parGroupNames='*'",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "pageNames='*'",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "includeBuiltin=True",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "includeCustom=True",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Resets the specified parameters in the operator. Returns true if anything was changed. * parNames (Keyword, Optional) - Specify parameters by Par name. * parGroupNames (Keyword, Optional) - Specify parameters by ParGroup name. * pageNames (Keyword, Optional) - Specify parameters by page name. * includeBuiltin (Keyword, Optional) - Include builtin parameters. * includeCustom (Keyword, Optional) - Include custom parameters.",
+      "examples": [
+        "op('player').resetPars(includeBuiltin=False) # only reset custom"
+      ]
+    },
+    {
+      "name": "unload",
+      "signature": "unload(cacheMemory=False)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "cacheMemory=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) Currently only supported by the Movie File In TOP. If you are preloading into a Movie File In TOP that already has video, and the video format/resolution is the same, you can use the cacheMemory option to first unload the original movie and cache its memory, avoiding a reallocation when the `preload()` occurs. If True the memory (textures, upload buffers) of the movie will be cached for use by another movie later on. Useful if you are opening/closing many movies with the same codec and resolution.>"
+        }
+      ],
+      "description": "Unloads CPU and GPU for the node. The memory will be realloted next time the node cooks, so make sure nothing is still using it to keep it released."
+    },
+    {
+      "name": "asType",
+      "signature": "asType(opType, checkType=False)",
+      "returns": "OP",
+      "parameters": [
+        {
+          "name": "opType",
+          "type": "Any",
+          "description": "The type to cast this OP to."
+        },
+        {
+          "name": "checkType=False",
+          "type": "Any",
+          "description": "(Optional) If True, will check that this OP is of the given asType, and raise an exception if not."
+        }
+      ],
+      "description": "Casts this OP to the given type for editor code analysis. Returns the OP."
+    },
+    {
+      "name": "addScriptError",
+      "signature": "addScriptError(msg)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "msg",
+          "type": "Any",
+          "description": "The error to add."
+        }
+      ],
+      "description": "Adds a script error to a node."
+    },
+    {
+      "name": "addError",
+      "signature": "addError(msg)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "msg",
+          "type": "Any",
+          "description": "The error to add."
+        }
+      ],
+      "description": "Adds an error to an operator. Only valid if added while the operator is cooking. (Example Script SOP, CHOP, DAT)."
+    },
+    {
+      "name": "addScriptWarning",
+      "signature": "addScriptWarning(msg)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "msg",
+          "type": "Any",
+          "description": "The warning to add."
+        }
+      ],
+      "description": "Adds a script warning to a node."
+    },
+    {
+      "name": "addWarning",
+      "signature": "addWarning(msg)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "msg",
+          "type": "Any",
+          "description": "The error to add."
+        }
+      ],
+      "description": "Adds a warning to an operator. Only valid if added while the operator is cooking. (Example Script SOP, CHOP, DAT)."
+    },
+    {
+      "name": "errors",
+      "signature": "errors(recurse=False)",
+      "returns": "str",
+      "parameters": [
+        {
+          "name": "recurse=False",
+          "type": "Any",
+          "description": "Get errors in any children or subchildren as well."
+        }
+      ],
+      "description": "Get error messages associated with this OP."
+    },
+    {
+      "name": "warnings",
+      "signature": "warnings(recurse=False)",
+      "returns": "str",
+      "parameters": [
+        {
+          "name": "recurse=False",
+          "type": "Any",
+          "description": "Get warnings in any children or subchildren as well."
+        }
+      ],
+      "description": "Get warning messages associated with this OP."
+    },
+    {
+      "name": "scriptErrors",
+      "signature": "scriptErrors(recurse=False)",
+      "returns": "str",
+      "parameters": [
+        {
+          "name": "recurse=False",
+          "type": "Any",
+          "description": "Get errors in any children or subchildren as well."
+        }
+      ],
+      "description": "Get script error messages associated with this OP."
+    },
+    {
+      "name": "clearScriptErrors",
+      "signature": "clearScriptErrors(recurse=False, error='*')",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "recurse=False",
+          "type": "Any",
+          "description": "Clear script errors in any children or subchildren as well."
+        },
+        {
+          "name": "error='*'",
+          "type": "Any",
+          "description": "Pattern to match when clearing errors"
+        }
+      ],
+      "description": "Clear any errors generated during script execution. These may be generated during execution of DATs, Script Nodes, Replicator COMP callbacks, etc.",
+      "examples": [
+        "op('/project1').clearScriptErrors(recurse=True)"
+      ]
+    },
+    {
+      "name": "childrenCPUMemory",
+      "signature": "childrenCPUMemory()",
+      "returns": "int",
+      "parameters": [],
+      "description": "Returns the total CPU memory usage for all the children from this COMP."
+    },
+    {
+      "name": "childrenGPUMemory",
+      "signature": "childrenGPUMemory()",
+      "returns": "int",
+      "parameters": [],
+      "description": "Returns the total GPU memory usage for all the children from this COMP."
+    },
+    {
+      "name": "resetNodeSize",
+      "signature": "resetNodeSize()",
+      "returns": "None",
+      "parameters": [],
+      "description": "Reset the node tile size to its default width and height."
+    },
+    {
+      "name": "closeViewer",
+      "signature": "closeViewer(topMost=False)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "topMost=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If True, any viewer window containing any parent of this OP is closed instead."
+        }
+      ],
+      "description": "Close the floating content viewers of the OP.",
+      "examples": [
+        "op('wave1').closeViewer()\nop('wave1').closeViewer(topMost=True) # any viewer that contains 'wave1' will be closed."
+      ]
+    },
+    {
+      "name": "openViewer",
+      "signature": "openViewer(unique=False, borders=True, alwaysOnTop=False)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "unique=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If False, any existing viewer for this OP will be re-used and popped to the foreground. If unique is True, a new window is created each time instead."
+        },
+        {
+          "name": "borders=True",
+          "type": "Any",
+          "description": "(Keyword, Optional) If true, the floating window containing the viewer will have borders."
+        },
+        {
+          "name": "alwaysOnTop=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If `True` keeps the dialog on top of all other windows."
+        }
+      ],
+      "description": "Open a floating content viewer for the OP.",
+      "examples": [
+        "op('geo1').openViewer(unique=True, borders=False) # opens a new borderless viewer window for 'geo1'"
+      ]
+    },
+    {
+      "name": "resetViewer",
+      "signature": "resetViewer(recurse=False)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "recurse=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If True, this is done for all children and sub-children as well."
+        }
+      ],
+      "description": "Reset the OP content viewer to default view settings.",
+      "examples": [
+        "op('/').resetViewer(recurse=True) # reset the viewer for all operators in the entire file."
+      ]
+    },
+    {
+      "name": "openParameters",
+      "signature": "openParameters(alwaysOnTop=False)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "alwaysOnTop=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If `True` keeps the dialog on top of all other windows."
+        }
+      ],
+      "description": "Open a floating dialog containing the operator parameters."
+    },
+    {
+      "name": "fetch",
+      "signature": "fetch(key, default, search=True, storeDefault=False)",
+      "returns": "Any",
+      "parameters": [
+        {
+          "name": "key",
+          "type": "Any",
+          "description": "The name of the entry to retrieve."
+        },
+        {
+          "name": "default",
+          "type": "Any",
+          "description": "(Optional) If provided and no item is found then the passed value/object is returned instead."
+        },
+        {
+          "name": "search=True",
+          "type": "Any",
+          "description": "(Keyword, Optional) If True, the parent of each OP is searched recursively until a match is found"
         },
         {
           "name": "storeDefault=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If True, and the key is not found, the default is stored as well."
         }
       ],
-      "returns": "value :",
-      "signature": "fetch(key, default, search=True, storeDefault=False)"
+      "description": "Return an object from the OP storage dictionary. If the item is not found, and a default it supplied, it will be returned instead.",
+      "examples": [
+        "v = n.fetch('sales5', 0.0)"
+      ]
     },
     {
       "name": "fetchOwner",
+      "signature": "fetchOwner(key)",
+      "returns": "OP",
       "parameters": [
         {
           "name": "key",
-          "type": "Any"
+          "type": "Any",
+          "description": "The key to the stored entry you are looking for."
         }
       ],
-      "returns": "OP  :",
-      "signature": "fetchOwner(key)"
+      "description": "Return the operator which contains the stored key, or None if not found.",
+      "examples": [
+        "who = n.fetchOwner('sales5') #find the OP that has a storage entry called 'sales5'"
+      ]
     },
     {
       "name": "store",
+      "signature": "store(key, value)",
+      "returns": "Any",
       "parameters": [
         {
           "name": "key",
-          "type": "Any"
+          "type": "Any",
+          "description": "A string name for the storage entry. Use this name to retrieve the value using fetch()."
         },
         {
           "name": "value",
-          "type": "Any"
+          "type": "Any",
+          "description": "The value/object to store."
         }
       ],
-      "returns": "value :",
-      "signature": "store(key, value)"
+      "description": "Add the key/value pair to the OP's storage dictionary, or replace it if it already exists. If this value is not intended to be saved and loaded in the toe file, it can be be given an alternate value for saving and loading, by using the method storeStartupValue described below.",
+      "examples": [
+        "n.store('sales5', 34.5) # stores a floating point value 34.5.\nn.store('moviebank', op('/project1/movies')) # stores an OP for easy access later on."
+      ]
     },
     {
       "name": "unstore",
+      "signature": "unstore(*keys)",
+      "returns": "None",
       "parameters": [
         {
-          "name": "keys1",
-          "type": "Any"
-        },
-        {
-          "name": "keys2..",
-          "type": "Any"
+          "name": "*keys",
+          "type": "Any",
+          "description": "The name or pattern defining which key/value pairs to remove from the storage dictionary."
         }
       ],
-      "returns": "None :",
-      "signature": "unstore(keys1, keys2..)"
+      "description": "For each key, remove it from the OP's storage dictionary. Pattern Matching is supported as well.",
+      "examples": [
+        "n.unstore('sales*') # removes all entries from this OPs storage that start with 'sales'"
+      ]
     },
     {
       "name": "storeStartupValue",
+      "signature": "storeStartupValue(key, value)",
+      "returns": "None",
       "parameters": [
         {
           "name": "key",
-          "type": "Any"
+          "type": "Any",
+          "description": "A string name for the storage startup entry."
         },
         {
           "name": "value",
-          "type": "Any"
+          "type": "Any",
+          "description": "The startup value/object to store."
         }
       ],
-      "returns": "None :",
-      "signature": "storeStartupValue(key, value)"
+      "description": "Add the key/value pair to the OP's storage startup dictionary. The storage element will take on this value when the file starts up.",
+      "examples": [
+        "n.storeStartupValue('sales5', 1) # 'sales5' will have a value of 1 when the file starts up."
+      ]
     },
     {
       "name": "unstoreStartupValue",
+      "signature": "unstoreStartupValue(*keys)",
+      "returns": "None",
       "parameters": [
         {
-          "name": "keys1",
-          "type": "Any"
-        },
-        {
-          "name": "keys2..",
-          "type": "Any"
+          "name": "*keys",
+          "type": "Any",
+          "description": "The name or pattern defining which key/value pairs to remove from the storage startup dictionary."
         }
       ],
-      "returns": "None :",
-      "signature": "unstoreStartupValue(keys1, keys2..)"
+      "description": "For key, remove it from the OP's storage startup dictionary. Pattern Matching is supported as well. This does not affect the stored value, just its startup value.",
+      "examples": [
+        "n.unstoreStartupValue('sales*') # removes all entries from this OPs storage startup that start with 'sales'"
+      ]
     },
     {
       "name": "__getstate__",
+      "signature": "__getstate__()",
+      "returns": "dict",
       "parameters": [],
-      "returns": "dict :",
-      "signature": "__getstate__()"
+      "description": "Returns a dictionary with persistent data about the object suitable for pickling and deep copies."
     },
     {
       "name": "__setstate__",
+      "signature": "__setstate__()",
+      "returns": "dict",
       "parameters": [],
-      "returns": "dict :",
-      "signature": "__setstate__()"
-    },
-    {
-      "name": "includeUtility",
-      "parameters": [
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "if True, allow  Utility nodes  to be returned. If False, Utility nodes will be ignored.       b   =   op  (  'project1'  ) ",
-      "signature": "includeUtility(Optional)"
-    },
-    {
-      "name": "parNames",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Specify parameters by Par name. ",
-      "signature": "parNames(Keyword, Optional)"
-    },
-    {
-      "name": "parGroupNames",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Specify parameters by  ParGroup  name. ",
-      "signature": "parGroupNames(Keyword, Optional)"
-    },
-    {
-      "name": "pageNames",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Specify parameters by page name. ",
-      "signature": "pageNames(Keyword, Optional)"
-    },
-    {
-      "name": "includeBuiltin",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Include builtin parameters. ",
-      "signature": "includeBuiltin(Keyword, Optional)"
-    },
-    {
-      "name": "includeCustom",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Include custom parameters.       op  (  'player'  )  .  resetPars  (  includeBuiltin  =  False  )   # only reset custom ",
-      "signature": "includeCustom(Keyword, Optional)"
+      "description": "Reads the dictionary to update persistent details about the object, suitable for unpickling and deep copies."
     }
   ],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/OP_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=OP_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the OP_Class wiki page",
+      "url": "https://docs.derivative.ca/OP_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

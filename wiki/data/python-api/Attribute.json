@@ -1,36 +1,104 @@
 {
   "className": "Attribute",
   "displayName": "Attribute Class",
-  "description": "An Attribute describes a general geometric Attribute, associated with a Prim Class, Point Class, or Vertex Class.\nSpecific values for each Prim, Point or Vertex are described with the AttributeData Class.\nLists of attributes for the SOP are described with the Attributes Class.",
   "category": "General",
-  "fileName": "Attribute_Class.htm",
+  "description": "An Attribute describes a general geometric Attribute, associated with a Prim Class, Point Class, or Vertex Class. Specific values for each Prim, Point or Vertex are described with the AttributeData Class. Lists of attributes for the SOP and POP are described with the Attributes Class.",
   "members": [
     {
       "name": "owner",
-      "id": "content",
       "returnType": "OP",
       "readOnly": true,
-      "description": ""
+      "description": "The OP to which this object belongs."
+    },
+    {
+      "name": "name",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The name of this attribute."
+    },
+    {
+      "name": "size",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The number of values associated with this attribute. For example, a normal attribute has a size of 3."
+    },
+    {
+      "name": "type",
+      "returnType": "float int str tuple TDU.Position TDU.Vector AttribDataType.FLOAT32 AttribDataType.FLOAT64 AttribDataType.INT32 AttribDataType.UINT32",
+      "readOnly": true,
+      "description": "The type associated with this attribute: float, integer, string, tuple, Position, or Vector for SOPs or AttribDataType.FLOAT32, AttribDataType.FLOAT64, AttribDataType.INT32 or AttribDataType.UINT32 for POPs."
+    },
+    {
+      "name": "qualifier",
+      "returnType": "AttribQualifier.NONE AttribQualifier.DIRECTION AttribQualifier.TRANSFORM_MATRIX AttribQualifier.COLOR AttribQualifier.QUATERNION",
+      "readOnly": true,
+      "description": "The attribute qualifier for POPs: AttribQualifier.NONE, AttribQualifier.NONE, AttribQualifier.DIRECTION, AttribQualifier.TRANSFORM_MATRIX, AttribQualifier.COLOR, AttribQualifier.QUATERNION."
+    },
+    {
+      "name": "default",
+      "returnType": "float int str tuple TDU.Position TDU.Vector",
+      "readOnly": true,
+      "description": "The default values associated with this attribute. Dependent on the type of attribute, it may return a float, integer, string, tuple, Position, or Vector."
+    },
+    {
+      "name": "isArray",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if the attribute is an an array."
+    },
+    {
+      "name": "arraySize",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The size of the array for array attributes, 0 otherwise."
+    },
+    {
+      "name": "numMatCols",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The number of columns for matrix attributes, 0 otherwise."
+    },
+    {
+      "name": "numMatRows",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The number of rows for matrix attributes, 0 otherwise."
     }
   ],
   "methods": [
     {
       "name": "destroy",
+      "signature": "destroy()",
+      "returns": "None",
       "parameters": [],
-      "returns": "None :",
-      "signature": "destroy()"
+      "description": "Destroy the attribute referenced by this object.",
+      "examples": [
+        "n = scriptOP.pointAttribs['N'].destroy()"
+      ]
     },
     {
       "name": "vals",
+      "signature": "vals(delayed=False)",
+      "returns": "list",
       "parameters": [
         {
           "name": "delayed=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If set to True, the download results will be delayed until the next call to vals(), avoiding stalling the GPU waiting for the result immediately."
         }
       ],
-      "returns": "list :",
-      "signature": "vals(delayed=False)"
+      "description": "Returns the attribute values as a list for POPs."
     }
   ],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/Attribute_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Attribute_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the Attribute_Class wiki page",
+      "url": "https://docs.derivative.ca/Attribute_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

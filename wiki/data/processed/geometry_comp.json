@@ -5,10 +5,10 @@
   "category": "COMP",
   "subcategory": "3D",
   "version": "Available since TouchDesigner 2019+",
-  "lastUpdated": "2026-02-21T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "sourceFile": "",
   "url": "https://docs.derivative.ca/Geometry_COMP",
-  "description": "The Geometry COMP is the bridge between the SOP (Surface OPerator) world and the 3D rendering pipeline. It wraps SOP geometry — boxes, spheres, procedural meshes, point clouds — and exposes it for rendering via a Render TOP. The Geometry COMP controls transform (position, rotation, scale), material assignment, instancing, and display properties. You wire SOPs into its input; the Render TOP references it by path in its Geometry parameter.",
+  "description": "The Geometry Component is a 3D surface or 3D Object that you render in TouchDesigner with a Render TOP. Lights, Cameras and other Components affect the scene, but are not visible surfaces. Each Geometry Component contains a Network containing POPs (and any other node types), where POPs are the operators that define its 3D shape. The 3D surfaces can be polygons (triangles and quadrelaterals), Point primitives used for point clouds and particles, Line Strips and 2-point Lines. Polygons can be shaded as solid-shaded surfaces or as wireframes. In the Geometry COMP's network * the POPs (Point Operators) whose Render Flag is On are rendered by a Render TOP. More than one POP can be turned on for rendering in a Geometry component. * The POPs whose Display Flag is on are seen in the Geometry Viewer of the Geometry COMP and Camera COMPs in the same network. NOTE: Most often users turn on/off the Render and Display flags together so they are always in the same state. See Geometry Viewer to learn about how you can inspect the POPs that are turned on for display. Some POPs, like the Texture Map POP determine how texture images wrap and fit on the surface. Every Geometry component needs a Material (MAT) operator to apply to the surface. This is assigned in the Material parameter of the Geometry component. To get to the Geometry Component's network, use the roller wheel to zoom into it, or hit Enter or 'i' after selecting a Geometry Component. See Geometry Viewer, Render Flag and Display Flag See also POP Rotations. image:Geometry Component.jpg",
   "summary": "Wraps SOP geometry for 3D rendering. Provides transforms, material assignment, instancing, and LOD control. Referenced by Render TOP via path parameter, not wire connection.",
   "details": "The Geometry COMP is a container in the COMP family that holds a SOP network and presents the resulting geometry to the render pipeline. Its Transform page controls world-space placement. The Material parameter links to a MAT operator for shading. The Instance page enables GPU instancing driven by CHOP channels, Table DATs, or other data sources — allowing millions of copies of the geometry to be rendered in a single draw call.",
   "usage": "1. Place a SOP operator (Box SOP, Grid SOP, etc.) in your network.\n2. Place a Geometry COMP.\n3. Wire the SOP output into the Geometry COMP input 0.\n4. Create a Camera COMP and a Render TOP.\n5. Set the Render TOP Camera parameter to the Camera COMP path.\n6. Set the Render TOP Geometry parameter to the Geometry COMP name (e.g., 'geo1').\n7. Add a MAT operator (Phong MAT, PBR MAT) and set the Geometry COMP Material parameter to it.",
@@ -33,132 +33,1492 @@
   ],
   "parameters": [
     {
-      "id": null,
+      "name": "Transform Order",
+      "parName": "xord",
+      "label": "Transform Order",
+      "type": "Menu",
+      "page": "Xform",
+      "description": "This allows you to specify the order in which the changes to your Component will take place. Changing the Transform Order will change where things go much the same way as going a block and turning east gets you to a different place than turning east and then going a block. In matrix math terms, if we use the 'multiply vector on the right' (column vector) convention, a transform order of Scale, Rotate, Translate would be written as `T * R * S * Position`.",
+      "isReadOnly": false,
+      "menuItems": [
+        "srt",
+        "str",
+        "rst",
+        "rts",
+        "tsr",
+        "trs"
+      ],
+      "menuLabels": [
+        "Scale Rotate Translate",
+        "Scale Translate Rotate",
+        "Rotate Scale Translate",
+        "Rotate Translate Scale",
+        "Translate Scale Rotate",
+        "Translate Rotate Scale"
+      ]
+    },
+    {
+      "name": "Rotate Order",
+      "parName": "rord",
+      "label": "Rotate Order",
+      "type": "Menu",
+      "page": "Xform",
+      "description": "This allows you to set the transform order for the Component's rotations. As with transform order (above), changing the order in which the Component's rotations take place will alter the Component's final position. A Rotation order of Rx Ry Rz would create the final rotation matrix as follows `R = Rz * Ry * Rx`",
+      "isReadOnly": false,
+      "menuItems": [
+        "xyz",
+        "xzy",
+        "yxz",
+        "yzx",
+        "zxy",
+        "zyx"
+      ],
+      "menuLabels": [
+        "Rx Ry Rz",
+        "Rx Rz Ry",
+        "Ry Rx Rz",
+        "Ry Rz Rx",
+        "Rz Rx Ry",
+        "Rz Ry Rx"
+      ]
+    },
+    {
       "name": "Translate",
+      "parName": "t",
       "label": "Translate",
-      "group": "Transform",
-      "page": "Transform",
-      "type": "float",
-      "dataType": "float",
-      "style": "XYZ",
+      "type": "XYZ",
+      "page": "Xform",
+      "description": "This allows you to specify the amount of movement along any of the three axes; the amount, in degrees, of rotation around any of the three axes; and a non-uniform scaling along the three axes. As an alternative to entering the values directly into these fields, you can modify the values by manipulating the Component in the Viewport with the Select &amp; Transform state.",
+      "isReadOnly": false,
+      "components": [
+        "tx",
+        "ty",
+        "tz"
+      ],
       "defaultValue": [
         0,
         0,
         0
       ],
-      "description": "World-space translation of the geometry object. X=right, Y=up, Z=towards camera (OpenGL convention).",
       "tooltip": "Position in 3D world space.",
       "commonExpressions": [
         "op('null1')['tx']",
         "sin(absTime.seconds) * 2"
-      ],
-      "isReadOnly": false,
-      "isAnimatable": true,
-      "order": 0,
-      "isValid": true
+      ]
     },
     {
-      "id": null,
       "name": "Rotate",
+      "parName": "r",
       "label": "Rotate",
-      "group": "Transform",
-      "page": "Transform",
-      "type": "float",
-      "dataType": "float",
-      "style": "XYZ",
+      "type": "XYZ",
+      "page": "Xform",
+      "description": "Theis specifies the amount of movement along any of the three axes; the amount, in degrees, of rotation around any of the three axes; and a non-uniform scaling along the three axes. As an alternative to entering the values directly into these fields, you can modify the values by manipulating the Component in the Viewport with the Select &amp; Transform state.",
+      "isReadOnly": false,
+      "components": [
+        "rx",
+        "ry",
+        "rz"
+      ],
       "defaultValue": [
         0,
         0,
         0
       ],
-      "description": "Rotation in degrees around X, Y, Z axes. Applied in the order defined by Transform Order parameter.",
       "tooltip": "Rotation in degrees.",
       "commonExpressions": [
         "absTime.seconds * 30",
         "op('lfo1')['chan1'] * 360"
-      ],
-      "isReadOnly": false,
-      "isAnimatable": true,
-      "order": 1,
-      "isValid": true
+      ]
     },
     {
-      "id": null,
       "name": "Scale",
+      "parName": "s",
       "label": "Scale",
-      "group": "Transform",
-      "page": "Transform",
-      "type": "float",
-      "dataType": "float",
-      "style": "XYZ",
+      "type": "XYZ",
+      "page": "Xform",
+      "description": "This specifies the amount of movement along any of the three axes; the amount, in degrees, of rotation around any of the three axes; and a non-uniform scaling along the three axes. As an alternative to entering the values directly into these fields, you can modify the values by manipulating the Component in the Viewport with the Select &amp; Transform state.",
+      "isReadOnly": false,
+      "components": [
+        "sx",
+        "sy",
+        "sz"
+      ],
       "defaultValue": [
         1,
         1,
         1
-      ],
-      "description": "Scale multiplier for each axis. Use uniform scale (all three equal) to avoid shearing.",
-      "isReadOnly": false,
-      "isAnimatable": true,
-      "order": 2,
-      "isValid": true
+      ]
     },
     {
-      "id": null,
+      "name": "Pivot",
+      "parName": "p",
+      "label": "Pivot",
+      "type": "XYZ",
+      "page": "Xform",
+      "description": "The Pivot point edit fields allow you to define the point about which a Component scales and rotates. Altering the pivot point of a Component produces different results depending on the transformation performed on the Component. For example, during a scaling operation, if the pivot point of an Component is located at `-1, -1, 0` and you wanted to scale the Component by `0.5` (reduce its size by 50%), the Component would scale toward the pivot point and appear to slide down and to the left. Image:Objects17.gif In the example above, rotations performed on an Component with different pivot points produce very different results.",
+      "isReadOnly": false,
+      "components": [
+        "px",
+        "py",
+        "pz"
+      ]
+    },
+    {
+      "name": "Uniform Scale",
+      "parName": "scale",
+      "label": "Uniform Scale",
+      "type": "Float",
+      "page": "Xform",
+      "description": "This field allows you to change the size of an Component uniformly along the three axes. Note: Scaling a camera's channels is not generally recommended. However, should you decide to do so, the rendered output will match the Viewport as closely as possible when scales are involved.",
+      "isReadOnly": false,
+      "defaultValue": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Parent Transform Source",
+      "parName": "parentxformsrc",
+      "label": "Parent Transform Source",
+      "type": "Object",
+      "page": "Xform",
+      "description": "NOTE: This parameter replaces the previous 'Constrain To' parameter. Use 'Parent Transform Source' and to specify what initial position is used for this object. Can be one of \"Parent (Hierarchy)\", \"Specify Parent Object\", or \"World Origin\".",
+      "isReadOnly": false,
+      "menuItems": [
+        "hierarchy",
+        "specify",
+        "worldorigin"
+      ],
+      "menuLabels": [
+        "From Parent Object (Hierarchy)",
+        "Specify Parent Object",
+        "World Origin"
+      ]
+    },
+    {
+      "name": "Parent Object",
+      "parName": "parentobject",
+      "label": "Parent Object",
+      "type": "Object",
+      "page": "Xform",
+      "description": "Allows the location of the object to be constrained to any other object whose path is specified in this parameter.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Look At",
+      "parName": "lookat",
+      "label": "Look At",
+      "type": "Object",
+      "page": "Xform",
+      "description": "Allows you to orient this Component by naming another 3D Component you would like it to Look At, or point to. Once you have designated this Component to look at, it will continue to face that Component, even if you move it. This is useful if, for instance, you want a camera to follow another Component's movements. The Look At parameter points the Component in question at the other Component's origin. Tip: To designate a center of interest for the camera that doesn't appear in your scene, create a Null Component and disable its display flag. Then Parent the Camera to the newly created Null Component, and tell the camera to look at this Component using the Look At parameter. You can direct the attention of the camera by moving the Null Component with the Select state. If you want to see both the camera and the Null Component, enable the Null Component's display flag, and use the Select state in an additional Viewport by clicking one of the icons in the top-right corner of the TouchDesigner window.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Forward Direction",
+      "parName": "forwarddir",
+      "label": "Forward Direction",
+      "type": "Menu",
+      "page": "Xform",
+      "description": "Sets which axis and direction is considered the forward direction.",
+      "isReadOnly": false,
+      "menuItems": [
+        "posx",
+        "negx",
+        "posy",
+        "negy",
+        "posz",
+        "negz"
+      ],
+      "menuLabels": [
+        "+X",
+        "-X",
+        "+Y",
+        "-Y",
+        "+Z",
+        "-Z"
+      ]
+    },
+    {
+      "name": "Look At Up Vector",
+      "parName": "lookup",
+      "label": "Look At Up Vector",
+      "type": "StrMenu",
+      "page": "Xform",
+      "description": "When specifying a Look At, it is possible to specify an up vector for the lookat. Without using an up vector, it is possible to get poor animation when the lookat Component, for example, passes through the Y axis of the target Component. * Don't Use Up Vector - Use this option if the look at Component does not pass through the Y axis of the target Component. * Use Up Vector - This precisely defines the rotates on the Component doing the looking. The Up Vector specified should not be parallel to the look at direction. See Up Vector below. * Use Quaternions - Quaternions are a mathematical representation of a 3D rotation. This method finds the most efficient means of moving from one point to another on a sphere.",
+      "isReadOnly": false,
+      "menuItems": [
+        "off",
+        "on",
+        "quat",
+        "roll"
+      ],
+      "menuLabels": [
+        "Don't use up vector",
+        "Use up vector",
+        "Use quaternions",
+        "Use Roll"
+      ]
+    },
+    {
+      "name": "Path SOP",
+      "parName": "pathsop",
+      "label": "Path SOP",
+      "type": "SOP",
+      "page": "Xform",
+      "description": "Names the SOP that functions as the path you want this Component to move along. For instance, you can name a SOP that provides a path for the camera to follow.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Roll",
+      "parName": "roll",
+      "label": "Roll",
+      "type": "Float",
+      "page": "Xform",
+      "description": "Using the angle control you can specify a Component's rotation as it animates along the path.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Position",
+      "parName": "pos",
+      "label": "Position",
+      "type": "Float",
+      "page": "Xform",
+      "description": "This parameter lets you specify the Position of the Component along the path. The values you can enter for this parameter range from `0` to `1`, where `0` equals the starting point and `1` equals the end point of the path. The value slider allows for values as high as `10` for multiple \"passes\" along the path.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Orient along Path",
+      "parName": "pathorient",
+      "label": "Orient along Path",
+      "type": "Toggle",
+      "page": "Xform",
+      "description": "If this option is selected, the Component will be oriented along the path. The positive Z axis of the Component will be pointing down the path.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Orient Up Vector",
+      "parName": "up",
+      "label": "Orient Up Vector",
+      "type": "XYZ",
+      "page": "Xform",
+      "description": "When orienting a Component, the Up Vector is used to determine where the positive Y axis points.",
+      "isReadOnly": false,
+      "components": [
+        "upx",
+        "upy",
+        "upz"
+      ]
+    },
+    {
+      "name": "Auto-Bank Factor",
+      "parName": "bank",
+      "label": "Auto-Bank Factor",
+      "type": "Float",
+      "page": "Xform",
+      "description": "The Auto-Bank Factor rolls the Component based on the curvature of the path at its current position. To turn off auto-banking, set the bank scale to `0`.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Apply Pre-Transform",
+      "parName": "pxform",
+      "label": "Apply Pre-Transform",
+      "type": "Toggle",
+      "page": "Pre-Xform",
+      "description": "Enables the transformation on this page.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Transform Order",
+      "parName": "pxord",
+      "label": "Transform Order",
+      "type": "Menu",
+      "page": "Pre-Xform",
+      "description": "Refer to the documentation on Xform page for more information.",
+      "isReadOnly": false,
+      "menuItems": [
+        "srt",
+        "str",
+        "rst",
+        "rts",
+        "tsr",
+        "trs"
+      ],
+      "menuLabels": [
+        "Scale Rotate Translate",
+        "Scale Translate Rotate",
+        "Rotate Scale Translate",
+        "Rotate Translate Scale",
+        "Translate Scale Rotate",
+        "Translate Rotate Scale"
+      ]
+    },
+    {
+      "name": "Rotate Order",
+      "parName": "prord",
+      "label": "Rotate Order",
+      "type": "Menu",
+      "page": "Pre-Xform",
+      "description": "Refer to the documentation on Xform page for more information.",
+      "isReadOnly": false,
+      "menuItems": [
+        "xyz",
+        "xzy",
+        "yxz",
+        "yzx",
+        "zxy",
+        "zyx"
+      ],
+      "menuLabels": [
+        "Rx Ry Rz",
+        "Rx Rz Ry",
+        "Ry Rx Rz",
+        "Ry Rz Rx",
+        "Rz Rx Ry",
+        "Rz Ry Rx"
+      ]
+    },
+    {
+      "name": "Translate",
+      "parName": "pt",
+      "label": "Translate",
+      "type": "XYZ",
+      "page": "Pre-Xform",
+      "description": "Refer to the documentation on Xform page for more information.",
+      "isReadOnly": false,
+      "components": [
+        "ptx",
+        "pty",
+        "ptz"
+      ],
+      "defaultValue": [
+        0,
+        0,
+        0
+      ],
+      "tooltip": "Position in 3D world space.",
+      "commonExpressions": [
+        "op('null1')['tx']",
+        "sin(absTime.seconds) * 2"
+      ]
+    },
+    {
+      "name": "Rotate",
+      "parName": "pr",
+      "label": "Rotate",
+      "type": "XYZ",
+      "page": "Pre-Xform",
+      "description": "Refer to the documentation on Xform page for more information.",
+      "isReadOnly": false,
+      "components": [
+        "prx",
+        "pry",
+        "prz"
+      ],
+      "defaultValue": [
+        0,
+        0,
+        0
+      ],
+      "tooltip": "Rotation in degrees.",
+      "commonExpressions": [
+        "absTime.seconds * 30",
+        "op('lfo1')['chan1'] * 360"
+      ]
+    },
+    {
+      "name": "Scale",
+      "parName": "ps",
+      "label": "Scale",
+      "type": "XYZ",
+      "page": "Pre-Xform",
+      "description": "Refer to the documentation on Xform page for more information.",
+      "isReadOnly": false,
+      "components": [
+        "psx",
+        "psy",
+        "psz"
+      ],
+      "defaultValue": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Pivot",
+      "parName": "pp",
+      "label": "Pivot",
+      "type": "XYZ",
+      "page": "Pre-Xform",
+      "description": "Refer to the documentation on Xform page for more information.",
+      "isReadOnly": false,
+      "components": [
+        "ppx",
+        "ppy",
+        "ppz"
+      ]
+    },
+    {
+      "name": "Uniform Scale",
+      "parName": "pscale",
+      "label": "Uniform Scale",
+      "type": "XYZ",
+      "page": "Pre-Xform",
+      "description": "Refer to the documentation on Xform page for more information.",
+      "isReadOnly": false,
+      "defaultValue": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Reset Transform",
+      "parName": "preset",
+      "label": "Reset Transform",
+      "type": "Pulse",
+      "page": "Pre-Xform",
+      "description": "This button will reset this page's transform so it has no translate/rotate/scale.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Commit to Main Transform",
+      "parName": "pcommit",
+      "label": "Commit to Main Transform",
+      "type": "Pulse",
+      "page": "Pre-Xform",
+      "description": "This button will copy the transform from this page to the main Xform page, and reset this page's transform.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Xform Matrix/CHOP/DAT",
+      "parName": "xformmatrixop",
+      "label": "Xform Matrix/CHOP/DAT",
+      "type": "OP",
+      "page": "Pre-Xform",
+      "description": "This parameter can be used to transform using a 4x4 matrix directly. For information on ways to specify a matrix directly, refer to the Matrix Parameters page. This transform will be applied after the regular Pre-Transform transformation. That is, it'll be applied in the oder XformMatrix * PreXForm * Position.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Instancing",
+      "parName": "instancing",
+      "label": "Instancing",
+      "type": "Toggle",
+      "page": "Instance",
+      "description": "Turns on instancing for the Geometry Component.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Instance Count Mode",
+      "parName": "instancecountmode",
+      "label": "Instance Count Mode",
+      "type": "Menu",
+      "page": "Instance",
+      "description": "Two modes to determine how many instances will be created.",
+      "isReadOnly": false,
+      "menuItems": [
+        "manual",
+        "oplength"
+      ],
+      "menuLabels": [
+        "Manual",
+        "Instance OP(s) Length"
+      ]
+    },
+    {
+      "name": "Num Instances",
+      "parName": "numinstances",
+      "label": "Num Instances",
+      "type": "Int",
+      "page": "Instance",
+      "description": "When using the Manual mode for Instance Count, this parameter set the number of instances.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Default Instance OP",
+      "parName": "instanceop",
+      "label": "Default Instance OP",
+      "type": "OP",
+      "page": "Instance",
+      "description": "Specify a path to a CHOP or DAT used to transform the instances. Number of samples/rows in this CHOP or DAT determines the number of instances when using the CHOP Length/DAT Num Rows mode for Instance Count.",
+      "isReadOnly": false
+    },
+    {
+      "name": "First Row is",
+      "parName": "instancefirstrow",
+      "label": "First Row is",
+      "type": "Menu",
+      "page": "Instance",
+      "description": "What to do with the first row of a table DAT when using DAT rows for Instance Count.",
+      "isReadOnly": false,
+      "menuItems": [
+        "ignored",
+        "names",
+        "values"
+      ],
+      "menuLabels": [
+        "Ignored",
+        "Names",
+        "Values"
+      ]
+    },
+    {
+      "name": "Transform Order",
+      "parName": "instxord",
+      "label": "Transform Order",
+      "type": "Menu",
+      "page": "Instance",
+      "description": "Controls the order the transform operations will be applied to each instance. Refer to the documentation for the Xform page for more details.",
+      "isReadOnly": false,
+      "menuItems": [
+        "srt",
+        "str",
+        "rst",
+        "rts",
+        "tsr",
+        "trs"
+      ],
+      "menuLabels": [
+        "Scale Rotate Translate",
+        "Scale Translate Rotate",
+        "Rotate Scale Translate",
+        "Rotate Translate Scale",
+        "Translate Scale Rotate",
+        "Translate Rotate Scale"
+      ]
+    },
+    {
+      "name": "Rotate Order",
+      "parName": "instrord",
+      "label": "Rotate Order",
+      "type": "Menu",
+      "page": "Instance",
+      "description": "The rotational matrix presented when you click on this option allows you to set the transform order for the Component's rotations. As with transform order (above), changing the order in which the Component's rotations take place will alter the Component's final position.",
+      "isReadOnly": false,
+      "menuItems": [
+        "xyz",
+        "xzy",
+        "yxz",
+        "yzx",
+        "zxy",
+        "zyx"
+      ],
+      "menuLabels": [
+        "Rx Ry Rz",
+        "Rx Rz Ry",
+        "Ry Rx Rz",
+        "Ry Rz Rx",
+        "Rz Rx Ry",
+        "Rz Ry Rx"
+      ]
+    },
+    {
+      "name": "Translate OP",
+      "parName": "instancetop",
+      "label": "Translate OP",
+      "type": "OP",
+      "page": "Instance",
+      "description": "Select a specific operator to get data from for the Translate instance attributes below. If not specified, the the operator specified in the 'Default Instance OP' on the Instance parameter page can be used.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Active",
+      "parName": "instanceactive",
+      "label": "Active",
+      "type": "StrMenu",
+      "page": "Instance",
+      "description": "Select the data channel that will be used to control which instances are rendered. Only instances with a non-zero value in this channel will be rendered; instances with a zero active channel value will be skipped. If no data is assigned to this channel then all instances are rendered. Use the drop-down menu on the right to easily select from the available options.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Translate X",
+      "parName": "instancetx",
+      "label": "Translate X",
+      "type": "StrMenu",
+      "page": "Instance",
+      "description": "Select what data to use to translate instances, use the drop-down menu on the right to easily select from the available options.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Translate Y",
+      "parName": "instancety",
+      "label": "Translate Y",
+      "type": "StrMenu",
+      "page": "Instance",
+      "description": "Select what data to use to translate instances, use the drop-down menu on the right to easily select from the available options.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Translate Z",
+      "parName": "instancetz",
+      "label": "Translate Z",
+      "type": "StrMenu",
+      "page": "Instance",
+      "description": "Select what data to use to translate instances, use the drop-down menu on the right to easily select from the available options.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Rotate OP",
+      "parName": "instancerop",
+      "label": "Rotate OP",
+      "type": "OP",
+      "page": "Instance",
+      "description": "Select a specific operator to get data from for the Rotate instance attributes below. If not specified, the the operator specified in the 'Default Instance OP' on the Instance parameter page can be used.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Rotate X",
+      "parName": "instancerx",
+      "label": "Rotate X",
+      "type": "StrMenu",
+      "page": "Instance",
+      "description": "Select what data to use to rotate instances, use the drop-down menu on the right to easily select from the available options.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Rotate Y",
+      "parName": "instancery",
+      "label": "Rotate Y",
+      "type": "StrMenu",
+      "page": "Instance",
+      "description": "Select what data to use to rotate instances, use the drop-down menu on the right to easily select from the available options.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Rotate Z",
+      "parName": "instancerz",
+      "label": "Rotate Z",
+      "type": "StrMenu",
+      "page": "Instance",
+      "description": "Select what data to use to rotate instances, use the drop-down menu on the right to easily select from the available options.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Scale OP",
+      "parName": "instancesop",
+      "label": "Scale OP",
+      "type": "OP",
+      "page": "Instance",
+      "description": "Select a specific operator to get data from for the Scale instance attributes below. If not specified, the the operator specified in the 'Default Instance OP' on the Instance parameter page can be used.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Scale X",
+      "parName": "instancesx",
+      "label": "Scale X",
+      "type": "StrMenu",
+      "page": "Instance",
+      "description": "Select what data to use to scale instances, use the drop-down menu on the right to easily select from the available options.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Scale Y",
+      "parName": "instancesy",
+      "label": "Scale Y",
+      "type": "StrMenu",
+      "page": "Instance",
+      "description": "Select what data to use to scale instances, use the drop-down menu on the right to easily select from the available options.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Scale Z",
+      "parName": "instancesz",
+      "label": "Scale Z",
+      "type": "StrMenu",
+      "page": "Instance",
+      "description": "Select what data to use to scale instances, use the drop-down menu on the right to easily select from the available options.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Pivot OP",
+      "parName": "instancepop",
+      "label": "Pivot OP",
+      "type": "OP",
+      "page": "Instance",
+      "description": "Select a specific operator to get data from for the Pivot instance attributes below. If not specified, the the operator specified in the 'Default Instance OP' on the Instance parameter page can be used.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Pivot X",
+      "parName": "instancepx",
+      "label": "Pivot X",
+      "type": "StrMenu",
+      "page": "Instance",
+      "description": "Select what data to use for the pivot of the instances, use the drop-down menu on the right to easily select from the available options.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Pivot Y",
+      "parName": "instancepy",
+      "label": "Pivot Y",
+      "type": "StrMenu",
+      "page": "Instance",
+      "description": "Select what data to use for the pivot of the instances, use the drop-down menu on the right to easily select from the available options.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Pivot Z",
+      "parName": "instancepz",
+      "label": "Pivot Z",
+      "type": "StrMenu",
+      "page": "Instance",
+      "description": "Select what data to use for the pivot of the instances, use the drop-down menu on the right to easily select from the available options.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Rotate to Vector: Order",
+      "parName": "instancerottoorder",
+      "label": "Rotate to Vector: Order",
+      "type": "Menu",
+      "page": "Instance 2",
+      "description": "Controls where in the transform equation the Rotate To Vector operation is applied.",
+      "isReadOnly": false,
+      "menuItems": [
+        "default",
+        "prerot",
+        "postrot"
+      ],
+      "menuLabels": [
+        "Default",
+        "Pre-Rot",
+        "Post-Rot"
+      ]
+    },
+    {
+      "name": "Rotate to Vector: Forward Direction",
+      "parName": "instancerottoforward",
+      "label": "Rotate to Vector: Forward Direction",
+      "type": "Menu",
+      "page": "Instance 2",
+      "description": "Determine which axis for the geometry original orientation is considered 'forward'. That is, it'll treat the part of the geometry that is looking down that axis as the front and rotate it so it's aligned with the rotate to vector direction.",
+      "isReadOnly": false,
+      "menuItems": [
+        "posx",
+        "negx",
+        "posy",
+        "negy",
+        "posz",
+        "negz"
+      ],
+      "menuLabels": [
+        "+X",
+        "-X",
+        "+Y",
+        "-Y",
+        "+Z",
+        "-Z"
+      ]
+    },
+    {
+      "name": "Rotate to OP",
+      "parName": "instancerottoop",
+      "label": "Rotate to OP",
+      "type": "OP",
+      "page": "Instance 2",
+      "description": "Select a specific operator to get data from for the Rotate to Vector instance attributes below. If not specified, the the operator specified in the 'Default Instance OP' on the Instance parameter page can be used.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Rotate to Vector X",
+      "parName": "instancerottox",
+      "label": "Rotate to Vector X",
+      "type": "StrMenu",
+      "page": "Instance 2",
+      "description": "Select what data to use to rotate to vector instances, use the drop-down menu on the right to easily select from the available options.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Rotate to Vector Y",
+      "parName": "instancerottoy",
+      "label": "Rotate to Vector Y",
+      "type": "StrMenu",
+      "page": "Instance 2",
+      "description": "Select what data to use to rotate to vector instances, use the drop-down menu on the right to easily select from the available options.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Rotate to Vector Z",
+      "parName": "instancerottoz",
+      "label": "Rotate to Vector Z",
+      "type": "StrMenu",
+      "page": "Instance 2",
+      "description": "Select what data to use to rotate to vector instances, use the drop-down menu on the right to easily select from the available options.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Rotate Up OP",
+      "parName": "instancerotupop",
+      "label": "Rotate Up OP",
+      "type": "OP",
+      "page": "Instance 2",
+      "description": "Select a specific operator to get data from for the Rotate Up instance attributes below. If not specified, the the operator specified in the 'Default Instance OP' on the Instance parameter page can be used.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Rotate Up X",
+      "parName": "instancerotupx",
+      "label": "Rotate Up X",
+      "type": "StrMenu",
+      "page": "Instance 2",
+      "description": "Select what data to use to rotate up instances, use the drop-down menu on the right to easily select from the available options.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Rotate Up Y",
+      "parName": "instancerotupy",
+      "label": "Rotate Up Y",
+      "type": "StrMenu",
+      "page": "Instance 2",
+      "description": "Select what data to use to rotate up instances, use the drop-down menu on the right to easily select from the available options",
+      "isReadOnly": false
+    },
+    {
+      "name": "Rotate Up Z",
+      "parName": "instancerotupz",
+      "label": "Rotate Up Z",
+      "type": "StrMenu",
+      "page": "Instance 2",
+      "description": "Select what data to use to rotate up instances, use the drop-down menu on the right to easily select from the available options",
+      "isReadOnly": false
+    },
+    {
+      "name": "Instance Order",
+      "parName": "instanceorder",
+      "label": "Instance Order",
+      "type": "Menu",
+      "page": "Instance 2",
+      "description": "Sets how transforms are applied to the instances.",
+      "isReadOnly": false,
+      "menuItems": [
+        "instanceworld",
+        "worldinstance"
+      ],
+      "menuLabels": [
+        "Instance, then World Transform",
+        "World Transform, then Instance"
+      ]
+    },
+    {
+      "name": "Texture Mode",
+      "parName": "instancetexmode",
+      "label": "Texture Mode",
+      "type": "Menu",
+      "page": "Instance 2",
+      "description": "Set how the texture coordinates are applied to the instances.",
+      "isReadOnly": false,
+      "menuItems": [
+        "replace",
+        "transform"
+      ],
+      "menuLabels": [
+        "Replace",
+        "Transform"
+      ]
+    },
+    {
+      "name": "Tex Coord OP",
+      "parName": "instancetexcoordop",
+      "label": "Tex Coord OP",
+      "type": "OP",
+      "page": "Instance 2",
+      "description": "Select a specific operator to get data from for the Texture Coord instance attributes below. If not specified, the the operator specified in the 'Default Instance OP' on the Instance parameter page can be used.",
+      "isReadOnly": false
+    },
+    {
+      "name": "U",
+      "parName": "instanceu",
+      "label": "U",
+      "type": "StrMenu",
+      "page": "Instance 2",
+      "description": "Select what data to apply to texture coordinates of the instances, use the drop-down menu on the right to easily select from the available options. This interacts with the first texture layer [[Attribute|uv[0] attributes]] coming from the SOP.",
+      "isReadOnly": false
+    },
+    {
+      "name": "V",
+      "parName": "instancev",
+      "label": "V",
+      "type": "StrMenu",
+      "page": "Instance 2",
+      "description": "Select what data to apply to texture coordinates of the instances, use the drop-down menu on the right to easily select from the available options. This interacts with the first texture layer [[Attribute|uv[0] attributes]] coming from the SOP.",
+      "isReadOnly": false
+    },
+    {
+      "name": "W",
+      "parName": "instancew",
+      "label": "W",
+      "type": "StrMenu",
+      "page": "Instance 2",
+      "description": "Select what data to apply to texture coordinates of the instances, use the drop-down menu on the right to easily select from the available options. This interacts with the first texture layer [[Attribute|uv[0] attributes]] coming from the SOP.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Color Mode",
+      "parName": "instancecolormode",
+      "label": "Color Mode",
+      "type": "Menu",
+      "page": "Instance 2",
+      "description": "Controls how the instance color values interact with the SOPs 'Cd' (diffuse color) attribute. If the SOP doesn't have a 'Cd' attribute, then it will behave as if its 'Cd' is (1, 1, 1, 1).",
+      "isReadOnly": false,
+      "menuItems": [
+        "replace",
+        "multiply",
+        "add",
+        "subtract"
+      ],
+      "menuLabels": [
+        "Replace",
+        "Multiply",
+        "Add",
+        "Subtract"
+      ]
+    },
+    {
+      "name": "Color OP",
+      "parName": "instancecolorop",
+      "label": "Color OP",
+      "type": "OP",
+      "page": "Instance 2",
+      "description": "Select a specific operator to get data from for the Color instance attributes below. If not specified, the the operator specified in the 'Default Instance OP' on the Instance parameter page can be used.",
+      "isReadOnly": false
+    },
+    {
+      "name": "R",
+      "parName": "instancer",
+      "label": "R",
+      "type": "StrMenu",
+      "page": "Instance 2",
+      "description": "Select what data to apply to the diffuse color of the instances, use the drop-down menu on the right to easily select from the available options. These parameters will be combined/replaced with the SOPs 'Cd' attribute, as chosen by the Color Mode parameter.",
+      "isReadOnly": false
+    },
+    {
+      "name": "G",
+      "parName": "instanceg",
+      "label": "G",
+      "type": "StrMenu",
+      "page": "Instance 2",
+      "description": "Select what data to apply to the diffuse color of the instances, use the drop-down menu on the right to easily select from the available options. These parameters will be combined/replaced with the SOPs 'Cd' attribute, as chosen by the Color Mode parameter.",
+      "isReadOnly": false
+    },
+    {
+      "name": "B",
+      "parName": "instanceb",
+      "label": "B",
+      "type": "StrMenu",
+      "page": "Instance 2",
+      "description": "Select what data to apply to the diffuse color of the instances, use the drop-down menu on the right to easily select from the available options. These parameters will be combined/replaced with the SOPs 'Cd' attribute, as chosen by the Color Mode parameter.",
+      "isReadOnly": false
+    },
+    {
+      "name": "A",
+      "parName": "instancea",
+      "label": "A",
+      "type": "StrMenu",
+      "page": "Instance 2",
+      "description": "Select what data to apply to the diffuse color of the instances, use the drop-down menu on the right to easily select from the available options. These parameters will be combined/replaced with the SOPs 'Cd' attribute, as chosen by the Color Mode parameter.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Instance Textures",
+      "parName": "instancetexs",
+      "label": "Instance Textures",
+      "type": "TOP",
+      "page": "Instance 2",
+      "description": "Specify the paths one or more TOP containing the textures to use with the instances. Wildcards and pattern matching is supported.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Extend U",
+      "parName": "instancetexextendu",
+      "label": "Extend U",
+      "type": "Menu",
+      "page": "Instance 2",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "instancetexs",
+      "menuItems": [
+        "hold",
+        "zero",
+        "repeat",
+        "mirror"
+      ],
+      "menuLabels": [
+        "Hold",
+        "Zero",
+        "Repeat",
+        "Mirror"
+      ]
+    },
+    {
+      "name": "Extend V",
+      "parName": "instancetexextendv",
+      "label": "Extend V",
+      "type": "Menu",
+      "page": "Instance 2",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "instancetexs",
+      "menuItems": [
+        "hold",
+        "zero",
+        "repeat",
+        "mirror"
+      ],
+      "menuLabels": [
+        "Hold",
+        "Zero",
+        "Repeat",
+        "Mirror"
+      ]
+    },
+    {
+      "name": "Extend W",
+      "parName": "instancetexextendw",
+      "label": "Extend W",
+      "type": "Menu",
+      "page": "Instance 2",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "instancetexs",
+      "menuItems": [
+        "hold",
+        "zero",
+        "repeat",
+        "mirror"
+      ],
+      "menuLabels": [
+        "Hold",
+        "Zero",
+        "Repeat",
+        "Mirror"
+      ]
+    },
+    {
+      "name": "Filter",
+      "parName": "instancetexfilter",
+      "label": "Filter",
+      "type": "Menu",
+      "page": "Instance 2",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "instancetexs",
+      "menuItems": [
+        "nearest",
+        "linear",
+        "mipmaplinear"
+      ],
+      "menuLabels": [
+        "Nearest",
+        "Linear",
+        "Mipmap Linear"
+      ]
+    },
+    {
+      "name": "Anisotropic Filter",
+      "parName": "instancetexanisotropy",
+      "label": "Anisotropic Filter",
+      "type": "Menu",
+      "page": "Instance 2",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "instancetexs",
+      "menuItems": [
+        "off",
+        "2x",
+        "4x",
+        "8x",
+        "16x"
+      ],
+      "menuLabels": [
+        "Off",
+        "2x",
+        "4x",
+        "8x",
+        "16x"
+      ]
+    },
+    {
+      "name": "Tex Index OP",
+      "parName": "instancetexindexop",
+      "label": "Tex Index OP",
+      "type": "OP",
+      "page": "Instance 2",
+      "description": "Select a specific operator to get data from for the Texture Index instance attribute below. If not specified, the the operator specified in the 'Default Instance OP' on the Instance parameter page can be used.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Texture Index",
+      "parName": "instancetexindex",
+      "label": "Texture Index",
+      "type": "StrMenu",
+      "page": "Instance 2",
+      "description": "Select what data to select which texture to use for the instances, use the drop-down menu on the right to easily select from the available options.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Custom Instance",
+      "parName": "instance",
+      "label": "Custom Instance",
+      "type": "Sequence",
+      "page": "Instance 3",
+      "description": "Sequence of arbitrary attributes to be assigned to instances",
+      "isReadOnly": false,
+      "defaultValue": 0
+    },
+    {
+      "name": "OP",
+      "parName": "instance0customop",
+      "label": "OP",
+      "type": "OP",
+      "page": "Instance 3",
+      "description": "Select a specific operator to get data from for the instance attributes below. If not specified, the the operator specified in the 'Default Instance OP' on the Instance parameter page can be used.",
+      "isReadOnly": false
+    },
+    {
+      "name": "X",
+      "parName": "instance0customx",
+      "label": "X",
+      "type": "StrMenu",
+      "page": "Instance 3",
+      "description": "Select what data to use for this instance attribute, use the drop-down menu on the right to easily select from the available options.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Y",
+      "parName": "instance0customy",
+      "label": "Y",
+      "type": "StrMenu",
+      "page": "Instance 3",
+      "description": "Select what data to use for this instance attribute, use the drop-down menu on the right to easily select from the available options.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Z",
+      "parName": "instance0customz",
+      "label": "Z",
+      "type": "StrMenu",
+      "page": "Instance 3",
+      "description": "Select what data to use for this instance attribute, use the drop-down menu on the right to easily select from the available options.",
+      "isReadOnly": false
+    },
+    {
+      "name": "W",
+      "parName": "instance0customw",
+      "label": "W",
+      "type": "StrMenu",
+      "page": "Instance 3",
+      "description": "Select what data to use for this instance attribute, use the drop-down menu on the right to easily select from the available options.",
+      "isReadOnly": false
+    },
+    {
       "name": "Material",
+      "parName": "material",
       "label": "Material",
-      "group": "Render",
+      "type": "MAT",
       "page": "Render",
-      "type": "string",
-      "dataType": "string",
-      "style": "OP",
-      "defaultValue": "",
-      "description": "Path to the MAT operator that defines the surface appearance (shader, textures, lighting response). Accepts Phong MAT, PBR MAT, GLSL MAT, etc.",
+      "description": "Selects a MAT to apply to the geometry inside.",
+      "isReadOnly": false,
       "tooltip": "Path to MAT operator",
       "examples": [
         "phong1",
         "pbr1",
         "/project1/materials/metallic"
-      ],
-      "isReadOnly": false,
-      "isAnimatable": false,
-      "order": 3,
-      "isValid": true
+      ]
     },
     {
-      "id": null,
-      "name": "Instance",
-      "label": "Instance On",
-      "group": "Instance",
-      "page": "Instance",
-      "type": "int",
-      "dataType": "int",
-      "style": "Toggle",
-      "defaultValue": 0,
-      "description": "Enables GPU instancing. When On, the geometry is drawn multiple times (once per instance) using transform data from CHOP channels or Table DAT rows.",
-      "isReadOnly": false,
-      "isAnimatable": false,
-      "order": 4,
-      "isValid": true
+      "name": "Render",
+      "parName": "render",
+      "label": "Render",
+      "type": "Toggle",
+      "page": "Render",
+      "description": "Whether the Component's geometry is visible in the Render TOP. This parameter works in conjunction (logical AND) with the Component's Render Flag.",
+      "isReadOnly": false
     },
     {
-      "id": null,
-      "name": "Instance CHOP",
-      "label": "Instance CHOP",
-      "group": "Instance",
-      "page": "Instance",
-      "type": "string",
-      "dataType": "string",
-      "style": "OP",
-      "defaultValue": "",
-      "description": "Path to a CHOP that provides per-instance transform data. Channel names tx, ty, tz, rx, ry, rz, sx, sy, sz are used automatically. Number of samples = number of instances.",
-      "examples": [
-        "null_instances",
-        "script1"
-      ],
+      "name": "Draw Priority",
+      "parName": "drawpriority",
+      "label": "Draw Priority",
+      "type": "Float",
+      "page": "Render",
+      "description": "Determines the order in which the Components are drawn. Smaller values get drawn after larger values. The value is compared with other Components in the same parent Component, or if the Component is the top level one listed in the Render TOP's 'Geometry' parameter, then against other top-level Components listed there. This value is most often used to help with Transparency.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Pick Priority",
+      "parName": "pickpriority",
+      "label": "Pick Priority",
+      "type": "Float",
+      "page": "Render",
+      "description": "When using a Render Pick CHOP or a Render Pick DAT, there is an option to have a 'Search Area'. If multiple objects are found within the search area, the pick priority can be used to select one object over another. A higher value will get picked over a lower value. This does not affect draw order, or objects that are drawn over each other on the same pixel. Only one will be visible for a pick per pixel.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Wireframe Color",
+      "parName": "wcolor",
+      "label": "Wireframe Color",
+      "type": "RGB",
+      "page": "Render",
+      "description": "Use the R, G, and B fields to set the Component's color when displayed in wireframe shading mode.",
       "isReadOnly": false,
-      "isAnimatable": false,
-      "order": 5,
-      "isValid": true
+      "components": [
+        "wcolorr",
+        "wcolorg",
+        "wcolorb"
+      ]
+    },
+    {
+      "name": "Light Mask",
+      "parName": "lightmask",
+      "label": "Light Mask",
+      "type": "OBJ",
+      "page": "Render",
+      "description": "By default all lights used in the Render TOP will affect geometry renderer. This parameter can be used to specify a sub-set of lights to be used for this particular geometry. The lights must be listed in the Render TOP as well as this parameter to be used.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Re-Init Extensions",
+      "parName": "reinitextensions",
+      "label": "Re-Init Extensions",
+      "type": "Pulse",
+      "page": "Extensions",
+      "description": "Recompile all extension objects. Normally extension objects are compiled only when they are referenced and their definitions have changed.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Init Extensions On Start",
+      "parName": "initextonstart",
+      "label": "Init Extensions On Start",
+      "type": "Toggle",
+      "page": "Extensions",
+      "description": "Perform a Re-Init automatically when TouchDesigner Starts",
+      "isReadOnly": false
+    },
+    {
+      "name": "Extension",
+      "parName": "ext",
+      "label": "Extension",
+      "type": "Sequence",
+      "page": "Extensions",
+      "description": "Sequence of info for creating extensions on this component",
+      "isReadOnly": false
+    },
+    {
+      "name": "Object",
+      "parName": "ext0object",
+      "label": "Object",
+      "type": "Str",
+      "page": "Extensions",
+      "description": "A number of class instances that can be attached to the component.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "ext0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Extensions",
+      "description": "Optional name to search by, instead of the instance class name.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Promote",
+      "parName": "ext0promote",
+      "label": "Promote",
+      "type": "Toggle",
+      "page": "Extensions",
+      "description": "Controls whether or not the extensions are visible directly at the component level, or must be accessed through the `.ext` member. Example: `n.Somefunction` vs `n.ext.Somefunction`",
+      "isReadOnly": false
+    },
+    {
+      "name": "Parent Shortcut",
+      "parName": "parentshortcut",
+      "label": "Parent Shortcut",
+      "type": "COMP",
+      "page": "Common",
+      "description": "Specifies a name you can use anywhere inside the component as the path to that component. See Parent Shortcut.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Global OP Shortcut",
+      "parName": "opshortcut",
+      "label": "Global OP Shortcut",
+      "type": "COMP",
+      "page": "Common",
+      "description": "Specifies a name you can use anywhere at all as the path to that component. See Global OP Shortcut.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Internal OP",
+      "parName": "iop",
+      "label": "Internal OP",
+      "type": "Sequence",
+      "page": "Common",
+      "description": "Sequence header for internal operators.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Shortcut",
+      "parName": "iop0shortcut",
+      "label": "Shortcut",
+      "type": "COMP",
+      "page": "Common",
+      "description": "Specifies a name you can use anywhere inside the component as a path to \"Internal OP\" below. See Internal Operators.",
+      "isReadOnly": false,
+      "sequence": "iop"
+    },
+    {
+      "name": "OP",
+      "parName": "iop0op",
+      "label": "OP",
+      "type": "COMP",
+      "page": "Common",
+      "description": "The path to the Internal OP inside this component. See Internal Operators.",
+      "isReadOnly": false,
+      "sequence": "iop"
+    },
+    {
+      "name": "Node View",
+      "parName": "nodeview",
+      "label": "Node View",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Determines what is displayed in the node viewer, also known as the Node Viewer. Some options will not be available depending on the Component type (Object Component, Panel Component, Misc.)",
+      "isReadOnly": false,
+      "menuItems": [
+        "default",
+        "opviewer"
+      ],
+      "menuLabels": [
+        "Default Viewer",
+        "Operator Viewer"
+      ]
+    },
+    {
+      "name": "Operator Viewer",
+      "parName": "opviewer",
+      "label": "Operator Viewer",
+      "type": "OP",
+      "page": "Common",
+      "description": "Select which operator's node viewer to use when the Node View parameter above is set to Operator Viewer.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Enable Cloning",
+      "parName": "enablecloning",
+      "label": "Enable Cloning",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Control if the OP should be actively cloneing. Turning this off causes this node to stop cloning it's 'Clone Master'.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Enable Cloning Pulse",
+      "parName": "enablecloningpulse",
+      "label": "Enable Cloning Pulse",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Instantaneously clone the contents.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Clone Master",
+      "parName": "clone",
+      "label": "Clone Master",
+      "type": "COMP",
+      "page": "Common",
+      "description": "Path to a component used as the Master Clone.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Load on Demand",
+      "parName": "loadondemand",
+      "label": "Load on Demand",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Loads the component into memory only when required. Good to use for components that are not always used in the project.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Enable External .tox",
+      "parName": "enableexternaltox",
+      "label": "Enable External .tox",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "When on (default), the external .tox file will be loaded when the .toe starts and the contents of the COMP will match that of the external .tox. This can be turned off to avoid loading from the referenced external .tox on startup if desired (the contents of the COMP are instead loaded from the .toe file). Useful if you wish to have a COMP reference an external .tox but not always load from it unless you specifically push the Re-Init Network parameter button.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Enable External .tox Pulse",
+      "parName": "enableexternaltoxpulse",
+      "label": "Enable External .tox Pulse",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "This button will re-load from the external `.tox` file (if present).",
+      "isReadOnly": false
+    },
+    {
+      "name": "External .tox Path",
+      "parName": "externaltox",
+      "label": "External .tox Path",
+      "type": "File",
+      "page": "Common",
+      "description": "Path to a `.tox` file on disk which will source the component's contents upon start of a `.toe`. This allows for components to contain networks that can be updated independently. If the `.tox` file can not be found, whatever the `.toe` file was saved with will be loaded.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Reload Custom Parameters",
+      "parName": "reloadcustom",
+      "label": "Reload Custom Parameters",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "When this checkbox is enabled, the values of the component's Custom Parameters are reloaded when the .tox is reloaded. This only affects top-level parameters on the component, all parameters on nodes inside the component are always reloaded with the .tox.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Reload Built-In Parameters",
+      "parName": "reloadbuiltin",
+      "label": "Reload Built-In Parameters",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "When this checkbox is enabled, the values of the component's built-in parameters are reloaded when the .tox is reloaded. This only affects top-level parameters on the component, all parameters on nodes inside the component are always reloaded with the .tox.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Save Backup of External",
+      "parName": "savebackup",
+      "label": "Save Backup of External",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "When this checkbox is enabled, a backup copy of the component specified by the External `.tox` parameter is saved in the `.toe` file. This backup copy will be used if the External `.tox` can not be found. This may happen if the `.tox` was renamed, deleted, or the `.toe` file is running on another computer that is missing component media.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Sub-Component to Load",
+      "parName": "subcompname",
+      "label": "Sub-Component to Load",
+      "type": "Str",
+      "page": "Common",
+      "description": "When loading from an External `.tox` file, this option allows you to reach into the `.tox` and pull out a COMP and make that the top-level COMP, ignoring everything else in the file (except for the contents of that COMP). For example if a `.tox` file named `project1.tox` contains `project1/geo1`, putting `geo1` as the Sub-Component to Load, will result in `geo1` being loaded in place of the current COMP. If this parameter is blank, it just loads the `.tox` file normally using the top level COMP in the file.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Relative File Path Behavior",
+      "parName": "relpath",
+      "label": "Relative File Path Behavior",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Set whether the child file paths within this COMP are relative to the .toe itself or the .tox, or inherit from parent.",
+      "isReadOnly": false,
+      "menuItems": [
+        "inherit",
+        "project",
+        "externaltox"
+      ],
+      "menuLabels": [
+        "Use Parent's Behavior",
+        "Relative to Project File (.toe)",
+        "Relative to External COMP File (.tox)"
+      ]
     }
   ],
   "parameterGroups": {
@@ -287,7 +1647,16 @@
   "searchWeight": 2,
   "contentHash": "",
   "processingDate": "2026-02-21T00:00:00.000Z",
-  "processingVersion": "2.10.0",
+  "processingVersion": "3.0.0",
   "isValid": true,
-  "validationErrors": []
+  "validationErrors": [],
+  "paramsVerified": true,
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Geometry_COMP&prop=wikitext",
+  "_provenance": [
+    {
+      "fact": "parameters and description scraped from the live Geometry_COMP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
+      "url": "https://docs.derivative.ca/api.php?action=parse&page=Geometry_COMP&prop=wikitext",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

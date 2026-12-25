@@ -1,74 +1,101 @@
 {
   "className": "Position",
   "displayName": "Position Class",
-  "description": "The position class holds a single 3 component position. A position is a single point in space, and it's important to use a position or vector as appropriate for the data that is being calculated, since matrix operations on them will end in different results. When being multiplied by a Matrix, this class will implicitly have a 4th component (W component) of 1. If the Matrix is a projection matrix that will cause the W component to become something other than 1, all 4 components will be divided by W to make the position homogeneous again. A new position can be created without any arguments, with 3 arguments for the x,y,z values, or with a single argument which is a variable that has 3 entries such as a list of length 3, or another position or vector.",
   "category": "General",
-  "fileName": "Position_Class.htm",
+  "description": "The position class holds a single 3 component position. A position is a single point in space, and it's important to use a position or vector as appropriate for the data that is being calculated, since matrix operations on them will end in different results. When being multiplied by a Matrix, this class will implicitly have a 4th component (W component) of 1. If the Matrix is a projection matrix that will cause the W component to become something other than 1, all 4 components will be divided by W to make the position homogeneous again. A new position can be created without any arguments, with 3 arguments for the x,y,z values, or with a single argument which is a variable that has 3 entries such as a list of length 3, or another position or vector. Note: tdu.___ and TDU.___ can be used interchangeably. In general, TDU.___ is used to represent a class, while tdu.___ is used for the instantiator function. Examples of creating a position:",
   "members": [
     {
       "name": "x",
-      "id": "content",
       "returnType": "float",
       "readOnly": false,
-      "description": ""
+      "description": "Gets or sets the X component of the position."
+    },
+    {
+      "name": "y",
+      "returnType": "float",
+      "readOnly": false,
+      "description": "Gets or sets the Y component of the position."
+    },
+    {
+      "name": "z",
+      "returnType": "float",
+      "readOnly": false,
+      "description": "Gets or sets the Z component of the position."
     }
   ],
   "methods": [
     {
       "name": "translate",
+      "signature": "translate(x, y, z)",
+      "returns": "None",
       "parameters": [
         {
           "name": "x",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "y",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "z",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "None :",
-      "signature": "translate(x, y, z)"
+      "description": "Translates the position by the specified values. *x, y, z - The values to translate by.",
+      "examples": [
+        "p.translate(5, 2, 0)"
+      ]
     },
     {
       "name": "scale",
+      "signature": "scale(x, y, z)",
+      "returns": "None",
       "parameters": [
         {
           "name": "x",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "y",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "z",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "None :",
-      "signature": "scale(x, y, z)"
+      "description": "Scales each component of the position by the specified values. *x, y, z - The values to scale each component of the position by.",
+      "examples": [
+        "p.scale(1, 2, 1)"
+      ]
     },
     {
       "name": "copy",
+      "signature": "copy()",
+      "returns": "TDU.Position",
       "parameters": [],
-      "returns": "tdu.Position :",
-      "signature": "copy()"
-    },
-    {
-      "name": "abs",
-      "parameters": [
-        {
-          "name": "tdu.Position",
-          "type": "Any"
-        }
-      ],
-      "returns": "tdu.Position :",
-      "signature": "abs(tdu.Position)"
+      "description": "Returns a new position that is a copy of the position.",
+      "examples": [
+        "newV = v.copy()"
+      ]
     }
   ],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/Position_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Position_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the Position_Class wiki page",
+      "url": "https://docs.derivative.ca/Position_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

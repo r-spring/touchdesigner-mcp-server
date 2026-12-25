@@ -3,13 +3,14 @@
   "id": "line_divide_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Line Divide POP takes any set of line strips, and for each it generates a new line strip that is subdivided using various interpolation methods. The default is linear interpolation with 4 divisions between incoming points. You can choose the Interpolation Method, the default being Linear interpolation, but you can also choose spline types like Cardinal, BSpline, Beziers and Quadratic. With the spline types, it can use incoming attributes (like those set in the [[Line POP]]) that specify the spline properties like <code>Weight</code>, tangents (<code>TanIn</code> and <code>TanOut</code>), tangent constraints (<code>TanInConstraint</code>) and/or tension. It will also interpret an interpolation method per-point if a <code>SegMethod</code> attribute exists. There are two stages of doing divisions, The first stage allows setting the total divisions for the line strip, or divisions per-segment, dividing by distance along the curves, or by curvature of the line strip. It interpolates all the attributes. The second stage lets you further re-sample the line strip with one of three methods: Divisions per Line Strip, Distance between Points, or Points as Keyframes. Points as Keyframes interpolates by treating one attribute as an independent variable (like <code>Time</code>, or <code>U</code>), like a <code>y = f(x)</code> mathematical function. (For example, if you have an attribute <code>Time</code> on the points, you can resample curves at equal steps of time, assuming you curves express values over time.) NOTE: The Maximum Number of Vertices parameter is required because it is not known on the GPU how many points you will end up with, and the GPU needs to pre-allocate enough memory to do the job. Oherwise line strips will be truncated. To add: distinguish the different beziers, explain <code>TanInConstraint</code>. <code>ControlPoint</code> attribute (laser) See also [[Line POP]], [[Curve POP]], [[Point POP]], [[Primitive POP]], [[Pattern POP]].",
+  "description": "The Line Divide POP takes any set of line strips, and for each it generates a new line strip that is subdivided using various interpolation methods. The default is linear interpolation with 4 divisions between incoming points. You can choose the Interpolation Method, the default being Linear interpolation, but you can also choose spline types like Cardinal, BSpline, Beziers and Quadratic. With the spline types, it can use incoming attributes (like those set in the Line POP) that specify the spline properties like `Weight`, tangents (`TanIn` and `TanOut`), tangent constraints (`TanInConstraint`) and/or tension. It will also interpret an interpolation method per-point if a `SegMethod` attribute exists. There are two stages of doing divisions, The first stage allows setting the total divisions for the line strip, or divisions per-segment, dividing by distance along the curves, or by curvature of the line strip. It interpolates all the attributes. The second stage lets you further re-sample the line strip with one of three methods: Divisions per Line Strip, Distance between Points, or Points as Keyframes. Points as Keyframes interpolates by treating one attribute as an independent variable (like `Time`, or `U`), like a `y = f(x)` mathematical function. (For example, if you have an attribute `Time` on the points, you can resample curves at equal steps of time, assuming you curves express values over time.) NOTE: The Maximum Number of Vertices parameter is required because it is not known on the GPU how many points you will end up with, and the GPU needs to pre-allocate enough memory to do the job. Oherwise line strips will be truncated. To add: distinguish the different beziers, explain `TanInConstraint`. `ControlPoint` attribute (laser) See also Line POP, Curve POP, Point POP, Primitive POP, Pattern POP.",
   "parameters": [
     {
       "name": "Divisions Method",
       "parName": "divmethod",
       "label": "Divisions Method",
       "type": "Menu",
+      "page": "Divide",
       "description": "The method to apply the divisions.",
       "isReadOnly": false,
       "menuItems": [
@@ -32,6 +33,7 @@
       "parName": "divs",
       "label": "Divisions",
       "type": "Int",
+      "page": "Divide",
       "description": "The number of divisions.",
       "isReadOnly": false
     },
@@ -40,6 +42,7 @@
       "parName": "mindist",
       "label": "Min Distance",
       "type": "Float",
+      "page": "Divide",
       "description": "The minimum distance between points in the output line strips.",
       "isReadOnly": false
     },
@@ -48,6 +51,7 @@
       "parName": "maxdist",
       "label": "Max Distance",
       "type": "Float",
+      "page": "Divide",
       "description": "Divide the line so there are no two adjacent points farther apart than this distance - max distance between points.",
       "isReadOnly": false
     },
@@ -56,6 +60,7 @@
       "parName": "minmaxbias",
       "label": "Min Max Bias",
       "type": "Float",
+      "page": "Divide",
       "description": "Bias of point creation - more near the minimum or more near the maximum distance.",
       "isReadOnly": false
     },
@@ -64,6 +69,7 @@
       "parName": "byedge",
       "label": "By Edge",
       "type": "Toggle",
+      "page": "Divide",
       "description": "When dividing using the distance between points, whether to restart at each segment (edge).",
       "isReadOnly": false
     },
@@ -72,6 +78,7 @@
       "parName": "addctrlpointattr",
       "label": "Add ControlPoint Attribute",
       "type": "Toggle",
+      "page": "Divide",
       "description": "Whether to output a ControlPoint attribute set to 1 for control points.",
       "isReadOnly": false
     },
@@ -80,6 +87,7 @@
       "parName": "maxverts",
       "label": "Maximum Number of Vertices",
       "type": "Int",
+      "page": "Divide",
       "description": "Sets the number of vertices to be allocated. It should be bigger than the actual number of vertices created (visible in info popup). More vertices allocated use more GPU memory.",
       "isReadOnly": false
     },
@@ -88,6 +96,7 @@
       "parName": "interpmethodpersegment",
       "label": "Interpolation Method per Segment",
       "type": "Toggle",
+      "page": "Interpolate",
       "description": "When toggle is on, it uses a separate interpolation method for each segment in the input line strips.",
       "isReadOnly": false,
       "menuItems": [
@@ -104,6 +113,7 @@
       "parName": "interpmethod",
       "label": "Interpolation Method",
       "type": "Menu",
+      "page": "Interpolate",
       "description": "Method to use for interpolation.",
       "isReadOnly": false,
       "menuItems": [
@@ -128,6 +138,7 @@
       "parName": "useweight",
       "label": "Weight Attribute",
       "type": "Toggle",
+      "page": "Interpolate",
       "description": "When on, the points will have a weight attribute affecting the tightness of the curve around the point.",
       "isReadOnly": false,
       "menuItems": [
@@ -144,6 +155,7 @@
       "parName": "usetanin",
       "label": "In Tangent Attribute",
       "type": "Toggle",
+      "page": "Interpolate",
       "description": "When on, the points will have a attribute to be the tangent going into the point.",
       "isReadOnly": false,
       "menuItems": [
@@ -160,6 +172,7 @@
       "parName": "usetanout",
       "label": "Out Tangent Attribute",
       "type": "Toggle",
+      "page": "Interpolate",
       "description": "When on, the points will have a attribute to be the tangent going out of the point.",
       "isReadOnly": false,
       "menuItems": [
@@ -176,6 +189,7 @@
       "parName": "usetaninconst",
       "label": "In Tangent Constraint Attribute",
       "type": "Toggle",
+      "page": "Interpolate",
       "description": "When on, the points will have an attribute to be constraints of a curve at that point..",
       "isReadOnly": false,
       "menuItems": [
@@ -192,6 +206,7 @@
       "parName": "clamped",
       "label": "Clamped",
       "type": "Toggle",
+      "page": "Interpolate",
       "description": "When using Cardinal or BSpline interpolation, whether to duplicate the start and end control points so the resulting curve start and end at the control points. Only has an effect on open line strips.",
       "isReadOnly": false
     },
@@ -200,6 +215,7 @@
       "parName": "tension",
       "label": "Tension",
       "type": "Float",
+      "page": "Interpolate",
       "description": "Controls how tightly the cardinal line strip bends through the control points",
       "isReadOnly": false
     },
@@ -208,6 +224,7 @@
       "parName": "resamplemethod",
       "label": "Post-Resample Method",
       "type": "Menu",
+      "page": "Resample",
       "description": "Resampling method used after division.",
       "isReadOnly": false,
       "menuItems": [
@@ -228,6 +245,7 @@
       "parName": "resampledivs",
       "label": "Divisions",
       "type": "Int",
+      "page": "Resample",
       "description": "The number of divisions.",
       "isReadOnly": false
     },
@@ -236,6 +254,7 @@
       "parName": "indvarattr",
       "label": "Independant Variable Attribute",
       "type": "StrMenu",
+      "page": "Resample",
       "description": "Attribute to use as the independent variable.",
       "isReadOnly": false
     },
@@ -244,6 +263,7 @@
       "parName": "indvarstep",
       "label": "Independant Variable Step",
       "type": "Float",
+      "page": "Resample",
       "description": "Step size to use for the independent variable, usually a fraction of the independent variable range.",
       "isReadOnly": false
     },
@@ -252,6 +272,7 @@
       "parName": "resamplemaxverts",
       "label": "Maximum Number of Vertices",
       "type": "Int",
+      "page": "Resample",
       "description": "Sets the number of vertices to be allocated. It should be bigger than the actual number of vertices created (visible in info popup). More vertices allocated use more GPU memory.",
       "isReadOnly": false
     },
@@ -260,6 +281,7 @@
       "parName": "maxtries",
       "label": "Max Tries for Binary Search",
       "type": "Int",
+      "page": "Resample",
       "description": "Max number of iterations for binary search when linearly resampling.",
       "isReadOnly": false
     },
@@ -268,6 +290,7 @@
       "parName": "rmvunusedpts",
       "label": "Remove Unused Points",
       "type": "Toggle",
+      "page": "Resample",
       "description": "Removes unused points not referenced by primitives.",
       "isReadOnly": false
     },
@@ -276,7 +299,35 @@
       "parName": "resamplemaxdist",
       "label": "Max Distance",
       "type": "Float",
+      "page": "Resample",
       "description": "Maximum Distance between Points",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
       "isReadOnly": false
     }
   ],
@@ -297,13 +348,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Line_Divide_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Line_Divide_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Line_Divide_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

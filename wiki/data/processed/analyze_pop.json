@@ -3,13 +3,14 @@
   "id": "analyze_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Analyze POP analyzes any point, vertex or primitive attributes of a POP, and outputs a single point containing the resulting statistics. It typically computes an average, minimum or maximum values of any attribute. Attach an Analyze POP to a [[POP to DAT]] (and set its Transpose) to see what it comes up with. If you select more than one attribute, or if you select all (*), it will append the attribute names of the input POP to all the output attribute names. Tip: The results on the Analyze POP are a single point on the GPU. What you do with it next affects performance. The more you stay on the GPU the faster it will be. Pulling the results to the CPU and using them in parameters will be slower. You can get it to the CPU on the next frame (faster) by using a POP to CHOP but of course it's delayed. Or you can fully stay in the GPU’s POP world by passing the point as an input to other operators like to a Math Mix POP. In the case of an attribute with multiple components, the analysis is per component. For example for <code>P</code>, <code>Min(0)</code> is the min X value, <code>Min(1)</code> is the min Y value. <code>indexMin(0)</code> is the index of the point with the min X value, <code>IndexMin(1)</code> is the index of the point with the min Y value. It can optionaly output the sum and power of the samples of the input attribute. As noted above it can output the index of the point (the point number) of the sample with the maximum or minimum value of the selected input attribute. It is also possible to combine the components of a vector to a single component before performing the analysis, using the Combine Components menu. '''Note''': Palette: popViewer can show the ranges of all attributes. See also: [[Accumulate POP]], [[Histogram POP]]",
+  "description": "The Analyze POP analyzes any point, vertex or primitive attributes of a POP, and outputs a single point containing the resulting statistics. It typically computes an average, minimum or maximum values of any attribute. Attach an Analyze POP to a POP to DAT (and set its Transpose) to see what it comes up with. If you select more than one attribute, or if you select all (*), it will append the attribute names of the input POP to all the output attribute names. Tip: The results on the Analyze POP are a single point on the GPU. What you do with it next affects performance. The more you stay on the GPU the faster it will be. Pulling the results to the CPU and using them in parameters will be slower. You can get it to the CPU on the next frame (faster) by using a POP to CHOP but of course it's delayed. Or you can fully stay in the GPU’s POP world by passing the point as an input to other operators like to a Math Mix POP. In the case of an attribute with multiple components, the analysis is per component. For example for `P`, `Min(0)` is the min X value, `Min(1)` is the min Y value. `indexMin(0)` is the index of the point with the min X value, `IndexMin(1)` is the index of the point with the min Y value. It can optionaly output the sum and power of the samples of the input attribute. As noted above it can output the index of the point (the point number) of the sample with the maximum or minimum value of the selected input attribute. It is also possible to combine the components of a vector to a single component before performing the analysis, using the Combine Components menu. Note: Palette: popViewer can show the ranges of all attributes. See also: Accumulate POP, Histogram POP",
   "parameters": [
     {
       "name": "Attributes Class",
       "parName": "attrclass",
       "label": "Attributes Class",
       "type": "Menu",
+      "page": "Analyze",
       "description": "Makes the POP operate on point attributes, vertex attributes or primitive attributes where applicable.",
       "isReadOnly": false,
       "menuItems": [
@@ -28,6 +29,7 @@
       "parName": "group",
       "label": "Group",
       "type": "StrMenu",
+      "page": "Analyze",
       "description": "If there are input groups, specifying a group name in this field will cause this POP to act only upon the group specified.",
       "isReadOnly": false
     },
@@ -36,6 +38,7 @@
       "parName": "numgroupelements",
       "label": "Number of Elements in Group",
       "type": "Toggle",
+      "page": "Analyze",
       "description": "Output an attribute with the number of elements in the selected group.",
       "isReadOnly": false
     },
@@ -44,6 +47,7 @@
       "parName": "inputattrs",
       "label": "Input Attributes",
       "type": "StrMenu",
+      "page": "Analyze",
       "description": "Input attributes.",
       "isReadOnly": false,
       "menuItems": [
@@ -58,6 +62,7 @@
       "parName": "appendattrname",
       "label": "Append Attrib Names to Output",
       "type": "Toggle",
+      "page": "Analyze",
       "description": "Makes the output attribute names include the name of the input attributes that are being analyzed, for clarity.",
       "isReadOnly": false
     },
@@ -66,6 +71,7 @@
       "parName": "combine",
       "label": "Combine Components",
       "type": "Menu",
+      "page": "Analyze",
       "description": "First perform an operation to combine all components of an attribute into one value, then analye the results.",
       "isReadOnly": false,
       "menuItems": [
@@ -96,6 +102,7 @@
       "parName": "avg",
       "label": "Average",
       "type": "Toggle",
+      "page": "Analyze",
       "description": "",
       "isReadOnly": false
     },
@@ -104,6 +111,7 @@
       "parName": "centroid",
       "label": "Centroid",
       "type": "Toggle",
+      "page": "Analyze",
       "description": "Outputs the average of the minimum and maximum values of the attribute.",
       "isReadOnly": false
     },
@@ -112,6 +120,7 @@
       "parName": "min",
       "label": "Minimum",
       "type": "Toggle",
+      "page": "Analyze",
       "description": "",
       "isReadOnly": false
     },
@@ -120,6 +129,7 @@
       "parName": "max",
       "label": "Maximum",
       "type": "Toggle",
+      "page": "Analyze",
       "description": "",
       "isReadOnly": false
     },
@@ -128,6 +138,7 @@
       "parName": "size",
       "label": "Size",
       "type": "Toggle",
+      "page": "Analyze",
       "description": "Enable size computation on the input attribute by subtracting the minimum value from the maximum values.",
       "isReadOnly": false
     },
@@ -136,6 +147,7 @@
       "parName": "minindex",
       "label": "Index of Minimum",
       "type": "Toggle",
+      "page": "Analyze",
       "description": "Index of the element with the minimum value.",
       "isReadOnly": false
     },
@@ -144,6 +156,7 @@
       "parName": "maxindex",
       "label": "Index of Maximum",
       "type": "Toggle",
+      "page": "Analyze",
       "description": "Index of the element with the maximum value.",
       "isReadOnly": false
     },
@@ -152,6 +165,7 @@
       "parName": "sum",
       "label": "Sum",
       "type": "Toggle",
+      "page": "Analyze",
       "description": "Compute the sum of attribute or components of attribute.",
       "isReadOnly": false
     },
@@ -160,6 +174,7 @@
       "parName": "rmspower",
       "label": "RMS Power",
       "type": "Toggle",
+      "page": "Analyze",
       "description": "Enable discrete root-mean-square power computation.",
       "isReadOnly": false
     },
@@ -168,6 +183,7 @@
       "parName": "numpointsvertsprims",
       "label": "Num Points, Vertices, Primitives",
       "type": "Toggle",
+      "page": "Analyze",
       "description": "Output the number of points, vertices, and primitives, in attributes.",
       "isReadOnly": false
     },
@@ -176,6 +192,7 @@
       "parName": "numprimsbatch",
       "label": "Num Prims/Verts per Type",
       "type": "Toggle",
+      "page": "Analyze",
       "description": "Output the number of primitives and vertices per primitive type in attributes.",
       "isReadOnly": false
     },
@@ -184,6 +201,7 @@
       "parName": "dimension",
       "label": "Dimension",
       "type": "Toggle",
+      "page": "Analyze",
       "description": "Outputs the dimension sizes of this POP.",
       "isReadOnly": false
     },
@@ -192,6 +210,7 @@
       "parName": "pattrvals",
       "label": "P Attribute Values",
       "type": "Menu",
+      "page": "Analyze",
       "description": "Choose which analyzed result to place in the P attribute.",
       "isReadOnly": false,
       "menuItems": [
@@ -208,6 +227,33 @@
         "Input Attribute Minimum",
         "Input Attribute Maximum"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -227,13 +273,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Analyze_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Analyze_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Analyze_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

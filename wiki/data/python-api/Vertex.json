@@ -1,18 +1,44 @@
 {
   "className": "Vertex",
   "displayName": "Vertex Class",
-  "description": "A Vertex describes an instance to a single geometry vertex, contained within a Prim object.",
   "category": "General",
-  "fileName": "Vertex_Class.htm",
+  "description": "A Vertex describes an instance to a single geometry vertex, contained within a Prim object.",
   "members": [
     {
       "name": "index",
-      "id": "content",
       "returnType": "int",
       "readOnly": true,
-      "description": ""
+      "description": "The vertex position in its primitive."
+    },
+    {
+      "name": "owner",
+      "returnType": "OP",
+      "readOnly": true,
+      "description": "The OP to which this object belongs."
+    },
+    {
+      "name": "point",
+      "returnType": "td.Point",
+      "readOnly": false,
+      "description": "Get or set the point to which the vertex refers."
+    },
+    {
+      "name": "prim",
+      "returnType": "td.Prim",
+      "readOnly": true,
+      "description": "The prim to which the vertex belongs."
     }
   ],
   "methods": [],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/Vertex_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Vertex_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the Vertex_Class wiki page",
+      "url": "https://docs.derivative.ca/Vertex_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

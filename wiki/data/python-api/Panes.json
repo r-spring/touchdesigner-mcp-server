@@ -14,42 +14,91 @@
   "methods": [
     {
       "name": "createFloating",
-      "signature": "createFloatingcreateFloating(type=None, name=None, maxWidth=1920, maxHeight=1080, monitorSpanWidth=0.9, monitorSpanHeight=0.9)",
+      "signature": "createFloating(type=None, name=None, maxWidth=1920, maxHeight=1080, monitorSpanWidth=0.9, monitorSpanHeight=0.9)",
       "returns": "Pane",
-      "parameters": [],
-      "description": "Return a floating pane. *type - (Keyword, Optional) Type of pane created. See Pane for examples. Defaults to Network Editor. *name - (Keyword, Optional) Name of the pane. This value can be used to find the pane in ui.panes. *maxWidth - (Keyword, Optional) Upper limit on the width of the created window. Specified in pixels. *maxHeight - (Keyword, Optional) Upper limit on the height of the created window. Specified in pixels. *monitorSpanWidth - (Keyword, Optional) Specifies window width as a portion of the monitor width. *monitorSpanHeight - (Keyword, Optional) Specifies window height as a portion of the monitor height. Example"
+      "parameters": [
+        {
+          "name": "type=None",
+          "type": "Any",
+          "description": "(Keyword, Optional) Type of pane created. See Pane for examples. Defaults to Network Editor."
+        },
+        {
+          "name": "name=None",
+          "type": "Any",
+          "description": "(Keyword, Optional) Name of the pane. This value can be used to find the pane in ui.panes."
+        },
+        {
+          "name": "maxWidth=1920",
+          "type": "Any",
+          "description": "(Keyword, Optional) Upper limit on the width of the created window. Specified in pixels."
+        },
+        {
+          "name": "maxHeight=1080",
+          "type": "Any",
+          "description": "(Keyword, Optional) Upper limit on the height of the created window. Specified in pixels."
+        },
+        {
+          "name": "monitorSpanWidth=0.9",
+          "type": "Any",
+          "description": "(Keyword, Optional) Specifies window width as a portion of the monitor width."
+        },
+        {
+          "name": "monitorSpanHeight=0.9",
+          "type": "Any",
+          "description": "(Keyword, Optional) Specifies window height as a portion of the monitor height."
+        }
+      ],
+      "description": "Return a floating pane. Example",
+      "examples": [
+        "    p = ui.panes.createFloating(type=PaneType.NETWORKEDITOR, name=\"Output\")\n    p.owner = op('/project1/base1')"
+      ]
     },
     {
       "name": "len",
-      "signature": "lenlen(Panes)",
+      "signature": "len(Panes)",
       "returns": "int",
-      "parameters": [],
-      "description": "Returns the total number of panes."
+      "parameters": [
+        {
+          "name": "Panes",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Returns the total number of panes.",
+      "examples": [
+        "a = len(ui.panes)"
+      ]
     },
     {
       "name": "[]",
       "signature": "[index]",
       "returns": "td.Pane",
       "parameters": [],
-      "description": "Get specific pane, referenced by string or index."
+      "description": "Get specific pane, referenced by string or index.",
+      "examples": [
+        "p = ui.panes[0]\np = ui.panes['pane1']"
+      ]
     },
     {
       "name": "iterator",
       "signature": "iteratorIterator",
       "returns": "td.Pane",
       "parameters": [],
-      "description": "Iterate over each pane."
+      "description": "Iterate over each pane.",
+      "examples": [
+        "for n in ui.panes:\n\t# do something with n"
+      ]
     }
   ],
   "url": "https://docs.derivative.ca/Panes_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Panes_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the Panes Class wiki page",
+      "fact": "scraped from the Panes_Class wiki page",
       "url": "https://docs.derivative.ca/Panes_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

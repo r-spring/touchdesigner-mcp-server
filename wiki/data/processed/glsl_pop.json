@@ -3,13 +3,14 @@
   "id": "glsl_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "This POP allows you to modify input attributes with GLSL. It works on a single attribute class at a time, Points, Verts or Primitives, and doesn't allow to change the number of input elements (Points, Verts or Primitives). '''Refer to the [[Write GLSL POPs]] article for more info on using this POP.''' See also [[GLSL Advanced POP]]",
+  "description": "This POP allows you to modify input attributes with GLSL. It works on a single attribute class at a time, Points, Verts or Primitives, and doesn't allow to change the number of input elements (Points, Verts or Primitives). Refer to the Write GLSL POPs article for more info on using this POP. See also GLSL Advanced POP",
   "parameters": [
     {
       "name": "Compute Shader",
       "parName": "computedat",
       "label": "Compute Shader",
       "type": "DAT",
+      "page": "GLSL",
       "description": "Points to the DAT holding the Compute Shader. Drag & Drop a DAT here, or manually enter the path to the DAT.",
       "isReadOnly": false
     },
@@ -18,6 +19,7 @@
       "parName": "attrclass",
       "label": "Attribute Class",
       "type": "Menu",
+      "page": "GLSL",
       "description": "Makes the POP operate on point attributes, vertex attributes or primitive attributes where applicable.",
       "isReadOnly": false,
       "menuItems": [
@@ -36,6 +38,7 @@
       "parName": "numthreadsmode",
       "label": "Number of Threads",
       "type": "Menu",
+      "page": "GLSL",
       "description": "Selects how to set the number of threads for the custom compute shader dispatch.",
       "isReadOnly": false,
       "menuItems": [
@@ -58,6 +61,7 @@
       "parName": "threadsinput",
       "label": "Threads Input",
       "type": "Int",
+      "page": "GLSL",
       "description": "Determines the input index that contains the number of elements.",
       "isReadOnly": false
     },
@@ -66,6 +70,7 @@
       "parName": "numelems",
       "label": "Number of Elements",
       "type": "Int",
+      "page": "GLSL",
       "description": "",
       "isReadOnly": false
     },
@@ -74,6 +79,7 @@
       "parName": "numelemspop",
       "label": "POP",
       "type": "POP",
+      "page": "GLSL",
       "description": "POP reference when setting the number of elements from an attribute.",
       "isReadOnly": false
     },
@@ -82,6 +88,7 @@
       "parName": "numelemsclass",
       "label": "Num Elements Attrib",
       "type": "Menu",
+      "page": "GLSL",
       "description": "Sets the attribute class where the number of elements can be found.",
       "isReadOnly": false,
       "menuItems": [
@@ -98,17 +105,13 @@
       "parName": "workgroupsize",
       "label": "Work Group Size",
       "type": "Int",
+      "page": "GLSL",
       "description": "Specifies the workgroup size when manually setting the number of threads.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "workgroupsizex",
         "workgroupsizey",
         "workgroupsizez"
-      ],
-      "menuLabels": [
-        "Work Group Size",
-        "Work Group Size",
-        "Work Group Size"
       ]
     },
     {
@@ -116,17 +119,13 @@
       "parName": "dispatchsize",
       "label": "Dispatch Size",
       "type": "Int",
+      "page": "GLSL",
       "description": "Determines the number of thread groups to launch in each dimension.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "dispatchsizex",
         "dispatchsizey",
         "dispatchsizez"
-      ],
-      "menuLabels": [
-        "Dispatch Size",
-        "Dispatch Size",
-        "Dispatch Size"
       ]
     },
     {
@@ -134,6 +133,7 @@
       "parName": "outputattrs",
       "label": "Output Attributes",
       "type": "StrMenu",
+      "page": "GLSL",
       "description": "The list of input attributes that will be allocated and can be written to.",
       "isReadOnly": false,
       "menuItems": [
@@ -148,6 +148,7 @@
       "parName": "outputaccess",
       "label": "Output Access",
       "type": "Menu",
+      "page": "GLSL",
       "description": "Controls whether the attribute buffers can only be read from or read from and written to.",
       "isReadOnly": false,
       "menuItems": [
@@ -164,6 +165,7 @@
       "parName": "initoutputattrs",
       "label": "Initialize Output Attributes",
       "type": "Toggle",
+      "page": "GLSL",
       "description": "Copy input attributes values for existing attributes, set the attributes values to their defaults for new attributes. It's a separate compute shader dispatch happening before the POP custom compute shader dispatch.",
       "isReadOnly": false
     },
@@ -172,6 +174,7 @@
       "parName": "prevpassoutput",
       "label": "Copy Previous Pass Output to Input",
       "type": "Toggle",
+      "page": "GLSL",
       "description": "Enable copying the previous pass outputs to the next pass inputs.",
       "isReadOnly": false
     },
@@ -180,6 +183,7 @@
       "parName": "npasses",
       "label": "Passes",
       "type": "Int",
+      "page": "GLSL",
       "description": "Number of shader passes.",
       "isReadOnly": false
     },
@@ -188,14 +192,26 @@
       "parName": "input",
       "label": "Input",
       "type": "Sequence",
+      "page": "GLSL",
       "description": "Start of Sequential Parameter Blocks managing the inputs of the POP.",
       "isReadOnly": false
+    },
+    {
+      "name": "In POPs",
+      "parName": "input0pops",
+      "label": "In POPs",
+      "type": "POP",
+      "page": "GLSL",
+      "description": "Allows to specify additional input POPs besides connected POPs.",
+      "isReadOnly": false,
+      "sequence": "input"
     },
     {
       "name": "TDSimplexNoise()",
       "parName": "simplexnoise",
       "label": "TDSimplexNoise()",
       "type": "Menu",
+      "page": "GLSL",
       "description": "Sets the implementation to use for a simplex noise method that can be called in the shader.",
       "isReadOnly": false,
       "menuItems": [
@@ -212,27 +228,80 @@
       "parName": "attr",
       "label": "New Attribute",
       "type": "Sequence",
+      "page": "Create Attributes",
       "description": "Start of Sequential Parameter Blocks to create new attributes.",
+      "isReadOnly": false
+    },
+    {
+      "name": "New Attribute Name",
+      "parName": "attr0name",
+      "label": "New Attribute Name",
+      "type": "Menu",
+      "page": "Create Attributes",
+      "description": "Choose to create a predefined attribute or a custom attribute.",
       "isReadOnly": false,
+      "sequence": "attr",
       "menuItems": [
         "attr0name",
-        "attr0customname",
+        "attr0customname"
+      ],
+      "menuLabels": [
+        "New Attribute Name",
+        "Custom Name"
+      ]
+    },
+    {
+      "name": "New Attribute Type",
+      "parName": "attr0type",
+      "label": "New Attribute Type",
+      "type": "Menu",
+      "page": "Create Attributes",
+      "description": "Determines the type.",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "menuItems": [
         "attr0type",
-        "attr0numcomps",
+        "attr0numcomps"
+      ],
+      "menuLabels": [
+        "New Attribute Type",
+        "New Attribute Number of Components"
+      ]
+    },
+    {
+      "name": "Array",
+      "parName": "attr0isarray",
+      "label": "Array",
+      "type": "Toggle",
+      "page": "Create Attributes",
+      "description": "Attribute is an array, for example 5 float3 values is an array of size 5.",
+      "isReadOnly": false,
+      "sequence": "attr"
+    },
+    {
+      "name": "Array Size",
+      "parName": "attr0arraysize",
+      "label": "Array Size",
+      "type": "Int",
+      "page": "Create Attributes",
+      "description": "Array Size of the new attribute.",
+      "isReadOnly": false,
+      "sequence": "attr"
+    },
+    {
+      "name": "Value",
+      "parName": "attr0value",
+      "label": "Value",
+      "type": "Float",
+      "page": "Create Attributes",
+      "description": "Attribute value.",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "components": [
         "attr0value0",
         "attr0value1",
         "attr0value2",
         "attr0value3"
-      ],
-      "menuLabels": [
-        "New Attribute Name",
-        "Custom Name",
-        "New Attribute Type",
-        "New Attribute Number of Components",
-        "Value",
-        "Value",
-        "Value",
-        "Value"
       ]
     },
     {
@@ -240,8 +309,69 @@
       "parName": "matattr",
       "label": "Matrix Attribute",
       "type": "Sequence",
+      "page": "Create Attributes",
       "description": "Start of Sequential Parameter Blocks to create new matrix attributes.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Custom Matrix Name",
+      "parName": "matattr0name",
+      "label": "Custom Matrix Name",
+      "type": "Str",
+      "page": "Create Attributes",
+      "description": "Determines the new matrix attribute name.",
       "isReadOnly": false,
+      "sequence": "matattr"
+    },
+    {
+      "name": "Rows",
+      "parName": "matattr0numrows",
+      "label": "Rows",
+      "type": "Int",
+      "page": "Create Attributes",
+      "description": "Number of rows in the matrix - 2, 3 or 4.",
+      "isReadOnly": false,
+      "sequence": "matattr"
+    },
+    {
+      "name": "Columns",
+      "parName": "matattr0numcols",
+      "label": "Columns",
+      "type": "Int",
+      "page": "Create Attributes",
+      "description": "Number of columns in the matrix - 2, 3 or 4.",
+      "isReadOnly": false,
+      "sequence": "matattr"
+    },
+    {
+      "name": "Array",
+      "parName": "matattr0isarray",
+      "label": "Array",
+      "type": "Toggle",
+      "page": "Create Attributes",
+      "description": "Attribute is an array, for example 5 float3 values is an array of size 5.",
+      "isReadOnly": false,
+      "sequence": "matattr"
+    },
+    {
+      "name": "Array Size",
+      "parName": "matattr0arraysize",
+      "label": "Array Size",
+      "type": "Int",
+      "page": "Create Attributes",
+      "description": "Nunber of elements in the array of matrices.",
+      "isReadOnly": false,
+      "sequence": "matattr"
+    },
+    {
+      "name": "Qualifier",
+      "parName": "matattr0qualifier",
+      "label": "Qualifier",
+      "type": "Menu",
+      "page": "Create Attributes",
+      "description": "Additional detail on how the attribute should be interpreted.",
+      "isReadOnly": false,
+      "sequence": "matattr",
       "menuItems": [
         "none",
         "transformMatrix"
@@ -256,6 +386,7 @@
       "parName": "premultcolor",
       "label": "Pre-Multiply RGB by Alpha",
       "type": "Toggle",
+      "page": "Colors",
       "description": "Enable RGB values pre-multiplication with the Alpha.",
       "isReadOnly": false
     },
@@ -264,26 +395,73 @@
       "parName": "color",
       "label": "Color",
       "type": "Sequence",
+      "page": "Colors",
       "description": "Start of Sequential Parameter Blocks for color uniforms.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "color0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Colors",
+      "description": "The name of the color uniform.",
       "isReadOnly": false,
-      "menuItems": [
+      "sequence": "color"
+    },
+    {
+      "name": "RGB",
+      "parName": "color0rgb",
+      "label": "RGB",
+      "type": "RGBA",
+      "page": "Colors",
+      "description": "RGB Color.",
+      "isReadOnly": false,
+      "sequence": "color",
+      "components": [
         "color0rgbr",
         "color0rgbg",
         "color0rgbb"
-      ],
-      "menuLabels": [
-        "RGB",
-        "RGB",
-        "RGB"
       ]
+    },
+    {
+      "name": "Alpha",
+      "parName": "color0alpha",
+      "label": "Alpha",
+      "type": "Float",
+      "page": "Colors",
+      "description": "Alpha value.",
+      "isReadOnly": false,
+      "sequence": "color"
     },
     {
       "name": "Vector",
       "parName": "vec",
       "label": "Vector",
       "type": "Sequence",
+      "page": "Vectors",
       "description": "Start of Sequential Parameter Blocks to define uniform variables.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "vec0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Vectors",
+      "description": "The name of the vector uniform.",
       "isReadOnly": false,
+      "sequence": "vec"
+    },
+    {
+      "name": "Type",
+      "parName": "vec0type",
+      "label": "Type",
+      "type": "Menu",
+      "page": "Vectors",
+      "description": "The number of components for the array.",
+      "isReadOnly": false,
+      "sequence": "vec",
       "menuItems": [
         "float",
         "vec2",
@@ -300,11 +478,7 @@
         "uint",
         "uvec2",
         "uvec3",
-        "uvec4",
-        "vec0valuex",
-        "vec0valuey",
-        "vec0valuez",
-        "vec0valuew"
+        "uvec4"
       ],
       "menuLabels": [
         "float",
@@ -322,11 +496,23 @@
         "uint",
         "uvec2",
         "uvec3",
-        "uvec4",
-        "Value",
-        "Value",
-        "Value",
-        "Value"
+        "uvec4"
+      ]
+    },
+    {
+      "name": "Value",
+      "parName": "vec0value",
+      "label": "Value",
+      "type": "XYZW",
+      "page": "Vectors",
+      "description": "Vector value.",
+      "isReadOnly": false,
+      "sequence": "vec",
+      "components": [
+        "vec0valuex",
+        "vec0valuey",
+        "vec0valuez",
+        "vec0valuew"
       ]
     },
     {
@@ -334,37 +520,110 @@
       "parName": "sampler",
       "label": "Sampler",
       "type": "Sequence",
+      "page": "Samplers",
       "description": "Start of Sequential Parameter Blocks for Samplers to read from the shader.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "sampler0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Samplers",
+      "description": "The name of the sampler uniform.",
       "isReadOnly": false,
+      "sequence": "sampler"
+    },
+    {
+      "name": "TOP",
+      "parName": "sampler0top",
+      "label": "TOP",
+      "type": "TOP",
+      "page": "Samplers",
+      "description": "Sets reference to a TOP to sample.",
+      "isReadOnly": false,
+      "sequence": "sampler"
+    },
+    {
+      "name": "Extend U",
+      "parName": "sampler0extendu",
+      "label": "Extend U",
+      "type": "Menu",
+      "page": "Samplers",
+      "description": "Controls what is returned from the texture sampling functions when the U texture coordinates are outside [0-1] range.",
+      "isReadOnly": false,
+      "sequence": "sampler0top",
       "menuItems": [
         "hold",
         "zero",
         "repeat",
-        "mirror",
-        "hold",
-        "zero",
-        "repeat",
-        "mirror",
-        "hold",
-        "zero",
-        "repeat",
-        "mirror",
-        "nearest",
-        "linear"
+        "mirror"
       ],
       "menuLabels": [
         "Hold",
         "Zero",
         "Repeat",
-        "Mirror",
+        "Mirror"
+      ]
+    },
+    {
+      "name": "Extend V",
+      "parName": "sampler0extendv",
+      "label": "Extend V",
+      "type": "Menu",
+      "page": "Samplers",
+      "description": "Controls what is returned from the texture sampling functions when the V texture coordinates are outside [0-1] range.",
+      "isReadOnly": false,
+      "sequence": "sampler0top",
+      "menuItems": [
+        "hold",
+        "zero",
+        "repeat",
+        "mirror"
+      ],
+      "menuLabels": [
         "Hold",
         "Zero",
         "Repeat",
-        "Mirror",
+        "Mirror"
+      ]
+    },
+    {
+      "name": "Extend W",
+      "parName": "sampler0extendw",
+      "label": "Extend W",
+      "type": "Menu",
+      "page": "Samplers",
+      "description": "Controls what is returned from the texture sampling functions when the W texture coordinates are outside [0-1] range.",
+      "isReadOnly": false,
+      "sequence": "sampler0top",
+      "menuItems": [
+        "hold",
+        "zero",
+        "repeat",
+        "mirror"
+      ],
+      "menuLabels": [
         "Hold",
         "Zero",
         "Repeat",
-        "Mirror",
+        "Mirror"
+      ]
+    },
+    {
+      "name": "Filter",
+      "parName": "sampler0filter",
+      "label": "Filter",
+      "type": "Menu",
+      "page": "Samplers",
+      "description": "Controls the pixel filtering on the input image of the TOP.",
+      "isReadOnly": false,
+      "sequence": "sampler0top",
+      "menuItems": [
+        "nearest",
+        "linear"
+      ],
+      "menuLabels": [
         "Nearest Pixel",
         "Interpolate Pixels"
       ]
@@ -374,21 +633,66 @@
       "parName": "array",
       "label": "Array",
       "type": "Sequence",
+      "page": "Arrays",
       "description": "Start of Sequential Parameter Blocks for array uniforms.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "array0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Arrays",
+      "description": "The name of the array uniform.",
       "isReadOnly": false,
+      "sequence": "array"
+    },
+    {
+      "name": "Type",
+      "parName": "array0type",
+      "label": "Type",
+      "type": "Menu",
+      "page": "Arrays",
+      "description": "The number of components for the array.",
+      "isReadOnly": false,
+      "sequence": "array",
       "menuItems": [
         "float",
         "vec2",
         "vec3",
-        "vec4",
-        "uniformarray",
-        "texturebuffer"
+        "vec4"
       ],
       "menuLabels": [
         "float",
         "vec2",
         "vec3",
-        "vec4",
+        "vec4"
+      ]
+    },
+    {
+      "name": "CHOP",
+      "parName": "array0chop",
+      "label": "CHOP",
+      "type": "CHOP",
+      "page": "Arrays",
+      "description": "The CHOP for the current uniform.",
+      "isReadOnly": false,
+      "sequence": "array"
+    },
+    {
+      "name": "Array Type",
+      "parName": "array0arraytype",
+      "label": "Array Type",
+      "type": "Menu",
+      "page": "Arrays",
+      "description": "The type of uniform array, array or sampler.",
+      "isReadOnly": false,
+      "sequence": "array",
+      "menuItems": [
+        "uniformarray",
+        "texturebuffer"
+      ],
+      "menuLabels": [
         "Uniform Array",
         "Texture Buffer"
       ]
@@ -398,30 +702,94 @@
       "parName": "matrix",
       "label": "Matrix",
       "type": "Sequence",
+      "page": "Matrices",
       "description": "Start of Sequential Parameter Blocks of matrix uniforms.",
       "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "matrix0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Matrices",
+      "description": "The name of the matrix uniform.",
+      "isReadOnly": false,
+      "sequence": "matrix"
+    },
+    {
+      "name": "Matrix",
+      "parName": "matrix0value",
+      "label": "Matrix",
+      "type": "CHOP",
+      "page": "Matrices",
+      "description": "Sets a reference to a matrix to pass to the shader.",
+      "isReadOnly": false,
+      "sequence": "matrix"
     },
     {
       "name": "Temp Buffer",
       "parName": "tempbuffer",
       "label": "Temp Buffer",
       "type": "Sequence",
+      "page": "Temp Buffers",
       "description": "Start of Sequential Parameter Blocks forTemporary buffers used to pass information to the shader as uniforms.",
       "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "tempbuffer0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Temp Buffers",
+      "description": "The name of the temporary buffer.",
+      "isReadOnly": false,
+      "sequence": "tempbuffer"
+    },
+    {
+      "name": "Initial Value",
+      "parName": "tempbuffer0initval",
+      "label": "Initial Value",
+      "type": "Int",
+      "page": "Temp Buffers",
+      "description": "Initial value for the current temporary buffer.",
+      "isReadOnly": false,
+      "sequence": "tempbuffer"
     },
     {
       "name": "Constant",
       "parName": "const",
       "label": "Constant",
       "type": "Sequence",
+      "page": "Constants",
       "description": "Start of Sequential Parameter Blocks for Specialization Constants.",
       "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "const0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Constants",
+      "description": "The name of the constant.",
+      "isReadOnly": false,
+      "sequence": "const"
+    },
+    {
+      "name": "Value",
+      "parName": "const0value",
+      "label": "Value",
+      "type": "Float",
+      "page": "Constants",
+      "description": "Constant value.",
+      "isReadOnly": false,
+      "sequence": "const"
     },
     {
       "name": "Name",
       "parName": "asname",
       "label": "Name",
       "type": "Str",
+      "page": "Collisions",
       "description": "The name for the acceleration structure uniform.",
       "isReadOnly": false
     },
@@ -430,6 +798,7 @@
       "parName": "colpop",
       "label": "Collision POP",
       "type": "POP",
+      "page": "Collisions",
       "description": "The POP to use to create an acceleration structure for use with hardware raytracing in the shader.",
       "isReadOnly": false
     },
@@ -438,6 +807,7 @@
       "parName": "buildflag",
       "label": "Build Flag",
       "type": "Menu",
+      "page": "Collisions",
       "description": "When using the ray query features with a collision POP, specify whether to try to optimize for build time or trace time.",
       "isReadOnly": false,
       "menuItems": [
@@ -454,7 +824,35 @@
       "parName": "opaquecolgeo",
       "label": "Opaque Collision Geometry",
       "type": "Toggle",
+      "page": "Collisions",
       "description": "When using an acceleration structure, specify whether the collision geometry is treated as opaque (only the closest hit is returned) or not.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
       "isReadOnly": false
     }
   ],
@@ -475,13 +873,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=GLSL_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live GLSL_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=GLSL_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

@@ -3,13 +3,14 @@
   "id": "normalize_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Normalize POP can re-scale all your XYZ position values to be in the 0-1 range, and it can do that to any attribute. It can output to any existing or new attribute. It is much more powerful than that: It can convert any position into polar or cylindrical coordinates, i.e. latitude, longitude and radius expressed in 0-1 ranges. It can put any of these normalized values into any component of a float2, float3 or float4 attribute. After normalizing the values between 0 and 1, it can also Bias the numbers to be closer to 0 or to 1, it can apply a Lookup function to the normalized value (like applying an ease-in ease-out), then apply an Exponent (boosts or lowers but keeps 0 and 1 values the same), and then Re-range the 0-1 values to any other range. '''Normalizing into polar or cylindrical form''': When normalizing a polar radius for example, it finds the point that is farthest from 0, 0, 0 and then computes the distance of each point in comparison to the farthest point. So that normalizes the radius. When normalizing a point into a longitude around the Y-axis, it gives a value from 0 to 1, where a value of 0 or 1 is on the “back side” along the -Z axis, and a longitude value of .5 is on the “front side” along the +Z axis. Similarly for latitude around the Y axis, a value of 0 is at the south pole (in the western civilization way of thinking), a value of 1 is at the north pole, and a value of .5 means the point is around the equator. A similar kind of thing is done for cylindrical normalization around the Y axis. '''See also''' the [[Projection POP]] and the [[Texture Map POP]]. '''About feeding components to Normalize and other POPs''' - If you put <code>P(1) P(0) P(2)</code> (or <code>P.yxz</code>), it will first swap the first 2 components (x and y) and pass that to the next stage where if you have Box X, it will be processing the original y coordinate (<code>P(1)</code>) of the input.",
+  "description": "The Normalize POP can re-scale all your XYZ position values to be in the 0-1 range, and it can do that to any attribute. It can output to any existing or new attribute. It is much more powerful than that: It can convert any position into polar or cylindrical coordinates, i.e. latitude, longitude and radius expressed in 0-1 ranges. It can put any of these normalized values into any component of a float2, float3 or float4 attribute. After normalizing the values between 0 and 1, it can also Bias the numbers to be closer to 0 or to 1, it can apply a Lookup function to the normalized value (like applying an ease-in ease-out), then apply an Exponent (boosts or lowers but keeps 0 and 1 values the same), and then Re-range the 0-1 values to any other range. Normalizing into polar or cylindrical form: When normalizing a polar radius for example, it finds the point that is farthest from 0, 0, 0 and then computes the distance of each point in comparison to the farthest point. So that normalizes the radius. When normalizing a point into a longitude around the Y-axis, it gives a value from 0 to 1, where a value of 0 or 1 is on the “back side” along the -Z axis, and a longitude value of .5 is on the “front side” along the +Z axis. Similarly for latitude around the Y axis, a value of 0 is at the south pole (in the western civilization way of thinking), a value of 1 is at the north pole, and a value of .5 means the point is around the equator. A similar kind of thing is done for cylindrical normalization around the Y axis. See also the Projection POP and the Texture Map POP. About feeding components to Normalize and other POPs - If you put `P(1) P(0) P(2)` (or `P.yxz`), it will first swap the first 2 components (x and y) and pass that to the next stage where if you have Box X, it will be processing the original y coordinate (`P(1)`) of the input.",
   "parameters": [
     {
       "name": "Attribute Class",
       "parName": "attrclass",
       "label": "Attribute Class",
       "type": "Menu",
+      "page": "Normalize",
       "description": "Makes the POP operate on point attributes, vertex attributes or primitive attributes where applicable.",
       "isReadOnly": false,
       "menuItems": [
@@ -28,6 +29,7 @@
       "parName": "inputattrscope",
       "label": "Input Attribute Scope",
       "type": "StrMenu",
+      "page": "Normalize",
       "description": "Input's attributes you want to affect within the chosen attribute class, or attribute components.",
       "isReadOnly": false
     },
@@ -36,6 +38,7 @@
       "parName": "parsize",
       "label": "Parameter Size",
       "type": "Menu",
+      "page": "Normalize",
       "description": "Number of independent configurable parameter values.",
       "isReadOnly": false,
       "menuItems": [
@@ -56,6 +59,7 @@
       "parName": "aspectcorrect",
       "label": "Aspect Correct",
       "type": "Toggle",
+      "page": "Normalize",
       "description": "Whether to preserve the input attribute aspect ratio.",
       "isReadOnly": false
     },
@@ -64,6 +68,7 @@
       "parName": "replace",
       "label": "Replace Errors",
       "type": "Toggle",
+      "page": "Normalize",
       "description": "Enable replacing inf or nan floating points values by a specific value.",
       "isReadOnly": false
     },
@@ -72,6 +77,7 @@
       "parName": "errval",
       "label": "Error Value",
       "type": "Float",
+      "page": "Normalize",
       "description": "Sets the replacing value on normalization errors",
       "isReadOnly": false
     },
@@ -80,6 +86,7 @@
       "parName": "mode",
       "label": "Mode",
       "type": "Menu",
+      "page": "Normalize",
       "description": "Mode for the simplex noise types (Performance is legacy)",
       "isReadOnly": false,
       "menuItems": [
@@ -98,17 +105,13 @@
       "parName": "bias",
       "label": "Bias",
       "type": "Float",
+      "page": "Normalize",
       "description": "Moves the normalized value bias forward or backward.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "bias0",
         "bias1",
         "bias2"
-      ],
-      "menuLabels": [
-        "Bias",
-        "Bias",
-        "Bias"
       ]
     },
     {
@@ -116,6 +119,7 @@
       "parName": "lookupcurve",
       "label": "Lookup Curve",
       "type": "Menu",
+      "page": "Normalize",
       "description": "Specifies whether to use a lookup curve from a list of predefined lookup curves.",
       "isReadOnly": false,
       "menuItems": [
@@ -134,17 +138,13 @@
       "parName": "exp",
       "label": "Exponent",
       "type": "Float",
+      "page": "Normalize",
       "description": "Sets the exponent. The internal value is raised by the power of the exponent",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "exp0",
         "exp1",
         "exp2"
-      ],
-      "menuLabels": [
-        "Exponent",
-        "Exponent",
-        "Exponent"
       ]
     },
     {
@@ -152,17 +152,13 @@
       "parName": "tolow",
       "label": "Map to Low",
       "type": "Float",
+      "page": "Normalize",
       "description": "Reranges the attribute value.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "tolow0",
         "tolow1",
         "tolow2"
-      ],
-      "menuLabels": [
-        "Map to Low",
-        "Map to Low",
-        "Map to Low"
       ]
     },
     {
@@ -170,17 +166,13 @@
       "parName": "tohigh",
       "label": "Map to High",
       "type": "Float",
+      "page": "Normalize",
       "description": "Reranges the attribute value.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "tohigh0",
         "tohigh1",
         "tohigh2"
-      ],
-      "menuLabels": [
-        "Map to High",
-        "Map to High",
-        "Map to High"
       ]
     },
     {
@@ -188,6 +180,7 @@
       "parName": "outputattrscope",
       "label": "Output Attribute Scope",
       "type": "StrMenu",
+      "page": "Normalize",
       "description": "Name of attribute to output (can choose components of attribute), can choose from menu.",
       "isReadOnly": false,
       "menuItems": [
@@ -240,6 +233,33 @@
         "Default Value",
         "Default Value"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -259,13 +279,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Normalize_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Normalize_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Normalize_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

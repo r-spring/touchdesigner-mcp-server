@@ -3,13 +3,14 @@
   "id": "dmx_fixture_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The DMX Fixture POP constructs DMX universes from a POP input, and is used in conjunction with a [[DMX Out POP]] to send DMX to a device. In the POP input, each primitive is analogous to a fixture. Each fixture is iterated over and the DMX profile defined on the Channels page is used to construct the DMX universes for each fixture. The fixture/primitives are iterated over in the order they're defined in the POP. The following primitive attributes, as unsigned integers, can be used to specify net, subnet, universe, channel, and netaddress, allowing for per-fixture customization without needing to use the Routing Table: * <code>DMXFixtureNet</code> * <code>DMXFixtureSubnet</code> * <code>DMXFixtureUniverse</code> * <code>DMXFixtureChannel</code> * <code>DMXFixtureNetAddress</code> additional to this, an unsigned integer attribute <code>DMXFixtureGap</code> can be used to overwrite the Channel Gap parameter per primitive in a DMX Fixture POP. The [[DMX Map DAT]] can be used to inspect the DMX universes created. === Creating the DMX Profile === The DMX Profile is defined by the Channel sequence on the DMX Profile page. DMX Channels are sequenced in the universe output in the same order they're defined on the DMX Profile page. For any given Channel sequence, all attribute components will be interleaved together. Eg. '<code>P</code>' will be interleaved as 'Px Py Pz'. If the DMX profile requires them to not be interleaved then they will instead need to be separated into their own Channel sequence blocks. Multiple attributes can be specified together: Eg. '<code>P Color</code>' will interleave P and Color together like so: 'Px Py Pz Colorr Colorg Colorb Colora'. If the interleaved components are of different resolutions, then they will need to be separated into their own Channel sequence blocks, but by enabling Merge with Above Block they can be interleaved together. For Point Value Types, all points will be iterated over before the next Channel Sequence. Individual attribute components can also be specified. Eg. '<code>P(0) P(1)</code>' to use just position x and y. Attribute components are interleaved by value unless Interleave Bytes is enabled for the attribute grouping. Example: Position attribute P with 16-bit resolution will be interleaved as <code>Px[0] Px[1] Py[0] Py[1] Pz[0] Pz[1] ...</code> when the Interleave Bytes toggle is disabled, but interleave as <code>Px[0] Py[0] Pz[0] Px[1] Py[1] Pz[1] ...</code> when the Interleave Bytes toggle is enabled. === Auto Layout Mode === The DMX Fixture POP is in Auto Layout mode when the Auto Layout toggle is enabled, or as a default when the toggle is disabled and no routing table is referenced, or the routing table has no rows. Auto Layout mode auto-increments channel and universe values from a defined starting point (using the net, subnet, universe, and channel parameters). Primitives are iterated over in primitive order (eg. prim 0 is first) and each primitive's points are iterated over in point order (eg. point 0 is first). The DMX Profile page defines the channel layout for each primitive. It is executed once per primitive, and then a channel gap is added (specified by parameter) between each primitive channel layout. If Quantize Universe is set to off, then the next primitive will begin immediately after the channel gap. But if Quantize Universe is set to By Fixture, it will first check to see if the next primitive (ie. fixture) can fit in the remaining channels of the universe, and if not, it will jump to the next universe at channel=1. Similarly, if Quantize Universe is set to By Components, and a multi-component DMX Channel entry on the DMX Profile page cannot fit all components in the remaining channels of the universe (eg. <code>P</code> has 3 components x y z so with 8-bit resolution would require 3 remaining channels), then it will jump to the next universe at channel=1. When the <code>DMXFixtureNetAddress</code> attribute is set, each specific net address value will have their own independently incrementing channel values. Eg. if there are 8 primitives each of exactly 512 channels, and there are 4 with <code>DMXFixtureNetAddress=192.168.0.1</code> and 4 with <code>DMXFixtureNetAddress=192.168.0.2</code>, then the resulting channel layout will be 4 universes [0-3] with <code>netaddress=192.168.0.1</code> and 4 universes [0-3] with <code>netaddress=192.168.0.2</code>. When the <code>DMXFixtureUniverse</code> attribute is set, the channel value is set to 1 for that universe, unless <code>DMXFixtureChannel</code> is also set. If the <code>DMXFixtureUniverse</code> is greater than 15 then the <code>DMXFixtureNet</code> and <code>DMXFixtureSubnet</code> attribute values will not be used if set. See also: [[DMX Out POP]], [[DMX Map DAT]], [[DMX]]",
+  "description": "The DMX Fixture POP constructs DMX universes from a POP input, and is used in conjunction with a DMX Out POP to send DMX to a device. In the POP input, each primitive is analogous to a fixture. Each fixture is iterated over and the DMX profile defined on the Channels page is used to construct the DMX universes for each fixture. The fixture/primitives are iterated over in the order they're defined in the POP. The following primitive attributes, as unsigned integers, can be used to specify net, subnet, universe, channel, and netaddress, allowing for per-fixture customization without needing to use the Routing Table: * `DMXFixtureNet` * `DMXFixtureSubnet` * `DMXFixtureUniverse` * `DMXFixtureChannel` * `DMXFixtureNetAddress` additional to this, an unsigned integer attribute `DMXFixtureGap` can be used to overwrite the Channel Gap parameter per primitive in a DMX Fixture POP. The DMX Map DAT can be used to inspect the DMX universes created. === Creating the DMX Profile === The DMX Profile is defined by the Channel sequence on the DMX Profile page. DMX Channels are sequenced in the universe output in the same order they're defined on the DMX Profile page. For any given Channel sequence, all attribute components will be interleaved together. Eg. '`P`' will be interleaved as 'Px Py Pz'. If the DMX profile requires them to not be interleaved then they will instead need to be separated into their own Channel sequence blocks. Multiple attributes can be specified together: Eg. '`P Color`' will interleave P and Color together like so: 'Px Py Pz Colorr Colorg Colorb Colora'. If the interleaved components are of different resolutions, then they will need to be separated into their own Channel sequence blocks, but by enabling Merge with Above Block they can be interleaved together. For Point Value Types, all points will be iterated over before the next Channel Sequence. Individual attribute components can also be specified. Eg. '`P(0) P(1)`' to use just position x and y. Attribute components are interleaved by value unless Interleave Bytes is enabled for the attribute grouping. Example: Position attribute P with 16-bit resolution will be interleaved as `Px[0] Px[1] Py[0] Py[1] Pz[0] Pz[1] ...` when the Interleave Bytes toggle is disabled, but interleave as `Px[0] Py[0] Pz[0] Px[1] Py[1] Pz[1] ...` when the Interleave Bytes toggle is enabled. === Auto Layout Mode === The DMX Fixture POP is in Auto Layout mode when the Auto Layout toggle is enabled, or as a default when the toggle is disabled and no routing table is referenced, or the routing table has no rows. Auto Layout mode auto-increments channel and universe values from a defined starting point (using the net, subnet, universe, and channel parameters). Primitives are iterated over in primitive order (eg. prim 0 is first) and each primitive's points are iterated over in point order (eg. point 0 is first). The DMX Profile page defines the channel layout for each primitive. It is executed once per primitive, and then a channel gap is added (specified by parameter) between each primitive channel layout. If Quantize Universe is set to off, then the next primitive will begin immediately after the channel gap. But if Quantize Universe is set to By Fixture, it will first check to see if the next primitive (ie. fixture) can fit in the remaining channels of the universe, and if not, it will jump to the next universe at channel=1. Similarly, if Quantize Universe is set to By Components, and a multi-component DMX Channel entry on the DMX Profile page cannot fit all components in the remaining channels of the universe (eg. `P` has 3 components x y z so with 8-bit resolution would require 3 remaining channels), then it will jump to the next universe at channel=1. When the `DMXFixtureNetAddress` attribute is set, each specific net address value will have their own independently incrementing channel values. Eg. if there are 8 primitives each of exactly 512 channels, and there are 4 with `DMXFixtureNetAddress=192.168.0.1` and 4 with `DMXFixtureNetAddress=192.168.0.2`, then the resulting channel layout will be 4 universes [0-3] with `netaddress=192.168.0.1` and 4 universes [0-3] with `netaddress=192.168.0.2`. When the `DMXFixtureUniverse` attribute is set, the channel value is set to 1 for that universe, unless `DMXFixtureChannel` is also set. If the `DMXFixtureUniverse` is greater than 15 then the `DMXFixtureNet` and `DMXFixtureSubnet` attribute values will not be used if set. See also: DMX Out POP, DMX Map DAT, DMX",
   "parameters": [
     {
       "name": "Active",
       "parName": "active",
       "label": "Active",
       "type": "Toggle",
+      "page": "Fixture",
       "description": "When enabled, will actively update the fixture and universe data, and if used in a DMX Out POP will be sent out to the device. If disabled, the DMX Out POP will not merge the DMX universes constructed by this POP for sending.",
       "isReadOnly": false
     },
@@ -18,6 +19,7 @@
       "parName": "autolayout",
       "label": "Auto Layout",
       "type": "Toggle",
+      "page": "Fixture",
       "description": "When enabled, the universes will be constructed sequentially starting from net, subnet, universe, and channel specified in the parameters. For example, if starting a net=0, subnet=0, universe=1, channel=0, then the DMX Fixture POP will iterate through all 512 channels using the profile at which point it will move to universe 2. When disabled, a Routing Table must be used instead, and the universes manually assigned to a primindex.",
       "isReadOnly": false
     },
@@ -26,6 +28,7 @@
       "parName": "routingtable",
       "label": "Routing Table",
       "type": "DAT",
+      "page": "Fixture",
       "description": "Use a Routing Table to assign specific net, subnet, universe values to a fixture/primitive. Additionally, netaddress may optionally be specified to override those on the DMX Out POP. The routing table will override use of parameters, as well as any of the reserved attributes: DMXFixtureNet, DMXFixtureSubnet, DMXFixtureUniverse, DMXFixtureChannel, and DMXFixtureNetAddress.",
       "isReadOnly": false
     },
@@ -34,6 +37,7 @@
       "parName": "net",
       "label": "Net (0-127)",
       "type": "Int",
+      "page": "Fixture",
       "description": "When using Auto Layout, specify the starting net value.",
       "isReadOnly": false
     },
@@ -42,6 +46,7 @@
       "parName": "subnet",
       "label": "Subnet (0-15)",
       "type": "Int",
+      "page": "Fixture",
       "description": "When using Auto Layout, specify the starting subnet value.",
       "isReadOnly": false
     },
@@ -50,6 +55,7 @@
       "parName": "universe",
       "label": "Universe",
       "type": "Int",
+      "page": "Fixture",
       "description": "When using Auto Layout, specify the starting universe value.",
       "isReadOnly": false
     },
@@ -58,6 +64,7 @@
       "parName": "channel",
       "label": "Channel",
       "type": "Int",
+      "page": "Fixture",
       "description": "When using Auto Layout, specify the starting channel value.",
       "isReadOnly": false
     },
@@ -66,6 +73,7 @@
       "parName": "changap",
       "label": "Channel Gap",
       "type": "Int",
+      "page": "Fixture",
       "description": "When using Auto Layout, specify the amount of channels between fixtures. Eg. if fixture 1 ends on channel 200 and there is a channel of 10, then fixture 2 will start on channel 211.",
       "isReadOnly": false
     },
@@ -74,6 +82,7 @@
       "parName": "quantizeuni",
       "label": "Quantize Universe",
       "type": "Menu",
+      "page": "Fixture",
       "description": "Specify the level of quantizing to perform within a universe. It can either be set to be done By Fixture, or By Component.",
       "isReadOnly": false,
       "menuItems": [
@@ -92,44 +101,192 @@
       "parName": "dmxchan",
       "label": "DMX Channel",
       "type": "Sequence",
+      "page": "DMX Profile",
       "description": "Start of Sequential Parameter Blocks used to define the DMX profile",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "dmxchan0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "DMX Profile",
+      "description": "Specify the unique DMX Channel identifier.",
       "isReadOnly": false,
+      "sequence": "dmxchan"
+    },
+    {
+      "name": "Value Type",
+      "parName": "dmxchan0valuetype",
+      "label": "Value Type",
+      "type": "Menu",
+      "page": "DMX Profile",
+      "description": "Specify how the channels values are iterated, and how the attributes are sourced.",
+      "isReadOnly": false,
+      "sequence": "dmxchan",
       "menuItems": [
         "point",
-        "primitive",
+        "primitive"
+      ],
+      "menuLabels": [
+        "Point",
+        "Primitive"
+      ]
+    },
+    {
+      "name": "Value Source",
+      "parName": "dmxchan0valuesource",
+      "label": "Value Source",
+      "type": "Menu",
+      "page": "DMX Profile",
+      "description": "For the DMX channel value, gets it from an attribute or from a parameter.",
+      "isReadOnly": false,
+      "sequence": "dmxchan",
+      "menuItems": [
         "constant",
-        "attribute",
+        "attribute"
+      ],
+      "menuLabels": [
+        "Constant",
+        "Attribute"
+      ]
+    },
+    {
+      "name": "Group",
+      "parName": "dmxchan0group",
+      "label": "Group",
+      "type": "StrMenu",
+      "page": "DMX Profile",
+      "description": "Optionally select a point group. Only points within the group will be used for universe creation, rather than all points.",
+      "isReadOnly": false,
+      "sequence": "dmxchan"
+    },
+    {
+      "name": "Number of Components",
+      "parName": "dmxchan0numcomps",
+      "label": "Number of Components",
+      "type": "Menu",
+      "page": "DMX Profile",
+      "description": "Number of components of the new attribute.",
+      "isReadOnly": false,
+      "sequence": "dmxchan",
+      "menuItems": [
         "1",
         "2",
         "3",
-        "4",
+        "4"
+      ],
+      "menuLabels": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "name": "Value",
+      "parName": "dmxchan0value",
+      "label": "Value",
+      "type": "RGBA",
+      "page": "DMX Profile",
+      "description": "Set the constant value.",
+      "isReadOnly": false,
+      "sequence": "dmxchan",
+      "components": [
         "dmxchan0valuer",
         "dmxchan0valueg",
         "dmxchan0valueb",
-        "dmxchan0valuea",
+        "dmxchan0valuea"
+      ]
+    },
+    {
+      "name": "Attribute",
+      "parName": "dmxchan0attr",
+      "label": "Attribute",
+      "type": "StrMenu",
+      "page": "DMX Profile",
+      "description": "Set the attributes to interleave. Multiple attributes can be specified together.",
+      "isReadOnly": false,
+      "sequence": "dmxchan"
+    },
+    {
+      "name": "Value Resolution",
+      "parName": "dmxchan0valueres",
+      "label": "Value Resolution",
+      "type": "Menu",
+      "page": "DMX Profile",
+      "description": "The value resolution. Note: one DMX channel is 8-bit (ie. one byte and 0-255), so if a value is greater than 8-bit, it will use more than one channel: Eg. 16-bit uses 2 channels.",
+      "isReadOnly": false,
+      "sequence": "dmxchan",
+      "menuItems": [
         "b8",
         "b16",
         "b24",
         "b32"
       ],
       "menuLabels": [
-        "Point",
-        "Primitive",
-        "Constant",
-        "Attribute",
-        "1",
-        "2",
-        "3",
-        "4",
-        "Value",
-        "Value",
-        "Value",
-        "Value",
         "8-bit",
         "16-bit",
         "24-bit",
         "32-bit"
       ]
+    },
+    {
+      "name": "Value is Normalized",
+      "parName": "dmxchan0normalized",
+      "label": "Value is Normalized",
+      "type": "Toggle",
+      "page": "DMX Profile",
+      "description": "When enabled, values of 0-1 are expected, and they will be scaled to the appropriate range for the resolution (ie. 0-255 for 8-bit). When disabled, the values will be output as-is. Clamping is done in both cases.",
+      "isReadOnly": false,
+      "sequence": "dmxchan"
+    },
+    {
+      "name": "Merge with Above Block",
+      "parName": "dmxchan0merge",
+      "label": "Merge with Above Block",
+      "type": "Toggle",
+      "page": "DMX Profile",
+      "description": "When enabled, will interleave channel values with the above block. The blocks must be of the same value type and value source. This feature is useful if needing to interleave values of different resolutions.",
+      "isReadOnly": false,
+      "sequence": "dmxchan"
+    },
+    {
+      "name": "Interleave Bytes",
+      "parName": "dmxchan0interleavebytes",
+      "label": "Interleave Bytes",
+      "type": "Toggle",
+      "page": "DMX Profile",
+      "description": "When enabled, attribute component values will be interleaved by byte order, instead of value order. Example: Position attribute P with 16-bit resolution will be interleaved as `Px[0] Px[1] Py[0] Py[1] Pz[0] Pz[1] ...` when the toggle is disabled, but interleave as `Px[0] Py[0] Pz[0] Px[1] Py[1] Pz[1] ...` when the Interleave Bytes toggle is enabled. This also means that if the components have an 8-bit value resolution, then the toggle will have no effect. Interleave Bytes can only be enabled at the root (ie. top) DMX Channel in the case where multiple DMX Channel blocks are merged together with Merge Above Block.",
+      "isReadOnly": false,
+      "sequence": "dmxchan"
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -149,13 +306,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=DMX_Fixture_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live DMX_Fixture_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=DMX_Fixture_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

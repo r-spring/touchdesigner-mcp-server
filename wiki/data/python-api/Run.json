@@ -1,25 +1,82 @@
 {
   "className": "Run",
   "displayName": "Run Class",
-  "description": "The Run class describes a single instance of a delayed script execution. See Run Command Examples for more info.\nThey can be accessed from the runs object. Scripts can be executed with delays with the following methods:",
   "category": "General",
-  "fileName": "Run_Class.htm",
+  "description": "The Run class describes a single instance of a delayed script execution. See Run Command Examples for more info. They can be accessed from the runs object. Scripts can be executed with delays with the following methods:",
   "members": [
     {
       "name": "active",
-      "id": "content",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set whether or not this script will execute once its target frame is reached."
+    },
+    {
+      "name": "group",
+      "returnType": "str",
+      "readOnly": false,
+      "description": "Get or set the group label associated with this script."
+    },
+    {
+      "name": "isCell",
       "returnType": "bool",
       "readOnly": true,
-      "description": ""
+      "description": "Returns true when the source is a cell, from a Cell.run() call."
+    },
+    {
+      "name": "isDAT",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "Returns true when the source is a DAT, from a DAT.run() call."
+    },
+    {
+      "name": "isString",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "Returns true when the source is a string, from a td module run() call"
+    },
+    {
+      "name": "path",
+      "returnType": "OP",
+      "readOnly": true,
+      "description": "The operator location from which this script will execute."
+    },
+    {
+      "name": "remainingFrames",
+      "returnType": "int",
+      "readOnly": false,
+      "description": "Get or set the remaining number of frames before the execution will occur."
+    },
+    {
+      "name": "remainingMilliseconds",
+      "returnType": "int",
+      "readOnly": false,
+      "description": "Get or set the remaining number of milliseconds before the execution will occur."
+    },
+    {
+      "name": "source",
+      "returnType": "DAT Cell str",
+      "readOnly": true,
+      "description": "The source of the run. It will be either a DAT, cell, or string."
     }
   ],
   "methods": [
     {
       "name": "kill",
+      "signature": "kill()",
+      "returns": "None",
       "parameters": [],
-      "returns": "None :",
-      "signature": "kill()"
+      "description": "Kill this run before it executes, and remove it from the global runs list, located in the td Module."
     }
   ],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/Run_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Run_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the Run_Class wiki page",
+      "url": "https://docs.derivative.ca/Run_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

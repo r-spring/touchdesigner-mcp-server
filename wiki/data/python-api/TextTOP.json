@@ -2,8 +2,8 @@
   "className": "TextTOP",
   "displayName": "TextTOP",
   "category": "Operator",
-  "description": "",
-  "inherits": "TOP",
+  "description": "References a specific Text TOP. Inherits the members and methods of the TOP and OP classes.",
+  "inherits": "TOP, OP",
   "members": [
     {
       "name": "curText",
@@ -87,21 +87,33 @@
   "methods": [
     {
       "name": "fontSupportsChars",
-      "signature": "fontSupportsCharsfontSupportsChars(str)",
+      "signature": "fontSupportsChars(str)",
       "returns": "bool",
-      "parameters": [],
-      "description": "Returns True if every character maps to a glyph. This doesn't mean the font supports the language in all cases. Glyphs that come from ligatures etc. may still be missing from the font. *str - The string to be analyzed."
+      "parameters": [
+        {
+          "name": "str",
+          "type": "Any",
+          "description": "The string to be analyzed."
+        }
+      ],
+      "description": "Returns True if every character maps to a glyph. This doesn't mean the font supports the language in all cases. Glyphs that come from ligatures etc. may still be missing from the font."
     },
     {
       "name": "evalTextSize",
-      "signature": "evalTextSizeevalTextSize(str)",
+      "signature": "evalTextSize(str)",
       "returns": "Tuple[float, float]",
-      "parameters": [],
-      "description": "Returns a tuple of width, height of the given string using the operators settings. Does not include the word wrap and auto size font options. *str - The string to be measured."
+      "parameters": [
+        {
+          "name": "str",
+          "type": "Any",
+          "description": "The string to be measured."
+        }
+      ],
+      "description": "Returns a tuple of width, height of the given string using the operators settings. Does not include the word wrap and auto size font options."
     },
     {
       "name": "lines",
-      "signature": "lineslines()",
+      "signature": "lines()",
       "returns": "List[TextLine]",
       "parameters": [],
       "description": "Returns a list of TextLine Class objects. This list of lines is formed after operations such as word-wrap have been applied."
@@ -109,13 +121,13 @@
   ],
   "url": "https://docs.derivative.ca/TextTOP_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=TextTOP_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the TextTOP Class wiki page",
+      "fact": "scraped from the TextTOP_Class wiki page",
       "url": "https://docs.derivative.ca/TextTOP_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

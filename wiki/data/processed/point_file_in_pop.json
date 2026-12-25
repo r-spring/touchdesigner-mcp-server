@@ -3,13 +3,14 @@
   "id": "point_file_in_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Point File In POP loads 3D point data into POPs from either a single file or a sequence of files. The Point File In POP will load all available point data after you select field names and give them attribute names. Fields include standard ones like XYZ position, normal vectors, texture coordinates and RGBA color. More specialized fields are read in via any number of sequential blocks that map fields to attributes. By default, field <code>x</code>, <code>y</code> and <code>z</code> are placed into the <code>P</code> attribute, and <code>r g b a</code> into the <code>Color</code> attribute, but that can be all re-assigned. The sequential blocks can create float, float2, float3 and float4 attributes, as well as arrays of values (no matrices or double at the moment). The Thin page lets you skip points in the file, either randomly or in patterns. The ReRange page lets you scale/offset attribute values without having to create a temporary version of an attribute. The Point File In POP will read point data from various mesh and floating point data files including: <code>.obj</code>, <code>.ply</code>, <code>.fits</code> (astronomy format), and <code>.exr</code>. It can also load ASCII point files (<code>.xyz</code>, <code>.pts</code>, <code>.csv</code>, <code>.txt</code>, etc) with one point per line and comma- or space-separated fields. The first line in ASCII point files can either be the number of points, the names of the point fields or the first point in the file. For a complete list, see [[File Types]]. The OpenEXR file format is generally best to use as it is binary, can be read in multi-frame file sequences that uses TouchDesigner's movie file pre-reading and buffering, and can be written from TouchDesigner's [[Movie File Out TOP]] with unlimited numbers of channels. '''Gaussian Splat files''': The Point File In POP can read in all the specialized attributes of Gaussian Splat files. Give there are over 45 components of attributes, there is an example file in POPs <code>Examples / GaussianSplats/</code> with a full setup, and there is an example in Help -> Browse Samples : <code>PointClouds/</code> (TBD: Examine the state of a Point File In POP by attaching an Info CHOP. This will show information like the number of points, fields per point and the number of frames. It also shows dynamic information like the file open status, current frame, readahead frames and queue size, dropped frame count, CPU decode time and GPU upload time.) Headers: If the file contains any additional header data, this can be viewed by attaching an [[Info DAT]]. Header data is stored as key-value pairs with the keys in the first column and the corresponding data in the second column, which can easily be interpreted with python. All of the ASCII point list formats are loaded the same way whether their extension is <code>txt</code>, <code>csv</code>, <code>xyz</code>, etc. The parser looks for the first separating character (comma, space or tab) and then uses that to delimit the rest of the file. It will ignore delimiters that are inside single or double quotes. There are a few special rules depending on the delimiter style e.g. multiple spaces are merged together, but a comma at the end of a line indicates a blank field afterwards. Once a delimiter is established, The first line can be the number of points, but it is ignored. If the next line are strings then it is treated as a row of headers (channel names). Each row after that is considered the attributes of point. Some file formats can be read by both the Point File In POP and [[File In POP]], with the difference being the Point File In POP does not import any geometry data that may be in the file. This is a list of files that both OPs can read. * <code>.ply</code> file format can contain geometry data * <code>.obj</code> file format can contain geometry data and vertex data",
+  "description": "The Point File In POP loads 3D point data into POPs from either a single file or a sequence of files. The Point File In POP will load all available point data after you select field names and give them attribute names. Fields include standard ones like XYZ position, normal vectors, texture coordinates and RGBA color. More specialized fields are read in via any number of sequential blocks that map fields to attributes. By default, field `x`, `y` and `z` are placed into the `P` attribute, and `r g b a` into the `Color` attribute, but that can be all re-assigned. The sequential blocks can create float, float2, float3 and float4 attributes, as well as arrays of values (no matrices or double at the moment). The Thin page lets you skip points in the file, either randomly or in patterns. The ReRange page lets you scale/offset attribute values without having to create a temporary version of an attribute. The Point File In POP will read point data from various mesh and floating point data files including: `.obj`, `.ply`, `.fits` (astronomy format), and `.exr`. It can also load ASCII point files (`.xyz`, `.pts`, `.csv`, `.txt`, etc) with one point per line and comma- or space-separated fields. The first line in ASCII point files can either be the number of points, the names of the point fields or the first point in the file. For a complete list, see File Types. The OpenEXR file format is generally best to use as it is binary, can be read in multi-frame file sequences that uses TouchDesigner's movie file pre-reading and buffering, and can be written from TouchDesigner's Movie File Out TOP with unlimited numbers of channels. Gaussian Splat files: The Point File In POP can read in all the specialized attributes of Gaussian Splat files. Give there are over 45 components of attributes, there is an example file in POPs `Examples / GaussianSplats/` with a full setup, and there is an example in Help -> Browse Samples : `PointClouds/` (TBD: Examine the state of a Point File In POP by attaching an Info CHOP. This will show information like the number of points, fields per point and the number of frames. It also shows dynamic information like the file open status, current frame, readahead frames and queue size, dropped frame count, CPU decode time and GPU upload time.) Headers: If the file contains any additional header data, this can be viewed by attaching an Info DAT. Header data is stored as key-value pairs with the keys in the first column and the corresponding data in the second column, which can easily be interpreted with python. All of the ASCII point list formats are loaded the same way whether their extension is `txt`, `csv`, `xyz`, etc. The parser looks for the first separating character (comma, space or tab) and then uses that to delimit the rest of the file. It will ignore delimiters that are inside single or double quotes. There are a few special rules depending on the delimiter style e.g. multiple spaces are merged together, but a comma at the end of a line indicates a blank field afterwards. Once a delimiter is established, The first line can be the number of points, but it is ignored. If the next line are strings then it is treated as a row of headers (channel names). Each row after that is considered the attributes of point. Some file formats can be read by both the Point File In POP and File In POP, with the difference being the Point File In POP does not import any geometry data that may be in the file. This is a list of files that both OPs can read. * `.ply` file format can contain geometry data * `.obj` file format can contain geometry data and vertex data See also Point File In POP, glTF Out COMP, File Out POP, Alembic In POP, Alembic Out POP, pop File Format, Gaussian Splats",
   "parameters": [
     {
       "name": "File",
       "parName": "file",
       "label": "File",
       "type": "File",
+      "page": "Point File In",
       "description": "The path and name of the point file to load.",
       "isReadOnly": false
     },
@@ -18,15 +19,12 @@
       "parName": "reload",
       "label": "Reload",
       "type": "Toggle",
+      "page": "Point File In",
       "description": "Re-import and load the geometry.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "reload",
         "reloadpulse"
-      ],
-      "menuLabels": [
-        "Reload",
-        "Reload Pulse"
       ]
     },
     {
@@ -34,6 +32,7 @@
       "parName": "createpointprim",
       "label": "Create Point Primitives",
       "type": "Toggle",
+      "page": "Point File In",
       "description": "Enable creating point primitives",
       "isReadOnly": false
     },
@@ -42,14 +41,39 @@
       "parName": "maxpointsenable",
       "label": "Max Number of Points",
       "type": "Toggle",
+      "page": "Point File In",
       "description": "Enable the setting of the max number of points.",
       "isReadOnly": false
+    },
+    {
+      "name": "Gaussian Splat Format",
+      "parName": "splat",
+      "label": "Gaussian Splat Format",
+      "type": "Menu",
+      "page": "Point File In",
+      "description": "Specifies how to handle Splat file formats. Currently (`ply` and `spz` are the supported Splat file types)",
+      "isReadOnly": false,
+      "menuItems": [
+        "none",
+        "auto",
+        "custom",
+        "ply",
+        "spz"
+      ],
+      "menuLabels": [
+        "None",
+        "Auto",
+        "Custom",
+        "PLY",
+        "SPZ"
+      ]
     },
     {
       "name": "Max Number of Points",
       "parName": "maxpoints",
       "label": "Max Number of Points",
       "type": "Int",
+      "page": "Point File In",
       "description": "Sets the max number of points when the automatic max number of points is overriden.",
       "isReadOnly": false
     },
@@ -58,6 +82,7 @@
       "parName": "positionfields",
       "label": "Position Fields",
       "type": "StrMenu",
+      "page": "Point File In",
       "description": "Fields mapped to the position.",
       "isReadOnly": false,
       "menuItems": [
@@ -90,6 +115,7 @@
       "parName": "normalfields",
       "label": "Normal Fields",
       "type": "StrMenu",
+      "page": "Point File In",
       "description": "Fields for the normal attribute.",
       "isReadOnly": false,
       "menuItems": [
@@ -122,6 +148,7 @@
       "parName": "texturefields",
       "label": "Texture Fields",
       "type": "StrMenu",
+      "page": "Point File In",
       "description": "Fields mapped to the texture coordinates.",
       "isReadOnly": false,
       "menuItems": [
@@ -154,6 +181,7 @@
       "parName": "colorfields",
       "label": "Color Fields",
       "type": "StrMenu",
+      "page": "Point File In",
       "description": "The fields to use for the color attribute.",
       "isReadOnly": false,
       "menuItems": [
@@ -186,8 +214,19 @@
       "parName": "attr",
       "label": "Attribute",
       "type": "Sequence",
+      "page": "Point File In",
       "description": "Start of Sequential Parameter Blocks for attribute conditions.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Fields",
+      "parName": "attr0fields",
+      "label": "Fields",
+      "type": "StrMenu",
+      "page": "Point File In",
+      "description": "Determines fields that can be used to create additional attributes.",
       "isReadOnly": false,
+      "sequence": "attr",
       "menuItems": [
         "x",
         "y",
@@ -198,10 +237,7 @@
         "r",
         "g",
         "b",
-        "a",
-        "none",
-        "color",
-        "dir"
+        "a"
       ],
       "menuLabels": [
         "x",
@@ -213,10 +249,59 @@
         "r",
         "g",
         "b",
-        "a",
+        "a"
+      ]
+    },
+    {
+      "name": "Attribute Name",
+      "parName": "attr0name",
+      "label": "Attribute Name",
+      "type": "Str",
+      "page": "Point File In",
+      "description": "Name of attribute",
+      "isReadOnly": false,
+      "sequence": "attr"
+    },
+    {
+      "name": "Array",
+      "parName": "attr0isarray",
+      "label": "Array",
+      "type": "Toggle",
+      "page": "Point File In",
+      "description": "Attribute is an array, for example 5 float3 values is an array of size 5.",
+      "isReadOnly": false,
+      "sequence": "attr"
+    },
+    {
+      "name": "Array Size",
+      "parName": "attr0arraysize",
+      "label": "Array Size",
+      "type": "Int",
+      "page": "Point File In",
+      "description": "Nunber of elements in the array.",
+      "isReadOnly": false,
+      "sequence": "attr"
+    },
+    {
+      "name": "Qualifier",
+      "parName": "attr0qualifier",
+      "label": "Qualifier",
+      "type": "Menu",
+      "page": "Point File In",
+      "description": "Whether the new attribute is generic attribute or not. Qualifiers are taken into account for some operations.",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "menuItems": [
+        "none",
+        "color",
+        "dir",
+        "quat"
+      ],
+      "menuLabels": [
         "None",
         "Color",
-        "Direction"
+        "Direction",
+        "Quaternion"
       ]
     },
     {
@@ -224,6 +309,7 @@
       "parName": "inputcolorspace",
       "label": "Input Color Space",
       "type": "Menu",
+      "page": "Point File In",
       "description": "Override / set the color space, or use the color space in the file, or assume default if there is none.",
       "isReadOnly": false,
       "menuItems": [
@@ -268,6 +354,7 @@
       "parName": "inputreferencewhite",
       "label": "Input Reference White",
       "type": "Menu",
+      "page": "Point File In",
       "description": "Color space to use for the incoming data.",
       "isReadOnly": false,
       "menuItems": [
@@ -288,7 +375,8 @@
       "parName": "thinoutrange",
       "label": "Thin Out Range",
       "type": "Toggle",
-      "description": "Enable index-based point filtering.",
+      "page": "Thin",
+      "description": "Enable discarding of points based on point index.",
       "isReadOnly": false
     },
     {
@@ -296,7 +384,8 @@
       "parName": "thinrangestart",
       "label": "Thin Range Start",
       "type": "Int",
-      "description": "Determines the starting index for range-based point filtering.",
+      "page": "Thin",
+      "description": "The starting index of the points to keep.",
       "isReadOnly": false
     },
     {
@@ -304,7 +393,8 @@
       "parName": "thinrangelength",
       "label": "Thin Range Length",
       "type": "Int",
-      "description": "Determines the number of points being filtered by index range.",
+      "page": "Thin",
+      "description": "The number of points in the range to keep.",
       "isReadOnly": false
     },
     {
@@ -312,7 +402,8 @@
       "parName": "thinstep",
       "label": "Thin Step",
       "type": "Int",
-      "description": "Filters every Nth point.",
+      "page": "Thin",
+      "description": "Keeps every Nth point in the range.",
       "isReadOnly": false
     },
     {
@@ -320,7 +411,8 @@
       "parName": "thinrandom",
       "label": "Thin Random",
       "type": "Float",
-      "description": "Determines the proportion of points randomly filtered.",
+      "page": "Thin",
+      "description": "Randomly discards the number of points as parameter value increases. All points discarded at value 1.",
       "isReadOnly": false
     },
     {
@@ -328,7 +420,8 @@
       "parName": "thinrandomseed",
       "label": "Thin Random Seed",
       "type": "Float",
-      "description": "Sets the random seed for points being randomly filtered.",
+      "page": "Thin",
+      "description": "Sets the random seed for points being randomly discarded.",
       "isReadOnly": false
     },
     {
@@ -336,30 +429,122 @@
       "parName": "rerange",
       "label": "Rerange",
       "type": "Sequence",
+      "page": "ReRange",
       "description": "Start of Sequential Parameter Blocks to re-range created attributes.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Scope",
+      "parName": "rerange0scope",
+      "label": "Scope",
+      "type": "StrMenu",
+      "page": "ReRange",
+      "description": "Rerange any attribute from the file.",
       "isReadOnly": false,
+      "sequence": "rerange",
       "menuItems": [
         "P",
         "P.i01",
         "Color",
         "Color.rgb",
-        "N",
-        "1",
-        "2",
-        "3",
-        "4"
+        "N"
       ],
       "menuLabels": [
         "P",
         "P.i01",
         "Color",
         "Color.rgb",
-        "N",
+        "N"
+      ]
+    },
+    {
+      "name": "Parameter Size",
+      "parName": "rerange0parsize",
+      "label": "Parameter Size",
+      "type": "Menu",
+      "page": "ReRange",
+      "description": "Number of independent configurable parameter values.",
+      "isReadOnly": false,
+      "sequence": "rerange",
+      "menuItems": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "menuLabels": [
         "1",
         "2",
         "3",
         "4"
       ]
+    },
+    {
+      "name": "Map from Low",
+      "parName": "rerange0fromlow",
+      "label": "Map from Low",
+      "type": "Float",
+      "page": "ReRange",
+      "description": "Reranges the attribute value.",
+      "isReadOnly": false,
+      "sequence": "rerange"
+    },
+    {
+      "name": "Map from High",
+      "parName": "rerange0fromhigh",
+      "label": "Map from High",
+      "type": "Float",
+      "page": "ReRange",
+      "description": "Reranges the attribute value.",
+      "isReadOnly": false,
+      "sequence": "rerange"
+    },
+    {
+      "name": "Map to Low",
+      "parName": "rerange0tolow",
+      "label": "Map to Low",
+      "type": "Float",
+      "page": "ReRange",
+      "description": "Reranges the attribute value.",
+      "isReadOnly": false,
+      "sequence": "rerange"
+    },
+    {
+      "name": "Map to High",
+      "parName": "rerange0tohigh",
+      "label": "Map to High",
+      "type": "Float",
+      "page": "ReRange",
+      "description": "Reranges the attribute value.",
+      "isReadOnly": false,
+      "sequence": "rerange"
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -379,13 +564,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Point_File_In_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Point_File_In_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Point_File_In_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

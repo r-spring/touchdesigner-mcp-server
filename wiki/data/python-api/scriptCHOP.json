@@ -1,17 +1,121 @@
 {
   "className": "scriptCHOP",
   "displayName": "scriptCHOP Class",
-  "description": "This class inherits from the  CHOP class.\nIt references a specific Script CHOP.",
-  "category": "General",
-  "fileName": "ScriptCHOP_Class.htm",
+  "category": "Operator",
+  "description": "References a specific Script CHOP. Inherits the members and methods of the CHOP and OP classes.",
+  "inherits": "CHOP, OP",
   "members": [
     {
       "name": "timeSliceDefault",
-      "id": "content",
       "returnType": "bool",
       "readOnly": true,
-      "description": ""
+      "description": "Get the default Time Slice for the Script CHOP. Equal to the first input's `isTimeSlice`."
     }
   ],
-  "methods": []
+  "methods": [
+    {
+      "name": "copyNumpyArray",
+      "signature": "copyNumpyArray(numpyArray, baseName='chan')",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "numpyArray",
+          "type": "Any",
+          "description": "The NumPy Array to copy. Must be `shape(numChannels, numSamples)`. The data type must be float32."
+        },
+        {
+          "name": "baseName='chan'",
+          "type": "Any",
+          "description": "(Keyword, Optional) The base of all created channel names beginning with a suffix of 1. Example 'chan' creates 'chan1', 'chan2', etc."
+        }
+      ],
+      "description": "Copies the contents of the numpyArray into the CHOP."
+    },
+    {
+      "name": "destroyCustomPars",
+      "signature": "destroyCustomPars()",
+      "returns": "int",
+      "parameters": [],
+      "description": "Remove all custom parameters from the Script CHOP. Returns number of destroyed pars."
+    },
+    {
+      "name": "sortCustomPages",
+      "signature": "sortCustomPages(*pages)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "*pages",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Reorder custom parameter pages. * `pages` - any number of page names in their new order",
+      "examples": [
+        "scriptOp.sortPages('Definition','Controls')"
+      ]
+    },
+    {
+      "name": "clear",
+      "signature": "clear()",
+      "returns": "None",
+      "parameters": [],
+      "description": "Remove all channels from the CHOP. The channel length, sample rate etc. remain unchanged."
+    },
+    {
+      "name": "appendCustomPage",
+      "signature": "appendCustomPage(name)",
+      "returns": "Page",
+      "parameters": [
+        {
+          "name": "name",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Add a new page of custom parameters. See Page Class for more details.",
+      "examples": [
+        "page = scriptOp.appendCustomPage('Custom1')\npage.appendFloat('X1')"
+      ]
+    },
+    {
+      "name": "copy",
+      "signature": "copy(chop)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "chop",
+          "type": "Any",
+          "description": "The CHOP to copy. This should be a CHOP Class instance, not a path to the CHOP."
+        }
+      ],
+      "description": "Match all of this CHOPs channel data to the given CHOP. This includes sample rate, length, channel names and channel data."
+    },
+    {
+      "name": "appendChan",
+      "signature": "appendChan(name)",
+      "returns": "Channel",
+      "parameters": [
+        {
+          "name": "name",
+          "type": "Any",
+          "description": "(Optional) The name to give the channel."
+        }
+      ],
+      "description": "Append a new channel to the CHOP. If no name is given the channel will be given a default but unique name.",
+      "examples": [
+        "c = n.appendChan()\nc = n.appendChan('velocity')"
+      ]
+    }
+  ],
+  "url": "https://docs.derivative.ca/scriptCHOP_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=scriptCHOP_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the scriptCHOP_Class wiki page",
+      "url": "https://docs.derivative.ca/scriptCHOP_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

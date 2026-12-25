@@ -3,13 +3,14 @@
   "id": "limit_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Limit POP takes any attribute and lets you clamp to a lower-upper range, or takes values outside the range and loops them so they are withing the range, or similarly zig-zags the values within the range. You can limit the maximum-only, or the minimum-only. If the attribute is multi-component (like Color which has 4 components), then by default all components have the limits applied in the same way. But if you change Parameter Size to, say, 3, then there are a set of parameters for each color component. So R, G and B can have different Limit Types and different minimum and maximum ranges. Some of these capabilities are possible in the [[Math Mix POP]] and [[Math Combine POP]] using the min(A), max(A), loop(), zigzag() and clamp() functions. Values can then be made all positive, and then the final values can be cast to integer attributes (integer, unsigned integer). '''Tip''': If you want to only work with red and blue color components, set Unput Attribute Scope to <code>Color(0) Color(2)</code>, or <code>Color.rb</code> and set Parameter Size to 2 for independent control. See also [[Quantize POP]], [[Math Mix POP]], [[Math Combine POP]]",
+  "description": "The Limit POP takes any attribute and lets you clamp to a lower-upper range, or takes values outside the range and loops them so they are withing the range, or similarly zig-zags the values within the range. You can limit the maximum-only, or the minimum-only. If the attribute is multi-component (like Color which has 4 components), then by default all components have the limits applied in the same way. But if you change Parameter Size to, say, 3, then there are a set of parameters for each color component. So R, G and B can have different Limit Types and different minimum and maximum ranges. Some of these capabilities are possible in the Math Mix POP and Math Combine POP using the min(A), max(A), loop(), zigzag() and clamp() functions. Values can then be made all positive, and then the final values can be cast to integer attributes (integer, unsigned integer). Tip: If you want to only work with red and blue color components, set Unput Attribute Scope to `Color(0) Color(2)`, or `Color.rb` and set Parameter Size to 2 for independent control. See also Quantize POP, Math Mix POP, Math Combine POP",
   "parameters": [
     {
       "name": "Attribute Class",
       "parName": "attrclass",
       "label": "Attribute Class",
       "type": "Menu",
+      "page": "Limit",
       "description": "Makes the POP operate on point attributes, vertex attributes or primitive attributes where applicable.",
       "isReadOnly": false,
       "menuItems": [
@@ -28,6 +29,7 @@
       "parName": "group",
       "label": "Group",
       "type": "StrMenu",
+      "page": "Limit",
       "description": "If there are input groups, specifying a group name in this field will cause this POP to act only upon the group specified.",
       "isReadOnly": false
     },
@@ -36,6 +38,7 @@
       "parName": "inputattrscope",
       "label": "Input Attribute Scope",
       "type": "StrMenu",
+      "page": "Limit",
       "description": "Input's attributes you want to affect within the chosen attribute class, or attribute components.",
       "isReadOnly": false
     },
@@ -44,6 +47,7 @@
       "parName": "parsize",
       "label": "Parameter Size",
       "type": "Menu",
+      "page": "Limit",
       "description": "Number of independent configurable parameter values.",
       "isReadOnly": false,
       "menuItems": [
@@ -64,6 +68,7 @@
       "parName": "mintype",
       "label": "Limit Type Minimum",
       "type": "Menu",
+      "page": "Limit",
       "description": "The wrapping method used when applying limits to the input elements attribute.",
       "isReadOnly": false,
       "menuItems": [
@@ -92,6 +97,7 @@
       "parName": "maxtype",
       "label": "Limit Type Maximum",
       "type": "Menu",
+      "page": "Limit",
       "description": "The wrapping method used when applying limits to the input elements attribute.",
       "isReadOnly": false,
       "menuItems": [
@@ -120,6 +126,7 @@
       "parName": "min",
       "label": "Minimum Value",
       "type": "Float",
+      "page": "Limit",
       "description": "The minimum value that the selected attribute can have in the output.",
       "isReadOnly": false
     },
@@ -128,6 +135,7 @@
       "parName": "max",
       "label": "Maximum Value",
       "type": "Float",
+      "page": "Limit",
       "description": "The maximum value that the selected attribute can have in the output.",
       "isReadOnly": false
     },
@@ -136,6 +144,7 @@
       "parName": "positive",
       "label": "Positive Only",
       "type": "Toggle",
+      "page": "Limit",
       "description": "Enables absolute value output.",
       "isReadOnly": false
     },
@@ -144,6 +153,7 @@
       "parName": "castto",
       "label": "Cast to",
       "type": "Menu",
+      "page": "Limit",
       "description": "Allows to cast the output attribute to a different type if wanted.",
       "isReadOnly": false,
       "menuItems": [
@@ -162,6 +172,7 @@
       "parName": "outputattrscope",
       "label": "Output Attribute Scope",
       "type": "StrMenu",
+      "page": "Limit",
       "description": "Name of attribute to output (can choose components of attribute), can choose from menu.",
       "isReadOnly": false,
       "menuItems": [
@@ -220,6 +231,7 @@
       "parName": "quantize",
       "label": "Quantize",
       "type": "Menu",
+      "page": "Quantize",
       "description": "Convert values into a finite set of discrete levels.",
       "isReadOnly": false,
       "menuItems": [
@@ -272,6 +284,7 @@
       "parName": "quantstep",
       "label": "Value Step",
       "type": "Float",
+      "page": "Quantize",
       "description": "Determines the step value used in quantization.",
       "isReadOnly": false
     },
@@ -280,7 +293,35 @@
       "parName": "quantoffset",
       "label": "Value Offset",
       "type": "Float",
+      "page": "Quantize",
       "description": "Determines the offset value used in quantization.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
       "isReadOnly": false
     }
   ],
@@ -301,13 +342,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Limit_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Limit_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Limit_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

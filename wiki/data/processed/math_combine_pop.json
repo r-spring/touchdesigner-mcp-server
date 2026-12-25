@@ -3,13 +3,14 @@
   "id": "math_combine_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Math Combine POP can do numerous math operations in one node, and is an expansion of the more elementary [[Math POP]] and [[Math Mix POP]]. Each sequential block on Math Combine's Combine page is an operation that can combine one, two or three attributes. There are over 70 different operations to choose from, such as A + B, sin(A), or mix(A, B, C). Scope A, Scope B and Scope C are parameters containing attribute names of the incoming POPs. Aside from handling inputs differently than Math Mix, Math Combine also has: * New page - lets you create new attributes with constant values, with more control over type and size, usable in the Combine page and outputs directly unless you delete them on the Output page. * Pre page - has a set of pre-process blocks where you operate on one attribute per block, similar to the Math POP. * Post page - has a set of post-process blocks after the Combine page, operating on one attribute at a time again, with re-ranging. * Output page - gives more control over keeping or deleting temporary attributes. '''Handling Inputs''': Math Combine handles inputs differently than Math Mix: In Math Combine you explicitly select the attributes from all the inputs, you can use [[Pattern Matching]] and you can give attributes new names. All selected attributes go to the output (unless you delete them on the Output page). The Math Combine POP treats multiple input POPs the same way as the [[Attribute Combine POP]]. In contrast, Math Mix auto-names all the inputs’ attributes (<code>in2_Tex</code> for example), and the attributes don’t go to the output except for the first input's attributes. On the Inputs page, Math Combine lets you choose whether you are operating on point, vertex or primitive attributes. Inputs that are a single-point are treated as constant values and can be combined with multi-point POPs. Otherwise, when the input's sizes (number of points) don’t match, it gives you a choice of erroring, warning or ignoring the mis-match, and a choice of how to make them align. '''Combine''' page (same for both Math Combine and Math Mix): Each sequential block is like a mini-equation that lets you operate on one, two or three attributes, and put the result in the same or another attribute. * '''Operation''' - There are over 70 possible operations. * Scope A - an attribute, or components of attributes like <code>P(1) P(2)</code>, or its equivalent <code>P.yz</code> * Scope B - an attribute (if applicable) * Scope C - an attribute (if applicable) * Result Scope (an existing attribute name, components, or a new attribute name) For A, B and C you can also put constant numbers, or constant vectors like <code>.3 .4 .5</code>. Also on the '''Uniforms''' page you can specify temporary attributes that have a constant value or values, that also can be used on the Combine page. Scope A, B or C can contain an attribute name, or individual \"'''components'''\" of a \"vector attribute\". A vector attribute is a 2- 3- or 4-value attribute. (e.g. The second component of a float3 vector <code>.3 .4 .5</code> is <code>.4</code>.) Since we can put in the Scope A, B or C things like <code>P(0) P(2) N(0)</code>, you can actually mix and '''reorder components''' and put the results in any (other) component combination of one attribute. Attribute menu - From the Scope A, B and C's menu on their right you can choose from the incoming attributes, the new attributes you created in Math Mix, and also via the '''>''' at the bottom of the menu the set of very useful '''built-in attributes''' (they all start with a <code>_</code>. Built-in attributes include the point index, normalized indexes, the time slice step time, Pi (3.14157), [[Dimension]]s, number of points, etc. The Result Scope parameter directs the results of an operation to an attribute. You specify the name of the attribute you want to create or over-write, and it will do its best to figure out its properties - type and size. It visually shows in italics what attribute that a block would be writing to, without you explicitly specifying. It handles combining floats with floats, floats with vectors, and vectors with vectors. You can specify groups of points/vertices to operate on, others being untouched or left at default values. '''Uniforms''': On the Uniforms page you can specify temporary attributes that have a constant value or values, that can be used on the Combine page, and only exist within the Math Combine POP - uniforms do not create any new data array and are not output from the POP. '''New''' page: Unlike the Uniforms page, the New page creates a full array of data, one per point constant value per point, and by default are is output from the POP like any attribute. The '''Pre''' and '''Post''' pages (similar to the [[Math POP]]) are sequential blocks that operate on one attribute per block, with these parameters: * Scope - which attribute to operate on * Parameter Size (default 1) (Parameter Size means how many sets of parameters, like Parameter Size of 3 will present a set of parameters for each of X, Y and Z. * Pre page has: ** Order menu (Add Multiply Op, Multiply Add Op, Op Add Multiply, Op Add Multiply) ** a multiply value and an add value ** Operation - all the unary operations of the Combine page * Post page has: ** Re-ranging parameters ** casting to integers, doubles, floats * Quantize - rounding and also logic operations (> 0, == 0, …) * Result Scope (in which attribute to put the result, whether it is an existing set of components or a new attribute) '''Output''' page: * Delete Attributes - which ones to delete from the output * Delete New Attributes toggle * Output Secondary Attributes - outputs ones created in the POP Note that on the '''Common''' page you can select to output only the attributes that were affected in the POP, useful for cases where you want to output one attribute per POP. '''Pseudocode''' - Note the pop-up info (middle-click on the node) contains pseudocode of the operations in this POP, for easier understanding of what the POP is doing. '''Angles''' are in degrees, but the Angle Units menu parameter lets you express angles in radians, cycles or degrees. It uses the primitives and vertices of the first input and other inputs' primitives and vertices are ignored. Optimized - Note that any attribute you select on the Inputs page does not copy the attribute data - it remains as a reference to the attribute arrays of the incoming POPs. Attaching an Info DAT will show you raw GLSL code that is generated. See also [[Math Mix POP]], [[Math POP]], [[ReRange POP]], [[Quantize POP]], [[Limit POP]] See also [[Experimental:Math Mix Combine Functions]]",
+  "description": "The Math Combine POP can do numerous math operations in one node, and is an expansion of the more elementary Math POP and Math Mix POP. Each sequential block on Math Combine's Combine page is an operation that can combine one, two or three attributes. There are over 70 different operations to choose from, such as A + B, sin(A), or mix(A, B, C). Scope A, Scope B and Scope C are parameters containing attribute names of the incoming POPs. Aside from handling inputs differently than Math Mix, Math Combine also has: * New page - lets you create new attributes with constant values, with more control over type and size, usable in the Combine page and outputs directly unless you delete them on the Output page. * Pre page - has a set of pre-process blocks where you operate on one attribute per block, similar to the Math POP. * Post page - has a set of post-process blocks after the Combine page, operating on one attribute at a time again, with re-ranging. * Output page - gives more control over keeping or deleting temporary attributes. Handling Inputs: Math Combine handles inputs differently than Math Mix: In Math Combine you explicitly select the attributes from all the inputs, you can use Pattern Matching and you can give attributes new names. All selected attributes go to the output (unless you delete them on the Output page). The Math Combine POP treats multiple input POPs the same way as the Attribute Combine POP. In contrast, Math Mix auto-names all the inputs’ attributes (`in2_Tex` for example), and the attributes don’t go to the output except for the first input's attributes. On the Inputs page, Math Combine lets you choose whether you are operating on point, vertex or primitive attributes. Inputs that are a single-point are treated as constant values and can be combined with multi-point POPs. Otherwise, when the input's sizes (number of points) don’t match, it gives you a choice of erroring, warning or ignoring the mis-match, and a choice of how to make them align. Combine page (same for both Math Combine and Math Mix): Each sequential block is like a mini-equation that lets you operate on one, two or three attributes, and put the result in the same or another attribute. * Operation - There are over 70 possible operations. * Scope A - an attribute, or components of attributes like `P(1) P(2)`, or its equivalent `P.yz` * Scope B - an attribute (if applicable) * Scope C - an attribute (if applicable) * Result Scope (an existing attribute name, components, or a new attribute name) For A, B and C you can also put constant numbers, or constant vectors like `.3 .4 .5`. Also on the Uniforms page you can specify temporary attributes that have a constant value or values, that also can be used on the Combine page. Scope A, B or C can contain an attribute name, or individual \"components\" of a \"vector attribute\". A vector attribute is a 2- 3- or 4-value attribute. (e.g. The second component of a float3 vector `.3 .4 .5` is `.4`.) Since we can put in the Scope A, B or C things like `P(0) P(2) N(0)`, you can actually mix and reorder components and put the results in any (other) component combination of one attribute. Attribute menu - From the Scope A, B and C's menu on their right you can choose from the incoming attributes, the new attributes you created in Math Mix, and also via the > at the bottom of the menu the set of very useful built-in attributes (they all start with a `_`. Built-in attributes include the point index, normalized indexes, the time slice step time, Pi (3.14157), Dimensions, number of points, etc. The Result Scope parameter directs the results of an operation to an attribute. You specify the name of the attribute you want to create or over-write, and it will do its best to figure out its properties - type and size. It visually shows in italics what attribute that a block would be writing to, without you explicitly specifying. It handles combining floats with floats, floats with vectors, and vectors with vectors. You can specify groups of points/vertices to operate on, others being untouched or left at default values. Uniforms: On the Uniforms page you can specify temporary attributes that have a constant value or values, that can be used on the Combine page, and only exist within the Math Combine POP - uniforms do not create any new data array and are not output from the POP. New page: Unlike the Uniforms page, the New page creates a full array of data, one per point constant value per point, and by default are is output from the POP like any attribute. The Pre and Post pages (similar to the Math POP) are sequential blocks that operate on one attribute per block, with these parameters: * Scope - which attribute to operate on * Parameter Size (default 1) (Parameter Size means how many sets of parameters, like Parameter Size of 3 will present a set of parameters for each of X, Y and Z. * Pre page has: ** Order menu (Add Multiply Op, Multiply Add Op, Op Add Multiply, Op Add Multiply) ** a multiply value and an add value ** Operation - all the unary operations of the Combine page * Post page has: ** Re-ranging parameters ** casting to integers, doubles, floats * Quantize - rounding and also logic operations (> 0, == 0, …) * Result Scope (in which attribute to put the result, whether it is an existing set of components or a new attribute) Output page: * Delete Attributes - which ones to delete from the output * Delete New Attributes toggle * Output Secondary Attributes - outputs ones created in the POP Note that on the Common page you can select to output only the attributes that were affected in the POP, useful for cases where you want to output one attribute per POP. Pseudocode - Note the pop-up info (middle-click on the node) contains pseudocode of the operations in this POP, for easier understanding of what the POP is doing. Angles are in degrees, but the Angle Units menu parameter lets you express angles in radians, cycles or degrees. It uses the primitives and vertices of the first input and other inputs' primitives and vertices are ignored. Optimized - Note that any attribute you select on the Inputs page does not copy the attribute data - it remains as a reference to the attribute arrays of the incoming POPs. Attaching an Info DAT will show you raw GLSL code that is generated. See also Math Mix POP, Math POP, ReRange POP, Quantize POP, Limit POP See also Math Mix Combine Functions, POP Rotations",
   "parameters": [
     {
       "name": "Attribute Class",
       "parName": "attrclass",
       "label": "Attribute Class",
       "type": "Menu",
+      "page": "Inputs",
       "description": "Makes the POP operate on point attributes, vertex attributes or primitive attributes where applicable.",
       "isReadOnly": false,
       "menuItems": [
@@ -28,6 +29,7 @@
       "parName": "lengthmismatchnotif",
       "label": "Length Mismatch",
       "type": "Menu",
+      "page": "Inputs",
       "description": "Length mis-match motification action.",
       "isReadOnly": false,
       "menuItems": [
@@ -44,6 +46,7 @@
       "parName": "group",
       "label": "Group",
       "type": "StrMenu",
+      "page": "Inputs",
       "description": "If there are input groups, specifying a group name in this field will cause this POP to act only upon the group specified.",
       "isReadOnly": false
     },
@@ -52,6 +55,7 @@
       "parName": "angleunit",
       "label": "Angle Units",
       "type": "Menu",
+      "page": "Inputs",
       "description": "Any angles in parameters are expressed in degrees (0-360 is one rotation), radians (0-2*pi) or cycles (0-1 is one rotation).",
       "isReadOnly": false,
       "menuItems": [
@@ -70,8 +74,29 @@
       "parName": "input",
       "label": "Input",
       "type": "Sequence",
+      "page": "Inputs",
       "description": "Start of Sequential Parameter Blocks managing the inputs of the POP.",
+      "isReadOnly": false
+    },
+    {
+      "name": "In POP(s)",
+      "parName": "input0pop",
+      "label": "In POP(s)",
+      "type": "POP",
+      "page": "Inputs",
+      "description": "Input POPs for the current sequence block.",
       "isReadOnly": false,
+      "sequence": "input"
+    },
+    {
+      "name": "In Attributes",
+      "parName": "input0attrs",
+      "label": "In Attributes",
+      "type": "StrMenu",
+      "page": "Inputs",
+      "description": "Selected attributes for the current sequence block.",
+      "isReadOnly": false,
+      "sequence": "input",
       "menuItems": [
         "*"
       ],
@@ -80,12 +105,43 @@
       ]
     },
     {
+      "name": "Rename to",
+      "parName": "input0renameto",
+      "label": "Rename to",
+      "type": "Str",
+      "page": "Inputs",
+      "description": "Change the input attributes to a new name.",
+      "isReadOnly": false,
+      "sequence": "input"
+    },
+    {
       "name": "Vector",
       "parName": "vec",
       "label": "Vector",
       "type": "Sequence",
+      "page": "Uniforms",
       "description": "Start of Sequential Parameter Blocks to define uniform variables.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "vec0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Uniforms",
+      "description": "The name of the uniform.",
       "isReadOnly": false,
+      "sequence": "vec"
+    },
+    {
+      "name": "Type",
+      "parName": "vec0type",
+      "label": "Type",
+      "type": "Menu",
+      "page": "Uniforms",
+      "description": "The number of components for the array.",
+      "isReadOnly": false,
+      "sequence": "vec",
       "menuItems": [
         "float",
         "float2",
@@ -102,11 +158,7 @@
         "uint",
         "uint2",
         "uint3",
-        "uint4",
-        "vec0value0",
-        "vec0value1",
-        "vec0value2",
-        "vec0value3"
+        "uint4"
       ],
       "menuLabels": [
         "float",
@@ -124,11 +176,23 @@
         "uint",
         "uint2",
         "uint3",
-        "uint4",
-        "Value",
-        "Value",
-        "Value",
-        "Value"
+        "uint4"
+      ]
+    },
+    {
+      "name": "Value",
+      "parName": "vec0value",
+      "label": "Value",
+      "type": "Float",
+      "page": "Uniforms",
+      "description": "Vector value.",
+      "isReadOnly": false,
+      "sequence": "vec",
+      "components": [
+        "vec0value0",
+        "vec0value1",
+        "vec0value2",
+        "vec0value3"
       ]
     },
     {
@@ -136,6 +200,7 @@
       "parName": "premultcolor",
       "label": "Pre-Multiply RGB by Alpha",
       "type": "Toggle",
+      "page": "Uniforms",
       "description": "Enable RGB values pre-multiplication with the Alpha.",
       "isReadOnly": false
     },
@@ -144,45 +209,104 @@
       "parName": "color",
       "label": "Color",
       "type": "Sequence",
+      "page": "Uniforms",
       "description": "Start of Sequential Parameter Blocks for color uniforms.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "color0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Uniforms",
+      "description": "The name of the color uniform.",
       "isReadOnly": false,
-      "menuItems": [
+      "sequence": "color"
+    },
+    {
+      "name": "RGB",
+      "parName": "color0rgb",
+      "label": "RGB",
+      "type": "RGBA",
+      "page": "Uniforms",
+      "description": "RGB Color.",
+      "isReadOnly": false,
+      "sequence": "color",
+      "components": [
         "color0rgbr",
         "color0rgbg",
         "color0rgbb"
-      ],
-      "menuLabels": [
-        "RGB",
-        "RGB",
-        "RGB"
       ]
+    },
+    {
+      "name": "Alpha",
+      "parName": "color0alpha",
+      "label": "Alpha",
+      "type": "Float",
+      "page": "Uniforms",
+      "description": "Alpha value.",
+      "isReadOnly": false,
+      "sequence": "color"
     },
     {
       "name": "New Attribute",
       "parName": "attr",
       "label": "New Attribute",
       "type": "Sequence",
+      "page": "New",
       "description": "Start of Sequential Parameter Blocks to create new attributes.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "attr0name",
+      "label": "Name",
+      "type": "Menu",
+      "page": "New",
+      "description": "Choose to create a predefined attribute or a custom attribute.",
       "isReadOnly": false,
+      "sequence": "attr",
       "menuItems": [
         "attr0name",
-        "attr0customname",
+        "attr0customname"
+      ],
+      "menuLabels": [
+        "Name",
+        "Custom Name"
+      ]
+    },
+    {
+      "name": "Type",
+      "parName": "attr0type",
+      "label": "Type",
+      "type": "Menu",
+      "page": "New",
+      "description": "Determines the type.",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "menuItems": [
         "attr0type",
-        "attr0numcomps",
+        "attr0numcomps"
+      ],
+      "menuLabels": [
+        "Type",
+        "Components"
+      ]
+    },
+    {
+      "name": "Default Value",
+      "parName": "attr0defaultval",
+      "label": "Default Value",
+      "type": "Float",
+      "page": "New",
+      "description": "The value of the new custom attribute if it cannot be computed.",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "components": [
         "attr0defaultval0",
         "attr0defaultval1",
         "attr0defaultval2",
         "attr0defaultval3"
-      ],
-      "menuLabels": [
-        "Name",
-        "Custom Name",
-        "Type",
-        "Components",
-        "Default Value",
-        "Default Value",
-        "Default Value",
-        "Default Value"
       ]
     },
     {
@@ -190,17 +314,94 @@
       "parName": "pre",
       "label": "Pre",
       "type": "Sequence",
+      "page": "Pre",
       "description": "Start of Sequential Parameter Blocks for Pre operations.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Scope",
+      "parName": "pre0scope",
+      "label": "Scope",
+      "type": "StrMenu",
+      "page": "Pre",
+      "description": "Attribute scope.",
       "isReadOnly": false,
+      "sequence": "pre"
+    },
+    {
+      "name": "Parameter Size",
+      "parName": "pre0parsize",
+      "label": "Parameter Size",
+      "type": "Menu",
+      "page": "Pre",
+      "description": "Number of independent configurable parameter values.",
+      "isReadOnly": false,
+      "sequence": "pre",
       "menuItems": [
         "1",
         "2",
         "3",
-        "4",
+        "4"
+      ],
+      "menuLabels": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "name": "Order",
+      "parName": "pre0order",
+      "label": "Order",
+      "type": "Menu",
+      "page": "Pre",
+      "description": "Selects the order of the Multiply, Add, and Operation.",
+      "isReadOnly": false,
+      "sequence": "pre",
+      "menuItems": [
         "multaddop",
         "addmultop",
         "opmultadd",
-        "opaddmult",
+        "opaddmult"
+      ],
+      "menuLabels": [
+        "Multiply, Add, Operation",
+        "Add, Multiply, Operation",
+        "Operation, Multiply, Add",
+        "Operation, Add, Multiply"
+      ]
+    },
+    {
+      "name": "Multiply",
+      "parName": "pre0mult",
+      "label": "Multiply",
+      "type": "Float",
+      "page": "Pre",
+      "description": "Multiply by this value.",
+      "isReadOnly": false,
+      "sequence": "pre"
+    },
+    {
+      "name": "Add",
+      "parName": "pre0add",
+      "label": "Add",
+      "type": "Float",
+      "page": "Pre",
+      "description": "Value to add.",
+      "isReadOnly": false,
+      "sequence": "pre"
+    },
+    {
+      "name": "Operation",
+      "parName": "pre0oper",
+      "label": "Operation",
+      "type": "Menu",
+      "page": "Pre",
+      "description": "Selects the operation to perform.",
+      "isReadOnly": false,
+      "sequence": "pre",
+      "menuItems": [
         "none",
         "abs",
         "sign",
@@ -230,31 +431,9 @@
         "dbtopow",
         "powtodb",
         "dbtoamp",
-        "amptodb",
-        "off",
-        "floor",
-        "round",
-        "ceiling",
-        "gt0",
-        "gteq0",
-        "eq0",
-        "neq0",
-        "lteq0",
-        "lt0",
-        "Color",
-        "Color.rgb",
-        "N",
-        "Tex"
+        "amptodb"
       ],
       "menuLabels": [
-        "1",
-        "2",
-        "3",
-        "4",
-        "Multiply, Add, Operation",
-        "Add, Multiply, Operation",
-        "Operation, Multiply, Add",
-        "Operation, Add, Multiply",
         "None",
         "abs(A)",
         "sign(A)",
@@ -284,7 +463,31 @@
         "dbtopow(A)",
         "powtodb(A)",
         "dbtoamp(A)",
-        "amptodb(A)",
+        "amptodb(A)"
+      ]
+    },
+    {
+      "name": "Quantize",
+      "parName": "pre0quantize",
+      "label": "Quantize",
+      "type": "Menu",
+      "page": "Pre",
+      "description": "Convert values into a finite set of discrete levels.",
+      "isReadOnly": false,
+      "sequence": "pre",
+      "menuItems": [
+        "off",
+        "floor",
+        "round",
+        "ceiling",
+        "gt0",
+        "gteq0",
+        "eq0",
+        "neq0",
+        "lteq0",
+        "lt0"
+      ],
+      "menuLabels": [
         "Off",
         "floor(A)",
         "round(A)",
@@ -294,7 +497,25 @@
         "A == 0",
         "A != 0",
         "A <= 0",
-        "A < 0",
+        "A < 0"
+      ]
+    },
+    {
+      "name": "Result Scope",
+      "parName": "pre0resultscope",
+      "label": "Result Scope",
+      "type": "StrMenu",
+      "page": "Pre",
+      "description": "Operation result output attribute scope.",
+      "isReadOnly": false,
+      "sequence": "pre",
+      "menuItems": [
+        "Color",
+        "Color.rgb",
+        "N",
+        "Tex"
+      ],
+      "menuLabels": [
         "Color",
         "Color.rgb",
         "N",
@@ -306,8 +527,19 @@
       "parName": "comb",
       "label": "Combine",
       "type": "Sequence",
+      "page": "Combine",
       "description": "Start of Sequential Parameter Blocks for combines.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Operation",
+      "parName": "comb0oper",
+      "label": "Operation",
+      "type": "Menu",
+      "page": "Combine",
+      "description": "Selects the combine operation to perform.",
       "isReadOnly": false,
+      "sequence": "comb",
       "menuItems": [
         "none",
         "copya",
@@ -384,11 +616,7 @@
         "bltaltec",
         "bltaltec",
         "bltaltec",
-        "refract",
-        "Color",
-        "Color.rgb",
-        "N",
-        "Tex"
+        "refract"
       ],
       "menuLabels": [
         "None",
@@ -466,7 +694,55 @@
         "B < A <= C",
         "B < A < C",
         "B <= A <= C",
-        "refract(A, B, C)",
+        "refract(A, B, C)"
+      ]
+    },
+    {
+      "name": "Scope A",
+      "parName": "comb0scopea",
+      "label": "Scope A",
+      "type": "StrMenu",
+      "page": "Combine",
+      "description": "Attribute scope for operand A.",
+      "isReadOnly": false,
+      "sequence": "comb"
+    },
+    {
+      "name": "Scope B",
+      "parName": "comb0scopeb",
+      "label": "Scope B",
+      "type": "StrMenu",
+      "page": "Combine",
+      "description": "Attribute scope for operand B.",
+      "isReadOnly": false,
+      "sequence": "comb"
+    },
+    {
+      "name": "Scope C",
+      "parName": "comb0scopec",
+      "label": "Scope C",
+      "type": "StrMenu",
+      "page": "Combine",
+      "description": "Attribute scope for operand C.",
+      "isReadOnly": false,
+      "sequence": "comb"
+    },
+    {
+      "name": "Result Scope",
+      "parName": "comb0result",
+      "label": "Result Scope",
+      "type": "StrMenu",
+      "page": "Combine",
+      "description": "Operation result output attribute scope.",
+      "isReadOnly": false,
+      "sequence": "comb",
+      "menuItems": [
+        "Color",
+        "Color.rgb",
+        "N",
+        "Tex"
+      ],
+      "menuLabels": [
         "Color",
         "Color.rgb",
         "N",
@@ -478,13 +754,92 @@
       "parName": "post",
       "label": "Post",
       "type": "Sequence",
+      "page": "Post",
       "description": "Start of Sequential Parameter Blocks for Post operations.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Scope",
+      "parName": "post0scope",
+      "label": "Scope",
+      "type": "StrMenu",
+      "page": "Post",
+      "description": "Attribute scope.",
       "isReadOnly": false,
+      "sequence": "post"
+    },
+    {
+      "name": "Parameter Size",
+      "parName": "post0parsize",
+      "label": "Parameter Size",
+      "type": "Menu",
+      "page": "Post",
+      "description": "Number of independent configurable parameter values.",
+      "isReadOnly": false,
+      "sequence": "post",
       "menuItems": [
         "1",
         "2",
         "3",
-        "4",
+        "4"
+      ],
+      "menuLabels": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "name": "Map from Low",
+      "parName": "post0fromlow",
+      "label": "Map from Low",
+      "type": "Float",
+      "page": "Post",
+      "description": "Reranges the attribute value.",
+      "isReadOnly": false,
+      "sequence": "post"
+    },
+    {
+      "name": "Map from High",
+      "parName": "post0fromhigh",
+      "label": "Map from High",
+      "type": "Float",
+      "page": "Post",
+      "description": "Reranges the attribute value.",
+      "isReadOnly": false,
+      "sequence": "post"
+    },
+    {
+      "name": "Map to Low",
+      "parName": "post0tolow",
+      "label": "Map to Low",
+      "type": "Float",
+      "page": "Post",
+      "description": "Reranges the attribute value.",
+      "isReadOnly": false,
+      "sequence": "post"
+    },
+    {
+      "name": "Map to High",
+      "parName": "post0tohigh",
+      "label": "Map to High",
+      "type": "Float",
+      "page": "Post",
+      "description": "Reranges the attribute value.",
+      "isReadOnly": false,
+      "sequence": "post"
+    },
+    {
+      "name": "Quantize",
+      "parName": "post0quantize",
+      "label": "Quantize",
+      "type": "Menu",
+      "page": "Post",
+      "description": "Convert values into a finite set of discrete levels.",
+      "isReadOnly": false,
+      "sequence": "post",
+      "menuItems": [
         "off",
         "floor",
         "round",
@@ -494,20 +849,9 @@
         "eq0",
         "neq0",
         "lteq0",
-        "lt0",
-        "auto",
-        "float",
-        "int",
-        "Color",
-        "Color.rgb",
-        "N",
-        "Tex"
+        "lt0"
       ],
       "menuLabels": [
-        "1",
-        "2",
-        "3",
-        "4",
         "Off",
         "floor(A)",
         "round(A)",
@@ -517,10 +861,45 @@
         "A == 0",
         "A != 0",
         "A <= 0",
-        "A < 0",
+        "A < 0"
+      ]
+    },
+    {
+      "name": "Cast to",
+      "parName": "post0castto",
+      "label": "Cast to",
+      "type": "Menu",
+      "page": "Post",
+      "description": "Allows to cast the output attribute to a different type if wanted.",
+      "isReadOnly": false,
+      "sequence": "post",
+      "menuItems": [
+        "auto",
+        "float",
+        "int"
+      ],
+      "menuLabels": [
         "Automatic",
         "Float",
-        "Int",
+        "Int"
+      ]
+    },
+    {
+      "name": "Result Scope",
+      "parName": "post0result",
+      "label": "Result Scope",
+      "type": "StrMenu",
+      "page": "Post",
+      "description": "Operation result output attribute scope.",
+      "isReadOnly": false,
+      "sequence": "post",
+      "menuItems": [
+        "Color",
+        "Color.rgb",
+        "N",
+        "Tex"
+      ],
+      "menuLabels": [
         "Color",
         "Color.rgb",
         "N",
@@ -532,6 +911,7 @@
       "parName": "delattrs",
       "label": "Delete Attributes",
       "type": "StrMenu",
+      "page": "Output",
       "description": "Attributes to delete from output.",
       "isReadOnly": false
     },
@@ -540,6 +920,7 @@
       "parName": "delnewattrs",
       "label": "Delete New Attributes",
       "type": "Toggle",
+      "page": "Output",
       "description": "Enable removal of attributes created by the operator",
       "isReadOnly": false
     },
@@ -548,6 +929,7 @@
       "parName": "outputsecondary",
       "label": "Output Secondary Attributes",
       "type": "StrMenu",
+      "page": "Output",
       "description": "List of attributes from the secondary inputs to output.",
       "isReadOnly": false,
       "menuItems": [
@@ -556,6 +938,33 @@
       "menuLabels": [
         "*"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -575,13 +984,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Math_Combine_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Math_Combine_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Math_Combine_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

@@ -3,13 +3,14 @@
   "id": "proximity_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Proximity POP connects points to nearby points in its first input within a specified near/far distance. If a second input is connected, it connects points of the second input with points of the first input that are in-range. Two parameters set the Maximum Distance and the Minimum Distance between points to connect. You can limit how many lines each point can connect from. The Uniform Distribution parameter gives a more random distribution of connecting points. You can ensure each pair of points have at most one line between them. When there are two inputs to Proximity, you can output (via the Output menu) the connecting lines, or simply point primitives of the first input that are within range of the second input. When outputting lines, you can include primitive attributes <code>LineDir</code> and <code>LineLength</code>. When outputting points you can also output all the attributes of the matching point as separate new attributes (<code>EndP</code>, <code>EndN</code>, <code>EndTex</code> etc) by select End Point Attributes. Each connecting primitive is a 2-point \"line primitive\", not a line strip. See also [[Neighbor POP]], [[Line Metrics POP]]",
+  "description": "The Proximity POP connects points to nearby points in its first input within a specified near/far distance. If a second input is connected, it connects points of the second input with points of the first input that are in-range. Two parameters set the Maximum Distance and the Minimum Distance between points to connect. You can limit how many lines each point can connect from. The Uniform Distribution parameter gives a more random distribution of connecting points. You can ensure each pair of points have at most one line between them. When there are two inputs to Proximity, you can output (via the Output menu) the connecting lines, or simply point primitives of the first input that are within range of the second input. When outputting lines, you can include primitive attributes `LineDir` and `LineLength`. When outputting points you can also output all the attributes of the matching point as separate new attributes (`EndP`, `EndN`, `EndTex` etc) by select End Point Attributes. Each connecting primitive is a 2-point \"line primitive\", not a line strip. See also Neighbor POP, Line Metrics POP",
   "parameters": [
     {
       "name": "Maximum Distance",
       "parName": "maxdist",
       "label": "Maximum Distance",
       "type": "Float",
+      "page": "Proximity",
       "description": "Maximum distance from current point for candidate points to create lines to.",
       "isReadOnly": false
     },
@@ -18,6 +19,7 @@
       "parName": "mindist",
       "label": "Minimum Distance",
       "type": "Float",
+      "page": "Proximity",
       "description": "Minimum distance from current point for candidate points to create lines to.",
       "isReadOnly": false
     },
@@ -26,7 +28,8 @@
       "parName": "maxlinesperpoint",
       "label": "Max Lines per Point",
       "type": "Int",
-      "description": "Specifies the max number of lines emanating from each point in the first input.",
+      "page": "Proximity",
+      "description": "Specifies the max number of lines emanating from each point in the first input. If 'Duplicate Lines' is set to 'Delete', the unique remaining lines are reordered to start with the point with the minimum index, leading to this max not being respected anymore.",
       "isReadOnly": false
     },
     {
@@ -34,6 +37,7 @@
       "parName": "uniformdist",
       "label": "Uniform Distribution",
       "type": "Toggle",
+      "page": "Proximity",
       "description": "Allows evenly distributed selection among nearby points, rather than defaulting to the first ones found.",
       "isReadOnly": false
     },
@@ -42,6 +46,7 @@
       "parName": "maxtempneighbors",
       "label": "Max Temp Neighbors",
       "type": "Int",
+      "page": "Proximity",
       "description": "Used internally to store candidate points to create lines to before removing some to reach the max number of lines per point.",
       "isReadOnly": false
     },
@@ -50,6 +55,7 @@
       "parName": "duplines",
       "label": "Duplicate Lines",
       "type": "Menu",
+      "page": "Proximity",
       "description": "Determines what to do with duplicated proximity lines",
       "isReadOnly": false,
       "menuItems": [
@@ -68,6 +74,7 @@
       "parName": "numhashbuckets",
       "label": "Num Hash Buckets",
       "type": "Int",
+      "page": "Proximity",
       "description": "The number of buckets the points will be sorted in based on their position. A good heuristic is to choose it to be close to the number of points.",
       "isReadOnly": false
     },
@@ -76,6 +83,7 @@
       "parName": "output",
       "label": "Output",
       "type": "Menu",
+      "page": "Output",
       "description": "Whether to output points with attributes or lines.",
       "isReadOnly": false,
       "menuItems": [
@@ -92,15 +100,12 @@
       "parName": "linedir",
       "label": "Line Direction",
       "type": "Toggle",
+      "page": "Output",
       "description": "Enable addition of line direction attribute.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "linedir",
         "linedirname"
-      ],
-      "menuLabels": [
-        "Line Direction",
-        "Line Direction Attrib Name"
       ]
     },
     {
@@ -108,15 +113,12 @@
       "parName": "linelength",
       "label": "Line Length",
       "type": "Toggle",
+      "page": "Output",
       "description": "Enable addition of line length attribute.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "linelength",
         "linelengthname"
-      ],
-      "menuLabels": [
-        "Line Length",
-        "Line Length Attrib Name"
       ]
     },
     {
@@ -124,6 +126,7 @@
       "parName": "endptattrs",
       "label": "End Point Attributes",
       "type": "Toggle",
+      "page": "Output",
       "description": "Enable outputting end point attributes from second input",
       "isReadOnly": false
     },
@@ -132,6 +135,7 @@
       "parName": "origin",
       "label": "Origin",
       "type": "Menu",
+      "page": "Output",
       "description": "Sets whether the lines origin comes from the first input or the second input.",
       "isReadOnly": false,
       "menuItems": [
@@ -148,6 +152,7 @@
       "parName": "remunusedpoints",
       "label": "Remove Unused Points",
       "type": "Toggle",
+      "page": "Output",
       "description": "Removes unused points not referenced by primitives.",
       "isReadOnly": false
     },
@@ -156,7 +161,35 @@
       "parName": "cpureadback",
       "label": "Copy Topology Info Back to CPU",
       "type": "Toggle",
+      "page": "Output",
       "description": "Enable copying the point count and topology information held on the GPU to the CPU.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
       "isReadOnly": false
     }
   ],
@@ -177,13 +210,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Proximity_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Proximity_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Proximity_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

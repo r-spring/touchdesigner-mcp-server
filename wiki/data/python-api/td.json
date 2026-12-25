@@ -1,297 +1,314 @@
 {
   "className": "td",
   "displayName": "td",
-  "description": "Core TouchDesigner module providing global functions and system access",
-  "category": "Core",
-  "url": "https://docs.derivative.ca/Td_Module",
+  "category": "General",
+  "description": "The td module contains all TouchDesigner related Python classes and utilities. All td module members and methods are imported when the application launches and are automatically available in scripts, expressions, and the textport. For additional helpful Python classes and utilities not directly related to TouchDesigner, see the TDU Class",
   "members": [
     {
-      "name": "op",
-      "type": "function",
-      "description": "Access operators by path",
-      "readonly": false
-    },
-    {
       "name": "me",
-      "type": "property",
-      "description": "Reference to current operator",
-      "readonly": false
-    },
-    {
-      "name": "parent",
-      "type": "property",
-      "description": "Reference to parent operator",
-      "readonly": false
+      "returnType": "OP",
+      "readOnly": true,
+      "description": "Reference to the current operator that is being executed or evaluated. This can be used in parameter expressions, or DAT scripts."
     },
     {
       "name": "absTime",
-      "type": "property",
-      "description": "Absolute time in seconds",
-      "readonly": false
+      "returnType": "AbsTime",
+      "readOnly": true,
+      "description": "Reference to the AbsTime object."
+    },
+    {
+      "name": "app",
+      "returnType": "App",
+      "readOnly": true,
+      "description": "Reference to the application installation."
+    },
+    {
+      "name": "ext",
+      "returnType": "Ext",
+      "readOnly": true,
+      "description": "Reference to the extension searching object. See extensions for more information."
+    },
+    {
+      "name": "families",
+      "returnType": "dict",
+      "readOnly": true,
+      "description": "A dictionary containing a list of operator types for each operator family.",
+      "examples": [
+        "for a in families['SOP']:\n\t# do something with a"
+      ]
+    },
+    {
+      "name": "licenses",
+      "returnType": "Licenses",
+      "readOnly": true,
+      "description": "Reference to the currently installed licences."
+    },
+    {
+      "name": "mod",
+      "returnType": "MOD",
+      "readOnly": true,
+      "description": "Reference to the Module On Demand object."
+    },
+    {
+      "name": "monitors",
+      "returnType": "Monitors",
+      "readOnly": true,
+      "description": "Reference to the group of available monitors."
+    },
+    {
+      "name": "op",
+      "returnType": "OPShortcut",
+      "readOnly": true,
+      "description": "The operator finder object, for accessing operators through paths or shortcuts. Note: a version of this method that searches relative to a specific operator is also in OP Class. `op(pattern1, pattern2..., includeUtility=False) &rarr; OP or None` Returns the first OP whose path matches the given pattern, relative to `root`. Will return None if nothing is found. Multiple patterns may be specified which are all added to the search. Numeric OP ids may also be used. * `pattern` - Can be string following the Pattern Matching rules, specifying which OP to return, or an integer, which must be an OP Id. Multiple patterns can be given, the first matching OP will be returned. * `includeUtility` (Optional) - if True, allow Utility nodes to be returned. If False, Utility nodes will be ignored. `op.shortcut &rarr; OP` :An operator specified with by a Global OP Shortcut. If no operator exists an exception is raised. These shortcuts are global, and must be unique. That is, cutting and pasting an operator with a Global OP Shortcut specified will lead to a name conflict. One shortcut must be renamed in that case. Furthermore, only components can be given Global OP Shortcuts. :*`shortcut` - Corresponds to the Global OP Shortcut parameter specified in the target operator. To list all Global OP Shortcuts:",
+      "examples": [
+        "b = op('project1')\nb = op('foot*', 'hand*')\nb = op(154)",
+        "b = op.Videoplayer",
+        "for x in op:\n\tprint(x)"
+      ]
+    },
+    {
+      "name": "opex",
+      "returnType": "OPEXShortcut",
+      "readOnly": true,
+      "description": "An operator finder object, for accessing operators through paths or shortcuts. Works like the op() shortcut method, except it will raise an exception if it fails to find the node instead of returning None as op() does. This is now the recommended way to get nodes in parameter expressions, as the error will be more useful than, for example, `NoneType has no attribute \"par\"`, that is often seen when using op(). Note: a version of this method that searches relative to '/' is also in the global td module. `op(pattern1, pattern2..., includeUtility=False)` &rarr; OP Returns the first OP whose path matches the given pattern, relative to the inside of this operator. Will return None if nothing is found. Multiple patterns may be specified which are all added to the search. Numeric OP ids may also be used. * `pattern` - Can be string following the Pattern Matching rules, specifying which OP to return, or an integer, which must be an OP Id. Multiple patterns can be given, the first matching OP will be returned. * `includeUtility` (Optional) - if True, allow Utility nodes to be returned. If False, Utility operators will be ignored."
+    },
+    {
+      "name": "ops",
+      "returnType": "OPsShortcut",
+      "readOnly": true,
+      "description": "Returns a (possibly empty) list of OPs that match the patterns, relative to `root`. Multiple patterns may be provided. Numeric OP ids may also be used. * `pattern` - Can be string following the Pattern Matching rules, specifying which OPs to return, or an integer, which must be an OP Id. Multiple patterns can be given and all matched OPs will be returned. * `includeUtility` (Optional) - if True, allow Utility nodes to be returned. If False, Utility operators will be ignored. Note a version of this method that searches relative to an operator is also in the OP Class.",
+      "examples": [
+        "newlist = n.ops('arm*', 'leg*', 'leg5/foot*')"
+      ]
+    },
+    {
+      "name": "parent",
+      "returnType": "ParentShortcut",
+      "readOnly": true,
+      "description": "The Parent Shortcut object, for accessing parent components through indices or shortcuts. Note: a version of this method that searches from a specific operator is also in OP Class. `parent(n) OP or None` The nth parent of the current operator. If n not specified, returns the parent. If n = 2, returns the parent of the parent, etc. If no parent exists at that level, None is returned. *n - (Optional) n is the number of levels up to climb. When n = 1 it will return the operator's parent. `parent.shortcut OP` A parent component specified with a shortcut. If no parent exists an exception is raised. *shortcut - Corresponds to the Parent Shortcut parameter specified in the target parent. See also Parent Shortcut for more examples.",
+      "examples": [
+        "p = parent(2) #grandfather",
+        "   n = parent.Videoplayer"
+      ]
+    },
+    {
+      "name": "iop",
+      "returnType": "IOPShortcut",
+      "readOnly": true,
+      "description": "The Internal Operator Shortcut object, for accessing internal shortcuts. Note: a version of this method that searches from a specific operator is also in OP Class."
+    },
+    {
+      "name": "ipar",
+      "returnType": "IparShortcut",
+      "readOnly": true,
+      "description": "The Internal Operator Parameter Shortcut object, for accessing internal shortcuts. Note: a version of this method that searches from a specific operator is also in OP Class."
     },
     {
       "name": "project",
-      "type": "property",
-      "description": "Project settings and info",
-      "readonly": false
+      "returnType": "Project",
+      "readOnly": true,
+      "description": "Reference to the project session."
+    },
+    {
+      "name": "root",
+      "returnType": "baseCOMP",
+      "readOnly": true,
+      "description": "Reference to the topmost root operator."
+    },
+    {
+      "name": "runs",
+      "returnType": "Runs",
+      "readOnly": true,
+      "description": "Reference to the runs object, which contains delayed executions."
+    },
+    {
+      "name": "sysinfo",
+      "returnType": "SysInfo",
+      "readOnly": true,
+      "description": "Reference to the system information."
+    },
+    {
+      "name": "tdu",
+      "returnType": "TDU",
+      "readOnly": true,
+      "description": "Access to TDU, TouchDesigner Utility functions and members."
+    },
+    {
+      "name": "ui",
+      "returnType": "UI",
+      "readOnly": true,
+      "description": "Reference to the ui options."
     }
   ],
   "methods": [
     {
       "name": "debug",
+      "signature": "debug(*args)",
+      "returns": "None",
       "parameters": [
         {
           "name": "*args",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "None :",
-      "signature": "debug(*args)"
-    },
-    {
-      "name": "op",
-      "parameters": [
-        {
-          "name": "pattern1",
-          "type": "Any"
-        },
-        {
-          "name": "pattern2...",
-          "type": "Any"
-        },
-        {
-          "name": "includeUtility=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "OP  or None ",
-      "signature": "op(pattern1, pattern2..., includeUtility=False)"
-    },
-    {
-      "name": "ops",
-      "parameters": [
-        {
-          "name": "pattern1",
-          "type": "Any"
-        },
-        {
-          "name": "pattern2..",
-          "type": "Any"
-        },
-        {
-          "name": "includeUtility=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "List[ OP ] :",
-      "signature": "ops(pattern1, pattern2.., includeUtility=False)"
+      "description": "Print all args and extra debug info (default is DAT and line number) to texport. To change behavior, use the debugControl component or `tdu.debug.setStyle` function. See `debug` module for more info TIP: Use `debug` instead of `print` when debugging Python scripts in order to see object types and the source of the output."
     },
     {
       "name": "passive",
+      "signature": "passive(OP)",
+      "returns": "OP",
       "parameters": [
         {
           "name": "OP",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "OP  :",
-      "signature": "passive( OP )"
+      "description": "Returns a passive version of the operator. Passive OPs do not cook before their members are accessed."
     },
     {
       "name": "run",
+      "signature": "run(scriptOrCallable, *args, endFrame=False, fromOP=None, asParameter=False, group=None, delayFrames=0, delayMilliSeconds=0, wallTime=False, delayRef=None)",
+      "returns": "Run",
       "parameters": [
         {
-          "name": "script",
-          "type": "Any"
+          "name": "scriptOrCallable",
+          "type": "Any",
+          "description": "A string that is the script code to execute OR a callable Python object such as a function or lambda."
         },
         {
-          "name": "arg1",
-          "type": "Any"
-        },
-        {
-          "name": "arg2...",
-          "type": "Any"
+          "name": "*args",
+          "type": "Any",
+          "description": "(Optional) One or more arguments to be passed into the `scriptOrCallable` when it executes. They are accessible in the script using a tuple named args. They will be automatically passed as arguments if `scriptOrCallable` is a callable."
         },
         {
           "name": "endFrame=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If True, the execution will be delayed until the end of the current frame."
         },
         {
           "name": "fromOP=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Specifies an optional operator from which the execution will be run relative to."
         },
         {
           "name": "asParameter=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) When fromOP used, run relative to a parameter of fromOP."
         },
         {
           "name": "group=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Can be used to specify a string label for the group of Run objects this belongs to. This label can then be used with the td.runs object to modify its execution."
         },
         {
           "name": "delayFrames=0",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) The number of frames to wait before executing the script."
         },
         {
           "name": "delayMilliSeconds=0",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) The number of milliseconds to wait before executing the script. This value is rounded to the nearest frame."
         },
         {
-          "name": "delayRef=me",
-          "type": "Any"
+          "name": "wallTime=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) Setting this to True results in the delay options being based on actual elapsed time instead of elapsed frames."
+        },
+        {
+          "name": "delayRef=None",
+          "type": "Any",
+          "description": "(Keyword, Optional) Specifies an optional operator from which the delay time is derived. You can use your own independent time component or `op.TDResources`, a built-in independent time component. If no `delayRef` is provided, uses `root`"
         }
       ],
-      "returns": "Run :",
-      "signature": "run(script, arg1, arg2..., endFrame=False, fromOP=None, asParameter=False, group=None, delayFrames=0, delayMilliSeconds=0, delayRef=me)"
+      "description": "Run the script, returning a Run object which can be used to optionally modify its execution. This is most often used to run a script with a delay, as specified in the delayFrames or delayMilliSeconds arguments. See Run Command Examples for more info."
     },
     {
       "name": "fetchStamp",
+      "signature": "fetchStamp(key, default)",
+      "returns": "Any",
       "parameters": [
         {
           "name": "key",
-          "type": "Any"
+          "type": "Any",
+          "description": "The name of the entry to retrieve."
         },
         {
           "name": "default",
-          "type": "Any"
+          "type": "Any",
+          "description": "If no item is found then the passed value is returned instead."
         }
       ],
-      "returns": "value :",
-      "signature": "fetchStamp(key, default)"
+      "description": "Return an object from the global stamped parameters. If the item is not found, the default is returned instead. Parameters can be stamped with the Copy SOP.",
+      "examples": [
+        "v = fetchStamp('sides', 3)"
+      ]
     },
     {
       "name": "var",
+      "signature": "var(varName)",
+      "returns": "str",
       "parameters": [
         {
           "name": "varName",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "str :",
-      "signature": "var(varName)"
+      "description": "Find the value for the given variable."
     },
     {
       "name": "varExists",
+      "signature": "varExists(varName)",
+      "returns": "bool",
       "parameters": [
         {
           "name": "varName",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "bool :",
-      "signature": "varExists(varName)"
+      "description": "Returns true if the variable is defined."
     },
     {
       "name": "varOwner",
+      "signature": "varOwner(varName)",
+      "returns": "OP None",
       "parameters": [
         {
           "name": "varName",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "OP | None :",
-      "signature": "varOwner(varName)"
+      "description": "Returns the operator that defines the variable, or None if it's not defined."
     },
     {
       "name": "isMainThread",
+      "signature": "isMainThread()",
+      "returns": "bool",
       "parameters": [],
-      "returns": "bool :",
-      "signature": "isMainThread()"
+      "description": "Is True when called from the main application editing thread. Any calls that access operators, etc., must be called from the main thread."
     },
     {
       "name": "clear",
+      "signature": "clear()",
+      "returns": "None",
       "parameters": [],
-      "returns": "None :",
-      "signature": "clear()"
-    },
-    {
-      "name": "includeUtility",
-      "parameters": [
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "if True, allow  Utility nodes  to be returned. If False, Utility operators will be ignored.       b   =   op  (  'project1'  ) ",
-      "signature": "includeUtility(Optional)"
-    },
-    {
-      "name": "Class",
-      "parameters": [
-        {
-          "name": "OP .par",
-          "type": "Any"
-        }
-      ],
-      "returns": "holds all the parameters for an  OP .",
-      "signature": "Class(  OP .par )"
-    },
-    {
-      "name": "Module",
-      "parameters": [
-        {
-          "name": "tdu",
-          "type": "Any"
-        }
-      ],
-      "returns": "generic utilities for TouchDesigner not relating directly to TD objects.",
-      "signature": "Module( tdu )"
-    },
-    {
-      "name": "TDResources",
-      "parameters": [
-        {
-          "name": "op.TDResources...",
-          "type": "Any"
-        }
-      ],
-      "returns": "not a module, but does contain system resources that can be accessed via Python. It includes system  pop-up menu ,  button pop-up menu ,  pop-up dialog , and  mouse  resources.     ",
-      "signature": "TDResources( op.TDResources... )"
-    },
-    {
-      "name": "0",
-      "parameters": [
-        {
-          "name": "attr",
-          "type": "Any"
-        }
-      ],
-      "returns": "Classes without boilerplate (legacy). ",
-      "signature": "0( attr )"
-    },
-    {
-      "name": "07",
-      "parameters": [
-        {
-          "name": "certifi",
-          "type": "Any"
-        }
-      ],
-      "returns": "Root  Certificates for validating the trustworthiness of SSL certificates while verifying the identity of TLS hosts. ",
-      "signature": "07( certifi )"
-    },
-    {
-      "name": "1",
-      "parameters": [
-        {
-          "name": "charset_normalizer",
-          "type": "Any"
-        }
-      ],
-      "returns": "A library that helps you read text from an unknown charset encoding. ",
-      "signature": "1( charset_normalizer )"
+      "description": "Clear the textport of all text."
     }
   ],
-  "examples": [
+  "url": "https://docs.derivative.ca/Td_Module",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Td_Module&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
     {
-      "title": "Accessing operators",
-      "code": "# Get operator by path\nnoise = td.op('/project1/noise1')\n\n# Get multiple operators\nbuttons = td.ops('button*')\n\n# Access parent and me\ncurrent = td.me\nparent = td.parent()"
-    },
-    {
-      "title": "Using time functions",
-      "code": "# Get absolute time\ntime = td.absTime.seconds\n\n# Frame information\nframe = td.absTime.frame"
+      "fact": "scraped from the Td_Module wiki page",
+      "url": "https://docs.derivative.ca/Td_Module",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
-  ],
-  "source": "stub",
-  "enhanced": true
+  ]
 }

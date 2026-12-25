@@ -2,8 +2,8 @@
   "className": "GlslMAT",
   "displayName": "GlslMAT",
   "category": "Operator",
-  "description": "",
-  "inherits": "MAT",
+  "description": "References a specific GLSL MAT. Inherits the members and methods of the MAT and OP classes.",
+  "inherits": "MAT, OP",
   "members": [
     {
       "name": "compileResult",
@@ -15,13 +15,13 @@
   "methods": [],
   "url": "https://docs.derivative.ca/GlslMAT_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=GlslMAT_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the GlslMAT Class wiki page",
+      "fact": "scraped from the GlslMAT_Class wiki page",
       "url": "https://docs.derivative.ca/GlslMAT_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

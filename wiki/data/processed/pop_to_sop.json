@@ -4,7 +4,34 @@
   "category": "SOP",
   "subcategory": "Experimental",
   "description": "poptoSOP_Class",
-  "parameters": [],
+  "parameters": [
+    {
+      "name": "POP",
+      "parName": "pop",
+      "label": "POP",
+      "type": "POP",
+      "page": "POP to",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Download Type",
+      "parName": "downloadtype",
+      "label": "Download Type",
+      "type": "Menu",
+      "page": "POP to",
+      "description": "",
+      "isReadOnly": false,
+      "menuItems": [
+        "immediate",
+        "nextframe"
+      ],
+      "menuLabels": [
+        "Immediate (Slow)",
+        "Next frame (Fast)"
+      ]
+    }
+  ],
   "experimental": true,
   "sourceFile": "Experimental-POP_to_SOP.htm",
   "parsedAt": "2025-08-08T03:03:58.861Z",
@@ -19,5 +46,16 @@
   "keywords": [],
   "tags": [],
   "pythonExamples": [],
-  "codeExamples": []
+  "codeExamples": [],
+  "paramsVerified": true,
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=POP_to_SOP&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "parameters and description scraped from the live POP_to_SOP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
+      "url": "https://docs.derivative.ca/api.php?action=parse&page=POP_to_SOP&prop=wikitext",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

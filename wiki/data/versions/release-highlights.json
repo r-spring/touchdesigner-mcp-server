@@ -3,6 +3,16 @@
   "description": "Key features and highlights introduced in each major TouchDesigner version",
   "_provenance": [
     {
+      "fact": "The latest official build is 2025.33550, released Dec 06 2026; the 2025 series is the current official series",
+      "url": "https://docs.derivative.ca/Release_Notes/2025.30000",
+      "quote": "== Build 2025.33550 Dec 06, 2026 == Hotfix for 2025.33500 GLSL COMP bug, please use this build in place of 2025.33500."
+    },
+    {
+      "fact": "Bundled Python in the 2025 series moved 3.11.10 -> 3.11.15 (build 2025.33070, Jul 16 2026) -> 3.11.18 (build 2025.33550, Dec 06 2026)",
+      "url": "https://docs.derivative.ca/Release_Notes/2025.30000",
+      "quote": "Upgraded to Python 3.11.15. This provides many security fixes since 3.11.10. / Upgraded to Python 3.11.18"
+    },
+    {
       "fact": "POPs (Point Operators) are the flagship new operator family in the 2025 official release; first new operator family in over a decade",
       "url": "https://derivative.ca/community-post/2025-official-update/73153",
       "quote": "This year's release is quite special with the introduction of a completely new family of operators called Point Operators (POPs)"
@@ -21,11 +31,6 @@
       "fact": "POPs run on the GPU and create or modify 3D data (2025.30000 release notes)",
       "url": "https://docs.derivative.ca/Release_Notes/2025.30000",
       "quote": "Introducing POPs, aka Point Operators! POPs are a new family of operators that run on the GPU and create or modify 3D data."
-    },
-    {
-      "fact": "Latest 2025 official build is 2025.32820 dated May 06 2026",
-      "url": "https://docs.derivative.ca/Release_Notes/2025.30000",
-      "quote": "Current Official Build 2025.32820 Download - May 06 2026"
     },
     {
       "fact": "Vulkan became the graphics API in 2022 (previously OpenGL)",
@@ -76,11 +81,6 @@
       "fact": "Engine COMP exists in the 2022.20000 series release notes",
       "url": "https://docs.derivative.ca/Release_Notes/2022.20000",
       "quote": "Engine COMP - Fixed an error when an expired paid license was present while running in Non-Commercial mode."
-    },
-    {
-      "fact": "Official build series jump from 2023 directly to 2025; no 2024 official series exists; latest 2025 build is 2025.32820 (06 May 2026)",
-      "url": "https://derivative.ca/download/archive",
-      "quote": "2025.32820"
     }
   ],
   "releases": {
@@ -95,7 +95,11 @@
         "Replicator COMP for dynamic operator creation",
         "Web Server DAT for HTTP communication"
       ],
-      "newOperators": ["GLSL TOP", "GLSL MAT", "Web Server DAT"],
+      "newOperators": [
+        "GLSL TOP",
+        "GLSL MAT",
+        "Web Server DAT"
+      ],
       "pythonHighlights": [
         "op(), me, parent() globals available in all scripts",
         "Execute DAT for event-driven scripting",
@@ -112,7 +116,10 @@
         "NDI In TOP and NDI Out TOP for network video",
         "Extension system for custom Python classes per component"
       ],
-      "newOperators": ["NDI In TOP", "NDI Out TOP"],
+      "newOperators": [
+        "NDI In TOP",
+        "NDI Out TOP"
+      ],
       "pythonHighlights": [
         "Python 3.7: asyncio for async/await coroutines",
         "Python 3.7: dataclasses decorator",
@@ -131,7 +138,10 @@
         "OpenColorIO TOP for professional color management",
         "NumPy array access for CHOP, TOP, and SOP data"
       ],
-      "newOperators": ["Web Render TOP", "OpenColorIO TOP"],
+      "newOperators": [
+        "Web Render TOP",
+        "OpenColorIO TOP"
+      ],
       "pythonHighlights": [
         "CHOP.numpyArray() and CHOP.numpySamples() for fast array access",
         "TOP.numpyArray() for pixel data access",
@@ -165,7 +175,10 @@
         "USD COMP for Universal Scene Description workflows",
         "Engine COMP for isolated execution contexts (TouchEngine)"
       ],
-      "newOperators": ["USD COMP", "Engine COMP"],
+      "newOperators": [
+        "USD COMP",
+        "Engine COMP"
+      ],
       "pythonHighlights": [
         "Python 3.9.5 as the bundled core Python",
         "Python 3.9: dict union operators (| and |=)",
@@ -186,7 +199,11 @@
         "NVIDIA Denoise TOP for real-time AI denoising",
         "NVIDIA Upscaler TOP for performance upscaling"
       ],
-      "newOperators": ["NVIDIA Background TOP", "NVIDIA Denoise TOP", "NVIDIA Upscaler TOP"],
+      "newOperators": [
+        "NVIDIA Background TOP",
+        "NVIDIA Denoise TOP",
+        "NVIDIA Upscaler TOP"
+      ],
       "pythonHighlights": [
         "Python 3.11: faster execution across most workloads",
         "Python 3.11: exception groups and except* syntax",
@@ -199,18 +216,43 @@
     "2025": {
       "label": "TouchDesigner 2025",
       "releaseYear": 2025,
-      "theme": "Point Operators (POPs) flagship and Python 3.11.10",
+      "theme": "Point Operators (POPs) flagship, Gaussian splats, glTF and Python 3.11",
       "highlights": [
         "Point Operators (POPs) introduced — a completely new family of operators and the first new operator family in over a decade",
         "POPs run on the GPU and create or modify 3D data",
-        "Core Python updated to 3.11.10",
+        "Latest official build 2025.33550 (Dec 06 2026); bundled Python 3.11.18",
+        "glTF import and export with glTF In COMP and glTF Out COMP (2025.33070)",
+        "Script POP: build POP geometry and data from Python (2025.33070)",
+        "Quaternion and rotation support across POPs, native .pop file format, and lockable POPs (2025.33070)",
+        "Gaussian splats: Point File In POP auto-detects splat files, with gsGeo, gsTransform and gsScene in the palette (2025.33070 and 2025.33230)",
+        "Web Server DAT: Local Address (2025.33070), Max Queued Requests and Max Threads (2025.33550) parameters",
+        "Runs on Windows ARM machines through x64 emulation (2025.33550)",
         "Vulkan remains the graphics API (OpenGL was removed back in the 2022 release)"
       ],
-      "newOperators": ["POPs (Point Operators)"],
-      "pythonHighlights": [
-        "Core Python version updated to 3.11.10"
+      "newOperators": [
+        "POPs (Point Operators)",
+        "Script POP",
+        "glTF In COMP",
+        "glTF Out COMP",
+        "Time Filter POP",
+        "Nuitrack CHOP",
+        "Nuitrack TOP",
+        "Color Mix POP",
+        "Delaunay POP"
       ],
-      "breakingChanges": []
+      "pythonHighlights": [
+        "Core Python 3.11: 3.11.10 at launch, 3.11.15 from build 2025.33070, 3.11.18 in build 2025.33550",
+        "COMP.accessPublic(), POP.saveByteArray(), scriptPOP.loadByteArray() (2025.33550)",
+        "renderstreaminCHOP.renderStreamTime and renderStreamTrackedTime (2025.33550)",
+        "tdu.fileTypes includes .gltf and .glb (2025.33230)"
+      ],
+      "breakingChanges": [
+        "Sphere POP point positions and texture coordinates changed in 2025.33550; turn on its 'Legacy Orientation' toggle to keep the old layout",
+        "Palette quadReproject now uses POPs for screen geometry (2025.33550); convert existing SOP screens with a SOP to POP",
+        "Palette gsLoader was removed in 2025.33230; Point File In POP loads Gaussian splat .ply and .spz files directly",
+        "Camera Blend COMP default translate changed from (0,0,5) to (0,0,0) in 2025.33230",
+        "ST2110 Device CHOP no longer supports Deltacast devices (2025.33230)"
+      ]
     }
   }
 }

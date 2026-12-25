@@ -1,959 +1,752 @@
 {
   "className": "COMP",
   "displayName": "COMP Class",
-  "description": "A COMP describes a reference to a Component operator.",
   "category": "Operator",
-  "fileName": "COMP_Class.htm",
+  "description": "A COMP describes a reference to a Component operator.",
+  "inherits": "OP",
   "members": [
     {
       "name": "extensions",
-      "id": "content",
-      "returnType": "List",
+      "returnType": "list",
       "readOnly": true,
-      "description": ""
+      "description": "A list of extensions attached to this component."
+    },
+    {
+      "name": "extensionsReady",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True unless the extensions are currently compiling. Can be used to avoid accessing promoted members prematurely during an extension initialization function."
+    },
+    {
+      "name": "internalOPs",
+      "returnType": "Dict",
+      "readOnly": true,
+      "description": "A dictionary of internal operator shortcuts found in this component. See also OP.iop"
+    },
+    {
+      "name": "internalPars",
+      "returnType": "Dict",
+      "readOnly": true,
+      "description": "A dictionary of internal parameters shortcuts found in this component. See also OP.ipar"
+    },
+    {
+      "name": "clones",
+      "returnType": "List[COMP]",
+      "readOnly": true,
+      "description": "A list of all components cloned to this component."
+    },
+    {
+      "name": "componentCloneImmune",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set component clone Immune flag. This works together with the cloneImmune member of the OP_Class. When componentCloneImmune is True, everything inside the clone is immune. When componentCloneImmune is False, it uses the OP_Class cloneImmune member to determine if just the component is immune (its parameters etc, but not the component's network inside)."
+    },
+    {
+      "name": "vfs",
+      "returnType": "VFS",
+      "readOnly": true,
+      "description": "An intermediate VFS object from which embedded VFSFile objects can be accessed. For more information see Virtual File System."
+    },
+    {
+      "name": "dirty",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if the contents of the component need to be saved."
+    },
+    {
+      "name": "currentChild",
+      "returnType": "OP",
+      "readOnly": true,
+      "description": "The child operator that is currently selected. To make an operator current, use its own OP.current method."
+    },
+    {
+      "name": "selectedChildren",
+      "returnType": "List[OP]",
+      "readOnly": true,
+      "description": "The list of currently selected children. To change an individual operator's selection state, use its own OP.selected method."
+    },
+    {
+      "name": "cpuCookTime",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "Duration of the last measured cook in CPU time (in milliseconds)."
+    },
+    {
+      "name": "childrenCPUCookTime",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "The total accumulated cook time of all children of this operator during the last frame. Zero if the operator is not a COMP and/or has no children."
+    },
+    {
+      "name": "childrenCPUCookAbsFrame",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The absolute frame on which childrenCookTime is based."
+    },
+    {
+      "name": "gpuMemory",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The amount of GPU memory this OP is using, in bytes."
+    },
+    {
+      "name": "pickable",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set pickable flag."
+    },
+    {
+      "name": "utility",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set utility flag."
+    },
+    {
+      "name": "progressiveUnloader",
+      "returnType": "ProgressiveUnloader",
+      "readOnly": true,
+      "description": "Returns an instance of the ProgressiveUnloader Class to control and get details of the latest progressive unload task. This works together with the `progressiveUnload()` method of the component."
+    },
+    {
+      "name": "isPrivate",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if the the component contents cannot be directly viewed."
+    },
+    {
+      "name": "isPrivacyActive",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if the component is private, and privacy is active. When inactive the contents can be temporarily viewed."
+    },
+    {
+      "name": "isPrivacyLicensed",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if the component is private and if the required CodeMeter license is present to run it."
+    },
+    {
+      "name": "privacyFirmCode",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The CodeMeter firm code needed to use this private component. 0 if this component is not private using a CodeMeter dongle."
+    },
+    {
+      "name": "privacyProductCode",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The CodeMeter product code needed to use this private component. 0 if this component is not private using a CodeMeter dongle."
+    },
+    {
+      "name": "privacyDeveloperName",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The name of the developer of this private component."
+    },
+    {
+      "name": "privacyDeveloperEmail",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The email of the developer of this private component."
+    },
+    {
+      "name": "inputCOMPs",
+      "returnType": "List[COMP]",
+      "readOnly": true,
+      "description": "List of input components to this component through its top connector."
+    },
+    {
+      "name": "inputCOMPConnectors",
+      "returnType": "List[Connector]",
+      "readOnly": true,
+      "description": "List of input connectors (on the top) associated with this component."
+    },
+    {
+      "name": "outputCOMPs",
+      "returnType": "List[COMP]",
+      "readOnly": true,
+      "description": "List of output components from this component through its bottom connector."
+    },
+    {
+      "name": "outputCOMPConnectors",
+      "returnType": "List[Connector]",
+      "readOnly": true,
+      "description": "List of output connectors (on the bottom) associated with this component."
     }
   ],
   "methods": [
     {
       "name": "create",
+      "signature": "create(opType, name, initialize=True)",
+      "returns": "OP",
       "parameters": [
         {
           "name": "opType",
-          "type": "Any"
+          "type": "Any",
+          "description": "The python OP type for the type of operator you want to create."
         },
         {
           "name": "name",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) The name for the new operator. If there already is an operator with that name, the next numbered name will be used."
         },
         {
           "name": "initialize=True",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If set to false, then the initialization script for that node won't be run. Most nodes don't do anything to initialize, but some do. For example the Light COMP initializes a network inside itself of SOPs."
         }
       ],
-      "returns": "OP  :",
-      "signature": "create(opType, name, initialize=True)"
+      "description": "Create a new node of the given type, inside this component. If `name` is supplied the new node will use that name, or the next numbered name if its already in use. opType can be a specific type object, example `waveCHOP`, or it can be a string `'waveCHOP'`. If given an actual instance of a node `n`, these can be accessed via `type(n)` and `n.OPType` respectively. An initialization script associated with the operator is run, unless initialize=False. The new node is returned.",
+      "examples": [
+        "n.create(waveCHOP)\nw = n.create(boxSOP, 'box12')"
+      ]
     },
     {
       "name": "collapseSelected",
+      "signature": "collapseSelected()",
+      "returns": "OP",
       "parameters": [],
-      "returns": "None :",
-      "signature": "collapseSelected()"
+      "description": "Move all selected operators into a new Base COMP. Equivalent to right-click on the network background and choosing Collapse Selected. Returns reference to the created Base COMP"
+    },
+    {
+      "name": "layout",
+      "signature": "layout(ops, horizontal=None, vertical=None, gridRows=0)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "ops",
+          "type": "Any",
+          "description": "Operators to layout. All if not specified"
+        },
+        {
+          "name": "horizontal=None",
+          "type": "Any",
+          "description": "(Keyword, Optional) If True lays out horizontally."
+        },
+        {
+          "name": "vertical=None",
+          "type": "Any",
+          "description": "(Keyword, Optional) If True lays out vertically."
+        },
+        {
+          "name": "gridRows=0",
+          "type": "Any",
+          "description": "(Keyword, Optional) If set lays out in a grid with rows of that size."
+        }
+      ],
+      "description": "Layout all specified operators. Note: Only one of horizontal, vertical or gridRows can be specified.",
+      "examples": [
+        "n.layout() # Layout all\nn.layout(n.selectedChildren) # Layout selected\nn.layout(horizontal=True) # Layout horizontally\nn.layout(gridRows=10) # Layout in a grid of size 10"
+      ]
     },
     {
       "name": "copy",
+      "signature": "copy(OP, name=None, includeDocked=True)",
+      "returns": "OP",
       "parameters": [
         {
           "name": "OP",
-          "type": "Any"
+          "type": "Any",
+          "description": "The operator to copy. This is not a string, it must be an OP."
         },
         {
           "name": "name=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If provided, the new node will have this name. If there already is an operator with that name, the next numbered name will be used."
         },
         {
           "name": "includeDocked=True",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) When true a copy will include any externally docked operators to the source component."
         }
       ],
-      "returns": "OP  :",
-      "signature": "copy( OP , name=None, includeDocked=True)"
+      "description": "Copy the operator into this component. If name is supplied, the new node will use that name. The new node is returned.",
+      "examples": [
+        "w = n.copy( op('wave1') )"
+      ]
     },
     {
       "name": "copyOPs",
+      "signature": "copyOPs(listOfOPs)",
+      "returns": "List[OP]",
       "parameters": [
         {
           "name": "listOfOPs",
-          "type": "Any"
+          "type": "Any",
+          "description": "A list containing one or more OPs to be copied."
         }
       ],
-      "returns": "List :",
-      "signature": "copyOPs(listOfOPs)"
+      "description": "Copy a list of operators into this component. This is preferred over multiple single copies, as connections between the operators are preserved. A new list with the created operators is returned.",
+      "examples": [
+        "alist = [op('wave1'), op('wave2')]\nn.copyOPs(alist)"
+      ]
     },
     {
       "name": "findChildren",
+      "signature": "findChildren(type=None, name=None, path=None, depth=None, maxDepth=None, text=None, comment=None, tags=[], allTags=False, parValue=None, parExpr=None, parName=None, onlyNonDefaults=False, includeUtility=False, key=None)",
+      "returns": "List[OP]",
       "parameters": [
         {
           "name": "type=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Specify the type of OP. Example type=boxSOP"
         },
         {
           "name": "name=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Specify the name of the OP. Pattern Matching supported. Example: name='project*'"
         },
         {
           "name": "path=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Specify the path of the OP. Pattern Matching supported. Example: path='*/pics/*'"
         },
         {
           "name": "depth=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Specify the relative depth of the OP to the calling OP. Children have depth 1, their children have depth 2, etc."
         },
         {
           "name": "maxDepth=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Specify the maximum relative depth of the OP from the calling OP."
         },
         {
           "name": "text=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Specify the DAT contents of the OP. Pattern Matching supported. Example: text='*import*'"
         },
         {
           "name": "comment=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Specify the OP comment. Pattern Matching supported. Example: comment='*todo*'"
         },
         {
           "name": "tags=[]",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Specify a list of tags to search. Pattern Matching supported. Example: tags=['*sequencer*', '*interface*']"
         },
         {
           "name": "allTags=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) When True, only include OPs where all specified tags are matched."
         },
         {
           "name": "parValue=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Specify the value of any parameters in the OP. Pattern Matching supported. Example: parValue='500'"
         },
         {
           "name": "parExpr=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Specify the expression of any parameters in the OP. Pattern Matching supported. Example: parExpr='*sin*'"
         },
         {
           "name": "parName=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Specify the name of any parameters in the OP. Pattern Matching supported. Example: parName='clone'"
         },
         {
           "name": "onlyNonDefaults=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) When True, only non default parameters are included."
         },
         {
           "name": "includeUtility=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If specified, controls whether or not Utility nodes (e.g. Comments) are included in the results."
         },
         {
           "name": "key=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Specify a custom search function."
         }
       ],
-      "returns": "List of OPs :",
-      "signature": "findChildren(type=None, name=None, path=None, depth=None, maxDepth=None, text=None, comment=None, tags=[], allTags=False, parValue=None, parExpr=None, parName=None, onlyNonDefaults=False, includeUtility=False, key=None)"
+      "description": "Return a list of operators matching the specified criteria.",
+      "examples": [
+        "#find all OPs whose name begins with circle\nn.findChildren(name='circle*')\n\n#find all wide CHOPs\nn.findChildren(type=CHOP, key = lambda x: x.nodeWidth > 200)\n\n#find all COMPs specifying clones\nn.findChildren(type=COMP, parName='clone', onlyNonDefaults=True)"
+      ]
+    },
+    {
+      "name": "progressiveUnload",
+      "signature": "progressiveUnload(totalFrames=None, timePerFrame=None, nodesPerFrame=None, gpuMemPerFrame=None, opsToExclude=None)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "totalFrames=None",
+          "type": "Any",
+          "description": "(Keyword, Optional) Maximum number of frames to unload over. Other options cannot be used with this one."
+        },
+        {
+          "name": "timePerFrame=None",
+          "type": "Any",
+          "description": "(Keyword, Optional) Time to be spent unloading each frame. Specified in milliseconds. Nodes continually get unloaded that frame until the total time spent unloading is equal to or greater than this value. Hence the final frame unload time can be greater than this value."
+        },
+        {
+          "name": "nodesPerFrame=None",
+          "type": "Any",
+          "description": "(Keyword, Optional) Total nodes to unload each frame."
+        },
+        {
+          "name": "gpuMemPerFrame=None",
+          "type": "Any",
+          "description": "(Keyword, Optional) GPU memory to unload each frame. Specified in MB. Nodes continually get unloaded that frame until the total GPU memory unloaded is equal to or greater than this value. Hence the final GPU mem unloaded can be greater than this value."
+        },
+        {
+          "name": "opsToExclude=None",
+          "type": "Any",
+          "description": "(Keyword, Optional): Specify a list of OPs that should not get unloaded. If a COMP is specified in the list to be excluded, all its internal OPs are also excluded."
+        }
+      ],
+      "description": "This frees memory of a component, over the time of several frames to minimize the perceivable impact. `progressiveUnload()` allows you to try to release the CPU and GPU memory allocated for the child nodes of this component, with the unloading staggered over several frames. For each unloaded node, the memory will get reallocated next time the node cooks, so make sure nothing is still using it to keep it released. The `cacheMemory` option that `unload()` has for the Movie File In TOP is not available in `progressiveUnload()`. Hence, all memory for the Movie File In TOP is released. See also OP method `unload()`. See COMP.`progressiveUnloader` to observe and control thge unloading. The component's `progressiveUnloader` member contains status info regarding the latest unload operation, and has methods for modifying the unload operation such as `kill()` which terminates the unloading. If no arguments are provided then everything is unloaded in a single frame. All PerFrame options can be specified together. Unloading will move to next frame when one of the criteria gets met.",
+      "examples": [
+        "#Progressively unload the COMP over the next 10 frames\nn.progressiveUnload(totalFrames=10)\n\n#Progressively unload the COMP by unloading 5 nodes each frame\nn.progressiveUnload(nodesPerFrame=5)\n\n#Unload the COMP each frame until the time spent unloading is atleast 16ms\nn.progressiveUnload(timePerFrame=16)\n\n#Unload the COMP each frame until atleast one of the specified criteria is hit\nn.progressiveUnload(gpuMemPerFrame=15, timePerFrame=16)"
+      ]
     },
     {
       "name": "initializeExtensions",
+      "signature": "initializeExtensions(index=None)",
+      "returns": "Any",
       "parameters": [
         {
           "name": "index=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) Index to initialize. 0 = first extension, etc."
         }
       ],
-      "returns": "Extension :",
-      "signature": "initializeExtensions(index=None)"
+      "description": "Initialize the components extensions. To initialize an individual extension, specify its index. Returns the compiled extension.",
+      "examples": [
+        "n.initializeExtensions(0) # initialize first extension."
+      ]
     },
     {
       "name": "loadTox",
+      "signature": "loadTox(filepath, unwired=False, pattern=None, password=None)",
+      "returns": "OP",
       "parameters": [
         {
           "name": "filepath",
-          "type": "Any"
+          "type": "Any",
+          "description": "The path and filename of the `.tox` to load."
         },
         {
           "name": "unwired=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If True, the component inputs will remain unwired."
         },
         {
           "name": "pattern=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Can be specified to only load operators within the component that match the pattern. Wildcards are not supported."
         },
         {
           "name": "password=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If specified, decrypts the tox with the password."
         }
       ],
-      "returns": "OP  :",
-      "signature": "loadTox(filepath, unwired=False, pattern=None, password=None)"
+      "description": "Load the component from the given file path into this component."
     },
     {
       "name": "loadByteArray",
+      "signature": "loadByteArray(byteArray, unwired=False, pattern=None, password=None)",
+      "returns": "OP",
       "parameters": [
         {
           "name": "byteArray",
-          "type": "Any"
+          "type": "Any",
+          "description": "A bytearray containing the component, from a call to saveByteArray()."
         },
         {
           "name": "unwired=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If True, the component inputs will remain unwired."
         },
         {
           "name": "pattern=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Can be specified to only load operators within the component that match the pattern. Wildcards are not supported."
         },
         {
           "name": "password=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If specified, decrypts the component with the password.\""
         }
       ],
-      "returns": "OP  :",
-      "signature": "loadByteArray(byteArray, unwired=False, pattern=None, password=None)"
+      "description": "Load the component from the given bytearray into this COMP. See .saveByteArray() as a way to generate this byteArray."
     },
     {
       "name": "reload",
+      "signature": "reload(filepath, password=None)",
+      "returns": "None",
       "parameters": [
         {
           "name": "filepath",
-          "type": "Any"
+          "type": "Any",
+          "description": "The path and filename of the .tox to load."
         },
         {
           "name": "password=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If specified, decrypts the component with the password.\""
         }
       ],
-      "returns": "None :",
-      "signature": "reload(filepath, password=None)"
+      "description": "Reloads the component from the given file path. This will replace its children as well as top level parameters and update flags, node width/height, storage, comments and inputs (but keep original node x,y)."
     },
     {
       "name": "resetNetworkView",
+      "signature": "resetNetworkView(recurse)",
+      "returns": "None",
       "parameters": [
         {
           "name": "recurse",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) When True, resets network view of all children components as well. Default False."
         }
       ],
-      "returns": "None :",
-      "signature": "resetNetworkView(recurse)"
+      "description": "Reset the network view such that the network editor will be re-homed upon entering this component.",
+      "examples": [
+        "n.resetNetworkView(True) # reset network view of n and all its children."
+      ]
     },
     {
       "name": "save",
+      "signature": "save(filepath, createFolders=False, password=None)",
+      "returns": "str",
       "parameters": [
         {
           "name": "filepath",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) The path and filename to save the `.tox` to."
         },
         {
           "name": "createFolders=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If True, it creates the not existent directories provided by the filepath."
         },
         {
           "name": "password=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If specified, encrypts the tox with the password."
         }
       ],
-      "returns": "Path  :",
-      "signature": "save(filepath, createFolders=False, password=None)"
+      "description": "Saves the component to disk. If no path is provided, a default filename is used and the `.tox` is saved to `project.folder`. Returns the filename used.",
+      "examples": [
+        "name = n.save() # save in native tox format with default name\nn.save('output.tox')  # supply name\nn.save('C:/Desktop/myFolder/output.tox', createFolders=True)  # supply name and createFolder flag"
+      ]
     },
     {
       "name": "saveByteArray",
+      "signature": "saveByteArray(password=None)",
+      "returns": "bytearray",
       "parameters": [
         {
           "name": "password=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If specified, encrypts the tox with the password."
         }
       ],
-      "returns": "bytearray :",
-      "signature": "saveByteArray(password=None)"
+      "description": "Save the component into a bytearray. The bytearray is the same data that is held in a .tox file. `loadByteArray()` can be used to load the component."
     },
     {
       "name": "saveExternalTox",
+      "signature": "saveExternalTox(recurse=False, password=None)",
+      "returns": "int",
       "parameters": [
         {
           "name": "recurse=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If set to True, child components are included in the operation."
         },
         {
           "name": "password=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If specified, encrypts the tox with the password."
         }
       ],
-      "returns": "int :",
-      "signature": "saveExternalTox(recurse=False, password=None)"
+      "description": "Save out the contents of any COMP referencing an external .tox Returns the number of components saved.",
+      "examples": [
+        "root.saveExternalTox(recurse=True)\nop('geo1').saveExternalTox(recurse=False)"
+      ]
     },
     {
       "name": "appendCustomPage",
+      "signature": "appendCustomPage(name)",
+      "returns": "Page",
       "parameters": [
         {
           "name": "name",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "Page :",
-      "signature": "appendCustomPage(name)"
+      "description": "Add a new page of custom parameters. See Page Class for more details. See Custom Parameters for the procedure.",
+      "examples": [
+        "n = op('base1')\npage = n.appendCustomPage('Custom1')\npage.appendFloat('X1')"
+      ]
     },
     {
       "name": "destroyCustomPars",
+      "signature": "destroyCustomPars()",
+      "returns": "int",
       "parameters": [],
-      "returns": "Total :",
-      "signature": "destroyCustomPars()"
+      "description": "Remove all custom parameters from COMP."
     },
     {
       "name": "sortCustomPages",
+      "signature": "sortCustomPages(*pages)",
+      "returns": "None",
       "parameters": [
         {
-          "name": "page1",
-          "type": "Any"
-        },
-        {
-          "name": "page2",
-          "type": "Any"
-        },
-        {
-          "name": "page3...",
-          "type": "Any"
+          "name": "*pages",
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "None :",
-      "signature": "sortCustomPages(page1, page2, page3...)"
+      "description": "Reorder custom parameter pages by listing their page names. *`pages` - page names in their new order",
+      "examples": [
+        "n = op('base1')\nn.sortCustomPages('Definition','Controls')"
+      ]
     },
     {
       "name": "accessPrivateContents",
+      "signature": "accessPrivateContents(key)",
+      "returns": "bool",
       "parameters": [
         {
           "name": "key",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) The existing key phrase. This should resolve to a non-blank string. Not required for dongle privacy."
         }
       ],
-      "returns": "Bool :",
-      "signature": "accessPrivateContents(key)"
+      "description": "Gain access to a private component. The component will still be private the next time it is saved or re-opened. Returns true when the key is correct, and access is granted. If dongle privacy is being used, no arguments are required.",
+      "examples": [
+        "n.accessPrivateContents('secret')"
+      ]
     },
     {
       "name": "addPrivacy",
+      "signature": "addPrivacy(key, developerName=None)",
+      "returns": "None",
       "parameters": [
         {
           "name": "key",
-          "type": "Any"
+          "type": "Any",
+          "description": "The new key phrase. This should resolve to a non-blank string."
         },
         {
           "name": "developerName=None",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "None :",
-      "signature": "addPrivacy(key, developerName=None)"
+      "description": "Add privacy to a component with the given key. Privacy can only be added to components that currently have no privacy. Adding Privacy requires a Pro license.",
+      "examples": [
+        "n.addPrivacy('secret')"
+      ]
     },
     {
       "name": "blockPrivateContents",
+      "signature": "blockPrivateContents(key)",
+      "returns": "None",
       "parameters": [
         {
           "name": "key",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "None :",
-      "signature": "blockPrivateContents(key)"
+      "description": "Block access to a private component that was temporarily accessible.",
+      "examples": [
+        "n.blockPrivateContents()"
+      ]
     },
     {
       "name": "removePrivacy",
+      "signature": "removePrivacy(key)",
+      "returns": "bool",
       "parameters": [
         {
           "name": "key",
-          "type": "Any"
+          "type": "Any",
+          "description": "The existing key phrase. This should resolve to a non-blank string."
         }
       ],
-      "returns": "Bool :",
-      "signature": "removePrivacy(key)"
+      "description": "Completely remove privacy from a component. Returns true when the key is correct.",
+      "examples": [
+        "n.removePrivacy('secret')"
+      ]
+    },
+    {
+      "name": "accessPublic",
+      "signature": "accessPublic(args)",
+      "returns": "bool",
+      "parameters": [
+        {
+          "name": "args",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Calls the function named 'accessPublic' in the child named 'accessPublic'. This can be used to communicate with a private component from the outside. It is the responsibility of the function author to avoid any security risks in this code."
     },
     {
       "name": "setVar",
+      "signature": "setVar(name, value)",
+      "returns": "None",
       "parameters": [
         {
           "name": "name",
-          "type": "Any"
+          "type": "Any",
+          "description": "The variable name to use."
         },
         {
           "name": "value",
-          "type": "Any"
+          "type": "Any",
+          "description": "The value for this variable."
         }
       ],
-      "returns": "None :",
-      "signature": "setVar(name, value)"
+      "description": "Set a component variable to the specified value."
     },
     {
       "name": "unsetVar",
+      "signature": "unsetVar(name)",
+      "returns": "None",
       "parameters": [
         {
           "name": "name",
-          "type": "Any"
+          "type": "Any",
+          "description": "The name of the variable to unset."
         }
       ],
-      "returns": "None :",
-      "signature": "unsetVar(name)"
+      "description": "Unset the specified component variable. This removes the entry from the '`local/set_variables`' table, if found."
     },
     {
       "name": "vars",
+      "signature": "vars(*patterns)",
+      "returns": "List[str]",
       "parameters": [
         {
-          "name": "pattern1",
-          "type": "Any"
-        },
-        {
-          "name": "pattern2...",
-          "type": "Any"
+          "name": "*patterns",
+          "type": "Any",
+          "description": "(Optional) The name(s) of variables whose values should be returned. Pattern Matching can be used."
         }
       ],
-      "returns": "List :",
-      "signature": "vars(pattern1, pattern2...)"
-    },
-    {
-      "name": "op",
-      "parameters": [
-        {
-          "name": "pattern1",
-          "type": "Any"
-        },
-        {
-          "name": "pattern2...",
-          "type": "Any"
-        },
-        {
-          "name": "includeUtility=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "OP  or None ",
-      "signature": "op(pattern1, pattern2..., includeUtility=False)"
-    },
-    {
-      "name": "parent",
-      "parameters": [
-        {
-          "name": "n",
-          "type": "Any"
-        }
-      ],
-      "returns": "OP or None ",
-      "signature": "parent(n)"
-    },
-    {
-      "name": "pars",
-      "parameters": [
-        {
-          "name": "pattern",
-          "type": "Any"
-        }
-      ],
-      "returns": "list :",
-      "signature": "pars(pattern)"
-    },
-    {
-      "name": "cook",
-      "parameters": [
-        {
-          "name": "force=False",
-          "type": "Any"
-        },
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        },
-        {
-          "name": "includeUtility=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "cook(force=False, recurse=False, includeUtility=False)"
-    },
-    {
-      "name": "copyParameters",
-      "parameters": [
-        {
-          "name": "OP",
-          "type": "Any"
-        },
-        {
-          "name": "custom=True",
-          "type": "Any"
-        },
-        {
-          "name": "builtin=True",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "copyParameters( OP , custom=True, builtin=True)"
-    },
-    {
-      "name": "changeType",
-      "parameters": [
-        {
-          "name": "OPtype",
-          "type": "Any"
-        }
-      ],
-      "returns": "OP  :",
-      "signature": "changeType(OPtype)"
-    },
-    {
-      "name": "dependenciesTo",
-      "parameters": [
-        {
-          "name": "OP",
-          "type": "Any"
-        }
-      ],
-      "returns": "list :",
-      "signature": "dependenciesTo( OP )"
-    },
-    {
-      "name": "evalExpression",
-      "parameters": [
-        {
-          "name": "str",
-          "type": "Any"
-        }
-      ],
-      "returns": "value :",
-      "signature": "evalExpression(str)"
-    },
-    {
-      "name": "destroy",
-      "parameters": [],
-      "returns": "None :",
-      "signature": "destroy()"
-    },
-    {
-      "name": "var",
-      "parameters": [
-        {
-          "name": "name",
-          "type": "Any"
-        },
-        {
-          "name": "search=True",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "var(name, search=True)"
-    },
-    {
-      "name": "openMenu",
-      "parameters": [
-        {
-          "name": "x=None",
-          "type": "Any"
-        },
-        {
-          "name": "y=None",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "openMenu(x=None, y=None)"
-    },
-    {
-      "name": "relativePath",
-      "parameters": [
-        {
-          "name": "OP",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "relativePath( OP )"
-    },
-    {
-      "name": "setInputs",
-      "parameters": [
-        {
-          "name": "listOfOPs",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "setInputs(listOfOPs)"
-    },
-    {
-      "name": "shortcutPath",
-      "parameters": [
-        {
-          "name": "OP",
-          "type": "Any"
-        },
-        {
-          "name": "toParName=None",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "shortcutPath( OP , toParName=None)"
-    },
-    {
-      "name": "ops",
-      "parameters": [
-        {
-          "name": "pattern1",
-          "type": "Any"
-        },
-        {
-          "name": "pattern2..",
-          "type": "Any"
-        },
-        {
-          "name": "includeUtility=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "list of OPs :",
-      "signature": "ops(pattern1, pattern2.., includeUtility=False)"
-    },
-    {
-      "name": "resetPars",
-      "parameters": [
-        {
-          "name": "parNames='*'",
-          "type": "Any"
-        },
-        {
-          "name": "parGroupNames='*'",
-          "type": "Any"
-        },
-        {
-          "name": "pageNames='*'",
-          "type": "Any"
-        },
-        {
-          "name": "includeBuiltin=True",
-          "type": "Any"
-        },
-        {
-          "name": "includeCustom=True",
-          "type": "Any"
-        }
-      ],
-      "returns": "bool :",
-      "signature": "resetPars(parNames='*', parGroupNames='*', pageNames='*', includeBuiltin=True, includeCustom=True)"
-    },
-    {
-      "name": "addScriptError",
-      "parameters": [
-        {
-          "name": "msg",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "addScriptError(msg)"
-    },
-    {
-      "name": "addError",
-      "parameters": [
-        {
-          "name": "msg",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "addError(msg)"
-    },
-    {
-      "name": "addWarning",
-      "parameters": [
-        {
-          "name": "msg",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "addWarning(msg)"
-    },
-    {
-      "name": "errors",
-      "parameters": [
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "errors(recurse=False)"
-    },
-    {
-      "name": "warnings",
-      "parameters": [
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "warnings(recurse=False)"
-    },
-    {
-      "name": "scriptErrors",
-      "parameters": [
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "scriptErrors(recurse=False)"
-    },
-    {
-      "name": "clearScriptErrors",
-      "parameters": [
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        },
-        {
-          "name": "error='*'",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "clearScriptErrors(recurse=False, error='*')"
-    },
-    {
-      "name": "childrenCPUMemory",
-      "parameters": [],
-      "returns": "int :",
-      "signature": "childrenCPUMemory()"
-    },
-    {
-      "name": "childrenGPUMemory",
-      "parameters": [],
-      "returns": "int :",
-      "signature": "childrenGPUMemory()"
-    },
-    {
-      "name": "resetNodeSize",
-      "parameters": [],
-      "returns": "None :",
-      "signature": "resetNodeSize()"
-    },
-    {
-      "name": "closeViewer",
-      "parameters": [
-        {
-          "name": "topMost=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "closeViewer(topMost=False)"
-    },
-    {
-      "name": "openViewer",
-      "parameters": [
-        {
-          "name": "unique=False",
-          "type": "Any"
-        },
-        {
-          "name": "borders=True",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "openViewer(unique=False, borders=True)"
-    },
-    {
-      "name": "resetViewer",
-      "parameters": [
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "resetViewer(recurse=False)"
-    },
-    {
-      "name": "openParameters",
-      "parameters": [],
-      "returns": "None :",
-      "signature": "openParameters()"
-    },
-    {
-      "name": "fetch",
-      "parameters": [
-        {
-          "name": "key",
-          "type": "Any"
-        },
-        {
-          "name": "default",
-          "type": "Any"
-        },
-        {
-          "name": "search=True",
-          "type": "Any"
-        },
-        {
-          "name": "storeDefault=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "value :",
-      "signature": "fetch(key, default, search=True, storeDefault=False)"
-    },
-    {
-      "name": "fetchOwner",
-      "parameters": [
-        {
-          "name": "key",
-          "type": "Any"
-        }
-      ],
-      "returns": "OP  :",
-      "signature": "fetchOwner(key)"
-    },
-    {
-      "name": "store",
-      "parameters": [
-        {
-          "name": "key",
-          "type": "Any"
-        },
-        {
-          "name": "value",
-          "type": "Any"
-        }
-      ],
-      "returns": "value :",
-      "signature": "store(key, value)"
-    },
-    {
-      "name": "unstore",
-      "parameters": [
-        {
-          "name": "keys1",
-          "type": "Any"
-        },
-        {
-          "name": "keys2..",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "unstore(keys1, keys2..)"
-    },
-    {
-      "name": "storeStartupValue",
-      "parameters": [
-        {
-          "name": "key",
-          "type": "Any"
-        },
-        {
-          "name": "value",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "storeStartupValue(key, value)"
-    },
-    {
-      "name": "unstoreStartupValue",
-      "parameters": [
-        {
-          "name": "keys1",
-          "type": "Any"
-        },
-        {
-          "name": "keys2..",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "unstoreStartupValue(keys1, keys2..)"
-    },
-    {
-      "name": "__getstate__",
-      "parameters": [],
-      "returns": "dict :",
-      "signature": "__getstate__()"
-    },
-    {
-      "name": "__setstate__",
-      "parameters": [],
-      "returns": "dict :",
-      "signature": "__setstate__()"
-    },
-    {
-      "name": "includeUtility",
-      "parameters": [
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "if True, allow  Utility nodes  to be returned. If False, Utility nodes will be ignored.       b   =   op  (  'project1'  ) ",
-      "signature": "includeUtility(Optional)"
-    },
-    {
-      "name": "parNames",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Specify parameters by Par name. ",
-      "signature": "parNames(Keyword, Optional)"
-    },
-    {
-      "name": "parGroupNames",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Specify parameters by  ParGroup  name. ",
-      "signature": "parGroupNames(Keyword, Optional)"
-    },
-    {
-      "name": "pageNames",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Specify parameters by page name. ",
-      "signature": "pageNames(Keyword, Optional)"
-    },
-    {
-      "name": "includeBuiltin",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Include builtin parameters. ",
-      "signature": "includeBuiltin(Keyword, Optional)"
-    },
-    {
-      "name": "includeCustom",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Include custom parameters.       op  (  'player'  )  .  resetPars  (  includeBuiltin  =  False  )   # only reset custom ",
-      "signature": "includeCustom(Keyword, Optional)"
+      "description": "Return a list of all component variables in this COMP. Optional name patterns may be specified.",
+      "examples": [
+        "a = n.vars()\na = n.vars('A*', 'B*')"
+      ]
     }
   ],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/COMP_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=COMP_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the COMP_Class wiki page",
+      "url": "https://docs.derivative.ca/COMP_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

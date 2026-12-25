@@ -2,293 +2,853 @@
   "className": "MidioutCHOP",
   "displayName": "MidioutCHOP",
   "category": "Operator",
-  "description": "",
-  "inherits": "CHOP",
+  "description": "References a specific MIDI Out CHOP. Inherits the members and methods of the CHOP and OP classes.",
+  "inherits": "CHOP, OP",
   "members": [],
   "methods": [
     {
       "name": "send",
-      "signature": "sendsend(*messages)",
+      "signature": "send(*messages)",
       "returns": "None",
-      "parameters": [],
-      "description": "Send a sequence of bytes through this CHOP. To serialize non-byte values (example floats or integers) there are several python modules to do this, such as pickle or struct. * `*messages` - any number of messages to send ."
+      "parameters": [
+        {
+          "name": "*messages",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Send a sequence of bytes through this CHOP. To serialize non-byte values (example floats or integers) there are several python modules to do this, such as pickle or struct. * `*messages` - any number of messages to send .",
+      "examples": [
+        "n.send(0xb0,0x2f,0x40) # Control Change : Channel 1, Index 48, Value 64"
+      ]
     },
     {
       "name": "sendBalance",
-      "signature": "sendBalancesendBalance(channel, value)",
+      "signature": "sendBalance(channel, value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Balance event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Balance event through the CHOP.",
+      "examples": [
+        "n.sendBalance(1, 103)"
+      ]
     },
     {
       "name": "sendNoteOn",
-      "signature": "sendNoteOnsendNoteOn(channel, index, value)",
+      "signature": "sendNoteOn(channel, index, value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Note On event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *index - The MIDI index/note. Valid ranges are 0 to 127, or 1 to 128, dependent on the One Based Index parameter. *value - (Optional) The MIDI note value. Valid ranges are determined by the CHOP Note Normalize parameter. Maximum when not specified."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "index",
+          "type": "Any",
+          "description": "The MIDI index/note. Valid ranges are 0 to 127, or 1 to 128, dependent on the One Based Index parameter."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "(Optional) The MIDI note value. Valid ranges are determined by the CHOP Note Normalize parameter. Maximum when not specified."
+        }
+      ],
+      "description": "Sends a Note On event through the CHOP.",
+      "examples": [
+        "n.sendNoteOn(1, 63)"
+      ]
     },
     {
       "name": "sendPolyKeyPressure",
-      "signature": "sendPolyKeyPressuresendPolyKeyPressure(channel, index, value)",
+      "signature": "sendPolyKeyPressure(channel, index, value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Polyphonic Key Pressure event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *index - The MIDI index/note. Valid ranges are 0 to 127, or 1 to 128, dependent on the One Based Index parameter. *value - The MIDI pressure value. Valid ranges are determined by the CHOP Note Normalize parameter."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "index",
+          "type": "Any",
+          "description": "The MIDI index/note. Valid ranges are 0 to 127, or 1 to 128, dependent on the One Based Index parameter."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI pressure value. Valid ranges are determined by the CHOP Note Normalize parameter."
+        }
+      ],
+      "description": "Sends a Polyphonic Key Pressure event through the CHOP.",
+      "examples": [
+        "n.sendPolyKeyPressure(1, 63, 100)"
+      ]
     },
     {
       "name": "sendPitchBend",
-      "signature": "sendPitchBendsendPitchBend(channel, value)",
+      "signature": "sendPitchBend(channel, value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Pitch Bend event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The pitch bend value. Valid ranges are between 0 and 16384."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The pitch bend value. Valid ranges are between 0 and 16384."
+        }
+      ],
+      "description": "Sends a Pitch Bend event through the CHOP.",
+      "examples": [
+        "n.sendPitchBend(1, 5000)"
+      ]
     },
     {
       "name": "sendEffectsDepth",
-      "signature": "sendEffectsDepthsendEffectsDepth(channel, index,value)",
+      "signature": "sendEffectsDepth(channel, index,value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Effects Depth event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *index - Valid index ranges are 1 to 5. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "index",
+          "type": "Any",
+          "description": "Valid index ranges are 1 to 5."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Effects Depth event through the CHOP.",
+      "examples": [
+        "n.sendEffectsDepth(1,4,61)"
+      ]
     },
     {
       "name": "sendMonoOn",
-      "signature": "sendMonoOnsendMonoOn(channel,value)",
+      "signature": "sendMonoOn(channel,value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Mono On/Poly Off event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Mono On/Poly Off event through the CHOP.",
+      "examples": [
+        "n.sendMonoOn(1,57)"
+      ]
     },
     {
       "name": "panic",
-      "signature": "panicpanic()",
+      "signature": "panic()",
       "returns": "None",
       "parameters": [],
-      "description": "Sends a volume off event for each channel and note off event for each note."
+      "description": "Sends a volume off event for each channel and note off event for each note.",
+      "examples": [
+        "n.panic()"
+      ]
     },
     {
       "name": "sendDamperPedal",
-      "signature": "sendDamperPedalsendDamperPedal(channel,value)",
+      "signature": "sendDamperPedal(channel,value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Damper Pedal event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Damper Pedal event through the CHOP.",
+      "examples": [
+        "n.sendDamperPedal(1,14)"
+      ]
     },
     {
       "name": "sendChannelPressure",
-      "signature": "sendChannelPressuresendChannelPressure(channel, value)",
+      "signature": "sendChannelPressure(channel, value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Channel Pressure event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The channel pressure. Valid ranges are dependent on the Note Normalize parameter."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The channel pressure. Valid ranges are dependent on the Note Normalize parameter."
+        }
+      ],
+      "description": "Sends a Channel Pressure event through the CHOP.",
+      "examples": [
+        "n.sendChannelPressure(1, 10)"
+      ]
     },
     {
       "name": "sendControl",
-      "signature": "sendControlsendControl(channel, index, value)",
+      "signature": "sendControl(channel, index, value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Controller event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *index - The MIDI controller index. Valid ranges are 0 to 127, or 1 to 128, dependent on the One Based Index parameter.. *value - The MIDI control value. Valid ranges are determined by the CHOP Controller Normalize and Controller Format parameters."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "index",
+          "type": "Any",
+          "description": "The MIDI controller index. Valid ranges are 0 to 127, or 1 to 128, dependent on the One Based Index parameter.."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI control value. Valid ranges are determined by the CHOP Controller Normalize and Controller Format parameters."
+        }
+      ],
+      "description": "Sends a Controller event through the CHOP.",
+      "examples": [
+        "n.sendControl(1, 10, 100)"
+      ]
     },
     {
       "name": "sendDataDecrement",
-      "signature": "sendDataDecrementsendDataDecrement(channel,value)",
+      "signature": "sendDataDecrement(channel,value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Data Decrement event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Data Decrement event through the CHOP.",
+      "examples": [
+        "n.sendDataDecrement(1,17)"
+      ]
     },
     {
       "name": "sendAllNotesOff",
-      "signature": "sendAllNotesOffsendAllNotesOff(channel,value)",
+      "signature": "sendAllNotesOff(channel,value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a All Notes Off event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a All Notes Off event through the CHOP.",
+      "examples": [
+        "n.sendAllNotesOff(1,125)"
+      ]
     },
     {
       "name": "sendSoundController",
-      "signature": "sendSoundControllersendSoundController(channel, index,value)",
+      "signature": "sendSoundController(channel, index,value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Sound Controller event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *index - Valid index ranges are 1 to 10. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "index",
+          "type": "Any",
+          "description": "Valid index ranges are 1 to 10."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Sound Controller event through the CHOP.",
+      "examples": [
+        "n.sendSoundController(1,5,29)"
+      ]
     },
     {
       "name": "sendBankSelect",
-      "signature": "sendBankSelectsendBankSelect(channel,value)",
+      "signature": "sendBankSelect(channel,value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Bank Select event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Bank Select event through the CHOP.",
+      "examples": [
+        "n.sendBankSelect(1, 65)"
+      ]
     },
     {
       "name": "sendMainVolume",
-      "signature": "sendMainVolumesendMainVolume(channel, value)",
+      "signature": "sendMainVolume(channel, value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Main Volume event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Main Volume event through the CHOP.",
+      "examples": [
+        "n.sendMainVolume(1, 100)"
+      ]
     },
     {
       "name": "sendSoftPedal",
-      "signature": "sendSoftPedalsendSoftPedal(channel,value)",
+      "signature": "sendSoftPedal(channel,value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Soft Pedal event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Soft Pedal event through the CHOP.",
+      "examples": [
+        "n.sendSoftPedal(1,20)"
+      ]
     },
     {
       "name": "sendLocalControl",
-      "signature": "sendLocalControlsendLocalControl(channel,value)",
+      "signature": "sendLocalControl(channel,value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Local Control Controllers event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Local Control Controllers event through the CHOP.",
+      "examples": [
+        "n.sendLocalControl(1,87)"
+      ]
     },
     {
       "name": "sendPolyOn",
-      "signature": "sendPolyOnsendPolyOn(channel,value)",
+      "signature": "sendPolyOn(channel,value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Poly On/Mono Off event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Poly On/Mono Off event through the CHOP.",
+      "examples": [
+        "n.sendPolyOn(1,16)"
+      ]
     },
     {
       "name": "sendPan",
-      "signature": "sendPansendPan(channel, value)",
+      "signature": "sendPan(channel, value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Pan event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Pan event through the CHOP.",
+      "examples": [
+        "n.sendPan(1, 45)"
+      ]
     },
     {
       "name": "sendResetAllControllers",
-      "signature": "sendResetAllControllerssendResetAllControllers(channel,value)",
+      "signature": "sendResetAllControllers(channel,value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Reset All Controllers event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Reset All Controllers event through the CHOP.",
+      "examples": [
+        "n.sendResetAllControllers(1,34)"
+      ]
     },
     {
       "name": "sendBreathController",
-      "signature": "sendBreathControllersendBreathController(channel, value)",
+      "signature": "sendBreathController(channel, value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Breath Controller event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Breath Controller event through the CHOP.",
+      "examples": [
+        "n.sendBreathController(1, 12)"
+      ]
     },
     {
       "name": "sendPortamentoTime",
-      "signature": "sendPortamentoTimesendPortamentoTime(channel, value)",
+      "signature": "sendPortamentoTime(channel, value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Portamento Time event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Portamento Time event through the CHOP.",
+      "examples": [
+        "n.sendPortamentoTime(1, 78)"
+      ]
     },
     {
       "name": "sendDataIncrement",
-      "signature": "sendDataIncrementsendDataIncrement(channel,value)",
+      "signature": "sendDataIncrement(channel,value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Data Increment event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Data Increment event through the CHOP.",
+      "examples": [
+        "n.sendDataIncrement(1,17)"
+      ]
     },
     {
       "name": "sendFootController",
-      "signature": "sendFootControllersendFootController(channel, value)",
+      "signature": "sendFootController(channel, value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Foot Controller event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Foot Controller event through the CHOP.",
+      "examples": [
+        "n.sendFootController(1, 12)"
+      ]
     },
     {
       "name": "sendHold2",
-      "signature": "sendHold2sendHold2(channel,value)",
+      "signature": "sendHold2(channel,value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Hold2 event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Hold2 event through the CHOP.",
+      "examples": [
+        "n.sendHold2(1,55)"
+      ]
     },
     {
       "name": "sendSostenuto",
-      "signature": "sendSostenutosendSostenuto(channel,value)",
+      "signature": "sendSostenuto(channel,value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Sostenuto event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Sostenuto event through the CHOP.",
+      "examples": [
+        "n.sendSostenuto(1,42)"
+      ]
     },
     {
       "name": "sendOmniOff",
-      "signature": "sendOmniOffsendOmniOff(channel,value)",
+      "signature": "sendOmniOff(channel,value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Omni Off event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Omni Off event through the CHOP.",
+      "examples": [
+        "n.sendOmniOff(1,91)"
+      ]
     },
     {
       "name": "sendGeneralPurposeController",
-      "signature": "sendGeneralPurposeControllersendGeneralPurposeController(channel, index,value)",
+      "signature": "sendGeneralPurposeController(channel, index,value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a General Purpose Controller event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *index - Valid index ranges are 1 to 8. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "index",
+          "type": "Any",
+          "description": "Valid index ranges are 1 to 8."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a General Purpose Controller event through the CHOP.",
+      "examples": [
+        "n.sendGeneralPurposeController(1,3,76)"
+      ]
     },
     {
       "name": "sendNoteOff",
-      "signature": "sendNoteOffsendNoteOff(channel, index, value)",
+      "signature": "sendNoteOff(channel, index, value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Note Off event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *index - The MIDI index/note. Valid ranges are 0 to 127, or 1 to 128, dependent on the One Based Index parameter. *value - (Optional) The MIDI note value. Valid ranges are determined by the CHOP Note Normalize parameter. Minimum when not specified."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "index",
+          "type": "Any",
+          "description": "The MIDI index/note. Valid ranges are 0 to 127, or 1 to 128, dependent on the One Based Index parameter."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "(Optional) The MIDI note value. Valid ranges are determined by the CHOP Note Normalize parameter. Minimum when not specified."
+        }
+      ],
+      "description": "Sends a Note Off event through the CHOP.",
+      "examples": [
+        "n.sendNoteOff(1, 63)"
+      ]
     },
     {
       "name": "sendExclusive",
-      "signature": "sendExclusivesendExclusive(*messages)",
+      "signature": "sendExclusive(*messages)",
       "returns": "None",
-      "parameters": [],
-      "description": "Send a sytem exclusive message through this CHOP. The System Exclusive start and end character are added to the message. Messages can any combination of strings, byte arrays, or individual single-byte numeric values. To serialize non-byte values (example floats or integers) there are several python modules to do this, such as pickle or struct. * `*messages` - any number of messages to send"
+      "parameters": [
+        {
+          "name": "*messages",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Send a sytem exclusive message through this CHOP. The System Exclusive start and end character are added to the message. Messages can any combination of strings, byte arrays, or individual single-byte numeric values. To serialize non-byte values (example floats or integers) there are several python modules to do this, such as pickle or struct. * `*messages` - any number of messages to send",
+      "examples": [
+        "n.sendExclusive(0xb0, 'abc' ,0x40)  # Send a system exclusive message consisting of a start byte, 0xb0, 'a', 'b', 'c' (as ascii), 0x40, and an end byte."
+      ]
     },
     {
       "name": "sendPortamento",
-      "signature": "sendPortamentosendPortamento(channel,value)",
+      "signature": "sendPortamento(channel,value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Portamento event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Portamento event through the CHOP.",
+      "examples": [
+        "n.sendPortamento(1,34)"
+      ]
     },
     {
       "name": "sendEffectControl",
-      "signature": "sendEffectControlsendEffectControl(channel, index,value)",
+      "signature": "sendEffectControl(channel, index,value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Main Volume event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *index - Valid index ranges are 1 to 2. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "index",
+          "type": "Any",
+          "description": "Valid index ranges are 1 to 2."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Main Volume event through the CHOP.",
+      "examples": [
+        "n.sendEffectControl(1,1,27)"
+      ]
     },
     {
       "name": "sendLegatoFootswitch",
-      "signature": "sendLegatoFootswitchsendLegatoFootswitch(channel,value)",
+      "signature": "sendLegatoFootswitch(channel,value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Legato Footswitch event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Legato Footswitch event through the CHOP.",
+      "examples": [
+        "n.sendLegatoFootswitch(1,07)"
+      ]
     },
     {
       "name": "sendModulationWheel",
-      "signature": "sendModulationWheelsendModulationWheel(channel,value)",
+      "signature": "sendModulationWheel(channel,value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Modulation Wheel event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Modulation Wheel event through the CHOP.",
+      "examples": [
+        "n.sendModulationWheel(1, 65)"
+      ]
     },
     {
       "name": "sendProgram",
-      "signature": "sendProgramsendProgram(channel, value)",
+      "signature": "sendProgram(channel, value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Program Change event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The MIDI program change. Valid ranges are dependent on the Controller Normalize parameter."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI program change. Valid ranges are dependent on the Controller Normalize parameter."
+        }
+      ],
+      "description": "Sends a Program Change event through the CHOP.",
+      "examples": [
+        "n.sendProgram(1, 10)"
+      ]
     },
     {
       "name": "sendOmniOn",
-      "signature": "sendOmniOnsendOmniOn(channel,value)",
+      "signature": "sendOmniOn(channel,value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Omni On event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Omni On event through the CHOP.",
+      "examples": [
+        "n.sendOmniOn(1,41)"
+      ]
     },
     {
       "name": "sendPortamentoControl",
-      "signature": "sendPortamentoControlsendPortamentoControl(channel,value)",
+      "signature": "sendPortamentoControl(channel,value)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends a Portamento Control event through the CHOP. *channel - The MIDI event channel. Valid ranges are 1 to 16. *value - The MIDI value. Valid ranges are 0 to 127."
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "Any",
+          "description": "The MIDI event channel. Valid ranges are 1 to 16."
+        },
+        {
+          "name": "value",
+          "type": "Any",
+          "description": "The MIDI value. Valid ranges are 0 to 127."
+        }
+      ],
+      "description": "Sends a Portamento Control event through the CHOP.",
+      "examples": [
+        "n.sendPortamentoControl(1,112)"
+      ]
     },
     {
       "name": "sendTimecode",
-      "signature": "sendTimecodesendTimecode(timecode)",
+      "signature": "sendTimecode(timecode)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sends the timecode to the device as a full MTC message. *timecode - The timecode value to send to the device. Must be a tdu.Timecode object. Timecode rate must be 24, 25, 29.97 (drop-frame), or 30. See Timecode Class."
+      "parameters": [
+        {
+          "name": "timecode",
+          "type": "Any",
+          "description": "The timecode value to send to the device. Must be a tdu.Timecode object. Timecode rate must be 24, 25, 29.97 (drop-frame), or 30. See Timecode Class."
+        }
+      ],
+      "description": "Sends the timecode to the device as a full MTC message.",
+      "examples": [
+        "n.sendTimecode(tdu.Timecode(100, fps=30))"
+      ]
     }
   ],
   "url": "https://docs.derivative.ca/MidioutCHOP_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=MidioutCHOP_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the MidioutCHOP Class wiki page",
+      "fact": "scraped from the MidioutCHOP_Class wiki page",
       "url": "https://docs.derivative.ca/MidioutCHOP_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

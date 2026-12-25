@@ -3,13 +3,14 @@
   "id": "import_select_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Import Select POP is used to import and load the geometry types primitives defined in [[USD COMP]] and [[FBX COMP]]. It essentially loads any geometry type that [[USD COMP]] or [[FBX COMP]] can support such as a Mesh, Points, NURBS Curves or Patches, Basis Curves. Each geometry represents one primitive from the loading file or it can be a set of primitives merged together for better performance. Where the geometry primitive types are not supportable by POPs, that are converted to triangles, quads, line strips and point primitives. In [[USD COMP]] and [[FBX COMP]] if the Import Select POP renders merged geometries, an [[Info DAT]] operator is created next to this POP which represents the original paths of primitives within/from importing file, which can be useful for user to checkout what geometry the current POP is made of. Import Select POP can have its own animation controls within the Playback page or use the settings from its parent COMP. The imported geometry is loaded directly to the GPU.",
+  "description": "The Import Select POP is used to import and load the geometry types primitives defined in USD COMP and FBX COMP. It essentially loads any geometry type that USD COMP or FBX COMP can support such as a Mesh, Points, NURBS Curves or Patches, Basis Curves. Each geometry represents one primitive from the loading file or it can be a set of primitives merged together for better performance. Where the geometry primitive types are not supportable by POPs, that are converted to triangles, quads, line strips and point primitives. In USD COMP and FBX COMP if the Import Select POP renders merged geometries, an Info DAT operator is created next to this POP which represents the original paths of primitives within/from importing file, which can be useful for user to checkout what geometry the current POP is made of. Import Select POP can have its own animation controls within the Playback page or use the settings from its parent COMP. The imported geometry is loaded directly to the GPU.",
   "parameters": [
     {
       "name": "Import Parent",
       "parName": "parent",
       "label": "Import Parent",
       "type": "Object",
+      "page": "General",
       "description": "Specify the import parent (eg. USD/FBX COMP) to search for the asset. When no COMP is specified it will by default search in the first import parent in its path.",
       "isReadOnly": false
     },
@@ -18,6 +19,7 @@
       "parName": "geometry",
       "label": "Geo Path",
       "type": "StrMenu",
+      "page": "General",
       "description": "The geometry path from the imported file.",
       "isReadOnly": false
     },
@@ -26,6 +28,7 @@
       "parName": "reload",
       "label": "Reload",
       "type": "Pulse",
+      "page": "General",
       "description": "Re-import and load the geometry.",
       "isReadOnly": false
     },
@@ -34,6 +37,7 @@
       "parName": "blendshape",
       "label": "Blend Shape",
       "type": "StrMenu",
+      "page": "General",
       "description": "Specifies the blend shape name (if any is specified) from the importing file that this POP will load.",
       "isReadOnly": false
     },
@@ -42,6 +46,7 @@
       "parName": "comptang",
       "label": "Compute Tangents",
       "type": "Toggle",
+      "page": "General",
       "description": "Whether to compute tangents.",
       "isReadOnly": false
     },
@@ -50,6 +55,7 @@
       "parName": "useparentanim",
       "label": "Use Parent Animation",
       "type": "Toggle",
+      "page": "Playback",
       "description": "Enable using the parent COMP animation controls",
       "isReadOnly": false
     },
@@ -58,6 +64,7 @@
       "parName": "shiftanimationstart",
       "label": "Shift Animation Start",
       "type": "Toggle",
+      "page": "Playback",
       "description": "A toggle to specify whether to shift the animation to the start of animation indicated in the importing file.",
       "isReadOnly": false
     },
@@ -66,6 +73,7 @@
       "parName": "sampleratemode",
       "label": "Sample Rate Mode",
       "type": "Menu",
+      "page": "Playback",
       "description": "Sets the sample rate source.",
       "isReadOnly": false,
       "menuItems": [
@@ -82,6 +90,7 @@
       "parName": "samplerate",
       "label": "Sample Rate",
       "type": "Float",
+      "page": "Playback",
       "description": "Sets the custom sample rate.",
       "isReadOnly": false
     },
@@ -90,6 +99,7 @@
       "parName": "playmode",
       "label": "Play Mode",
       "type": "Menu",
+      "page": "Playback",
       "description": "Pause or play the geometry animation.",
       "isReadOnly": false,
       "menuItems": [
@@ -108,6 +118,7 @@
       "parName": "initialize",
       "label": "Initialize",
       "type": "Pulse",
+      "page": "Playback",
       "description": "Resets the animation to its initial state.",
       "isReadOnly": false
     },
@@ -116,6 +127,7 @@
       "parName": "start",
       "label": "Start",
       "type": "Pulse",
+      "page": "Playback",
       "description": "Start playback of animation sequence.",
       "isReadOnly": false
     },
@@ -124,15 +136,12 @@
       "parName": "cue",
       "label": "Cue",
       "type": "Toggle",
+      "page": "Playback",
       "description": "A toggle to jump to Cue Point when it is set to ON and it stays at that position. Only available when Play Mode is Sequential.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "cue",
         "cuepulse"
-      ],
-      "menuLabels": [
-        "Cue",
-        "Cue Pulse"
       ]
     },
     {
@@ -140,15 +149,12 @@
       "parName": "cuepoint",
       "label": "Cue Point",
       "type": "Float",
+      "page": "Playback",
       "description": "Set any index in the animation as a point to jump to.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "cuepoint",
         "cuepointunit"
-      ],
-      "menuLabels": [
-        "Cue Point",
-        "Cue Point Unit"
       ]
     },
     {
@@ -156,6 +162,7 @@
       "parName": "play",
       "label": "Play",
       "type": "Toggle",
+      "page": "Playback",
       "description": "Enable playback.",
       "isReadOnly": false
     },
@@ -164,15 +171,12 @@
       "parName": "index",
       "label": "Index",
       "type": "Float",
+      "page": "Playback",
       "description": "This parameter explicitly sets the animation position when Play Mode is set to Specify Index. The units’ menu on the right lets you specify the index in the following units: Index, Frames, Seconds, and Fraction (percentage).",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "index",
         "indexunit"
-      ],
-      "menuLabels": [
-        "Index",
-        "Index Unit"
       ]
     },
     {
@@ -180,6 +184,7 @@
       "parName": "speed",
       "label": "Speed",
       "type": "Float",
+      "page": "Playback",
       "description": "Playback speed.",
       "isReadOnly": false
     },
@@ -188,6 +193,7 @@
       "parName": "trim",
       "label": "Trim",
       "type": "Toggle",
+      "page": "Playback",
       "description": "Enable the Trim Start and Trim End parameters.",
       "isReadOnly": false
     },
@@ -196,15 +202,12 @@
       "parName": "tstart",
       "label": "Trim Start",
       "type": "Float",
+      "page": "Playback",
       "description": "The time to consider the starting time of 0.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "tstart",
         "tstartunit"
-      ],
-      "menuLabels": [
-        "Trim Start",
-        "Trim Start Unit"
       ]
     },
     {
@@ -212,15 +215,12 @@
       "parName": "tend",
       "label": "Trim End",
       "type": "Float",
+      "page": "Playback",
       "description": "TTGrime the end of the animation.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "tend",
         "tendunit"
-      ],
-      "menuLabels": [
-        "Trim End",
-        "Trim End Unit"
       ]
     },
     {
@@ -228,6 +228,7 @@
       "parName": "textendleft",
       "label": "Extend Left",
       "type": "Menu",
+      "page": "Playback",
       "description": "Determines how the parent COMP handles animation positions that lie before the Trim Start position.",
       "isReadOnly": false,
       "menuItems": [
@@ -246,6 +247,7 @@
       "parName": "textendright",
       "label": "Extend Right",
       "type": "Menu",
+      "page": "Playback",
       "description": "Determines how the parent COMP handles animation positions that lie after the Trim End position.",
       "isReadOnly": false,
       "menuItems": [
@@ -258,6 +260,33 @@
         "Cycle",
         "Mirror"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -277,13 +306,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Import_Select_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Import_Select_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Import_Select_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

@@ -1,0 +1,94 @@
+{
+  "className": "OscoutDAT",
+  "displayName": "OscoutDAT",
+  "category": "Operator",
+  "description": "References a specific OSC Out DAT. Inherits the members and methods of the DAT and OP classes.",
+  "inherits": "DAT, OP",
+  "members": [],
+  "methods": [
+    {
+      "name": "sendBytes",
+      "signature": "sendBytes(*messages)",
+      "returns": "int",
+      "parameters": [
+        {
+          "name": "*messages",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Send a sequence of bytes through this connection. No terminators are appended. Note: the message will not be OSC formatted. Messages can any combination of strings, byte arrays, or individual single-byte numeric values. To serialize non-byte values (example floats or integers) there are several python modules to do this, such as pickle or struct. Returns the number of bytes sent.",
+      "examples": [
+        "n.sendBytes( 'TYPE', 23, 255, 12, 0x34, b'\\x01\\x00\\x02\\x00\\x03\\x00\\x00\\x00')"
+      ]
+    },
+    {
+      "name": "sendOSC",
+      "signature": "sendOSC(address, *values, asBundle=False, useNonStandardTypes=True, use64BitPrecision=False)",
+      "returns": "int",
+      "parameters": [
+        {
+          "name": "address",
+          "type": "Any",
+          "description": "The OSC address to label this message with."
+        },
+        {
+          "name": "*values",
+          "type": "Any",
+          "description": "A list of values to send in this message."
+        },
+        {
+          "name": "asBundle=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) When true, all messages are sent inside a single bundle."
+        },
+        {
+          "name": "useNonStandardTypes=True",
+          "type": "Any",
+          "description": "(Keyword, Optional) When True, values may be sent over using the non-standard OSC type. For example True and False will be sent as boolean T and F types, rather than an int with a value of 1 and 0. Available in 099.2018.21730 or later."
+        },
+        {
+          "name": "use64BitPrecision=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) When True, integer and float values will be sent over as 64-bit values. Requires useNonStandardTypes to also be True. Available in 099.2018.21730 or later."
+        }
+      ],
+      "description": "Send an OSC formatted message through this connection. Multiple pairs of address/valueLists arguments to be passed. This method will automatically decide what OSC type to convert the passed values to. Returns the number of bytes sent. ;Integers :If `useNonStandardTypes=True`, then either a 32-bit or 64-bit integer, depending on the magnitude of the integer's current value. :If `useNonStandardTypes=False`, then a 32-bit integer if the magnitude fits in a 32-bit integer, or an exception if it's too large. :If `use64BitPrecision=True`, then always a 64-bit integer. ;Floats :If `use64BitPrecision=True`, then always a 64-bit float. :If `use64BitPrecision=False`, then always a 32-bit float. ;Float with value Infinity :If `useNonStandardTypes=True`, then the OSC Infinitum type. :If `useNonStandardTypes=False`, then always a 32-bit float. ;Booleans :If `useNonStandardTypes=True`, then a boolean T or F type. :If `useNonStandardTypes=False`, then a 32-bit integer with a value of 1 or 0. ;None :If `useNonStandardTypes=True`, then an OSC nil type. :If `useNonStandardTypes=False`, then a 32-bit integer with a value of 0. ;Strings :A OSC string in all cases. ;bytes or bytearray object :An OSC blob. Make sure to put the bytes/bytearray object into a list, and not just pass it directly to sendOSC. If passed directly to sendOSC not in a list then it will be treated as a list of individual integer values and not get sent as a blob.",
+      "examples": [
+        "vals = [1, b'abc', 'apple', [6,7,8], True, None, float(\"infinity\")]\nn.sendOSC('/abc', vals)"
+      ]
+    },
+    {
+      "name": "send",
+      "signature": "send(*messages, terminator=)",
+      "returns": "int",
+      "parameters": [
+        {
+          "name": "*messages",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "terminator=",
+          "type": "Any",
+          "description": "(Keyword, Optional) Specifies how the message is to be terminated. If no append terminator is specified, a null character will automatically be appended to the message. To send no terminator, use terminator=."
+        }
+      ],
+      "description": "Send a sequence of strings through this connection. Note: the message will not be OSC formatted. *messsage - One or more strings to send across the network connection. Returns the number of bytes sent.",
+      "examples": [
+        "n.send('Hello', 'World',  terminator='\\r\\n') # send two strings with windows newline termination."
+      ]
+    }
+  ],
+  "url": "https://docs.derivative.ca/OscoutDAT_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=OscoutDAT_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the OscoutDAT_Class wiki page",
+      "url": "https://docs.derivative.ca/OscoutDAT_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
+}

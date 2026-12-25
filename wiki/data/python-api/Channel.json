@@ -1,93 +1,154 @@
 {
   "className": "Channel",
   "displayName": "Channel Class",
-  "description": "A Channel object describes a single channel from a CHOP.  The CHOP Class provides many ways of accessing its individual channels.\nSee Working with CHOPs in Python for more examples of how to use this class.",
   "category": "General",
-  "fileName": "Channel_Class.htm",
+  "description": "A Channel object describes a single channel from a CHOP. The CHOP Class provides many ways of accessing its individual channels. See Working with CHOPs in Python for more examples of how to use this class.",
   "members": [
     {
       "name": "valid",
-      "id": "content",
       "returnType": "bool",
       "readOnly": true,
-      "description": ""
+      "description": "True if the referenced chanel value currently exists, False if it has been deleted."
+    },
+    {
+      "name": "index",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The numeric index of the channel."
+    },
+    {
+      "name": "name",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The name of the channel."
+    },
+    {
+      "name": "owner",
+      "returnType": "OP",
+      "readOnly": true,
+      "description": "The OP to which this object belongs."
+    },
+    {
+      "name": "exports",
+      "returnType": "list",
+      "readOnly": true,
+      "description": "The (possibly empty) list of parameters this channel currently exports to."
+    },
+    {
+      "name": "vals",
+      "returnType": "list",
+      "readOnly": false,
+      "description": "Get or set the full list of Channel values. Modifying Channel values can only be done in Python within a Script CHOP."
     }
   ],
   "methods": [
     {
+      "name": "[]",
+      "signature": "[index]",
+      "returns": "float",
+      "parameters": [],
+      "description": "Sample values may be easily accessed from a Channel using the [] subscript operator. *index - Must be an numeric sample index. Wildcards are not supported. To get the third sample from the channel, assuming the channel has 3 or more samples:",
+      "examples": [
+        "n = op('pattern1')\nc = n['chan1'][2] # the third sample\nl = len(n['chan2']) # the total number of samples in the channel"
+      ]
+    },
+    {
       "name": "eval",
+      "signature": "eval(index)",
+      "returns": "float",
       "parameters": [
         {
           "name": "index",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) The sample index to evaluate at."
         }
       ],
-      "returns": "float :",
-      "signature": "eval(index)"
+      "description": "Evaluate the channel at the specified index sample index. If no index is given, the current index based on the current time is used."
     },
     {
       "name": "evalFrame",
+      "signature": "evalFrame(frame)",
+      "returns": "float",
       "parameters": [
         {
           "name": "frame",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) The frame to evaluate at."
         }
       ],
-      "returns": "float :",
-      "signature": "evalFrame(frame)"
+      "description": "Evaluate the channel at the specified frame. If no frame is given, the current frame is used."
     },
     {
       "name": "evalSeconds",
+      "signature": "evalSeconds(secs)",
+      "returns": "float",
       "parameters": [
         {
           "name": "secs",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) The time in seconds to evaluate at."
         }
       ],
-      "returns": "float :",
-      "signature": "evalSeconds(secs)"
+      "description": "Evaluate the channel at the specified seconds. If no time is given, the current time is used."
     },
     {
       "name": "numpyArray",
+      "signature": "numpyArray()",
+      "returns": "numpy.ndarray",
       "parameters": [],
-      "returns": "numpy.ndarray :",
-      "signature": "numpyArray()"
+      "description": "Returns this channels data as a NumPy array with a length equal to the track length."
     },
     {
       "name": "destroy",
+      "signature": "destroy()",
+      "returns": "None",
       "parameters": [],
-      "returns": "None :",
-      "signature": "destroy()"
+      "description": "Destroy and remove the actual Channel this object refers to. This operation is only valid when the channel belongs to a Script CHOP or OSC In CHOP . Note: after this call, other existing Channel objects in this CHOP may no longer be valid."
     },
     {
       "name": "average",
+      "signature": "average()",
+      "returns": "float",
       "parameters": [],
-      "returns": "float :",
-      "signature": "average()"
+      "description": "Returns the average value of all the channel samples."
     },
     {
       "name": "min",
+      "signature": "min()",
+      "returns": "float",
       "parameters": [],
-      "returns": "float :",
-      "signature": "min()"
+      "description": "Returns the minimum value of all the channel samples."
     },
     {
       "name": "max",
+      "signature": "max()",
+      "returns": "float",
       "parameters": [],
-      "returns": "float :",
-      "signature": "max()"
+      "description": "Returns the maximum value of all the channel samples."
     },
     {
       "name": "copyNumpyArray",
+      "signature": "copyNumpyArray(numpyArray)",
+      "returns": "None",
       "parameters": [
         {
           "name": "numpyArray",
-          "type": "Any"
+          "type": "Any",
+          "description": "The NumPy Array to copy. Must be shape(n), where n is the sample length of the CHOP. The data type must be float32. Modifying Channel values can only be done in Python within a Script CHOP."
         }
       ],
-      "returns": "None :",
-      "signature": "copyNumpyArray(numpyArray)"
+      "description": "Copies the contents of the numpyArray into the Channel sample values."
     }
   ],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/Channel_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Channel_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the Channel_Class wiki page",
+      "url": "https://docs.derivative.ca/Channel_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

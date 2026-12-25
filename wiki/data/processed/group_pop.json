@@ -3,13 +3,14 @@
   "id": "group_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Group POP lets you put sets of points or primitives into named groups so that you can then use the groups in other POPs, such as the [[Transform POP]] to affect only the elements of particular groups. The groups are formed using 5 methods found on the Attribute, Thin, Pattern, Group and Bounding pages. You can choose to group points or primitives. On the Attribute page you can group based on the values of point or primitive attributes. On the Thin page you can group based on parameter-defined ranges, steps or randomly. You can group by [[Pattern Matching]] on the Pattern page. You can combine point or primitive groups on the Group page. You can include based on bounding ranges on any attribute on the Bounding page. Conversions of groups can be done on the Edit page- renaming, conversion from point group to primitive group, etc. Four of the grouping methods let you build the logic using sequential blocks of parameters. For example on the Attribute page, one block selects <code>P(0) > 0</code> and another that selects <code>P(1) < 0</code> and ANDed together they will group points in only a quarter of the space. Otherwise is common to build an attribute in a [[Math Mix POP]] and use it in the Group POP. For pattern matching on the Pattern page: [[Pattern Matching]]. See also [[Delete POP]]",
+  "description": "The Group POP lets you put sets of points or primitives into named groups so that you can then use the groups in other POPs, such as the Transform POP to affect only the elements of particular groups. The groups are formed using 5 methods found on the Attribute, Thin, Pattern, Group and Bounding pages. You can choose to group points or primitives. On the Attribute page you can group based on the values of point or primitive attributes. On the Thin page you can group based on parameter-defined ranges, steps or randomly. You can group by Pattern Matching on the Pattern page. You can combine point or primitive groups on the Group page. You can include based on bounding ranges on any attribute on the Bounding page. Conversions of groups can be done on the Edit page- renaming, conversion from point group to primitive group, etc. Four of the grouping methods let you build the logic using sequential blocks of parameters. For example on the Attribute page, one block selects `P(0) > 0` and another that selects P(1) < 0 and ANDed together they will group points in only a quarter of the space. Otherwise is common to build an attribute in a Math Mix POP and use it in the Group POP. For pattern matching on the Pattern page: Pattern Matching. See also Delete POP",
   "parameters": [
     {
       "name": "Group Name",
       "parName": "grname",
       "label": "Group Name",
       "type": "Str",
+      "page": "Create",
       "description": "The name of the group to be created.",
       "isReadOnly": false
     },
@@ -18,6 +19,7 @@
       "parName": "entity",
       "label": "Entity",
       "type": "Menu",
+      "page": "Create",
       "description": "Sets the attribute class to use.",
       "isReadOnly": false,
       "menuItems": [
@@ -34,6 +36,7 @@
       "parName": "debugcolor",
       "label": "Debug Color",
       "type": "Toggle",
+      "page": "Create",
       "description": "Enable addition of a color attribute to differentiate groups.",
       "isReadOnly": false
     },
@@ -42,136 +45,19 @@
       "parName": "attr",
       "label": "Attribute",
       "type": "Sequence",
+      "page": "Attribute",
       "description": "Start of Sequential Parameter Blocks for attribute conditions.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Combine",
+      "parName": "attr0combine",
+      "label": "Combine",
+      "type": "Menu",
+      "page": "Attribute",
+      "description": "Specify how to combine the current attribute condition block with the one above.",
       "isReadOnly": false,
-      "menuItems": [
-        "and",
-        "or",
-        "xor",
-        "nand",
-        "nor",
-        "lt",
-        "lte",
-        "gt",
-        "gte",
-        "eq",
-        "ne"
-      ],
-      "menuLabels": [
-        "And",
-        "Or",
-        "Exclusive Or",
-        "Not And",
-        "Not Or",
-        "<",
-        "<=",
-        ">",
-        ">=",
-        "==",
-        "!="
-      ]
-    },
-    {
-      "name": "Enabled",
-      "parName": "thinenabled",
-      "label": "Enabled",
-      "type": "Toggle",
-      "description": "Enable thinning by index range, index step or random index.",
-      "isReadOnly": false
-    },
-    {
-      "name": "Thin Out Range",
-      "parName": "thinoutrange",
-      "label": "Thin Out Range",
-      "type": "Toggle",
-      "description": "Enable index-based point filtering.",
-      "isReadOnly": false
-    },
-    {
-      "name": "Thin Range Start",
-      "parName": "thinrangestart",
-      "label": "Thin Range Start",
-      "type": "Int",
-      "description": "Determines the starting index for range-based point filtering.",
-      "isReadOnly": false
-    },
-    {
-      "name": "Thin Range Length",
-      "parName": "thinrangelength",
-      "label": "Thin Range Length",
-      "type": "Int",
-      "description": "Determines the number of points being filtered by index range.",
-      "isReadOnly": false
-    },
-    {
-      "name": "Thin Step",
-      "parName": "thinstep",
-      "label": "Thin Step",
-      "type": "Int",
-      "description": "Filters every Nth point.",
-      "isReadOnly": false
-    },
-    {
-      "name": "Thin Random",
-      "parName": "thinrandom",
-      "label": "Thin Random",
-      "type": "Float",
-      "description": "Determines the proportion of points randomly filtered.",
-      "isReadOnly": false
-    },
-    {
-      "name": "Thin Random Seed",
-      "parName": "thinrandomseed",
-      "label": "Thin Random Seed",
-      "type": "Float",
-      "description": "Sets the random seed for points being randomly filtered.",
-      "isReadOnly": false
-    },
-    {
-      "name": "Invert",
-      "parName": "thininvert",
-      "label": "Invert",
-      "type": "Toggle",
-      "description": "Invert the selection resulting from the current conditions in the block.",
-      "isReadOnly": false
-    },
-    {
-      "name": "Pattern",
-      "parName": "pattern",
-      "label": "Pattern",
-      "type": "Sequence",
-      "description": "Start of Sequential Parameter Blocks for index-matching pattern.",
-      "isReadOnly": false,
-      "menuItems": [
-        "and",
-        "or",
-        "xor",
-        "nand",
-        "nor",
-        "*",
-        "*:4",
-        "0-50",
-        "0-50:2"
-      ],
-      "menuLabels": [
-        "And",
-        "Or",
-        "Exclusive Or",
-        "Not And",
-        "Not Or",
-        "*",
-        "*:4",
-        "0-50",
-        "0-50:2"
-      ]
-    },
-    {
-      "name": "Group",
-      "parName": "group",
-      "label": "Group",
-      "type": "Sequence",
-      "description": "Start of Sequential Parameter Blocks for input groups, specifying a group name in this field will cause this POP to act only upon the group specified.",
-      "isReadOnly": false,
+      "sequence": "attr",
       "menuItems": [
         "and",
         "or",
@@ -188,54 +74,373 @@
       ]
     },
     {
-      "name": "Bound",
-      "parName": "bound",
-      "label": "Bound",
-      "type": "Sequence",
-      "description": "Start of Sequential Parameter Blocks for bounding volumes.",
+      "name": "Attribute",
+      "parName": "attr0inattr",
+      "label": "Attribute",
+      "type": "StrMenu",
+      "page": "Attribute",
+      "description": "Name of attribute for conditions.",
       "isReadOnly": false,
+      "sequence": "attr"
+    },
+    {
+      "name": "Function",
+      "parName": "attr0func",
+      "label": "Function",
+      "type": "Menu",
+      "page": "Attribute",
+      "description": "Comparison function used to determine which elements are selected based on its attribute value.",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "menuItems": [
+        "lt",
+        "lte",
+        "gt",
+        "gte",
+        "eq",
+        "ne"
+      ],
+      "menuLabels": [
+        "<",
+        "<=",
+        ">",
+        ">=",
+        "==",
+        "!="
+      ]
+    },
+    {
+      "name": "Value",
+      "parName": "attr0value",
+      "label": "Value",
+      "type": "Float",
+      "page": "Attribute",
+      "description": "Attribute value.",
+      "isReadOnly": false,
+      "sequence": "attr"
+    },
+    {
+      "name": "Invert",
+      "parName": "attr0invert",
+      "label": "Invert",
+      "type": "Toggle",
+      "page": "Attribute",
+      "description": "Invert the selection resulting from the current conditions in the block.",
+      "isReadOnly": false,
+      "sequence": "attr"
+    },
+    {
+      "name": "Enabled",
+      "parName": "thinenabled",
+      "label": "Enabled",
+      "type": "Toggle",
+      "page": "Thin",
+      "description": "Enable point/primitive selection using index range or randomly.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Thin Out Range",
+      "parName": "thinoutrange",
+      "label": "Thin Out Range",
+      "type": "Toggle",
+      "page": "Thin",
+      "description": "Enable index-based point/primitive selection.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Thin Range Start",
+      "parName": "thinrangestart",
+      "label": "Thin Range Start",
+      "type": "Int",
+      "page": "Thin",
+      "description": "The starting index for range-based point/primitive selection.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Thin Range Length",
+      "parName": "thinrangelength",
+      "label": "Thin Range Length",
+      "type": "Int",
+      "page": "Thin",
+      "description": "The number of points/primitives in the range.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Thin Step",
+      "parName": "thinstep",
+      "label": "Thin Step",
+      "type": "Int",
+      "page": "Thin",
+      "description": "Keeps every Nth point/primitive.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Thin Random",
+      "parName": "thinrandom",
+      "label": "Thin Random",
+      "type": "Float",
+      "page": "Thin",
+      "description": "Randomly unselects a number of of points/primitives in the group as parameter value increases. At value 1, no points are selected in the group.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Thin Random Seed",
+      "parName": "thinrandomseed",
+      "label": "Thin Random Seed",
+      "type": "Float",
+      "page": "Thin",
+      "description": "Sets the random seed for points/primitives being randomly unselected.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Invert",
+      "parName": "thininvert",
+      "label": "Invert",
+      "type": "Toggle",
+      "page": "Thin",
+      "description": "Invert the selection resulting from the current conditions in the block.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Pattern",
+      "parName": "pattern",
+      "label": "Pattern",
+      "type": "Sequence",
+      "page": "Pattern",
+      "description": "Start of Sequential Parameter Blocks for index-matching pattern.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Combine",
+      "parName": "pattern0combine",
+      "label": "Combine",
+      "type": "Menu",
+      "page": "Pattern",
+      "description": "Specify how to combine the current pattern block with the one above.",
+      "isReadOnly": false,
+      "sequence": "pattern",
       "menuItems": [
         "and",
         "or",
         "xor",
         "nand",
-        "nor",
-        "usebbox",
-        "usebsphere",
-        "bound0translatex",
-        "bound0translatey",
-        "bound0translatez",
-        "bound0rotatex",
-        "bound0rotatey",
-        "bound0rotatez",
-        "bound0scalex",
-        "bound0scaley",
-        "bound0scalez"
+        "nor"
       ],
       "menuLabels": [
         "And",
         "Or",
         "Exclusive Or",
         "Not And",
-        "Not Or",
-        "Bounding Box",
-        "Bounding Sphere",
-        "Translate",
-        "Translate",
-        "Translate",
-        "Rotate",
-        "Rotate",
-        "Rotate",
-        "Scale",
-        "Scale",
-        "Scale"
+        "Not Or"
       ]
+    },
+    {
+      "name": "Pattern",
+      "parName": "pattern0pattern",
+      "label": "Pattern",
+      "type": "StrMenu",
+      "page": "Pattern",
+      "description": "Index-matching pattern. see Pattern Expansion in wiki.",
+      "isReadOnly": false,
+      "sequence": "pattern",
+      "menuItems": [
+        "*",
+        "*:4",
+        "0-50",
+        "0-50:2"
+      ],
+      "menuLabels": [
+        "*",
+        "*:4",
+        "0-50",
+        "0-50:2"
+      ]
+    },
+    {
+      "name": "Invert",
+      "parName": "pattern0invert",
+      "label": "Invert",
+      "type": "Toggle",
+      "page": "Pattern",
+      "description": "Invert the selection resulting from the current conditions in the block.",
+      "isReadOnly": false,
+      "sequence": "pattern"
+    },
+    {
+      "name": "Group",
+      "parName": "group",
+      "label": "Group",
+      "type": "Sequence",
+      "page": "Group",
+      "description": "Start of Sequential Parameter Blocks for input groups, specifying a group name in this field will cause this POP to act only upon the group specified.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Combine",
+      "parName": "group0combine",
+      "label": "Combine",
+      "type": "Menu",
+      "page": "Group",
+      "description": "Specify how to combine the current group block with the one above.",
+      "isReadOnly": false,
+      "sequence": "group",
+      "menuItems": [
+        "and",
+        "or",
+        "xor",
+        "nand",
+        "nor"
+      ],
+      "menuLabels": [
+        "And",
+        "Or",
+        "Exclusive Or",
+        "Not And",
+        "Not Or"
+      ]
+    },
+    {
+      "name": "Group",
+      "parName": "group0name",
+      "label": "Group",
+      "type": "StrMenu",
+      "page": "Group",
+      "description": "The name of the group to use.",
+      "isReadOnly": false,
+      "sequence": "group"
+    },
+    {
+      "name": "Invert",
+      "parName": "group0invert",
+      "label": "Invert",
+      "type": "Toggle",
+      "page": "Group",
+      "description": "Invert the selection resulting from the current conditions in the block.",
+      "isReadOnly": false,
+      "sequence": "group"
+    },
+    {
+      "name": "Bound",
+      "parName": "bound",
+      "label": "Bound",
+      "type": "Sequence",
+      "page": "Bounding",
+      "description": "Start of Sequential Parameter Blocks for bounding volumes.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Combine",
+      "parName": "bound0combine",
+      "label": "Combine",
+      "type": "Menu",
+      "page": "Bounding",
+      "description": "Specify how to combine the current bounding volume block with the one above.",
+      "isReadOnly": false,
+      "sequence": "bound",
+      "menuItems": [
+        "and",
+        "or",
+        "xor",
+        "nand",
+        "nor"
+      ],
+      "menuLabels": [
+        "And",
+        "Or",
+        "Exclusive Or",
+        "Not And",
+        "Not Or"
+      ]
+    },
+    {
+      "name": "Attribute",
+      "parName": "bound0inattr",
+      "label": "Attribute",
+      "type": "StrMenu",
+      "page": "Bounding",
+      "description": "Name of position attribute for bounding volume.",
+      "isReadOnly": false,
+      "sequence": "bound"
+    },
+    {
+      "name": "Bounding Type",
+      "parName": "bound0type",
+      "label": "Bounding Type",
+      "type": "Menu",
+      "page": "Bounding",
+      "description": "The type of bounding volume, Sphere or Box.",
+      "isReadOnly": false,
+      "sequence": "bound",
+      "menuItems": [
+        "usebbox",
+        "usebsphere"
+      ],
+      "menuLabels": [
+        "Bounding Box",
+        "Bounding Sphere"
+      ]
+    },
+    {
+      "name": "Translate",
+      "parName": "bound0translate",
+      "label": "Translate",
+      "type": "XYZW",
+      "page": "Bounding",
+      "description": "These three fields translate the bound in the three axes.",
+      "isReadOnly": false,
+      "sequence": "bound",
+      "components": [
+        "bound0translatex",
+        "bound0translatey",
+        "bound0translatez"
+      ]
+    },
+    {
+      "name": "Rotate",
+      "parName": "bound0rotate",
+      "label": "Rotate",
+      "type": "XYZW",
+      "page": "Bounding",
+      "description": "The rotation of the bounding volume.",
+      "isReadOnly": false,
+      "sequence": "bound",
+      "components": [
+        "bound0rotatex",
+        "bound0rotatey",
+        "bound0rotatez"
+      ]
+    },
+    {
+      "name": "Scale",
+      "parName": "bound0scale",
+      "label": "Scale",
+      "type": "XYZW",
+      "page": "Bounding",
+      "description": "The scale of the bounding volume.",
+      "isReadOnly": false,
+      "sequence": "bound",
+      "components": [
+        "bound0scalex",
+        "bound0scaley",
+        "bound0scalez"
+      ]
+    },
+    {
+      "name": "Invert",
+      "parName": "bound0invert",
+      "label": "Invert",
+      "type": "Toggle",
+      "page": "Bounding",
+      "description": "Invert the selection resulting from the current conditions in the block.",
+      "isReadOnly": false,
+      "sequence": "bound"
     },
     {
       "name": "Convert Type",
       "parName": "cnvttype",
       "label": "Convert Type",
       "type": "Menu",
+      "page": "Edit",
       "description": "Sets the converion operation type to apply to a group",
       "isReadOnly": false,
       "menuItems": [
@@ -252,6 +457,7 @@
       "parName": "cnvtgroup",
       "label": "Convert Group",
       "type": "StrMenu",
+      "page": "Edit",
       "description": "Sets the groupe name to convert when converting a group type",
       "isReadOnly": false
     },
@@ -260,6 +466,7 @@
       "parName": "cnvtname",
       "label": "Convert Name",
       "type": "Str",
+      "page": "Edit",
       "description": "Sets the resulting groupe name when converting a group type",
       "isReadOnly": false
     },
@@ -268,6 +475,7 @@
       "parName": "preserve",
       "label": "Preserve Original",
       "type": "Toggle",
+      "page": "Edit",
       "description": "Keep original attribute class group when converting.",
       "isReadOnly": false
     },
@@ -276,6 +484,7 @@
       "parName": "oldname",
       "label": "Old Group Name",
       "type": "StrMenu",
+      "page": "Edit",
       "description": "Old group name when renaming a group.",
       "isReadOnly": false
     },
@@ -284,6 +493,7 @@
       "parName": "newname",
       "label": "New Group Name",
       "type": "Str",
+      "page": "Edit",
       "description": "Name for the new group created.",
       "isReadOnly": false
     },
@@ -292,7 +502,35 @@
       "parName": "deletename",
       "label": "Delete Group",
       "type": "StrMenu",
+      "page": "Edit",
       "description": "Groups to delete.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
       "isReadOnly": false
     }
   ],
@@ -313,13 +551,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Group_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Group_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Group_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

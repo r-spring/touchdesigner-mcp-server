@@ -2,8 +2,8 @@
   "className": "SyncoutCHOP",
   "displayName": "SyncoutCHOP",
   "category": "Operator",
-  "description": "",
-  "inherits": "CHOP",
+  "description": "References a specific Sync Out CHOP. Inherits the members and methods of the CHOP and OP classes.",
+  "inherits": "CHOP, OP",
   "members": [
     {
       "name": "timecode",
@@ -15,21 +15,27 @@
   "methods": [
     {
       "name": "send",
-      "signature": "sendsend(message)",
+      "signature": "send(message)",
       "returns": "None",
-      "parameters": [],
-      "description": "Send an auxiliary message. The message must be serializable. The message will come through the `onReceive` callback of the Sync In CHOP. *message - A serializable message."
+      "parameters": [
+        {
+          "name": "message",
+          "type": "Any",
+          "description": "A serializable message."
+        }
+      ],
+      "description": "Send an auxiliary message. The message must be serializable. The message will come through the `onReceive` callback of the Sync In CHOP."
     }
   ],
   "url": "https://docs.derivative.ca/SyncoutCHOP_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=SyncoutCHOP_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the SyncoutCHOP Class wiki page",
+      "fact": "scraped from the SyncoutCHOP_Class wiki page",
       "url": "https://docs.derivative.ca/SyncoutCHOP_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

@@ -1,646 +1,164 @@
 {
   "className": "CHOP",
   "displayName": "CHOP Class",
-  "description": "A CHOP describes a reference to a CHOP operator, containing a set of channels accessed with the Channel Class.",
   "category": "Operator",
-  "fileName": "CHOP_Class.htm",
+  "description": "A CHOP describes a reference to a CHOP operator, containing a set of channels accessed with the Channel Class.",
+  "inherits": "OP",
   "members": [
     {
       "name": "numChans",
-      "id": "content",
       "returnType": "int",
       "readOnly": true,
-      "description": ""
+      "description": "The number of channels. This value updates independently of time dependent content."
+    },
+    {
+      "name": "numSamples",
+      "returnType": "int",
+      "readOnly": false,
+      "description": "Get or set the number of samples (or indices) per channel. You can change the number of samples by setting this value, only in a scriptCHOP."
+    },
+    {
+      "name": "start",
+      "returnType": "float",
+      "readOnly": false,
+      "description": "Get or set the start index of the channels. This can be modified only when the CHOP is a scriptCHOP."
+    },
+    {
+      "name": "end",
+      "returnType": "float",
+      "readOnly": false,
+      "description": "Get or set the end index of the channels. This can be modified only when the CHOP is a scriptCHOP."
+    },
+    {
+      "name": "rate",
+      "returnType": "float",
+      "readOnly": false,
+      "description": "Get or set the sample rate of the CHOP. This can be modified only when the CHOP is a scriptCHOP. This value updates independently of time dependent content."
+    },
+    {
+      "name": "isTimeSlice",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set the last cooked Time Slice value. True if the CHOP last cooked as a Time Slice. This can be modified only when the CHOP is a scriptCHOP"
+    },
+    {
+      "name": "export",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set Export Flag."
+    },
+    {
+      "name": "exportChanges",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "Number of times the export mapping information has changed."
     }
   ],
   "methods": [
     {
+      "name": "[]",
+      "signature": "[nameOrIndex]",
+      "returns": "Channel",
+      "parameters": [],
+      "description": "Channels may be easily accessed from a CHOP using the [] subscript operator. *nameOrIndex - Must be an exact string name, or it may be a numeric channel index. Wildcards are not supported. Refer to the help on channels to see how to use the returned Channel object.and to get the third sample from the channel, assuming the channel has 3 or more samples:",
+      "examples": [
+        "n = op('pattern1')\nc = n[4]\nc = n['chan2']",
+        "n = op('pattern1')\nc = n['chan2'][2]"
+      ]
+    },
+    {
       "name": "chan",
+      "signature": "chan(*nameOrIndex, caseSensitive=True)",
+      "returns": "Channel None",
       "parameters": [
         {
           "name": "*nameOrIndex",
-          "type": "Any"
+          "type": "Any",
+          "description": "May be a string name, possibly using Pattern Matching, or it may be a numeric channel index. You can provide multiple."
         },
         {
           "name": "caseSensitive=True",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) Specifies whether or not case sensitivity is used."
         }
       ],
-      "returns": "Channel | None :",
-      "signature": "chan(*nameOrIndex, caseSensitive=True)"
+      "description": "Returns the first Channel that matches the given name or index or None if none are found. Multiple patterns may be specified which are all added to the search.",
+      "examples": [
+        "n = op('pattern1')\nc = n.chan(4)\nc = n.chan('chan*')\nc = n.chan('chan3zall', caseSensitive=False)"
+      ]
     },
     {
       "name": "chans",
+      "signature": "chans(*nameOrIndex, caseSensitive=True)",
+      "returns": "list",
       "parameters": [
         {
           "name": "*nameOrIndex",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) One or more string names, possibly using Pattern Matching, or numeric channel index. No arguments are passed, a list of all channels is returned."
         },
         {
           "name": "caseSensitive=True",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) Specifies whether or not case sensitivity is used."
         }
       ],
-      "returns": "list :",
-      "signature": "chans(*nameOrIndex, caseSensitive=True)"
+      "description": "Returns a (possibly empty) list of Channels that match that specified names or indices. Multiple names and indices may be provided.",
+      "examples": [
+        "n = op('pattern1')\nnewlist = n.chans() # get all channels in the CHOP\nnewlist = n.chans('a*', 3,4,5, 'd*')"
+      ]
     },
     {
       "name": "numpyArray",
+      "signature": "numpyArray()",
+      "returns": "numpy.array",
       "parameters": [],
-      "returns": "numpy.array :",
-      "signature": "numpyArray()"
+      "description": "Returns all of the channels in this CHOP a 2D NumPy array with a width equal to the channel length (the number of samples) and a height equal to the number of channels. See numPy."
     },
     {
       "name": "convertToKeyframes",
+      "signature": "convertToKeyframes(tolerance=0.1)",
+      "returns": "animationCOMP",
       "parameters": [
         {
           "name": "tolerance=0.1",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If this is not given, the default value is 0.1. It may be overridden for higher accuracy match between the source channels and the resulting keyframed channels."
         }
       ],
-      "returns": "animationCOMP :",
-      "signature": "convertToKeyframes(tolerance=0.1)"
+      "description": "Create an Animation COMP that contains a keyframed approximation of the CHOP's channels. The resultant animationCOMP is returned."
     },
     {
       "name": "save",
+      "signature": "save(filepath, createFolders=False)",
+      "returns": "str",
       "parameters": [
         {
           "name": "filepath",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) The path and filename to save to."
         },
         {
           "name": "createFolders=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If True, it creates the not existent directories provided by the filepath."
         }
       ],
-      "returns": "str :",
-      "signature": "save(filepath, createFolders=False)"
-    },
-    {
-      "name": "op",
-      "parameters": [
-        {
-          "name": "pattern1",
-          "type": "Any"
-        },
-        {
-          "name": "pattern2...",
-          "type": "Any"
-        },
-        {
-          "name": "includeUtility=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "OP  or None ",
-      "signature": "op(pattern1, pattern2..., includeUtility=False)"
-    },
-    {
-      "name": "parent",
-      "parameters": [
-        {
-          "name": "n",
-          "type": "Any"
-        }
-      ],
-      "returns": "OP or None ",
-      "signature": "parent(n)"
-    },
-    {
-      "name": "pars",
-      "parameters": [
-        {
-          "name": "pattern",
-          "type": "Any"
-        }
-      ],
-      "returns": "list :",
-      "signature": "pars(pattern)"
-    },
-    {
-      "name": "cook",
-      "parameters": [
-        {
-          "name": "force=False",
-          "type": "Any"
-        },
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        },
-        {
-          "name": "includeUtility=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "cook(force=False, recurse=False, includeUtility=False)"
-    },
-    {
-      "name": "copyParameters",
-      "parameters": [
-        {
-          "name": "OP",
-          "type": "Any"
-        },
-        {
-          "name": "custom=True",
-          "type": "Any"
-        },
-        {
-          "name": "builtin=True",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "copyParameters( OP , custom=True, builtin=True)"
-    },
-    {
-      "name": "changeType",
-      "parameters": [
-        {
-          "name": "OPtype",
-          "type": "Any"
-        }
-      ],
-      "returns": "OP  :",
-      "signature": "changeType(OPtype)"
-    },
-    {
-      "name": "dependenciesTo",
-      "parameters": [
-        {
-          "name": "OP",
-          "type": "Any"
-        }
-      ],
-      "returns": "list :",
-      "signature": "dependenciesTo( OP )"
-    },
-    {
-      "name": "evalExpression",
-      "parameters": [
-        {
-          "name": "str",
-          "type": "Any"
-        }
-      ],
-      "returns": "value :",
-      "signature": "evalExpression(str)"
-    },
-    {
-      "name": "destroy",
-      "parameters": [],
-      "returns": "None :",
-      "signature": "destroy()"
-    },
-    {
-      "name": "var",
-      "parameters": [
-        {
-          "name": "name",
-          "type": "Any"
-        },
-        {
-          "name": "search=True",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "var(name, search=True)"
-    },
-    {
-      "name": "openMenu",
-      "parameters": [
-        {
-          "name": "x=None",
-          "type": "Any"
-        },
-        {
-          "name": "y=None",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "openMenu(x=None, y=None)"
-    },
-    {
-      "name": "relativePath",
-      "parameters": [
-        {
-          "name": "OP",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "relativePath( OP )"
-    },
-    {
-      "name": "setInputs",
-      "parameters": [
-        {
-          "name": "listOfOPs",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "setInputs(listOfOPs)"
-    },
-    {
-      "name": "shortcutPath",
-      "parameters": [
-        {
-          "name": "OP",
-          "type": "Any"
-        },
-        {
-          "name": "toParName=None",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "shortcutPath( OP , toParName=None)"
-    },
-    {
-      "name": "ops",
-      "parameters": [
-        {
-          "name": "pattern1",
-          "type": "Any"
-        },
-        {
-          "name": "pattern2..",
-          "type": "Any"
-        },
-        {
-          "name": "includeUtility=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "list of OPs :",
-      "signature": "ops(pattern1, pattern2.., includeUtility=False)"
-    },
-    {
-      "name": "resetPars",
-      "parameters": [
-        {
-          "name": "parNames='*'",
-          "type": "Any"
-        },
-        {
-          "name": "parGroupNames='*'",
-          "type": "Any"
-        },
-        {
-          "name": "pageNames='*'",
-          "type": "Any"
-        },
-        {
-          "name": "includeBuiltin=True",
-          "type": "Any"
-        },
-        {
-          "name": "includeCustom=True",
-          "type": "Any"
-        }
-      ],
-      "returns": "bool :",
-      "signature": "resetPars(parNames='*', parGroupNames='*', pageNames='*', includeBuiltin=True, includeCustom=True)"
-    },
-    {
-      "name": "addScriptError",
-      "parameters": [
-        {
-          "name": "msg",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "addScriptError(msg)"
-    },
-    {
-      "name": "addError",
-      "parameters": [
-        {
-          "name": "msg",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "addError(msg)"
-    },
-    {
-      "name": "addWarning",
-      "parameters": [
-        {
-          "name": "msg",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "addWarning(msg)"
-    },
-    {
-      "name": "errors",
-      "parameters": [
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "errors(recurse=False)"
-    },
-    {
-      "name": "warnings",
-      "parameters": [
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "warnings(recurse=False)"
-    },
-    {
-      "name": "scriptErrors",
-      "parameters": [
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "scriptErrors(recurse=False)"
-    },
-    {
-      "name": "clearScriptErrors",
-      "parameters": [
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        },
-        {
-          "name": "error='*'",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "clearScriptErrors(recurse=False, error='*')"
-    },
-    {
-      "name": "childrenCPUMemory",
-      "parameters": [],
-      "returns": "int :",
-      "signature": "childrenCPUMemory()"
-    },
-    {
-      "name": "childrenGPUMemory",
-      "parameters": [],
-      "returns": "int :",
-      "signature": "childrenGPUMemory()"
-    },
-    {
-      "name": "resetNodeSize",
-      "parameters": [],
-      "returns": "None :",
-      "signature": "resetNodeSize()"
-    },
-    {
-      "name": "closeViewer",
-      "parameters": [
-        {
-          "name": "topMost=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "closeViewer(topMost=False)"
-    },
-    {
-      "name": "openViewer",
-      "parameters": [
-        {
-          "name": "unique=False",
-          "type": "Any"
-        },
-        {
-          "name": "borders=True",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "openViewer(unique=False, borders=True)"
-    },
-    {
-      "name": "resetViewer",
-      "parameters": [
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "resetViewer(recurse=False)"
-    },
-    {
-      "name": "openParameters",
-      "parameters": [],
-      "returns": "None :",
-      "signature": "openParameters()"
-    },
-    {
-      "name": "fetch",
-      "parameters": [
-        {
-          "name": "key",
-          "type": "Any"
-        },
-        {
-          "name": "default",
-          "type": "Any"
-        },
-        {
-          "name": "search=True",
-          "type": "Any"
-        },
-        {
-          "name": "storeDefault=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "value :",
-      "signature": "fetch(key, default, search=True, storeDefault=False)"
-    },
-    {
-      "name": "fetchOwner",
-      "parameters": [
-        {
-          "name": "key",
-          "type": "Any"
-        }
-      ],
-      "returns": "OP  :",
-      "signature": "fetchOwner(key)"
-    },
-    {
-      "name": "store",
-      "parameters": [
-        {
-          "name": "key",
-          "type": "Any"
-        },
-        {
-          "name": "value",
-          "type": "Any"
-        }
-      ],
-      "returns": "value :",
-      "signature": "store(key, value)"
-    },
-    {
-      "name": "unstore",
-      "parameters": [
-        {
-          "name": "keys1",
-          "type": "Any"
-        },
-        {
-          "name": "keys2..",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "unstore(keys1, keys2..)"
-    },
-    {
-      "name": "storeStartupValue",
-      "parameters": [
-        {
-          "name": "key",
-          "type": "Any"
-        },
-        {
-          "name": "value",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "storeStartupValue(key, value)"
-    },
-    {
-      "name": "unstoreStartupValue",
-      "parameters": [
-        {
-          "name": "keys1",
-          "type": "Any"
-        },
-        {
-          "name": "keys2..",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "unstoreStartupValue(keys1, keys2..)"
-    },
-    {
-      "name": "__getstate__",
-      "parameters": [],
-      "returns": "dict :",
-      "signature": "__getstate__()"
-    },
-    {
-      "name": "__setstate__",
-      "parameters": [],
-      "returns": "dict :",
-      "signature": "__setstate__()"
-    },
-    {
-      "name": "includeUtility",
-      "parameters": [
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "if True, allow  Utility nodes  to be returned. If False, Utility nodes will be ignored.       b   =   op  (  'project1'  ) ",
-      "signature": "includeUtility(Optional)"
-    },
-    {
-      "name": "parNames",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Specify parameters by Par name. ",
-      "signature": "parNames(Keyword, Optional)"
-    },
-    {
-      "name": "parGroupNames",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Specify parameters by  ParGroup  name. ",
-      "signature": "parGroupNames(Keyword, Optional)"
-    },
-    {
-      "name": "pageNames",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Specify parameters by page name. ",
-      "signature": "pageNames(Keyword, Optional)"
-    },
-    {
-      "name": "includeBuiltin",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Include builtin parameters. ",
-      "signature": "includeBuiltin(Keyword, Optional)"
-    },
-    {
-      "name": "includeCustom",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Include custom parameters.       op  (  'player'  )  .  resetPars  (  includeBuiltin  =  False  )   # only reset custom ",
-      "signature": "includeCustom(Keyword, Optional)"
+      "description": "Saves the channel to the file system. Supported file formats are `.clip, .bclip, .chan, .bchan` and `.aiff`. Returns the file path used.",
+      "examples": [
+        "n = op('pattern1')\nname = n.save()   #save in native format with default name\nn.save('output.chan')  #ascii readable tab delimited format\nn.save('output.aiff')  #supported audio format"
+      ]
     }
   ],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/CHOP_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=CHOP_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the CHOP_Class wiki page",
+      "url": "https://docs.derivative.ca/CHOP_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

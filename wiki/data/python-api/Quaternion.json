@@ -1,17 +1,244 @@
 {
   "className": "Quaternion",
   "displayName": "Quaternion Class",
-  "description": "Holds a Quaternion object which can be used to manipulate rotations in various ways. Quaternions can be constructed using a few different ways to describe the initial rotation:",
   "category": "General",
-  "fileName": "quaternion_Class.htm",
+  "description": "Holds a Quaternion object which can be used to manipulate rotations in various ways. Note: tdu.___ and TDU.___ can be used interchangeably. In general, TDU.___ is used to represent a class, while tdu.___ is used for the instantiator function. Quaternions can be constructed using a few different ways to describe the initial rotation: Quaternions can be used like simple Python lists: See also Transform CHOP which accepts, manipulates and outputs quaternions as sets of CHOP channels.",
   "members": [
     {
       "name": "x",
-      "id": "content",
       "returnType": "float",
       "readOnly": false,
-      "description": ""
+      "description": "Get or set the x component of the quaternion."
+    },
+    {
+      "name": "y",
+      "returnType": "float",
+      "readOnly": false,
+      "description": "Get or set the y component of the quaternion."
+    },
+    {
+      "name": "z",
+      "returnType": "float",
+      "readOnly": false,
+      "description": "Get or set the z component of the quaternion."
+    },
+    {
+      "name": "w",
+      "returnType": "float",
+      "readOnly": false,
+      "description": "Get or set the w component of the quaternion."
     }
   ],
-  "methods": []
+  "methods": [
+    {
+      "name": "lerp",
+      "signature": "lerp(q2, factor)",
+      "returns": "TDU.Quaternion",
+      "parameters": [
+        {
+          "name": "q2",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "factor",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Returns the linear interpolation of the quaternion with another quaternion and an interpolation factor. The quaternion argument can be anything from which a quaternion can be derived ie. (x,y,z,w), Matrix, etc. The interpolation factor must be between 0 and 1.",
+      "examples": [
+        "q3 = q.lerp(q2, factor)"
+      ]
+    },
+    {
+      "name": "length",
+      "signature": "length()",
+      "returns": "float",
+      "parameters": [],
+      "description": "Returns the length of the quaternion.",
+      "examples": [
+        "l = q.length()"
+      ]
+    },
+    {
+      "name": "cross",
+      "signature": "cross(q2)",
+      "returns": "TDU.Vector",
+      "parameters": [
+        {
+          "name": "q2",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Returns the cross product of the quaternion and argument. The quaternion argument can be anything from which a quaternion can be derived ie. (x,y,z,w), Matrix, etc.",
+      "examples": [
+        "l = q.cross(q2)"
+      ]
+    },
+    {
+      "name": "rotate",
+      "signature": "rotate(vec)",
+      "returns": "TDU.Vector",
+      "parameters": [
+        {
+          "name": "vec",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Rotates a vector using the current quaternion. Returns a new vector.",
+      "examples": [
+        "v2 = q.rotate(v1)"
+      ]
+    },
+    {
+      "name": "slerp",
+      "signature": "slerp(q2, factor)",
+      "returns": "TDU.Quaternion",
+      "parameters": [
+        {
+          "name": "q2",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "factor",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Returns the spherical interpolation of the quaternion with another quaternion and an interpolation factor. The quaternion argument can be anything from which a quaternion can be derived ie. (x,y,z,w), Matrix, etc.",
+      "examples": [
+        "q3 = q.slerp(q2, factor)"
+      ]
+    },
+    {
+      "name": "eulerAngles",
+      "signature": "eulerAngles(order='xyz')",
+      "returns": "tuple",
+      "parameters": [
+        {
+          "name": "order='xyz'",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Returns euler angles in degrees as a tuple (i.e. pitch as x, yaw as y, roll as z) from current quaternion and a rotation order. The 'order' argument can be set to any valid rotation order which by default is set to 'xyz'.",
+      "examples": [
+        "r = q.eulerAngles(order='xyz')"
+      ]
+    },
+    {
+      "name": "fromEuler",
+      "signature": "fromEuler(order='xyz')",
+      "returns": "tuple",
+      "parameters": [
+        {
+          "name": "order='xyz'",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Returns and set the current quaternion from euler angles in degrees as a 3 inputs argument (i.e. pitch as x, yaw as y, roll as z). The 'order' argument can be set to any valid rotation order which by default is set to 'xyz'.",
+      "examples": [
+        "r = q.fromEuler(order='xyz')"
+      ]
+    },
+    {
+      "name": "axis",
+      "signature": "axis()",
+      "returns": "TDU.Vector",
+      "parameters": [],
+      "description": "Returns the rotation axis vector of the quaternion.",
+      "examples": [
+        "v = q.axis()"
+      ]
+    },
+    {
+      "name": "dot",
+      "signature": "dot(q2)",
+      "returns": "float",
+      "parameters": [
+        {
+          "name": "q2",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Returns the dot product of the quaternion and the argument. The quaternion argument can be anything from which a quaternion can be derived ie. (x,y,z,w), Matrix, etc.",
+      "examples": [
+        "l = q.dot(q2)"
+      ]
+    },
+    {
+      "name": "exp",
+      "signature": "exp()",
+      "returns": "TDU.Quaternion",
+      "parameters": [],
+      "description": "Returns the exponential of the quaternion as a new quaternion.",
+      "examples": [
+        "q2 = q.exp()"
+      ]
+    },
+    {
+      "name": "copy",
+      "signature": "copy()",
+      "returns": "TDU.Quaternion",
+      "parameters": [],
+      "description": "Creates a copy of the quaternion with separate values."
+    },
+    {
+      "name": "log",
+      "signature": "log()",
+      "returns": "TDU.Quaternion",
+      "parameters": [],
+      "description": "Returns the natural logarithm of the current quaternion as a new quaternion.",
+      "examples": [
+        "l = q.log()"
+      ]
+    },
+    {
+      "name": "inverse",
+      "signature": "inverse()",
+      "returns": "None",
+      "parameters": [],
+      "description": "Invert the quaternion in place.",
+      "examples": [
+        "q.inverse()"
+      ]
+    },
+    {
+      "name": "angle",
+      "signature": "angle()",
+      "returns": "float",
+      "parameters": [],
+      "description": "Returns the rotation angle (in degrees) of the quaternion.",
+      "examples": [
+        "a = q.angle()"
+      ]
+    },
+    {
+      "name": "*=",
+      "signature": "*=Quaternion *= Quaternion",
+      "returns": "TDU.Quaternion",
+      "parameters": [],
+      "description": "Applies the rotation of one quaternion to another quaternion.",
+      "examples": [
+        "# apply rotation of q2 to q1\nq1 *= q2"
+      ]
+    }
+  ],
+  "url": "https://docs.derivative.ca/Quaternion_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Quaternion_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the Quaternion_Class wiki page",
+      "url": "https://docs.derivative.ca/Quaternion_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

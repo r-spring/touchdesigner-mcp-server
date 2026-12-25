@@ -1,41 +1,187 @@
 {
   "className": "Sequence",
   "displayName": "Sequence Class",
-  "description": "An object describing and controlling a set of sequential parameters. Accessed via",
   "category": "General",
-  "fileName": "Sequence_Class.htm",
+  "description": "An object describing and controlling a set of sequential parameters. Accessed via * the `sequence` member of parameters * `OP.seq` Sequence Collection - the set of sequences of an object. * `me.curSeq` in a parameter expression See also: Sequential Parameters, SequenceBlock Class, SequenceCollection Class",
   "members": [
     {
       "name": "blockSize",
-      "id": "content",
       "returnType": "int",
+      "readOnly": false,
+      "description": "Get or set the sequence blocksize, which is the number of ParGroups in the block. Changing this will add ParGroups to or remove ParGroups from the sequence."
+    },
+    {
+      "name": "blocks",
+      "returnType": "list[SequenceBlock]",
       "readOnly": true,
-      "description": ""
+      "description": "The set of all blocks in this sequence. A block is a set of parameters which can be repeated in an operator. See SequenceBlock class."
+    },
+    {
+      "name": "maxBlocks",
+      "returnType": "int None",
+      "readOnly": true,
+      "description": "The maximum number of blocks allowed in the sequence, or None if limitless."
+    },
+    {
+      "name": "name",
+      "returnType": "str",
+      "readOnly": false,
+      "description": "Get or set the sequence name, which affects all its parameter names."
+    },
+    {
+      "name": "blockName",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Get the base name of the block name parameter. By default this is 'blockname' for builtin sequences and 'Blockname' for custom sequences."
+    },
+    {
+      "name": "numBlocks",
+      "returnType": "int",
+      "readOnly": false,
+      "description": "Get or set the total number of parameter blocks in this sequence."
+    },
+    {
+      "name": "owner",
+      "returnType": "OP",
+      "readOnly": true,
+      "description": "The OP to which this object belongs."
+    },
+    {
+      "name": "blockPars",
+      "returnType": "list",
+      "readOnly": true,
+      "description": "An intermediate parameter collection object, from which specific sequence parameters can be found. Returns a list of one parameter from each block.",
+      "examples": [
+        "n.seq.Info.blockPars.Tx\nn.seq.Info.blockPars.Tx[3] #Par from 4th block.",
+        "n.seq.Info.blockPars['Tx'] #returns None if not found."
+      ]
+    },
+    {
+      "name": "blockParGroups",
+      "returnType": "list",
+      "readOnly": true,
+      "description": "An intermediate parGroup collection object, from which specific sequence parameter groups can be found. Returns a list of one parGroup from each block.",
+      "examples": [
+        "n.seq.Info.blockParGroups.T\nn.seq.Info.blockParGroups.T[3] #ParGroup from 4th block.",
+        "n.seq.Info.blockParGroups['T'] #returns None if not found."
+      ]
+    },
+    {
+      "name": "sequencePar",
+      "returnType": "Par",
+      "readOnly": true,
+      "description": "The main sequence parameter defining this sequence."
     }
   ],
   "methods": [
     {
+      "name": "[]",
+      "signature": "[block index]",
+      "returns": "SequenceBlock",
+      "parameters": [],
+      "description": "Sequence blocks may be easily accessed using the `[]` subscript and assignment operators. *block index - The index of the desired block."
+    },
+    {
       "name": "destroyBlock",
+      "signature": "destroyBlock(block)",
+      "returns": "None",
       "parameters": [
         {
           "name": "block",
-          "type": "Any"
+          "type": "Any",
+          "description": "The index of the existing block to destroy."
         }
       ],
-      "returns": "None :",
-      "signature": "destroyBlock(block)"
+      "description": "Destroy the block of parameters at the given location."
     },
     {
       "name": "insertBlock",
+      "signature": "insertBlock(block : SequenceBlock)",
+      "returns": "SequenceBlock",
       "parameters": [
         {
-          "name": "block",
-          "type": "Any"
+          "name": "block : SequenceBlock",
+          "type": "Any",
+          "description": "The index of the new block to insert."
         }
       ],
-      "returns": "SequenceBlock :",
-      "signature": "insertBlock(block)"
+      "description": "Insert a block of parameters at the given location. Returns the newly created block."
+    },
+    {
+      "name": "moveBlock",
+      "signature": "moveBlock(blockFrom, blockTo, num=1)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "blockFrom",
+          "type": "Any",
+          "description": "The index or name of the new block to move. SequenceBlock objects also accepted."
+        },
+        {
+          "name": "blockTo",
+          "type": "Any",
+          "description": "The index or name of the new block to move. SequenceBlock objects also accepted."
+        },
+        {
+          "name": "num=1",
+          "type": "Any",
+          "description": "(Keyword, Optional) The number of blocks to move."
+        }
+      ],
+      "description": "Move one or more blocks of parameters to the given location."
+    },
+    {
+      "name": "reorderBlocks",
+      "signature": "reorderBlocks(*indexes : int)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "*indexes : int",
+          "type": "Any",
+          "description": "Integer indexes of the blocks to reorder, in their new order."
+        }
+      ],
+      "description": "Reorder the specified blocks, leaving the rest in place.",
+      "examples": [
+        "n.seq.Info.reorderBlocks(1,0)\n# swaps position of first two blocks"
+      ]
+    },
+    {
+      "name": "sortBlocks",
+      "signature": "sortBlocks(key=lambda Block, baseName=\"\", reverse=False)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "key=lambda Block",
+          "type": "Any",
+          "description": "A function that is passed every block in the sequence and which returns a sortable value. By default it evaluates the block's name parameter, if defined, otherwise it sorts by the first parameter of the block."
+        },
+        {
+          "name": "baseName=\"\"",
+          "type": "Any",
+          "description": "If specified, sort by the values of the parameter with this name."
+        },
+        {
+          "name": "reverse=False",
+          "type": "Any",
+          "description": "If True, reverses the order of the sort."
+        }
+      ],
+      "description": "Sorts the blocks based on the given `key` function or `baseName` parameter. If both are provided, an exception will be raised.",
+      "examples": [
+        "n.seq.Info.sortBlocks(reverse=True) # just reverse current order\nn.seq.Info.sortBlocks(baseName='Value') # sort by the evaluation of <code>Value</code> parameters in each block\nn.seq.Info.sortBlocks(key=lambda block: block.par.Key) # sort by the evaluation of <code>Key</code> parameters in each block\nn.seq.Info.sortBlocks(key=lambda block: block.par.X + block.par.Y) # sort on the sum of X and Y parameters in each block\nn.seq.Info.sortBlocks(key=lambda block: (block.par.X, block.par.Y)) # sort by X parameter, then Y parameter within that."
+      ]
     }
   ],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/Sequence_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Sequence_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the Sequence_Class wiki page",
+      "url": "https://docs.derivative.ca/Sequence_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

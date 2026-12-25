@@ -5,13 +5,14 @@
   "category": "CHOP",
   "subcategory": "",
   "url": "https://docs.derivative.ca/Scan_CHOP",
-  "description": "'''DEPRECATED:''' use the [[Laser CHOP]] instead. The Scan CHOP converts a [[SOP]] or [[TOP]] to oscilloscope or laser friendly control waves. The output is usually in the audible range and can be heard directly via an [[Audio Device Out CHOP]], or used to drive the X and Y deflector inputs of an oscilloscope, or a laser projector recreating the imagery. The output can also be visualized through use of a [[Limit SOP]]. A sample component found at: [http://www.derivative.ca/Forum/viewtopic.php?f=22&t=1201 Op to Audio CHOP example] A sample video can be found at: [http://vimeo.com/channels/touchdesigner#3750626 Total Internal Reflection] See also: [[EtherDream CHOP]], [[EtherDream DAT]]",
+  "description": "DEPRECATED: use the Laser CHOP instead. The Scan CHOP converts a SOP or TOP to oscilloscope or laser friendly control waves. The output is usually in the audible range and can be heard directly via an Audio Device Out CHOP, or used to drive the X and Y deflector inputs of an oscilloscope, or a laser projector recreating the imagery. The output can also be visualized through use of a Limit SOP. A sample component found at: Op to Audio CHOP example A sample video can be found at: Total Internal Reflection See also: EtherDream CHOP, EtherDream DAT",
   "parameters": [
     {
       "name": "Source OP",
       "parName": "source",
       "label": "Source OP",
       "type": "",
+      "page": "Scan",
       "description": "Choose the source node family.",
       "isReadOnly": false,
       "menuItems": [
@@ -30,6 +31,7 @@
       "parName": "rate",
       "label": "Sample Rate",
       "type": "",
+      "page": "Scan",
       "description": "Samples per second, the output sample rate.",
       "isReadOnly": false
     },
@@ -38,6 +40,7 @@
       "parName": "swap",
       "label": "Swap Output",
       "type": "",
+      "page": "Scan",
       "description": "Reverse the X and Y channel outputs.",
       "isReadOnly": false
     },
@@ -46,6 +49,7 @@
       "parName": "xscale",
       "label": "X Scale",
       "type": "",
+      "page": "Scan",
       "description": "Scale the x amplitude.",
       "isReadOnly": false
     },
@@ -54,6 +58,7 @@
       "parName": "yscale",
       "label": "Y Scale",
       "type": "",
+      "page": "Scan",
       "description": "Scale the y amplitude.",
       "isReadOnly": false
     },
@@ -62,6 +67,7 @@
       "parName": "rotate",
       "label": "Rotate",
       "type": "",
+      "page": "Scan",
       "description": "Specified in degrees, rotates the output x,y values.",
       "isReadOnly": false
     },
@@ -70,6 +76,7 @@
       "parName": "randomize",
       "label": "Randomize Samples",
       "type": "",
+      "page": "Scan",
       "description": "Output all samples in a random order. Creates a fuzzy chaotic image on an oscilloscope.",
       "isReadOnly": false
     },
@@ -78,6 +85,7 @@
       "parName": "color",
       "label": "Output Color",
       "type": "",
+      "page": "Scan",
       "description": "If on, r,g,b channels are created.If on, r,g,b channels are created.",
       "isReadOnly": false
     },
@@ -86,6 +94,7 @@
       "parName": "redscale",
       "label": "Red Scale",
       "type": "",
+      "page": "Scan",
       "description": "Scale the output r channel.",
       "isReadOnly": false
     },
@@ -94,6 +103,7 @@
       "parName": "greenscale",
       "label": "Green Scale",
       "type": "",
+      "page": "Scan",
       "description": "Scale the output g channel.",
       "isReadOnly": false
     },
@@ -102,6 +112,7 @@
       "parName": "bluescale",
       "label": "Blue Scale",
       "type": "",
+      "page": "Scan",
       "description": "Scale the output b channel.",
       "isReadOnly": false
     },
@@ -110,6 +121,7 @@
       "parName": "blankingcount",
       "label": "Blanking Count",
       "type": "",
+      "page": "Scan",
       "description": "In the case of SOP input, the number of black/off positions to insert between geometry primitives. In the case of TOP input, the number of black/off positions to insert between full raster scans. Color output must be enabled.In the case of SOP input, the number of black/off positions to insert between geometry primitives. In the case of TOP input, the number of black/off positions to insert between full raster scans. Color output must be enabled.",
       "isReadOnly": false
     },
@@ -118,6 +130,7 @@
       "parName": "top",
       "label": "TOP",
       "type": "",
+      "page": "TOP",
       "description": "Path to the TOP node.",
       "isReadOnly": false
     },
@@ -126,6 +139,7 @@
       "parName": "width",
       "label": "Width",
       "type": "",
+      "page": "TOP",
       "description": "The number of columns to resample the image at.",
       "isReadOnly": false
     },
@@ -134,6 +148,7 @@
       "parName": "height",
       "label": "Height",
       "type": "",
+      "page": "TOP",
       "description": "The number of rows to resample the image at.",
       "isReadOnly": false
     },
@@ -142,6 +157,7 @@
       "parName": "level",
       "label": "Level",
       "type": "",
+      "page": "TOP",
       "description": "The number of brightness levels each pixel can have.",
       "isReadOnly": false
     },
@@ -150,6 +166,7 @@
       "parName": "limit",
       "label": "Auto Reduce",
       "type": "",
+      "page": "TOP",
       "description": "Automatically reduce the number of rows and columns dynamically to keep the output frame rate at a constant level.",
       "isReadOnly": false
     },
@@ -158,6 +175,7 @@
       "parName": "layered",
       "label": "Layered",
       "type": "",
+      "page": "TOP",
       "description": "Output the pixels in order of brightness, else they are output left to right for each row.",
       "isReadOnly": false
     },
@@ -166,6 +184,7 @@
       "parName": "interleave",
       "label": "Interleave",
       "type": "",
+      "page": "TOP",
       "description": "Controls the order in which rows are output to minimize flicker.",
       "isReadOnly": false,
       "menuItems": [
@@ -184,6 +203,7 @@
       "parName": "sop",
       "label": "SOP",
       "type": "",
+      "page": "SOP",
       "description": "Path to the SOP node.",
       "isReadOnly": false
     },
@@ -192,6 +212,7 @@
       "parName": "vertexorder",
       "label": "Vertex Order",
       "type": "",
+      "page": "SOP",
       "description": "Output the points in the same order as the vertices of each polygon, instead of the order in which the points are defined in the geometry.",
       "isReadOnly": false
     },
@@ -200,6 +221,7 @@
       "parName": "limitstep",
       "label": "Limit Step Size",
       "type": "",
+      "page": "SOP",
       "description": "Breakup long x,y jumps into several smaller incremental jumps.",
       "isReadOnly": false
     },
@@ -208,6 +230,7 @@
       "parName": "stepsize",
       "label": "Step Size",
       "type": "",
+      "page": "SOP",
       "description": "The distance each x,y can change when above option enabled.",
       "isReadOnly": false
     },
@@ -216,6 +239,7 @@
       "parName": "vertexrepeat",
       "label": "Vertex Repeat",
       "type": "",
+      "page": "SOP",
       "description": "Repeat each vertex of the each primitive multiple times.",
       "isReadOnly": false
     },
@@ -224,6 +248,7 @@
       "parName": "camera",
       "label": "Camera",
       "type": "",
+      "page": "SOP",
       "description": "Project the geometry onto a 2D plane from this camera, otherwise, only the original x,y components of the geometry are used.",
       "isReadOnly": false
     },
@@ -232,6 +257,7 @@
       "parName": "chop",
       "label": "CHOP",
       "type": "",
+      "page": "CHOP",
       "description": "Path to the CHOP node.",
       "isReadOnly": false
     },
@@ -240,6 +266,7 @@
       "parName": "trigger",
       "label": "Trigger",
       "type": "",
+      "page": "CHOP",
       "description": "The output graph will begin where its value exceeds this value. This allows for steady 'frozen' waveforms, analagous to an oscilloscope triggered sweep.",
       "isReadOnly": false
     },
@@ -248,6 +275,7 @@
       "parName": "triggerval",
       "label": "Trigger Value",
       "type": "",
+      "page": "CHOP",
       "description": "The value to begin the trigger.",
       "isReadOnly": false
     },
@@ -256,6 +284,7 @@
       "parName": "trim",
       "label": "Trim",
       "type": "",
+      "page": "CHOP",
       "description": "Limit the length of the CHOP to be scanned.",
       "isReadOnly": false
     },
@@ -264,6 +293,7 @@
       "parName": "trimval",
       "label": "Trim Value",
       "type": "",
+      "page": "CHOP",
       "description": "The length of the CHOP to be scanned.",
       "isReadOnly": false
     },
@@ -272,7 +302,84 @@
       "parName": "trimunits",
       "label": "Trim Units",
       "type": "",
+      "page": "CHOP",
       "description": "Select the units to use for this parameter, Samples, Frames, or Seconds.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Time Slice",
+      "parName": "timeslice",
+      "label": "Time Slice",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Turning this on forces the channels to be \"Time Sliced\". A Time Slice is the time between the last cook frame and the current cook frame.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Scope",
+      "parName": "scope",
+      "label": "Scope",
+      "type": "StrMenu",
+      "page": "Common",
+      "description": "To determine which channels get affected, some CHOPs use a Scope string on the Common page.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Sample Rate Match",
+      "parName": "srselect",
+      "label": "Sample Rate Match",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.",
+      "isReadOnly": false,
+      "menuItems": [
+        "first",
+        "max",
+        "min",
+        "err"
+      ],
+      "menuLabels": [
+        "Resample At First Input's Rate",
+        "Resample At Maximum Rate",
+        "Resample At Minimum Rate",
+        "Error If Rates Differ"
+      ]
+    },
+    {
+      "name": "Export Method",
+      "parName": "exportmethod",
+      "label": "Export Method",
+      "type": "Menu",
+      "page": "Common",
+      "description": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.",
+      "isReadOnly": false,
+      "menuItems": [
+        "datindex",
+        "datname",
+        "autoname"
+      ],
+      "menuLabels": [
+        "DAT Table by Index",
+        "DAT Table by Name",
+        "Channel Name is Path:Parameter"
+      ]
+    },
+    {
+      "name": "Export Root",
+      "parName": "autoexportroot",
+      "label": "Export Root",
+      "type": "OP",
+      "page": "Common",
+      "description": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Export Table",
+      "parName": "exporttable",
+      "label": "Export Table",
+      "type": "DAT",
+      "page": "Common",
+      "description": "The DAT used to hold the export information when using the DAT Table Export Methods (See above).",
       "isReadOnly": false
     }
   ],
@@ -289,13 +396,13 @@
   "pythonExamples": [],
   "codeExamples": [],
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Scan_CHOP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the live Scan_CHOP wiki page",
+      "fact": "parameters and description scraped from the live Scan_CHOP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Scan_CHOP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

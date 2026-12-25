@@ -5,10 +5,10 @@
   "category": "TOP",
   "subcategory": "3D Rendering",
   "version": "Available since TouchDesigner 2019+",
-  "lastUpdated": "2026-02-21T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "sourceFile": "",
   "url": "https://docs.derivative.ca/Render_TOP",
-  "description": "The Render TOP is the core operator for rendering 3D scenes in TouchDesigner. It rasterises a 3D scene — defined by one or more Geometry COMPs, a Camera COMP, and optional Light COMPs — into a 2D RGBA image. The scene objects are referenced by path in parameters, not through wire connections. The Render TOP outputs the final composited pixel colour including material shading, alpha, depth, and optional render passes.",
+  "description": "The Render TOP is used to render all 3D scenes in TouchDesigner. You need to give it a Camera object and a Geometry object as a minimum. The Geometry object needs to have a Material assigned to it. Materials can be pre-packaged ones like the Phong material, or they can be OpenGL GLSL shaders. All textures and bump maps in TouchDesigner materials are TOPs, i.e. files must be read in via Movie File In TOPs. Rendering in TouchDesigner ties in nicely with compositing via the Render TOP and all other TOPs. The Render TOP renders in many RGBA and single-channel formats, in 8-bit fixed-point up to to 32-bit floating point per pixel component. It can render transparent surfaces correctly using Multi-Pass Depth Peeling. See below: Order Independent Transparency. Multiple Cameras: The Render TOP is able to render multiple cameras (more quickly than separately) in a single node. You specify multiple cameras in one Camera parameter, and use Render Select TOP to pull out those camera results. This feature is even faster on GPUs that support Multi-Camera Rendering. Multiple Images out: The Render TOP, working with the GLSL MATs, can output multiple image at arbitrary formats, through the Images page. See also Rendering, all the articles in the Rendering Category, the Render Pass TOP, and the troubleshooting page Why is My Render Black. NOTE: If you are doing non-realtime GPU-intensive renders (ones that take multiple seconds to render a single SOP), see the note in Windows GPU Driver Timeouts in the Movie File Out TOP.",
   "summary": "Renders a 3D scene (Geometry COMPs + Camera COMP + Lights) into a 2D image. The primary bridge between the 3D COMP world and the 2D TOP world.",
   "details": "The Render TOP uses OpenGL rasterisation. It supports multi-sample anti-aliasing (MSAA), depth buffers, multiple render targets (via Render Pass TOPs), alpha pre-multiplication, and instanced rendering. The Geometry, Camera, and Light parameters each accept paths to COMPs in the same or different networks. Lights affect all geometry in the scene unless material-side lighting is disabled.",
   "usage": "1. Create a Geometry COMP in your network and connect SOP geometry to it.\n2. Create a Camera COMP.\n3. Create a Render TOP.\n4. Set the Render TOP Camera parameter to the Camera COMP path.\n5. Set the Geometry parameter to the Geometry COMP path (or use '*' to include all visible Geometry COMPs).\n6. The Render TOP output (port 0) is now a live 2D render of the 3D scene.\n7. Wire the output to Level TOP, Composite TOP, or Out TOP for further processing.",
@@ -34,155 +34,1109 @@
   ],
   "parameters": [
     {
-      "id": null,
-      "name": "Camera",
-      "label": "Camera",
-      "group": "Render",
+      "name": "Camera(s)",
+      "parName": "camera",
+      "label": "Camera(s)",
+      "type": "Object",
       "page": "Render",
-      "type": "string",
-      "dataType": "string",
-      "style": "OP",
-      "defaultValue": "",
-      "description": "Path to the Camera COMP that defines the viewpoint and projection for this render. Required — without a camera the output is black.",
+      "description": "Specifies which Cameras to look through when rendering the scene. You can specify multiple cameras and retrieve each camera image using the Render Select TOP.",
+      "isReadOnly": false,
       "tooltip": "Path to Camera COMP",
-      "examples": [
-        "cam1",
-        "/project1/cam1"
-      ],
       "commonExpressions": [
         "'cam1'"
       ],
-      "isReadOnly": false,
-      "isAnimatable": false,
-      "order": 0,
-      "isValid": true
+      "examples": [
+        "cam1",
+        "/project1/cam1"
+      ]
     },
     {
-      "id": null,
-      "name": "Geometry",
-      "label": "Geometry",
-      "group": "Render",
+      "name": "Multi-Camera Hint",
+      "parName": "multicamerahint",
+      "label": "Multi-Camera Hint",
+      "type": "Menu",
       "page": "Render",
-      "type": "string",
-      "dataType": "string",
-      "style": "OP",
+      "description": "Helps the Render TOP optimize rendering when multiple cameras are used. Controls the Multi-Camera Rendering behavior for this node.",
+      "isReadOnly": false,
+      "menuItems": [
+        "automatic",
+        "off",
+        "stereocameras"
+      ],
+      "menuLabels": [
+        "Automatic",
+        "Off (One Pass Per Camera)",
+        "X-Offset Stereo Cameras"
+      ]
+    },
+    {
+      "name": "Geometry",
+      "parName": "geometry",
+      "label": "Geometry",
+      "type": "Object",
+      "page": "Render",
+      "description": "Specifies which Geometry will be included in the rendered scene. You can use Pattern Matching to specify objects using patterns. Example: `geo* ^geo7` will render all Geometry components whose names start with `geo` except `geo7`.",
+      "isReadOnly": false,
       "defaultValue": "*",
-      "description": "Path(s) to Geometry COMPs to render. Use '*' to include all visible Geometry COMPs at the same network level. Multiple paths can be space-separated.",
       "tooltip": "Geometry COMP path(s) or wildcard",
       "examples": [
         "geo1",
         "geo1 geo2 geo3",
         "*"
-      ],
-      "isReadOnly": false,
-      "isAnimatable": false,
-      "order": 1,
-      "isValid": true
+      ]
     },
     {
-      "id": null,
-      "name": "Light",
-      "label": "Light",
-      "group": "Render",
+      "name": "Lights",
+      "parName": "lights",
+      "label": "Lights",
+      "type": "Object",
       "page": "Render",
-      "type": "string",
-      "dataType": "string",
-      "style": "OP",
-      "defaultValue": "*",
-      "description": "Path(s) to Light COMPs. Use '*' to include all visible lights at the same network level.",
-      "tooltip": "Light COMP path(s) or wildcard",
-      "examples": [
-        "light1",
-        "light1 light2",
-        "*"
-      ],
-      "isReadOnly": false,
-      "isAnimatable": false,
-      "order": 2,
-      "isValid": true
+      "description": "Specifies which Lights will be used to render the scene. You can use Pattern Matching here as well.",
+      "isReadOnly": false
     },
     {
-      "id": null,
-      "name": "Samples",
-      "label": "Samples (MSAA)",
-      "group": "Render",
+      "name": "Anti-Alias",
+      "parName": "antialias",
+      "label": "Anti-Alias",
+      "type": "Menu",
       "page": "Render",
-      "type": "menu",
-      "dataType": "int",
-      "style": "Menu",
-      "defaultValue": 1,
+      "description": "Sets the level of anti-aliasing in the scene. Setting this to higher values uses more graphics memory.",
+      "isReadOnly": false,
       "menuItems": [
-        1,
-        2,
-        4,
-        8,
-        16
+        "aa1",
+        "aa2",
+        "aa4",
+        "aa8mid",
+        "aa8high",
+        "aa16low",
+        "aa16mid",
+        "aa16high",
+        "aa32"
       ],
-      "description": "Multisample Anti-Aliasing level. 1 = no MSAA. 4 = 4x MSAA (good quality, moderate GPU cost). Higher values require more VRAM.",
-      "tooltip": "MSAA sample count. Higher = smoother edges but more GPU memory.",
-      "isReadOnly": false,
-      "isAnimatable": false,
-      "order": 3,
-      "isValid": true
+      "menuLabels": [
+        "1x (Off)",
+        "2x",
+        "4x",
+        "8x (Medium)",
+        "8x (High)",
+        "16x (Low)",
+        "16x (Medium)",
+        "16x (High)",
+        "32x"
+      ]
     },
     {
-      "id": null,
-      "name": "Depth Buffer",
-      "label": "Depth Buffer",
-      "group": "Render",
+      "name": "Background Color",
+      "parName": "bgcolor",
+      "label": "Background Color",
+      "type": "RGBA",
       "page": "Render",
-      "type": "int",
-      "dataType": "int",
-      "style": "Toggle",
-      "defaultValue": 1,
-      "description": "Enables depth testing so closer geometry occludes farther geometry. Disable only if you control draw order explicitly and don't need depth sorting.",
+      "description": "This is combined with the Camera COMP's Background Color to determine the final Background Color of the render.",
       "isReadOnly": false,
-      "isAnimatable": false,
-      "order": 4,
-      "isValid": true
+      "components": [
+        "bgcolorr",
+        "bgcolorg",
+        "bgcolorb",
+        "bgcolora"
+      ]
     },
     {
-      "id": null,
-      "name": "Clear Color",
-      "label": "Clear Color",
-      "group": "Render",
+      "name": "Pre-Multiply RGB by Alpha",
+      "parName": "premultrgbbyalpha",
+      "label": "Pre-Multiply RGB by Alpha",
+      "type": "Toggle",
       "page": "Render",
-      "type": "float",
-      "dataType": "float",
-      "style": "RGBA",
-      "defaultValue": [
-        0,
-        0,
-        0,
-        0
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Render Mode",
+      "parName": "rendermode",
+      "label": "Render Mode",
+      "type": "Menu",
+      "page": "Render",
+      "description": "You can render different projections: normal 2D, Cube Map, Fish Eye (180), or Dual Paraboloid. The Cube Map renders 6 views as needed for environment maps in the Phong MAT and Environment Light COMP. See also the Cube Map TOP and the Projection TOP.",
+      "isReadOnly": false,
+      "menuItems": [
+        "render2d",
+        "cubemap",
+        "fisheye180",
+        "dualparaboloid",
+        "uvunwrap",
+        "cubemapods"
       ],
-      "description": "Background colour and alpha of the render. Default is transparent black (0,0,0,0), which composites cleanly over other layers.",
-      "isReadOnly": false,
-      "isAnimatable": true,
-      "order": 5,
-      "isValid": true
+      "menuLabels": [
+        "2D",
+        "Cube Map",
+        "Fish-Eye (180)",
+        "Dual Paraboloid",
+        "UV Unwrap",
+        "Cube Map (Omnidirectional Stereo)"
+      ]
     },
     {
-      "id": null,
-      "name": "Pixel Format",
-      "label": "Pixel Format",
-      "group": "Common",
+      "name": "Positive Sides",
+      "parName": "posside",
+      "label": "Positive Sides",
+      "type": "Toggle",
+      "page": "Render",
+      "description": "When Render Mode is Cube Map, specify which sides if the cube map are rendered, +X, +Y, or +Z.",
+      "isReadOnly": false,
+      "components": [
+        "possidex",
+        "possidey",
+        "possidez"
+      ]
+    },
+    {
+      "name": "Negative Sides",
+      "parName": "negside",
+      "label": "Negative Sides",
+      "type": "Toggle",
+      "page": "Render",
+      "description": "When Render Mode is Cube Map, specify which sides if the cube map are rendered, -X, -Y, or -Z.",
+      "isReadOnly": false,
+      "components": [
+        "negsidex",
+        "negsidey",
+        "negsidez"
+      ]
+    },
+    {
+      "name": "UV Unwrap SOP Coord",
+      "parName": "uvunwrapcoord",
+      "label": "UV Unwrap SOP Coord",
+      "type": "Menu",
+      "page": "Render",
+      "description": "When Render Mode is UV Unwrap Coord, for SOPs this selects which Texture Layer coordinates the rendering is done to.",
+      "isReadOnly": false,
+      "menuItems": [
+        "uv0",
+        "uv1",
+        "uv2",
+        "uv3",
+        "uv4",
+        "uv5",
+        "uv6",
+        "uv7"
+      ],
+      "menuLabels": [
+        "Texture Layer 0 (uv[0-2])",
+        "Texture Layer 1 (uv[3-5])",
+        "Texture Layer 2 (uv[6-8])",
+        "Texture Layer 3 (uv[9-11])",
+        "Texture Layer 4 (uv[12-14])",
+        "Texture Layer 5 (uv[15-17])",
+        "Texture Layer 6 (uv[18-20])",
+        "Texture Layer 7 (uv[21-23])"
+      ]
+    },
+    {
+      "name": "UV Unwrap POP Coord Attribute",
+      "parName": "uvunwrapcoordattrib",
+      "label": "UV Unwrap POP Coord Attribute",
+      "type": "Str",
+      "page": "Render",
+      "description": "When Render Mode is UV Unwrap Coord, for POPs this should be the name of the texture coordinate attribute rendering is done to.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Transparency",
+      "parName": "transparency",
+      "label": "Transparency",
+      "type": "Menu",
+      "page": "Render",
+      "description": "Helps to render transparent geometry in proper depth order. More in-depth discussion available in the Transparency article.",
+      "isReadOnly": false,
+      "menuItems": [
+        "sortedblending",
+        "orderind",
+        "alphatocoverage"
+      ],
+      "menuLabels": [
+        "Sorted Draw with Blending",
+        "Order Independent Transparency",
+        "Alpha-to-Coverage"
+      ]
+    },
+    {
+      "name": "Depth Peel",
+      "parName": "depthpeel",
+      "label": "Depth Peel",
+      "type": "Toggle",
+      "page": "Render",
+      "description": "Depth peeling is a technique used as part of Order-Independent Transparency, but this parameter allows you to use it in a different way. This parameter enables rendering depth-peels, but without combining all the layers using blending to create order independent transparency. Instead is keeps all the layers separate and they can be retrieved using a Render Select TOP. Depth peeling is done by first rendering rendering geometry normally and saving that image and depth. Then another render is done but the closest pixels that were occluded by the previous pass are written to the color buffer instead. This can be done multiple times, each time peeling back farther into the scene. If you are rendering a sphere the first render will be the outside of the sphere, and the second peel layer will be the back-inside of the sphere.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Transparency/Peel Layers",
+      "parName": "transpeellayers",
+      "label": "Transparency/Peel Layers",
+      "type": "Int",
+      "page": "Render",
+      "description": "Number of passes the renderer will use when Order Independant Transparency is turned on.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Render",
+      "parName": "render",
+      "label": "Render",
+      "type": "Toggle",
+      "page": "Advanced",
+      "description": "Enables rendering; 1 = on, 0 = off.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Render Pulse",
+      "parName": "renderpulse",
+      "label": "Render Pulse",
+      "type": "Pulse",
+      "page": "Advanced",
+      "description": "The the 'Render' toggle above is Off, click this to render a sinlge frame.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Dither",
+      "parName": "dither",
+      "label": "Dither",
+      "type": "Toggle",
+      "page": "Advanced",
+      "description": "Dithers the rendering to help deal with banding and other artifacts created by precision limitations of 8-bit displays.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Color Output Needed",
+      "parName": "coloroutputneeded",
+      "label": "Color Output Needed",
+      "type": "Toggle",
+      "page": "Advanced",
+      "description": "This is an optimization if you don't actually need the color result from this pass. Turning this off avoids a copy from the offscreen render buffer to the TOP's texture. When anti-aliasing is enabled, turning this off will also avoid 'resolving' the anti-aliasing.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Draw Depth Only",
+      "parName": "drawdepthonly",
+      "label": "Draw Depth Only",
+      "type": "Toggle",
+      "page": "Advanced",
+      "description": "This will cause the render to only draw depth values to the depth buffer. No color values will be created. To make use of the depth buffer, use the Depth TOP.",
+      "isReadOnly": false
+    },
+    {
+      "name": "# of Color Buffers",
+      "parName": "numcolorbufs",
+      "label": "# of Color Buffers",
+      "type": "Int",
+      "page": "Advanced",
+      "description": "Any shader you write can output to more than one RGBA buffer at a time. For GLSL 3.3+ you would use the layout(location = 1) specifier on an out variable in the pixel shader to write to the 2nd buffer. In GLSL 1.2 instead of writing to `gl_FragColor` in your shader, you write to `gl_FragData[i]` where i is the color buffer index you want to write the value to.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Allow Blending for Extra Buffers",
+      "parName": "allowbufblending",
+      "label": "Allow Blending for Extra Buffers",
+      "type": "Toggle",
+      "page": "Advanced",
+      "description": "Controls if blending (as enabled by the MAT common page setting) will be enabled for extra buffers beyond the first one. Often the extra buffers are used to write other types of information such as normals or positions, where blending wouldn't be desirable.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Depth Buffer Format",
+      "parName": "depthformat",
+      "label": "Depth Buffer Format",
+      "type": "Menu",
+      "page": "Advanced",
+      "description": "Use either a 24-bit Fixed-Point or 32-bit Floating-Point depth buffer (single channel image).",
+      "isReadOnly": false,
+      "menuItems": [
+        "fixed24",
+        "float32"
+      ],
+      "menuLabels": [
+        "24-Bit Fixed-Point",
+        "32-Bit Floating-Point"
+      ]
+    },
+    {
+      "name": "Cull Face",
+      "parName": "cullface",
+      "label": "Cull Face",
+      "type": "Menu",
+      "page": "Advanced",
+      "description": "Front Faces, Back Faces, Both Faces, Neither. Will cause the render to avoid rendering certain polygon faces depending on their orientation to the camera. Refer to Back-Face Culling for more information.",
+      "isReadOnly": false,
+      "menuItems": [
+        "neither",
+        "backfaces",
+        "frontfaces",
+        "bothfaces"
+      ],
+      "menuLabels": [
+        "Neither",
+        "Back Faces",
+        "Front Faces",
+        "Both Faces"
+      ]
+    },
+    {
+      "name": "Override Material",
+      "parName": "overridemat",
+      "label": "Override Material",
+      "type": "MAT",
+      "page": "Advanced",
+      "description": "This allows you to specify a material that will be applied to every Geometry that is rendered in the Render TOP. It is useful for pre-processing passes where we are outputting information about the geometry rather then lighting them and outputting RGB.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Polygon Depth Offset",
+      "parName": "polygonoffset",
+      "label": "Polygon Depth Offset",
+      "type": "Toggle",
+      "page": "Advanced",
+      "description": "This feature pushes the polygons back into space a tiny fraction. This is useful when you are rendering two polygons directly ontop of each other and are experiencing Z-Fighting. Refer to Polygon Depth Offset for more information. This is also an important feature when doing shadows.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Offset Factor",
+      "parName": "polygonoffsetfactor",
+      "label": "Offset Factor",
+      "type": "Float",
+      "page": "Advanced",
+      "description": "Adds an offset to the Z value that depends on how sloped the surface is to the viewer.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Offset Units",
+      "parName": "polygonoffsetunits",
+      "label": "Offset Units",
+      "type": "Float",
+      "page": "Advanced",
+      "description": "Adds a constant offset to the Z value.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Display Overdraw",
+      "parName": "overdraw",
+      "label": "Display Overdraw",
+      "type": "Toggle",
+      "page": "Advanced",
+      "description": "This feature visually shows the overdraw in the scene. Refer to the Early Depth-Test article for more information. In particular the Analyzing Overdraw section.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Overdraw Limit",
+      "parName": "overdrawlimit",
+      "label": "Overdraw Limit",
+      "type": "Int",
+      "page": "Advanced",
+      "description": "This value quantizes the outputted color value to some # of overdraws. Refer to the Early Depth-Test for more information.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Crop Left",
+      "parName": "cropleft",
+      "label": "Crop Left",
+      "type": "Float",
+      "page": "Crop",
+      "description": "Positions the left edge of the rendered image.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Crop Left Unit",
+      "parName": "cropleftunit",
+      "label": "Crop Left Unit",
+      "type": "Menu",
+      "page": "Crop",
+      "description": "Select the units for this parameter from Pixels, Fraction (0-1), Fraction Aspect (0-1 considering aspect ratio).",
+      "isReadOnly": false,
+      "menuItems": [
+        "pixels",
+        "fraction",
+        "fractionaspect"
+      ],
+      "menuLabels": [
+        "P",
+        "F",
+        "A"
+      ]
+    },
+    {
+      "name": "Crop Right",
+      "parName": "cropright",
+      "label": "Crop Right",
+      "type": "Float",
+      "page": "Crop",
+      "description": "Positions the right edge of the rendered image.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Crop Right Unit",
+      "parName": "croprightunit",
+      "label": "Crop Right Unit",
+      "type": "Menu",
+      "page": "Crop",
+      "description": "Select the units for this parameter from Pixels, Fraction (0-1), Fraction Aspect (0-1 considering aspect ratio).",
+      "isReadOnly": false,
+      "menuItems": [
+        "pixels",
+        "fraction",
+        "fractionaspect"
+      ],
+      "menuLabels": [
+        "P",
+        "F",
+        "A"
+      ]
+    },
+    {
+      "name": "Crop Bottom",
+      "parName": "cropbottom",
+      "label": "Crop Bottom",
+      "type": "Float",
+      "page": "Crop",
+      "description": "Positions the bottom edge of the rendered image.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Crop Bottom Unit",
+      "parName": "cropbottomunit",
+      "label": "Crop Bottom Unit",
+      "type": "Menu",
+      "page": "Crop",
+      "description": "Select the units for this parameter from Pixels, Fraction (0-1), Fraction Aspect (0-1 considering aspect ratio).",
+      "isReadOnly": false,
+      "menuItems": [
+        "pixels",
+        "fraction",
+        "fractionaspect"
+      ],
+      "menuLabels": [
+        "P",
+        "F",
+        "A"
+      ]
+    },
+    {
+      "name": "Crop Top",
+      "parName": "croptop",
+      "label": "Crop Top",
+      "type": "Float",
+      "page": "Crop",
+      "description": "Positions the top edge of the rendered image.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Crop Top Unit",
+      "parName": "croptopunit",
+      "label": "Crop Top Unit",
+      "type": "Menu",
+      "page": "Crop",
+      "description": "Select the units for this parameter from Pixels, Fraction (0-1), Fraction Aspect (0-1 considering aspect ratio).",
+      "isReadOnly": false,
+      "menuItems": [
+        "pixels",
+        "fraction",
+        "fractionaspect"
+      ],
+      "menuLabels": [
+        "P",
+        "F",
+        "A"
+      ]
+    },
+    {
+      "name": "Vector",
+      "parName": "vec",
+      "label": "Vector",
+      "type": "Sequence",
+      "page": "Vectors",
+      "description": "Sequence of uniform name and value pairs.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Uniform Name",
+      "parName": "vec0name",
+      "label": "Uniform Name",
+      "type": "Str",
+      "page": "Vectors",
+      "description": "The uniform name, as declared in the shader.",
+      "isReadOnly": false,
+      "sequence": "vec"
+    },
+    {
+      "name": "Value",
+      "parName": "vec0value",
+      "label": "Value",
+      "type": "XYZW",
+      "page": "Vectors",
+      "description": "The value to assign the vector uniform.",
+      "isReadOnly": false,
+      "sequence": "vec",
+      "components": [
+        "vec0valuex",
+        "vec0valuey",
+        "vec0valuez",
+        "vec0valuew"
+      ]
+    },
+    {
+      "name": "Uniform Name",
+      "parName": "uni0name",
+      "label": "Uniform Name",
+      "type": "Str",
+      "page": "Samplers",
+      "description": "The uniform name, as declared in the shader.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Sampler",
+      "parName": "sampler",
+      "label": "Sampler",
+      "type": "Sequence",
+      "page": "Samplers",
+      "description": "Sequence of sampler parmaeters, including uniform name, TOP reference, and sampling parameters.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Sampler Name",
+      "parName": "sampler0name",
+      "label": "Sampler Name",
+      "type": "Str",
+      "page": "Samplers",
+      "description": "This is the sampler name that the GLSL program will use to sample from this TOP. The samplers need to be declared as the same dimensions as the TOP (sampler2D for a 2D TOP, sampler3D for 3D TOP).",
+      "isReadOnly": false,
+      "sequence": "sampler"
+    },
+    {
+      "name": "TOP",
+      "parName": "sampler0top",
+      "label": "TOP",
+      "type": "TOP",
+      "page": "Samplers",
+      "description": "This is the TOP that will be referenced by the above sampler name above it.",
+      "isReadOnly": false,
+      "sequence": "sampler"
+    },
+    {
+      "name": "Extend U",
+      "parName": "sampler0extendu",
+      "label": "Extend U",
+      "type": "Menu",
+      "page": "Samplers",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "sampler0top",
+      "menuItems": [
+        "hold",
+        "zero",
+        "repeat",
+        "mirror"
+      ],
+      "menuLabels": [
+        "Hold",
+        "Zero",
+        "Repeat",
+        "Mirror"
+      ]
+    },
+    {
+      "name": "Extend V",
+      "parName": "sampler0extendv",
+      "label": "Extend V",
+      "type": "Menu",
+      "page": "Samplers",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "sampler0top",
+      "menuItems": [
+        "hold",
+        "zero",
+        "repeat",
+        "mirror"
+      ],
+      "menuLabels": [
+        "Hold",
+        "Zero",
+        "Repeat",
+        "Mirror"
+      ]
+    },
+    {
+      "name": "Extend W",
+      "parName": "sampler0extendw",
+      "label": "Extend W",
+      "type": "Menu",
+      "page": "Samplers",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "sampler0top",
+      "menuItems": [
+        "hold",
+        "zero",
+        "repeat",
+        "mirror"
+      ],
+      "menuLabels": [
+        "Hold",
+        "Zero",
+        "Repeat",
+        "Mirror"
+      ]
+    },
+    {
+      "name": "Filter",
+      "parName": "sampler0filter",
+      "label": "Filter",
+      "type": "Menu",
+      "page": "Samplers",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "sampler0top",
+      "menuItems": [
+        "nearest",
+        "linear",
+        "mipmaplinear"
+      ],
+      "menuLabels": [
+        "Nearest",
+        "Linear",
+        "Mipmap Linear"
+      ]
+    },
+    {
+      "name": "Anisotropic Filter",
+      "parName": "sampler0anisotropy",
+      "label": "Anisotropic Filter",
+      "type": "Menu",
+      "page": "Samplers",
+      "description": "",
+      "isReadOnly": false,
+      "sequence": "sampler0top",
+      "menuItems": [
+        "off",
+        "2x",
+        "4x",
+        "8x",
+        "16x"
+      ],
+      "menuLabels": [
+        "Off",
+        "2x",
+        "4x",
+        "8x",
+        "16x"
+      ]
+    },
+    {
+      "name": "Image",
+      "parName": "image",
+      "label": "Image",
+      "type": "Sequence",
+      "page": "Images",
+      "description": "A sequence of parameters to control image outputs available for the GLSL MATs.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "image0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Images",
+      "description": "The uniform name for the image.",
+      "isReadOnly": false,
+      "sequence": "image"
+    },
+    {
+      "name": "Array Length",
+      "parName": "image0arraylength",
+      "label": "Array Length",
+      "type": "Int",
+      "page": "Images",
+      "description": "If this value is 1 or greater, then the uniform is declared as an array and should be accessed using []. If this is 0 then it is not an array.",
+      "isReadOnly": false,
+      "sequence": "image"
+    },
+    {
+      "name": "Resolution",
+      "parName": "image0res",
+      "label": "Resolution",
+      "type": "Int",
+      "page": "Images",
+      "description": "The resolution the image should be.",
+      "isReadOnly": false,
+      "sequence": "image",
+      "components": [
+        "image0resw",
+        "image0resh"
+      ]
+    },
+    {
+      "name": "Format",
+      "parName": "image0format",
+      "label": "Format",
+      "type": "Menu",
+      "page": "Images",
+      "description": "The pixel format the image should be allocated as.",
+      "isReadOnly": false,
+      "sequence": "image",
+      "menuItems": [
+        "useoutput",
+        "rgba8fixed",
+        "srgba8fixed",
+        "rgba16float",
+        "rgba32float",
+        "_separator_",
+        "rgb10a2fixed",
+        "rgba16fixed",
+        "rgba11float",
+        "mono8fixed",
+        "mono16fixed",
+        "mono16float",
+        "mono32float",
+        "rg8fixed",
+        "rg16fixed",
+        "rg16float",
+        "rg32float",
+        "a8fixed",
+        "a16fixed",
+        "a16float",
+        "a32float",
+        "monoalpha8fixed",
+        "monoalpha16fixed",
+        "monoalpha16float",
+        "monoalpha32float"
+      ],
+      "menuLabels": [
+        "Use Output",
+        "8-bit fixed (RGBA)",
+        "sRGB 8-bit fixed (RGBA)",
+        "16-bit float (RGBA)",
+        "32-bit float (RGBA)",
+        "_separator_",
+        "10-bit RGB, 2-bit Alpha, fixed (RGBA)",
+        "16-bit fixed (RGBA)",
+        "11-bit float (RGB), Positive Values Only",
+        "8-bit fixed (Mono)",
+        "16-bit fixed (Mono)",
+        "16-bit float (Mono)",
+        "32-bit float (Mono)",
+        "8-bit fixed (RG)",
+        "16-bit fixed (RG)",
+        "16-bit float (RG)",
+        "32-bit float (RG)",
+        "8-bit fixed (A)",
+        "16-bit fixed (A)",
+        "16-bit float (A)",
+        "32-bit float (A)",
+        "8-bit fixed (Mono+Alpha)",
+        "16-bit fixed (Mono+Alpha)",
+        "16-bit float (Mono+Alpha)",
+        "32-bit float (Mono+Alpha)"
+      ]
+    },
+    {
+      "name": "Type",
+      "parName": "image0type",
+      "label": "Type",
+      "type": "Menu",
+      "page": "Images",
+      "description": "Specify what type of texture to create with the image output.",
+      "isReadOnly": false,
+      "sequence": "image",
+      "menuItems": [
+        "texture2d",
+        "texture2darray",
+        "texture3d",
+        "texturecube"
+      ],
+      "menuLabels": [
+        "2D Texture",
+        "2D Texture Array",
+        "3D Texture",
+        "Cube Texture"
+      ]
+    },
+    {
+      "name": "Depth",
+      "parName": "image0depth",
+      "label": "Depth",
+      "type": "Int",
+      "page": "Images",
+      "description": "Set the depth when output Type is 2D Texture Array or 3D Texture.",
+      "isReadOnly": false,
+      "sequence": "image"
+    },
+    {
+      "name": "Access",
+      "parName": "image0access",
+      "label": "Access",
+      "type": "Menu",
+      "page": "Images",
+      "description": "Controls how the output textures will be accessed. If the textures will be read from (such as using values generated by other shader executions within the same frame), then the access should be changed to Read-Write instead of Write Only.",
+      "isReadOnly": false,
+      "sequence": "image",
+      "menuItems": [
+        "writeonly",
+        "readwrite"
+      ],
+      "menuLabels": [
+        "Write Only",
+        "Read-Write"
+      ]
+    },
+    {
+      "name": "Output Resolution",
+      "parName": "outputresolution",
+      "label": "Output Resolution",
+      "type": "Menu",
       "page": "Common",
-      "type": "menu",
-      "dataType": "int",
-      "style": "Menu",
-      "defaultValue": "rgba8",
-      "menuItems": [
-        "rgba8",
-        "rgba16",
-        "rgba16f",
-        "rgba32f"
-      ],
-      "description": "Output pixel format. Use RGBA16Float for HDR output. RGBA8 is fastest and uses least VRAM.",
+      "description": "quickly change the resolution of the TOP's data.",
       "isReadOnly": false,
-      "isAnimatable": false,
-      "order": 6,
-      "isValid": true
+      "menuItems": [
+        "useinput",
+        "eighth",
+        "quarter",
+        "half",
+        "2x",
+        "4x",
+        "8x",
+        "fit",
+        "limit",
+        "custom"
+      ],
+      "menuLabels": [
+        "Use Input",
+        "Eighth",
+        "Quarter",
+        "Half",
+        "2X",
+        "4X",
+        "8X",
+        "Fit Resolution",
+        "Limit Resolution",
+        "Custom Resolution"
+      ]
+    },
+    {
+      "name": "Resolution",
+      "parName": "resolution",
+      "label": "Resolution",
+      "type": "Int",
+      "page": "Common",
+      "description": "Enabled only when the Resolution parameter is set to Custom Resolution. Some Generators like Constant and Ramp do not use inputs and only use this field to determine their size. The drop down menu on the right provides some commonly used resolutions.",
+      "isReadOnly": false,
+      "components": [
+        "resolutionw",
+        "resolutionh"
+      ]
+    },
+    {
+      "name": "Resolution Menu",
+      "parName": "resmenu",
+      "label": "Resolution Menu",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "A drop-down menu with some commonly used resolutions.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Use Global Res Multiplier",
+      "parName": "resmult",
+      "label": "Use Global Res Multiplier",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Uses the Global Resolution Multiplier found in Edit&gt;Preferences&gt;TOPs. This multiplies all the TOPs resolutions by the set amount. This is handy when working on computers with different hardware specifications. If a project is designed on a desktop workstation with lots of graphics memory, a user on a laptop with only 64MB VRAM can set the Global Resolution Multiplier to a value of half or quarter so it runs at an acceptable speed. By checking this checkbox on, this TOP is affected by the global multiplier.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Output Aspect",
+      "parName": "outputaspect",
+      "label": "Output Aspect",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Sets the image aspect ratio allowing any textures to be viewed in any size. Watch for unexpected results when compositing TOPs with different aspect ratios. (You can define images with non-square pixels using xres, yres, aspectx, aspecty where xres/yres != aspectx/aspecty.)",
+      "isReadOnly": false,
+      "menuItems": [
+        "useinput",
+        "resolution",
+        "custom"
+      ],
+      "menuLabels": [
+        "Use Input",
+        "Resolution",
+        "Custom Aspect"
+      ]
+    },
+    {
+      "name": "Aspect",
+      "parName": "aspect",
+      "label": "Aspect",
+      "type": "Float",
+      "page": "Common",
+      "description": "Use when Output Aspect parameter is set to Custom Aspect.",
+      "isReadOnly": false,
+      "components": [
+        "aspect1",
+        "aspect2"
+      ]
+    },
+    {
+      "name": "Aspect Menu",
+      "parName": "armenu",
+      "label": "Aspect Menu",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "A drop-down menu with some commonly used aspect ratios.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Input Smoothness",
+      "parName": "inputfiltertype",
+      "label": "Input Smoothness",
+      "type": "Menu",
+      "page": "Common",
+      "description": "This controls pixel filtering on the input image of the TOP.",
+      "isReadOnly": false,
+      "menuItems": [
+        "nearest",
+        "linear",
+        "mipmap"
+      ],
+      "menuLabels": [
+        "Nearest Pixel",
+        "Interpolate Pixels",
+        "Mipmap Pixels"
+      ]
+    },
+    {
+      "name": "Fill Viewer",
+      "parName": "fillmode",
+      "label": "Fill Viewer",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Determine how the TOP image is displayed in the viewer. NOTE:To get an understanding of how TOPs work with images, you will want to set this to Native Resolution as you lay down TOPs when starting out. This will let you see what is actually happening without any automatic viewer resizing.",
+      "isReadOnly": false,
+      "menuItems": [
+        "useinput",
+        "fill",
+        "width",
+        "height",
+        "best",
+        "outside",
+        "nativeres"
+      ],
+      "menuLabels": [
+        "Use Input",
+        "Fill",
+        "Fit Horizontal",
+        "Fit Vertical",
+        "Fit Best",
+        "Fit Outside",
+        "Native Resolution"
+      ]
+    },
+    {
+      "name": "Viewer Smoothness",
+      "parName": "filtertype",
+      "label": "Viewer Smoothness",
+      "type": "Menu",
+      "page": "Common",
+      "description": "This controls pixel filtering in the viewers.",
+      "isReadOnly": false,
+      "menuItems": [
+        "nearest",
+        "linear",
+        "mipmap"
+      ],
+      "menuLabels": [
+        "Nearest Pixel",
+        "Interpolate Pixels",
+        "Mipmap Pixels"
+      ]
+    },
+    {
+      "name": "Passes",
+      "parName": "npasses",
+      "label": "Passes",
+      "type": "Int",
+      "page": "Common",
+      "description": "Duplicates the operation of the TOP the specified number of times. For every pass after the first it takes the result of the previous pass and replaces the node's first input with the result of the previous pass. One exception to this is the GLSL TOP when using compute shaders, where the input will continue to be the connected TOP's image.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Channel Mask",
+      "parName": "chanmask",
+      "label": "Channel Mask",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Allows you to choose which channels (R, G, B, or A) the TOP will operate on. All channels are selected by default.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Pixel Format",
+      "parName": "format",
+      "label": "Pixel Format",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Format used to store data for each channel in the image (ie. R, G, B, and A). Refer to Pixel Formats for more information.",
+      "isReadOnly": false,
+      "menuItems": [
+        "useinput",
+        "rgba8fixed",
+        "srgba8fixed",
+        "rgba16float",
+        "rgba32float",
+        "rgb10a2fixed",
+        "rgba16fixed",
+        "rgba11float",
+        "rgb16float",
+        "rgb32float",
+        "mono8fixed",
+        "mono16fixed",
+        "mono16float",
+        "mono32float",
+        "rg8fixed",
+        "rg16fixed",
+        "rg16float",
+        "rg32float",
+        "a8fixed",
+        "a16fixed",
+        "a16float",
+        "a32float",
+        "monoalpha8fixed",
+        "monoalpha16fixed",
+        "monoalpha16float",
+        "monoalpha32float"
+      ],
+      "menuLabels": [
+        "Use Input",
+        "8-bit fixed (RGBA)",
+        "sRGB 8-bit fixed (RGBA)",
+        "16-bit float (RGBA)",
+        "32-bit float (RGBA)",
+        "10-bit RGB, 2-bit Alpha, fixed (RGBA)",
+        "16-bit fixed (RGBA)",
+        "11-bit float (RGB), Positive Values Only",
+        "16-bit float (RGB)",
+        "32-bit float (RGB)",
+        "8-bit fixed (Mono)",
+        "16-bit fixed (Mono)",
+        "16-bit float (Mono)",
+        "32-bit float (Mono)",
+        "8-bit fixed (RG)",
+        "16-bit fixed (RG)",
+        "16-bit float (RG)",
+        "32-bit float (RG)",
+        "8-bit fixed (A)",
+        "16-bit fixed (A)",
+        "16-bit float (A)",
+        "32-bit float (A)",
+        "8-bit fixed (Mono+Alpha)",
+        "16-bit fixed (Mono+Alpha)",
+        "16-bit float (Mono+Alpha)",
+        "32-bit float (Mono+Alpha)"
+      ],
+      "defaultValue": "rgba8"
     }
   ],
   "parameterGroups": {
@@ -304,7 +1258,16 @@
   "searchWeight": 2,
   "contentHash": "",
   "processingDate": "2026-02-21T00:00:00.000Z",
-  "processingVersion": "2.10.0",
+  "processingVersion": "3.0.0",
   "isValid": true,
-  "validationErrors": []
+  "validationErrors": [],
+  "paramsVerified": true,
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Render_TOP&prop=wikitext",
+  "_provenance": [
+    {
+      "fact": "parameters and description scraped from the live Render_TOP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
+      "url": "https://docs.derivative.ca/api.php?action=parse&page=Render_TOP&prop=wikitext",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

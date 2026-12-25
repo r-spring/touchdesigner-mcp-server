@@ -3,13 +3,14 @@
   "id": "glsl_copy_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The GLSL Copy POP lets you make copies of the geometry of the first input POP, and apply custom GLSL code to each copy. If the template input (second input) is not connected, the \"number of copies\" parameter determines the number of copies. If the template input is connected, the number of copies is determined by the number of points in the template. A copy is created at each point. One compute compute shader is run for each element type (points, vertices, primitives) of a copy. Attributes to output are specified in the Output Attributes parameter. A valid points compute shader is required. For vertices, a custom compute shader is optional, the default compute shader updates the index buffer and copies the input vertex attributes to the output. For primitives, a custom compute shader is optional, the default compute shader updates extra buffers required for line strips, primitive groups, and copies the input primitive attributes to the output. See default commented shader DATs for available helper functions and example usage. '''Refer to the [[Write GLSL POPs]] article for more info on using this POP.'''",
+  "description": "The GLSL Copy POP lets you make copies of the geometry of the first input POP, and apply custom GLSL code to each copy. If the template input (second input) is not connected, the \"number of copies\" parameter determines the number of copies. If the template input is connected, the number of copies is determined by the number of points in the template. A copy is created at each point. One compute compute shader is run for each element type (points, vertices, primitives) of a copy. Attributes to output are specified in the Output Attributes parameter. A valid points compute shader is required. For vertices, a custom compute shader is optional, the default compute shader updates the index buffer and copies the input vertex attributes to the output. For primitives, a custom compute shader is optional, the default compute shader updates extra buffers required for line strips, primitive groups, and copies the input primitive attributes to the output. See default commented shader DATs for available helper functions and example usage. Refer to the Write GLSL POPs article for more info on using this POP.",
   "parameters": [
     {
       "name": "Number of Copies",
       "parName": "ncy",
       "label": "Number of Copies",
       "type": "Int",
+      "page": "GLSL",
       "description": "Sets the number of copies.",
       "isReadOnly": false
     },
@@ -18,6 +19,7 @@
       "parName": "ptcomputedat",
       "label": "Points Compute Shader",
       "type": "DAT",
+      "page": "GLSL",
       "description": "DAT containing the point compute shader code.",
       "isReadOnly": false
     },
@@ -26,6 +28,7 @@
       "parName": "ptoutputattrs",
       "label": "Point Output Attributes",
       "type": "StrMenu",
+      "page": "GLSL",
       "description": "Input point attributes modified by the shader.",
       "isReadOnly": false,
       "menuItems": [
@@ -40,6 +43,7 @@
       "parName": "vertcomputemethod",
       "label": "Verts Compute Method",
       "type": "Menu",
+      "page": "GLSL",
       "description": "Vertex compute shader method.",
       "isReadOnly": false,
       "menuItems": [
@@ -56,6 +60,7 @@
       "parName": "vertcomputedat",
       "label": "Verts Compute Shader",
       "type": "DAT",
+      "page": "GLSL",
       "description": "DAT containing the vertex compute shader.",
       "isReadOnly": false
     },
@@ -64,6 +69,7 @@
       "parName": "vertoutputattrs",
       "label": "Vert Output Attributes",
       "type": "StrMenu",
+      "page": "GLSL",
       "description": "Input vertex attributes modified by the shader.",
       "isReadOnly": false,
       "menuItems": [
@@ -78,6 +84,7 @@
       "parName": "primcomputemethod",
       "label": "Prim Compute Method",
       "type": "Menu",
+      "page": "GLSL",
       "description": "Primitive compute shader method.",
       "isReadOnly": false,
       "menuItems": [
@@ -94,6 +101,7 @@
       "parName": "primcomputedat",
       "label": "Prim Compute Shader",
       "type": "DAT",
+      "page": "GLSL",
       "description": "DAT containing the primitive compute shader.",
       "isReadOnly": false
     },
@@ -102,6 +110,7 @@
       "parName": "primoutputattrs",
       "label": "Prim Output Attributes",
       "type": "StrMenu",
+      "page": "GLSL",
       "description": "Input primitive attributes modified by the shader.",
       "isReadOnly": false,
       "menuItems": [
@@ -116,6 +125,7 @@
       "parName": "dimension",
       "label": "Append Dimension",
       "type": "Menu",
+      "page": "GLSL",
       "description": "Always add a dimension, or only add a dimesion when its size is 2 or more.",
       "isReadOnly": false,
       "menuItems": [
@@ -132,6 +142,7 @@
       "parName": "simplexnoise",
       "label": "TDSimplexNoise()",
       "type": "Menu",
+      "page": "GLSL",
       "description": "Sets the implementation to use for a simplex noise method that can be called in the shader.",
       "isReadOnly": false,
       "menuItems": [
@@ -148,222 +159,19 @@
       "parName": "attr",
       "label": "New Attribute",
       "type": "Sequence",
+      "page": "Create Attributes",
       "description": "Start of Sequential Parameter Blocks to create new attributes.",
-      "isReadOnly": false,
-      "menuItems": [
-        "point",
-        "vertex",
-        "primitive",
-        "attr0name",
-        "attr0customname",
-        "attr0type",
-        "attr0numcomps"
-      ],
-      "menuLabels": [
-        "Point",
-        "Vertex",
-        "Primitive",
-        "New Attribute Name",
-        "Custom Name",
-        "New Attribute Type",
-        "New Attribute Number of Components"
-      ]
-    },
-    {
-      "name": "Matrix Attribute",
-      "parName": "matattr",
-      "label": "Matrix Attribute",
-      "type": "Sequence",
-      "description": "Start of Sequential Parameter Blocks to create new matrix attributes.",
-      "isReadOnly": false,
-      "menuItems": [
-        "point",
-        "vertex",
-        "primitive",
-        "none",
-        "transformMatrix"
-      ],
-      "menuLabels": [
-        "Point",
-        "Vertex",
-        "Primitive",
-        "None",
-        "Transform Matrix"
-      ]
-    },
-    {
-      "name": "Pre-Multiply RGB by Alpha",
-      "parName": "premultcolor",
-      "label": "Pre-Multiply RGB by Alpha",
-      "type": "Toggle",
-      "description": "Enable RGB values pre-multiplication with the Alpha.",
       "isReadOnly": false
     },
     {
-      "name": "Color",
-      "parName": "color",
-      "label": "Color",
-      "type": "Sequence",
-      "description": "Start of Sequential Parameter Blocks for color uniforms.",
+      "name": "New Attribute Class",
+      "parName": "attr0class",
+      "label": "New Attribute Class",
+      "type": "Menu",
+      "page": "Create Attributes",
+      "description": "The attribute class for the new attribute.",
       "isReadOnly": false,
-      "menuItems": [
-        "color0rgbr",
-        "color0rgbg",
-        "color0rgbb"
-      ],
-      "menuLabels": [
-        "RGB",
-        "RGB",
-        "RGB"
-      ]
-    },
-    {
-      "name": "Vector",
-      "parName": "vec",
-      "label": "Vector",
-      "type": "Sequence",
-      "description": "Start of Sequential Parameter Blocks to define uniform variables.",
-      "isReadOnly": false,
-      "menuItems": [
-        "float",
-        "vec2",
-        "vec3",
-        "vec4",
-        "double",
-        "dvec2",
-        "dvec3",
-        "dvec4",
-        "int",
-        "ivec2",
-        "ivec3",
-        "ivec4",
-        "uint",
-        "uvec2",
-        "uvec3",
-        "uvec4",
-        "vec0valuex",
-        "vec0valuey",
-        "vec0valuez",
-        "vec0valuew"
-      ],
-      "menuLabels": [
-        "float",
-        "vec2",
-        "vec3",
-        "vec4",
-        "double",
-        "dvec2",
-        "dvec3",
-        "dvec4",
-        "int",
-        "ivec2",
-        "ivec3",
-        "ivec4",
-        "uint",
-        "uvec2",
-        "uvec3",
-        "uvec4",
-        "Value",
-        "Value",
-        "Value",
-        "Value"
-      ]
-    },
-    {
-      "name": "Sampler",
-      "parName": "sampler",
-      "label": "Sampler",
-      "type": "Sequence",
-      "description": "Start of Sequential Parameter Blocks for Samplers to read from the shader.",
-      "isReadOnly": false,
-      "menuItems": [
-        "hold",
-        "zero",
-        "repeat",
-        "mirror",
-        "hold",
-        "zero",
-        "repeat",
-        "mirror",
-        "hold",
-        "zero",
-        "repeat",
-        "mirror",
-        "nearest",
-        "linear"
-      ],
-      "menuLabels": [
-        "Hold",
-        "Zero",
-        "Repeat",
-        "Mirror",
-        "Hold",
-        "Zero",
-        "Repeat",
-        "Mirror",
-        "Hold",
-        "Zero",
-        "Repeat",
-        "Mirror",
-        "Nearest Pixel",
-        "Interpolate Pixels"
-      ]
-    },
-    {
-      "name": "Array",
-      "parName": "array",
-      "label": "Array",
-      "type": "Sequence",
-      "description": "Start of Sequential Parameter Blocks for array uniforms.",
-      "isReadOnly": false,
-      "menuItems": [
-        "float",
-        "vec2",
-        "vec3",
-        "vec4",
-        "uniformarray",
-        "texturebuffer"
-      ],
-      "menuLabels": [
-        "float",
-        "vec2",
-        "vec3",
-        "vec4",
-        "Uniform Array",
-        "Texture Buffer"
-      ]
-    },
-    {
-      "name": "Matrix",
-      "parName": "matrix",
-      "label": "Matrix",
-      "type": "Sequence",
-      "description": "Start of Sequential Parameter Blocks of matrix uniforms.",
-      "isReadOnly": false
-    },
-    {
-      "name": "Temp Buffer",
-      "parName": "tempbuffer",
-      "label": "Temp Buffer",
-      "type": "Sequence",
-      "description": "Start of Sequential Parameter Blocks forTemporary buffers used to pass information to the shader as uniforms.",
-      "isReadOnly": false
-    },
-    {
-      "name": "Constant",
-      "parName": "const",
-      "label": "Constant",
-      "type": "Sequence",
-      "description": "Start of Sequential Parameter Blocks for Specialization Constants.",
-      "isReadOnly": false
-    },
-    {
-      "name": "Buffer",
-      "parName": "buffer",
-      "label": "Buffer",
-      "type": "Sequence",
-      "description": "Start of Sequential Parameter Blocks for POP attribute buffers.",
-      "isReadOnly": false,
+      "sequence": "attr",
       "menuItems": [
         "point",
         "vertex",
@@ -374,6 +182,648 @@
         "Vertex",
         "Primitive"
       ]
+    },
+    {
+      "name": "New Attribute Name",
+      "parName": "attr0name",
+      "label": "New Attribute Name",
+      "type": "Menu",
+      "page": "Create Attributes",
+      "description": "Choose to create a predefined attribute or a custom attribute.",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "menuItems": [
+        "attr0name",
+        "attr0customname"
+      ],
+      "menuLabels": [
+        "New Attribute Name",
+        "Custom Name"
+      ]
+    },
+    {
+      "name": "New Attribute Type",
+      "parName": "attr0type",
+      "label": "New Attribute Type",
+      "type": "Menu",
+      "page": "Create Attributes",
+      "description": "Determines the type.",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "menuItems": [
+        "attr0type",
+        "attr0numcomps"
+      ],
+      "menuLabels": [
+        "New Attribute Type",
+        "New Attribute Number of Components"
+      ]
+    },
+    {
+      "name": "Array",
+      "parName": "attr0isarray",
+      "label": "Array",
+      "type": "Toggle",
+      "page": "Create Attributes",
+      "description": "Attribute is an array, for example 5 float3 values is an array of size 5.",
+      "isReadOnly": false,
+      "sequence": "attr"
+    },
+    {
+      "name": "Array Size",
+      "parName": "attr0arraysize",
+      "label": "Array Size",
+      "type": "Int",
+      "page": "Create Attributes",
+      "description": "Array Size of the new attribute.",
+      "isReadOnly": false,
+      "sequence": "attr"
+    },
+    {
+      "name": "Matrix Attribute",
+      "parName": "matattr",
+      "label": "Matrix Attribute",
+      "type": "Sequence",
+      "page": "Create Attributes",
+      "description": "Start of Sequential Parameter Blocks to create new matrix attributes.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Matrix Attribute Class",
+      "parName": "matattr0class",
+      "label": "Matrix Attribute Class",
+      "type": "Menu",
+      "page": "Create Attributes",
+      "description": "Determines the attribute class where the matrix attribute can be created.",
+      "isReadOnly": false,
+      "sequence": "matattr",
+      "menuItems": [
+        "point",
+        "vertex",
+        "primitive"
+      ],
+      "menuLabels": [
+        "Point",
+        "Vertex",
+        "Primitive"
+      ]
+    },
+    {
+      "name": "Custom Matrix Name",
+      "parName": "matattr0name",
+      "label": "Custom Matrix Name",
+      "type": "Str",
+      "page": "Create Attributes",
+      "description": "Determines the new matrix attribute name.",
+      "isReadOnly": false,
+      "sequence": "matattr"
+    },
+    {
+      "name": "Rows",
+      "parName": "matattr0numrows",
+      "label": "Rows",
+      "type": "Int",
+      "page": "Create Attributes",
+      "description": "Number of rows in the matrix - 2, 3 or 4.",
+      "isReadOnly": false,
+      "sequence": "matattr"
+    },
+    {
+      "name": "Columns",
+      "parName": "matattr0numcols",
+      "label": "Columns",
+      "type": "Int",
+      "page": "Create Attributes",
+      "description": "Number of columns in the matrix - 2, 3 or 4.",
+      "isReadOnly": false,
+      "sequence": "matattr"
+    },
+    {
+      "name": "Array",
+      "parName": "matattr0isarray",
+      "label": "Array",
+      "type": "Toggle",
+      "page": "Create Attributes",
+      "description": "Attribute is an array, for example 5 float3 values is an array of size 5.",
+      "isReadOnly": false,
+      "sequence": "matattr"
+    },
+    {
+      "name": "Array Size",
+      "parName": "matattr0arraysize",
+      "label": "Array Size",
+      "type": "Int",
+      "page": "Create Attributes",
+      "description": "Nunber of elements in the array of matrices.",
+      "isReadOnly": false,
+      "sequence": "matattr"
+    },
+    {
+      "name": "Qualifier",
+      "parName": "matattr0qualifier",
+      "label": "Qualifier",
+      "type": "Menu",
+      "page": "Create Attributes",
+      "description": "Additional detail on how the attribute should be interpreted.",
+      "isReadOnly": false,
+      "sequence": "matattr",
+      "menuItems": [
+        "none",
+        "transformMatrix"
+      ],
+      "menuLabels": [
+        "None",
+        "Transform Matrix"
+      ]
+    },
+    {
+      "name": "Pre-Multiply RGB by Alpha",
+      "parName": "premultcolor",
+      "label": "Pre-Multiply RGB by Alpha",
+      "type": "Toggle",
+      "page": "Colors",
+      "description": "Enable RGB values pre-multiplication with the Alpha.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Color",
+      "parName": "color",
+      "label": "Color",
+      "type": "Sequence",
+      "page": "Colors",
+      "description": "Start of Sequential Parameter Blocks for color uniforms.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "color0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Colors",
+      "description": "The name of the color uniform.",
+      "isReadOnly": false,
+      "sequence": "color"
+    },
+    {
+      "name": "RGB",
+      "parName": "color0rgb",
+      "label": "RGB",
+      "type": "RGBA",
+      "page": "Colors",
+      "description": "RGB Color.",
+      "isReadOnly": false,
+      "sequence": "color",
+      "components": [
+        "color0rgbr",
+        "color0rgbg",
+        "color0rgbb"
+      ]
+    },
+    {
+      "name": "Alpha",
+      "parName": "color0alpha",
+      "label": "Alpha",
+      "type": "Float",
+      "page": "Colors",
+      "description": "Alpha value.",
+      "isReadOnly": false,
+      "sequence": "color"
+    },
+    {
+      "name": "Vector",
+      "parName": "vec",
+      "label": "Vector",
+      "type": "Sequence",
+      "page": "Vectors",
+      "description": "Start of Sequential Parameter Blocks to define uniform variables.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "vec0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Vectors",
+      "description": "The name of the vector uniform.",
+      "isReadOnly": false,
+      "sequence": "vec"
+    },
+    {
+      "name": "Type",
+      "parName": "vec0type",
+      "label": "Type",
+      "type": "Menu",
+      "page": "Vectors",
+      "description": "The number of components for the array.",
+      "isReadOnly": false,
+      "sequence": "vec",
+      "menuItems": [
+        "float",
+        "vec2",
+        "vec3",
+        "vec4",
+        "double",
+        "dvec2",
+        "dvec3",
+        "dvec4",
+        "int",
+        "ivec2",
+        "ivec3",
+        "ivec4",
+        "uint",
+        "uvec2",
+        "uvec3",
+        "uvec4"
+      ],
+      "menuLabels": [
+        "float",
+        "vec2",
+        "vec3",
+        "vec4",
+        "double",
+        "dvec2",
+        "dvec3",
+        "dvec4",
+        "int",
+        "ivec2",
+        "ivec3",
+        "ivec4",
+        "uint",
+        "uvec2",
+        "uvec3",
+        "uvec4"
+      ]
+    },
+    {
+      "name": "Value",
+      "parName": "vec0value",
+      "label": "Value",
+      "type": "XYZW",
+      "page": "Vectors",
+      "description": "Vector value.",
+      "isReadOnly": false,
+      "sequence": "vec",
+      "components": [
+        "vec0valuex",
+        "vec0valuey",
+        "vec0valuez",
+        "vec0valuew"
+      ]
+    },
+    {
+      "name": "Sampler",
+      "parName": "sampler",
+      "label": "Sampler",
+      "type": "Sequence",
+      "page": "Samplers",
+      "description": "Start of Sequential Parameter Blocks for Samplers to read from the shader.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "sampler0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Samplers",
+      "description": "The name of the sampler uniform.",
+      "isReadOnly": false,
+      "sequence": "sampler"
+    },
+    {
+      "name": "TOP",
+      "parName": "sampler0top",
+      "label": "TOP",
+      "type": "TOP",
+      "page": "Samplers",
+      "description": "Sets reference to a TOP to sample.",
+      "isReadOnly": false,
+      "sequence": "sampler"
+    },
+    {
+      "name": "Extend U",
+      "parName": "sampler0extendu",
+      "label": "Extend U",
+      "type": "Menu",
+      "page": "Samplers",
+      "description": "Controls what is returned from the texture sampling functions when the U texture coordinates are outside [0-1] range.",
+      "isReadOnly": false,
+      "sequence": "sampler0top",
+      "menuItems": [
+        "hold",
+        "zero",
+        "repeat",
+        "mirror"
+      ],
+      "menuLabels": [
+        "Hold",
+        "Zero",
+        "Repeat",
+        "Mirror"
+      ]
+    },
+    {
+      "name": "Extend V",
+      "parName": "sampler0extendv",
+      "label": "Extend V",
+      "type": "Menu",
+      "page": "Samplers",
+      "description": "Controls what is returned from the texture sampling functions when the V texture coordinates are outside [0-1] range.",
+      "isReadOnly": false,
+      "sequence": "sampler0top",
+      "menuItems": [
+        "hold",
+        "zero",
+        "repeat",
+        "mirror"
+      ],
+      "menuLabels": [
+        "Hold",
+        "Zero",
+        "Repeat",
+        "Mirror"
+      ]
+    },
+    {
+      "name": "Extend W",
+      "parName": "sampler0extendw",
+      "label": "Extend W",
+      "type": "Menu",
+      "page": "Samplers",
+      "description": "Controls what is returned from the texture sampling functions when the W texture coordinates are outside [0-1] range.",
+      "isReadOnly": false,
+      "sequence": "sampler0top",
+      "menuItems": [
+        "hold",
+        "zero",
+        "repeat",
+        "mirror"
+      ],
+      "menuLabels": [
+        "Hold",
+        "Zero",
+        "Repeat",
+        "Mirror"
+      ]
+    },
+    {
+      "name": "Filter",
+      "parName": "sampler0filter",
+      "label": "Filter",
+      "type": "Menu",
+      "page": "Samplers",
+      "description": "Controls the pixel filtering on the input image of the TOP.",
+      "isReadOnly": false,
+      "sequence": "sampler0top",
+      "menuItems": [
+        "nearest",
+        "linear"
+      ],
+      "menuLabels": [
+        "Nearest Pixel",
+        "Interpolate Pixels"
+      ]
+    },
+    {
+      "name": "Array",
+      "parName": "array",
+      "label": "Array",
+      "type": "Sequence",
+      "page": "Arrays",
+      "description": "Start of Sequential Parameter Blocks for array uniforms.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "array0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Arrays",
+      "description": "The name of the array uniform.",
+      "isReadOnly": false,
+      "sequence": "array"
+    },
+    {
+      "name": "Type",
+      "parName": "array0type",
+      "label": "Type",
+      "type": "Menu",
+      "page": "Arrays",
+      "description": "The number of components for the array.",
+      "isReadOnly": false,
+      "sequence": "array",
+      "menuItems": [
+        "float",
+        "vec2",
+        "vec3",
+        "vec4"
+      ],
+      "menuLabels": [
+        "float",
+        "vec2",
+        "vec3",
+        "vec4"
+      ]
+    },
+    {
+      "name": "CHOP",
+      "parName": "array0chop",
+      "label": "CHOP",
+      "type": "CHOP",
+      "page": "Arrays",
+      "description": "The CHOP for the current uniform.",
+      "isReadOnly": false,
+      "sequence": "array"
+    },
+    {
+      "name": "Array Type",
+      "parName": "array0arraytype",
+      "label": "Array Type",
+      "type": "Menu",
+      "page": "Arrays",
+      "description": "The type of uniform array, array or sampler.",
+      "isReadOnly": false,
+      "sequence": "array",
+      "menuItems": [
+        "uniformarray",
+        "texturebuffer"
+      ],
+      "menuLabels": [
+        "Uniform Array",
+        "Texture Buffer"
+      ]
+    },
+    {
+      "name": "Matrix",
+      "parName": "matrix",
+      "label": "Matrix",
+      "type": "Sequence",
+      "page": "Matrices",
+      "description": "Start of Sequential Parameter Blocks of matrix uniforms.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "matrix0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Matrices",
+      "description": "The name of the matrix uniform.",
+      "isReadOnly": false,
+      "sequence": "matrix"
+    },
+    {
+      "name": "Matrix",
+      "parName": "matrix0value",
+      "label": "Matrix",
+      "type": "CHOP",
+      "page": "Matrices",
+      "description": "Sets a reference to a matrix to pass to the shader.",
+      "isReadOnly": false,
+      "sequence": "matrix"
+    },
+    {
+      "name": "Temp Buffer",
+      "parName": "tempbuffer",
+      "label": "Temp Buffer",
+      "type": "Sequence",
+      "page": "Temp Buffers",
+      "description": "Start of Sequential Parameter Blocks forTemporary buffers used to pass information to the shader as uniforms.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "tempbuffer0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Temp Buffers",
+      "description": "The name of the temporary buffer.",
+      "isReadOnly": false,
+      "sequence": "tempbuffer"
+    },
+    {
+      "name": "Initial Value",
+      "parName": "tempbuffer0initval",
+      "label": "Initial Value",
+      "type": "Int",
+      "page": "Temp Buffers",
+      "description": "Initial value for the current temporary buffer.",
+      "isReadOnly": false,
+      "sequence": "tempbuffer"
+    },
+    {
+      "name": "Constant",
+      "parName": "const",
+      "label": "Constant",
+      "type": "Sequence",
+      "page": "Constants",
+      "description": "Start of Sequential Parameter Blocks for Specialization Constants.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "const0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Constants",
+      "description": "The name of the constant.",
+      "isReadOnly": false,
+      "sequence": "const"
+    },
+    {
+      "name": "Value",
+      "parName": "const0value",
+      "label": "Value",
+      "type": "Float",
+      "page": "Constants",
+      "description": "Constant value.",
+      "isReadOnly": false,
+      "sequence": "const"
+    },
+    {
+      "name": "Buffer",
+      "parName": "buffer",
+      "label": "Buffer",
+      "type": "Sequence",
+      "page": "POP Buffers",
+      "description": "Start of Sequential Parameter Blocks for POP attribute buffers.",
+      "isReadOnly": false
+    },
+    {
+      "name": "POP",
+      "parName": "buffer0pop",
+      "label": "POP",
+      "type": "POP",
+      "page": "POP Buffers",
+      "description": "POP to select the attribute from.",
+      "isReadOnly": false,
+      "sequence": "buffer"
+    },
+    {
+      "name": "Attribute Class",
+      "parName": "buffer0attrclass",
+      "label": "Attribute Class",
+      "type": "Menu",
+      "page": "POP Buffers",
+      "description": "Attribute class for the attribute for the current buffer block.",
+      "isReadOnly": false,
+      "sequence": "buffer",
+      "menuItems": [
+        "point",
+        "vertex",
+        "primitive"
+      ],
+      "menuLabels": [
+        "Point",
+        "Vertex",
+        "Primitive"
+      ]
+    },
+    {
+      "name": "Attribute",
+      "parName": "buffer0attr",
+      "label": "Attribute",
+      "type": "StrMenu",
+      "page": "POP Buffers",
+      "description": "Name of attribute for current buffer block.",
+      "isReadOnly": false,
+      "sequence": "buffer"
+    },
+    {
+      "name": "Name",
+      "parName": "buffer0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "POP Buffers",
+      "description": "Name to be used in the shader for the POP attribute buffer.",
+      "isReadOnly": false,
+      "sequence": "buffer"
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -393,13 +843,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=GLSL_Copy_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live GLSL_Copy_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=GLSL_Copy_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

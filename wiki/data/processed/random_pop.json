@@ -3,13 +3,14 @@
   "id": "random_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Random POP takes its input and either (1) generates a new attribute containing random values, or (2) sets, adds or multiplies an existing attribute by a random value for each point. The random values can be applied to point, vertex or primitive attributes. By default, the random values are uniformly distributed between 0 and 1, but there is a variety of alternate distributions controlled with the Type menu. These include Gaussian (also known as Normal) distribution (where most points are near the center of the range), two values randomly chosen with a fraction probability of each (Two Values), a random Direction vector (within a certain cone angle) which always has length of 1, random float3 vectors within a unit Sphere, and Exponential which is an exponential dropoff above 0 separately in each axis. The random values can be generated within a specified range (Value A and Value B), and then optionally clamped between two values. There is an option to generate 2 or more points for every input point to increase the density of points around the source points. (Extra Points per Source Point) The random values can also be restricted to certain point, vertex or primitive Groups. Tip: You can get random distributions radially around a point by using the [[Projection POP]] by generating random numbers in polar space and converting to Cartesian. '''Per-point mapping of parameters''' - The Random POP has a Map page, which allows every point to get a different value for Amplitude, Offset, Exponent, Period, Value A and B and other parameters. In this mechanism, a separate attribute in the input contains values that override (or add to / multiply by) the parameter value. See [[Mapping POP Attributes to Parameters]]. See also [[Point Generator POP]], [[Noise POP]]",
+  "description": "The Random POP takes its input and either (1) generates a new attribute containing random values, or (2) sets, adds or multiplies an existing attribute by a random value for each point. The random values can be applied to point, vertex or primitive attributes. By default, the random values are uniformly distributed between 0 and 1, but there is a variety of alternate distributions controlled with the Type menu. These include Gaussian (also known as Normal) distribution (where most points are near the center of the range), two values randomly chosen with a fraction probability of each (Two Values), a random Direction vector (within a certain cone angle) which always has length of 1, random float3 vectors within a unit Sphere, and Exponential which is an exponential dropoff above 0 separately in each axis. The random values can be generated within a specified range (Value A and Value B), and then optionally clamped between two values. There is an option to generate 2 or more points for every input point to increase the density of points around the source points. (Extra Points per Source Point) The random values can also be restricted to certain point, vertex or primitive Groups. Tip: You can get random distributions radially around a point by using the Projection POP by generating random numbers in polar space and converting to Cartesian. Per-point mapping of parameters - The Random POP has a Map page, which allows every point to get a different value for Amplitude, Offset, Exponent, Period, Value A and B and other parameters. In this mechanism, a separate attribute in the input contains values that override (or add to / multiply by) the parameter value. See Mapping POP Attributes to Parameters. See also Point Generator POP, Noise POP",
   "parameters": [
     {
       "name": "Extra Points per Source Point",
       "parName": "extrapts",
       "label": "Extra Points per Source Point",
       "type": "Int",
+      "page": "Random",
       "description": "Determines how many additional random points are generated per input point.",
       "isReadOnly": false
     },
@@ -18,6 +19,7 @@
       "parName": "type",
       "label": "Type",
       "type": "Menu",
+      "page": "Random",
       "description": "Determines the random type.",
       "isReadOnly": false,
       "menuItems": [
@@ -56,6 +58,7 @@
       "parName": "chop",
       "label": "CHOP",
       "type": "CHOP",
+      "page": "Random",
       "description": "When the distribution type is Custom Ramp, the CHOP to use for the custom ramp.",
       "isReadOnly": false
     },
@@ -64,6 +67,7 @@
       "parName": "randomsize",
       "label": "Random Size",
       "type": "Menu",
+      "page": "Random",
       "description": "Number of random components.",
       "isReadOnly": false,
       "menuItems": [
@@ -84,6 +88,7 @@
       "parName": "seed",
       "label": "Seed",
       "type": "Float",
+      "page": "Random",
       "description": "Numerical value that initializes the randomization.",
       "isReadOnly": false
     },
@@ -92,6 +97,7 @@
       "parName": "parsize",
       "label": "Parameter Size",
       "type": "Menu",
+      "page": "Random",
       "description": "Number of independent configurable parameter values.",
       "isReadOnly": false,
       "menuItems": [
@@ -112,6 +118,7 @@
       "parName": "amp",
       "label": "Amplitude",
       "type": "Float",
+      "page": "Random",
       "description": "For certain types of random values, the random values amplitude (a scale on the values output).",
       "isReadOnly": false
     },
@@ -120,6 +127,7 @@
       "parName": "exp",
       "label": "Exponent",
       "type": "Float",
+      "page": "Random",
       "description": "Sets the exponent. The internal value is raised by the power of the exponent",
       "isReadOnly": false
     },
@@ -128,6 +136,7 @@
       "parName": "offset",
       "label": "Offset",
       "type": "Float",
+      "page": "Random",
       "description": "Adds an offset to the resulting value.",
       "isReadOnly": false
     },
@@ -136,6 +145,7 @@
       "parName": "valuea",
       "label": "Value A",
       "type": "Float",
+      "page": "Random",
       "description": "One of two values determining the random numbers that are output.",
       "isReadOnly": false
     },
@@ -144,6 +154,7 @@
       "parName": "valueb",
       "label": "Value B",
       "type": "Float",
+      "page": "Random",
       "description": "One of two values determining the random numbers that are output.",
       "isReadOnly": false
     },
@@ -152,6 +163,7 @@
       "parName": "valuebproba",
       "label": "Value B Probability",
       "type": "Float",
+      "page": "Random",
       "description": "The probability that the numbers will be biased toward value B vs A.",
       "isReadOnly": false
     },
@@ -160,6 +172,7 @@
       "parName": "clamp",
       "label": "Clamp Value",
       "type": "Toggle",
+      "page": "Random",
       "description": "Whether to clamp the output value between a minimum and a maximum.",
       "isReadOnly": false
     },
@@ -168,6 +181,7 @@
       "parName": "minval",
       "label": "Clamp Min",
       "type": "Float",
+      "page": "Random",
       "description": "Minimum output value.",
       "isReadOnly": false
     },
@@ -176,6 +190,7 @@
       "parName": "maxval",
       "label": "Clamp Max",
       "type": "Float",
+      "page": "Random",
       "description": "Maximum output value.",
       "isReadOnly": false
     },
@@ -184,17 +199,13 @@
       "parName": "conedir",
       "label": "Cone Direction",
       "type": "XYZW",
+      "page": "Random",
       "description": "When random distribution is direction, specifies the cone direction.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "conedirx",
         "conediry",
         "conedirz"
-      ],
-      "menuLabels": [
-        "Cone Direction",
-        "Cone Direction",
-        "Cone Direction"
       ]
     },
     {
@@ -202,6 +213,7 @@
       "parName": "coneangle",
       "label": "Cone Angle",
       "type": "Float",
+      "page": "Random",
       "description": "When random distribution is direction, specifies the cone angle around the cone direction.",
       "isReadOnly": false
     },
@@ -210,6 +222,7 @@
       "parName": "combineop",
       "label": "Combine Operation",
       "type": "Menu",
+      "page": "Random",
       "description": "Specify how to combine the output value with the combine attribute value.",
       "isReadOnly": false,
       "menuItems": [
@@ -230,6 +243,7 @@
       "parName": "combineattrscope",
       "label": "Combine Attribute Scope",
       "type": "StrMenu",
+      "page": "Random",
       "description": "Input attribute scope for the combine operation.",
       "isReadOnly": false
     },
@@ -238,6 +252,7 @@
       "parName": "outputattrscope",
       "label": "Output Attribute Scope",
       "type": "StrMenu",
+      "page": "Random",
       "description": "Name of attribute to output (can choose components of attribute), can choose from menu.",
       "isReadOnly": false,
       "menuItems": [
@@ -264,6 +279,7 @@
       "parName": "overrideautoattr",
       "label": "Override Automatic Attribute",
       "type": "Toggle",
+      "page": "Random",
       "description": "Whether to override the kind of attribute automatically created based on the POP input and parameters. Allows to specify manually the type and number of components of the new attribute.",
       "isReadOnly": false
     },
@@ -272,6 +288,7 @@
       "parName": "attrtype",
       "label": "Attribute Type",
       "type": "Menu",
+      "page": "Random",
       "description": "The output attribute's data type, default float.",
       "isReadOnly": false,
       "menuItems": [
@@ -300,6 +317,7 @@
       "parName": "attrnumcomps",
       "label": "Components",
       "type": "Menu",
+      "page": "Random",
       "description": "The number of components in the new custom attribute.",
       "isReadOnly": false,
       "menuItems": [
@@ -320,19 +338,14 @@
       "parName": "attrdefaultval",
       "label": "Default Value",
       "type": "Float",
+      "page": "Random",
       "description": "Default values of the output attribute components if they cannot be computed.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "attrdefaultval0",
         "attrdefaultval1",
         "attrdefaultval2",
         "attrdefaultval3"
-      ],
-      "menuLabels": [
-        "Default Value",
-        "Default Value",
-        "Default Value",
-        "Default Value"
       ]
     },
     {
@@ -340,6 +353,7 @@
       "parName": "attrclass",
       "label": "Attribute Class",
       "type": "Menu",
+      "page": "Random",
       "description": "Makes the POP operate on point attributes, vertex attributes or primitive attributes where applicable.",
       "isReadOnly": false,
       "menuItems": [
@@ -358,6 +372,7 @@
       "parName": "group",
       "label": "Group",
       "type": "StrMenu",
+      "page": "Random",
       "description": "If there are input groups, specifying a group name in this field will cause this POP to act only upon the group specified.",
       "isReadOnly": false
     },
@@ -366,6 +381,7 @@
       "parName": "computenormals",
       "label": "Compute Point Normals",
       "type": "Toggle",
+      "page": "Random",
       "description": "Whether to compute point normals as a post operation.",
       "isReadOnly": false
     },
@@ -374,8 +390,39 @@
       "parName": "map",
       "label": "Mapping",
       "type": "Sequence",
+      "page": "Map",
       "description": "Start of Sequential Parameter Blocks for attribute-to-parameter mapping.",
+      "isReadOnly": false
+    },
+    {
+      "name": "OP",
+      "parName": "map0op",
+      "label": "OP",
+      "type": "POP",
+      "page": "Map",
+      "description": "Source OP for parameter mapping. The default of _in0 means the input POP.",
       "isReadOnly": false,
+      "sequence": "map"
+    },
+    {
+      "name": "Element",
+      "parName": "map0element",
+      "label": "Element",
+      "type": "StrMenu",
+      "page": "Map",
+      "description": "The attribute (or component of an attribute) that will be mapped to a parameter per-point.",
+      "isReadOnly": false,
+      "sequence": "map"
+    },
+    {
+      "name": "Target Parameter",
+      "parName": "map0parm",
+      "label": "Target Parameter",
+      "type": "StrMenu",
+      "page": "Map",
+      "description": "Parameter on the current POP that will be mapped from the Element (the attribute).",
+      "isReadOnly": false,
+      "sequence": "map",
       "menuItems": [
         "amp",
         "exp",
@@ -390,10 +437,7 @@
         "conedirx",
         "conediry",
         "conedirz",
-        "coneangle",
-        "set",
-        "mult",
-        "add"
+        "coneangle"
       ],
       "menuLabels": [
         "amp (Amplitude)",
@@ -409,11 +453,55 @@
         "conedirx",
         "conediry",
         "conedirz",
-        "coneangle (Cone Angle)",
+        "coneangle (Cone Angle)"
+      ]
+    },
+    {
+      "name": "Combine Operation",
+      "parName": "map0combineop",
+      "label": "Combine Operation",
+      "type": "Menu",
+      "page": "Map",
+      "description": "Combine operation for attribute value with parameter value.",
+      "isReadOnly": false,
+      "sequence": "map",
+      "menuItems": [
+        "set",
+        "mult",
+        "add"
+      ],
+      "menuLabels": [
         "Set",
         "Multiply",
         "Add"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -433,13 +521,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Random_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Random_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Random_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

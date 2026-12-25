@@ -1,687 +1,233 @@
 {
   "className": "TOP",
   "displayName": "TOP Class",
-  "description": "A TOP describes a reference to a TOP operator.",
   "category": "Operator",
-  "fileName": "TOP_Class.htm",
+  "description": "A TOP describes a reference to a TOP operator.",
+  "inherits": "OP",
   "members": [
     {
       "name": "width",
-      "id": "content",
       "returnType": "int",
       "readOnly": true,
-      "description": ""
+      "description": "Texture width, measured in pixels. This value updates independently of time dependent texture content."
+    },
+    {
+      "name": "height",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "Texture height, measured in pixels. This value updates independently of time dependent texture content."
+    },
+    {
+      "name": "aspect",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "Texture aspect ratio, width divided by height. This value updates independently of time dependent texture content."
+    },
+    {
+      "name": "aspectWidth",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "Texture aspect ratio, width. This value updates independently of time dependent texture content."
+    },
+    {
+      "name": "aspectHeight",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "Texture aspect ratio, height. TThis value updates independently of time dependent texture content."
+    },
+    {
+      "name": "depth",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "Texture depth, when using a 3 dimensional texture."
+    },
+    {
+      "name": "gpuMemory",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The amount of GPU memory this TOP is using, in bytes."
+    },
+    {
+      "name": "curPass",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The current cooking pass iteration, beginning at 0. The total can be set with the 'Passes' parameter on the operator's common page."
+    },
+    {
+      "name": "isTOP",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if the operators is a TOP."
+    },
+    {
+      "name": "newestSliceWOffset",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "When a Texture3D TOP fills it's contents, it keeps track of the newest slice it's filled so texturing can be offset this so a '0' coordinate results in the first slice. This member give you access to this value."
+    },
+    {
+      "name": "pixelFormat",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Returns the pixel Format of the TOP. The returned string format resembles the pixel format on the operator's common page. This value is only useful for display purposes, not for python handling or interacting with parms. For the latter, use `pixelFormatName`."
+    },
+    {
+      "name": "pixelFormatName",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Returns the menuName corresponding to the pixel format of the TOP. This value should be used for all python handling, interacting with parameters etc, not the value returned by `pixelFormat`. The latter should only be used for display purposes."
     }
   ],
   "methods": [
     {
       "name": "sample",
+      "signature": "sample(x=None,y=None,z=None,u=None,v=None,w=None)",
+      "returns": "Tuple[float, float, float, float]",
       "parameters": [
         {
           "name": "x=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) The horizontal pixel coordinate to be sampled."
         },
         {
           "name": "y=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) The vertical pixel coordinate to be sampled."
         },
         {
           "name": "z=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) The depth pixel coordinate to be sampled. Available in builds 2022.23800 and later."
         },
         {
           "name": "u=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) The normalized horizontal coordinate to be sampled."
         },
         {
           "name": "v=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) The normalized vertical coordinate to be sampled."
         },
         {
           "name": "w=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) The normalized depth pixel coordinate to be sampled. Available in builds 2022.23800 and later."
         }
       ],
-      "returns": "Tuple[float, float, float, float] :",
-      "signature": "sample(x=None,y=None,z=None,u=None,v=None,w=None)"
+      "description": "Returns a 4-tuple representing the color value at the specified texture location. One horizontal and one vertical component must be specified. Note that this is a very expensive operation currently. It will always stall the graphics pipeline if the TOP is currently queued to get updated, and then downloads the entire texture (not just the requested pixel). Use this for debugging and non-realtime workflows only.",
+      "examples": [
+        "r = n.sample(x=25,y=100)[0]   #The red component at pixel 25,100.\ng = n.sample(u=0.5,v=0.5)[1]  #The green component at the central location.\nb = n.sample(x=25,v=0.5)[2]  #The blue 25 pixels across, and half way down."
+      ]
     },
     {
       "name": "numpyArray",
+      "signature": "numpyArray(delayed=False, writable=False)",
+      "returns": "numpy.ndarray",
       "parameters": [
         {
           "name": "delayed=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If set to True, the download results will be delayed until the next call to numpyArray(), avoiding stalling the GPU waiting for the result immediately. This is useful to avoid long stalls that occur if immediately asking for the result. Each call with return the image that was 'current' on the previous call to numpyArray(). None will be returned if there isn't a result available. You should always check the return value against None to make sure you have a result. Call numpyArray() again, ideally on the next frame or later, to get the result. If you always need a result, you can call numpyArray() a second time in the event None is returned on the first call."
         },
         {
           "name": "writable=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If set to True, the memory in the numpy array will be allocated in such a way that writes to it arn't slow. By default the memory the numpy array holds can be allocated in such a way that is very slow to write to. Note that in either case, writing to the numpy array will *not* change the data in the TOP."
         }
       ],
-      "returns": "numpy.ndarray :",
-      "signature": "numpyArray(delayed=False, writable=False)"
+      "description": "Returns the TOP image as a Python NumPy array. Note that since NumPy arrays are referenced by line first, pixels are addressed as [h, w]. Currently data will always be in floating point, regardless of what the texture data format is on the GPU."
     },
     {
       "name": "save",
+      "signature": "save(filepath, asynchronous=False, createFolders=False, quality=1.0, metadata=[])",
+      "returns": "FileSaveStatus",
       "parameters": [
         {
           "name": "filepath",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) The path and filename to save to. If not given then a default filename will be used, and the file will be saved in the `project.folder` folder."
         },
         {
           "name": "asynchronous=False",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "createFolders=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If True, folders listed in the path that don't exist will be created."
         },
         {
           "name": "quality=1.0",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Specify the compression quality used. Values range from 0 (lowest quality, small size) to 1 (best quality, largest size)."
         },
         {
           "name": "metadata=[]",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) A list of string pairs that will be inserted into the file's metadata section. Any type of list structure is supported (dictionary, tuple, etc) as long as each metadata item has two entries (key & value)."
         }
       ],
-      "returns": "str :",
-      "signature": "save(filepath, asynchronous=False, createFolders=False, quality=1.0, metadata=[])"
+      "description": "Saves the image to the file system. Support file formats are: `.tif`, `.tiff`, `.jpg`, `.jpeg`, `.bmp`, `.png`, `.exr` and `.dds`. Returns a FileSaveStatus Class object that can be cast to a str to return filename and path used, and the `isCompleted()` member can be queried to check if file finished saving which is useful for asynchronous saving. *aysnchronous - (Keyword, Optional) If True, the save will occur in another thread. The file may not be done writing at the time this function returns.",
+      "examples": [
+        "name = n.save()   #save in default format with default name.\nn.save('picture.jpg')\nn.save('image.exr', metadata=[ (\"my_key\", \"my_value\"), (\"author_name\", \"derivative\") ] ); # save as .exr with custom metadata\n\na = n.save('picture2.jpg', asynchronous=True) #save asynchronously\na.isCompleted() #query if the asynchronous file save completed"
+      ]
     },
     {
       "name": "saveByteArray",
+      "signature": "saveByteArray(filetype, quality=1.0, metadata=[])",
+      "returns": "bytearray",
       "parameters": [
         {
           "name": "filetype",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) A string specifying the file type to save as. If not given the default file type '.tiff' will be used. Just the suffix of the string is used to determine the file type. E.g '.tiff', 'file.tiff', 'C:/Files/file.tiff' will all work. Suffix must include the period."
         },
         {
           "name": "quality=1.0",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Specify the compression quality used. Values range from 0 (lowest quality, small size) to 1 (best quality, largest size)."
         },
         {
           "name": "metadata=[]",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) A list of string pairs that will be inserted into the file's metadata section. Any type of list structure is supported (dictionary, tuple, etc) as long as each metadata item has two entries (key & value)."
         }
       ],
-      "returns": "bytearray :",
-      "signature": "saveByteArray(filetype, quality=1.0, metadata=[])"
+      "description": "Saves the image to a bytearray object in the requested file format. Support file formats are: .tif, .tiff, .jpg, .jpeg, .bmp, .png, .exr and .dds. Returns the bytearray object. To get the raw image data use `numpyArray()` or `cudaArray()` instead.",
+      "examples": [
+        "arr = n.saveByteArray() # save in default format.\narr = n.saveByteArray('.jpg') # save as .jpg\narr = n.saveByteArray('.exr', metadata=[ (\"my_key\", \"my_value\"), (\"author_name\", \"derivative\") ] ); # save as .exr with custom metadata"
+      ]
     },
     {
       "name": "cudaMemory",
+      "signature": "cudaMemory(stream=None, pixelFormat=None)",
+      "returns": "CUDAMemory",
       "parameters": [
         {
           "name": "stream=None",
-          "type": "Any"
-        }
-      ],
-      "returns": "CUDAMemory :",
-      "signature": "cudaMemory(stream=None)"
-    },
-    {
-      "name": "op",
-      "parameters": [
-        {
-          "name": "pattern1",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Optional) A CUDA stream handle to synchronize the operation with. Any CUDA subsequent operations occurring on this stream will wait for this CUDA memory to be filled before executing their operation. If this is left as None, then the default CUDA stream will be used (which results in poor performance)."
         },
         {
-          "name": "pattern2...",
-          "type": "Any"
-        },
-        {
-          "name": "includeUtility=False",
-          "type": "Any"
+          "name": "pixelFormat=None",
+          "type": "Any",
+          "description": "(Keyword, Optional) Specify the pixel format in which the image data for the CUDA memory block is desired. Useful when colorspace settings force format for TOPs. The argument should be passed in as the pixel format menu name string, as returned by `.pixelFormatName`."
         }
       ],
-      "returns": "OP  or None ",
-      "signature": "op(pattern1, pattern2..., includeUtility=False)"
-    },
-    {
-      "name": "parent",
-      "parameters": [
-        {
-          "name": "n",
-          "type": "Any"
-        }
-      ],
-      "returns": "OP or None ",
-      "signature": "parent(n)"
-    },
-    {
-      "name": "pars",
-      "parameters": [
-        {
-          "name": "pattern",
-          "type": "Any"
-        }
-      ],
-      "returns": "list :",
-      "signature": "pars(pattern)"
-    },
-    {
-      "name": "cook",
-      "parameters": [
-        {
-          "name": "force=False",
-          "type": "Any"
-        },
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        },
-        {
-          "name": "includeUtility=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "cook(force=False, recurse=False, includeUtility=False)"
-    },
-    {
-      "name": "copyParameters",
-      "parameters": [
-        {
-          "name": "OP",
-          "type": "Any"
-        },
-        {
-          "name": "custom=True",
-          "type": "Any"
-        },
-        {
-          "name": "builtin=True",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "copyParameters( OP , custom=True, builtin=True)"
-    },
-    {
-      "name": "changeType",
-      "parameters": [
-        {
-          "name": "OPtype",
-          "type": "Any"
-        }
-      ],
-      "returns": "OP  :",
-      "signature": "changeType(OPtype)"
-    },
-    {
-      "name": "dependenciesTo",
-      "parameters": [
-        {
-          "name": "OP",
-          "type": "Any"
-        }
-      ],
-      "returns": "list :",
-      "signature": "dependenciesTo( OP )"
-    },
-    {
-      "name": "evalExpression",
-      "parameters": [
-        {
-          "name": "str",
-          "type": "Any"
-        }
-      ],
-      "returns": "value :",
-      "signature": "evalExpression(str)"
-    },
-    {
-      "name": "destroy",
-      "parameters": [],
-      "returns": "None :",
-      "signature": "destroy()"
-    },
-    {
-      "name": "var",
-      "parameters": [
-        {
-          "name": "name",
-          "type": "Any"
-        },
-        {
-          "name": "search=True",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "var(name, search=True)"
-    },
-    {
-      "name": "openMenu",
-      "parameters": [
-        {
-          "name": "x=None",
-          "type": "Any"
-        },
-        {
-          "name": "y=None",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "openMenu(x=None, y=None)"
-    },
-    {
-      "name": "relativePath",
-      "parameters": [
-        {
-          "name": "OP",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "relativePath( OP )"
-    },
-    {
-      "name": "setInputs",
-      "parameters": [
-        {
-          "name": "listOfOPs",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "setInputs(listOfOPs)"
-    },
-    {
-      "name": "shortcutPath",
-      "parameters": [
-        {
-          "name": "OP",
-          "type": "Any"
-        },
-        {
-          "name": "toParName=None",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "shortcutPath( OP , toParName=None)"
-    },
-    {
-      "name": "ops",
-      "parameters": [
-        {
-          "name": "pattern1",
-          "type": "Any"
-        },
-        {
-          "name": "pattern2..",
-          "type": "Any"
-        },
-        {
-          "name": "includeUtility=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "list of OPs :",
-      "signature": "ops(pattern1, pattern2.., includeUtility=False)"
-    },
-    {
-      "name": "resetPars",
-      "parameters": [
-        {
-          "name": "parNames='*'",
-          "type": "Any"
-        },
-        {
-          "name": "parGroupNames='*'",
-          "type": "Any"
-        },
-        {
-          "name": "pageNames='*'",
-          "type": "Any"
-        },
-        {
-          "name": "includeBuiltin=True",
-          "type": "Any"
-        },
-        {
-          "name": "includeCustom=True",
-          "type": "Any"
-        }
-      ],
-      "returns": "bool :",
-      "signature": "resetPars(parNames='*', parGroupNames='*', pageNames='*', includeBuiltin=True, includeCustom=True)"
-    },
-    {
-      "name": "addScriptError",
-      "parameters": [
-        {
-          "name": "msg",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "addScriptError(msg)"
-    },
-    {
-      "name": "addError",
-      "parameters": [
-        {
-          "name": "msg",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "addError(msg)"
-    },
-    {
-      "name": "addWarning",
-      "parameters": [
-        {
-          "name": "msg",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "addWarning(msg)"
-    },
-    {
-      "name": "errors",
-      "parameters": [
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "errors(recurse=False)"
-    },
-    {
-      "name": "warnings",
-      "parameters": [
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "warnings(recurse=False)"
-    },
-    {
-      "name": "scriptErrors",
-      "parameters": [
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "str :",
-      "signature": "scriptErrors(recurse=False)"
-    },
-    {
-      "name": "clearScriptErrors",
-      "parameters": [
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        },
-        {
-          "name": "error='*'",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "clearScriptErrors(recurse=False, error='*')"
-    },
-    {
-      "name": "childrenCPUMemory",
-      "parameters": [],
-      "returns": "int :",
-      "signature": "childrenCPUMemory()"
-    },
-    {
-      "name": "childrenGPUMemory",
-      "parameters": [],
-      "returns": "int :",
-      "signature": "childrenGPUMemory()"
-    },
-    {
-      "name": "resetNodeSize",
-      "parameters": [],
-      "returns": "None :",
-      "signature": "resetNodeSize()"
-    },
-    {
-      "name": "closeViewer",
-      "parameters": [
-        {
-          "name": "topMost=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "closeViewer(topMost=False)"
-    },
-    {
-      "name": "openViewer",
-      "parameters": [
-        {
-          "name": "unique=False",
-          "type": "Any"
-        },
-        {
-          "name": "borders=True",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "openViewer(unique=False, borders=True)"
-    },
-    {
-      "name": "resetViewer",
-      "parameters": [
-        {
-          "name": "recurse=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "resetViewer(recurse=False)"
-    },
-    {
-      "name": "openParameters",
-      "parameters": [],
-      "returns": "None :",
-      "signature": "openParameters()"
-    },
-    {
-      "name": "fetch",
-      "parameters": [
-        {
-          "name": "key",
-          "type": "Any"
-        },
-        {
-          "name": "default",
-          "type": "Any"
-        },
-        {
-          "name": "search=True",
-          "type": "Any"
-        },
-        {
-          "name": "storeDefault=False",
-          "type": "Any"
-        }
-      ],
-      "returns": "value :",
-      "signature": "fetch(key, default, search=True, storeDefault=False)"
-    },
-    {
-      "name": "fetchOwner",
-      "parameters": [
-        {
-          "name": "key",
-          "type": "Any"
-        }
-      ],
-      "returns": "OP  :",
-      "signature": "fetchOwner(key)"
-    },
-    {
-      "name": "store",
-      "parameters": [
-        {
-          "name": "key",
-          "type": "Any"
-        },
-        {
-          "name": "value",
-          "type": "Any"
-        }
-      ],
-      "returns": "value :",
-      "signature": "store(key, value)"
-    },
-    {
-      "name": "unstore",
-      "parameters": [
-        {
-          "name": "keys1",
-          "type": "Any"
-        },
-        {
-          "name": "keys2..",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "unstore(keys1, keys2..)"
-    },
-    {
-      "name": "storeStartupValue",
-      "parameters": [
-        {
-          "name": "key",
-          "type": "Any"
-        },
-        {
-          "name": "value",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "storeStartupValue(key, value)"
-    },
-    {
-      "name": "unstoreStartupValue",
-      "parameters": [
-        {
-          "name": "keys1",
-          "type": "Any"
-        },
-        {
-          "name": "keys2..",
-          "type": "Any"
-        }
-      ],
-      "returns": "None :",
-      "signature": "unstoreStartupValue(keys1, keys2..)"
-    },
-    {
-      "name": "__getstate__",
-      "parameters": [],
-      "returns": "dict :",
-      "signature": "__getstate__()"
-    },
-    {
-      "name": "__setstate__",
-      "parameters": [],
-      "returns": "dict :",
-      "signature": "__setstate__()"
-    },
-    {
-      "name": "includeUtility",
-      "parameters": [
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "if True, allow  Utility nodes  to be returned. If False, Utility nodes will be ignored.       b   =   op  (  'project1'  ) ",
-      "signature": "includeUtility(Optional)"
-    },
-    {
-      "name": "parNames",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Specify parameters by Par name. ",
-      "signature": "parNames(Keyword, Optional)"
-    },
-    {
-      "name": "parGroupNames",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Specify parameters by  ParGroup  name. ",
-      "signature": "parGroupNames(Keyword, Optional)"
-    },
-    {
-      "name": "pageNames",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Specify parameters by page name. ",
-      "signature": "pageNames(Keyword, Optional)"
-    },
-    {
-      "name": "includeBuiltin",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Include builtin parameters. ",
-      "signature": "includeBuiltin(Keyword, Optional)"
-    },
-    {
-      "name": "includeCustom",
-      "parameters": [
-        {
-          "name": "Keyword",
-          "type": "Any"
-        },
-        {
-          "name": "Optional",
-          "type": "Any"
-        }
-      ],
-      "returns": "Include custom parameters.       op  (  'player'  )  .  resetPars  (  includeBuiltin  =  False  )   # only reset custom ",
-      "signature": "includeCustom(Keyword, Optional)"
+      "description": "Copies the contents of the TOP to a newly allocated block of raw CUDA memory. The CUDA memory will be deallocated when the returned CUDAMemory object is deallocated. Ensure you keep a reference to the returned object around as long as you are using it."
     }
   ],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/TOP_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=TOP_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the TOP_Class wiki page",
+      "url": "https://docs.derivative.ca/TOP_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

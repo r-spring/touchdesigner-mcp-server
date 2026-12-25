@@ -1,18 +1,94 @@
 {
   "className": "License",
   "displayName": "License Class",
-  "description": "The License class describes a single instance of an installed license.  They can be accessed from the licenses object.",
   "category": "General",
-  "fileName": "License_Class.htm",
+  "description": "The License class describes a single instance of an installed license. They can be accessed from the licenses object.",
   "members": [
     {
       "name": "index",
-      "id": "content",
       "returnType": "int",
       "readOnly": true,
-      "description": ""
+      "description": "The license index in the list."
+    },
+    {
+      "name": "isEnabled",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if the license is locally enabled (That is, it has never been disabled)."
+    },
+    {
+      "name": "isRemotelyDisabled",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "True if the license has been remotely disabled."
+    },
+    {
+      "name": "key",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The key sequence."
+    },
+    {
+      "name": "remoteDisableDate",
+      "returnType": "tuple[int, int, int]",
+      "readOnly": true,
+      "description": "The date the license was remotely disabled, expressed as a tuple (year, month, day)."
+    },
+    {
+      "name": "status",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The numeric status code. Negative values indicate the license is not applicable to the current application. A value of zero indicates it does."
+    },
+    {
+      "name": "statusMessage",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "A description of the status code."
+    },
+    {
+      "name": "systemCode",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The system code associated with this license."
+    },
+    {
+      "name": "type",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The license type, e.g. some products being 'Pro', 'Non-Commercial', 'Commercial'. See also app.product in App Class"
+    },
+    {
+      "name": "updateExpiryDate",
+      "returnType": "tuple[int, int, int]",
+      "readOnly": true,
+      "description": "The date updates for this license expires, expressed as a tuple (year, month, day)."
+    },
+    {
+      "name": "version",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The numeric license version."
     }
   ],
-  "methods": [],
-  "enhanced": true
+  "methods": [
+    {
+      "name": "serverDisable",
+      "signature": "serverDisable()",
+      "returns": "None",
+      "parameters": [],
+      "description": "Disable this license. Use with caution!"
+    }
+  ],
+  "url": "https://docs.derivative.ca/License_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=License_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the License_Class wiki page",
+      "url": "https://docs.derivative.ca/License_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

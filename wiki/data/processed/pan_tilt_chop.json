@@ -4,7 +4,150 @@
   "category": "CHOP",
   "subcategory": "Experimental",
   "description": "Calculate pan/tilt rotation values for a series of pan/tilt platforms like moving head light fixtures. Values are calculated to minimize flipping and angular rotation frame by frame. Multiple rigs are calculated per CHOP. The first input is the realtive position of the target to the fixture either as tx, ty, tz channels or a full set of transform channels as output by the Object CHOP. The angles are calculated to point the platform towards the target. If multiple platforms each have their individual moving target, the pan/tilt can be calculated by calculating the transform between target and fixture using the Object CHOP's DAT table parameter.",
-  "parameters": [],
+  "parameters": [
+    {
+      "name": "Reset",
+      "parName": "reset",
+      "label": "Reset",
+      "type": "Toggle",
+      "page": "Pan/Tilt",
+      "description": "Discard current orientation of the rigs, and set their last known orientation to this value.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Reset Values",
+      "parName": "resetvals",
+      "label": "Reset Values",
+      "type": "Float",
+      "page": "Pan/Tilt",
+      "description": "The beginning rotation for each rig, expressed in degrees. The output orientation is based on this initial orientation, which may or may not be the same.",
+      "isReadOnly": false,
+      "components": [
+        "resetvals1",
+        "resetvals2"
+      ]
+    },
+    {
+      "name": "Clamp Pan",
+      "parName": "clamppan",
+      "label": "Clamp Pan",
+      "type": "Toggle",
+      "page": "Pan/Tilt",
+      "description": "Limit the pan value to a specific range.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Pan Range",
+      "parName": "panrange",
+      "label": "Pan Range",
+      "type": "Float",
+      "page": "Pan/Tilt",
+      "description": "The lower and upper angle limits for the pan. Expressed in degrees.",
+      "isReadOnly": false,
+      "components": [
+        "panrangemin",
+        "panrangemax"
+      ]
+    },
+    {
+      "name": "Clamp Tilt",
+      "parName": "clamptilt",
+      "label": "Clamp Tilt",
+      "type": "Toggle",
+      "page": "Pan/Tilt",
+      "description": "Limit the tilt value to a specific range.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Tilt Range",
+      "parName": "tiltrange",
+      "label": "Tilt Range",
+      "type": "Float",
+      "page": "Pan/Tilt",
+      "description": "The lower and upper angle limits for the tilt. Expressed in degrees.",
+      "isReadOnly": false,
+      "components": [
+        "tiltrangemin",
+        "tiltrangemax"
+      ]
+    },
+    {
+      "name": "Time Slice",
+      "parName": "timeslice",
+      "label": "Time Slice",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Turning this on forces the channels to be \"Time Sliced\". A Time Slice is the time between the last cook frame and the current cook frame.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Scope",
+      "parName": "scope",
+      "label": "Scope",
+      "type": "StrMenu",
+      "page": "Common",
+      "description": "To determine which channels get affected, some CHOPs use a Scope string on the Common page.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Sample Rate Match",
+      "parName": "srselect",
+      "label": "Sample Rate Match",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.",
+      "isReadOnly": false,
+      "menuItems": [
+        "first",
+        "max",
+        "min",
+        "err"
+      ],
+      "menuLabels": [
+        "Resample At First Input's Rate",
+        "Resample At Maximum Rate",
+        "Resample At Minimum Rate",
+        "Error If Rates Differ"
+      ]
+    },
+    {
+      "name": "Export Method",
+      "parName": "exportmethod",
+      "label": "Export Method",
+      "type": "Menu",
+      "page": "Common",
+      "description": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.",
+      "isReadOnly": false,
+      "menuItems": [
+        "datindex",
+        "datname",
+        "autoname"
+      ],
+      "menuLabels": [
+        "DAT Table by Index",
+        "DAT Table by Name",
+        "Channel Name is Path:Parameter"
+      ]
+    },
+    {
+      "name": "Export Root",
+      "parName": "autoexportroot",
+      "label": "Export Root",
+      "type": "OP",
+      "page": "Common",
+      "description": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Export Table",
+      "parName": "exporttable",
+      "label": "Export Table",
+      "type": "DAT",
+      "page": "Common",
+      "description": "The DAT used to hold the export information when using the DAT Table Export Methods (See above).",
+      "isReadOnly": false
+    }
+  ],
   "experimental": true,
   "sourceFile": "Experimental-Pan_Tilt_CHOP.htm",
   "parsedAt": "2025-08-08T03:03:58.084Z",
@@ -19,5 +162,16 @@
   "keywords": [],
   "tags": [],
   "pythonExamples": [],
-  "codeExamples": []
+  "codeExamples": [],
+  "paramsVerified": true,
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Pan_Tilt_CHOP&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "parameters and description scraped from the live Pan_Tilt_CHOP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
+      "url": "https://docs.derivative.ca/api.php?action=parse&page=Pan_Tilt_CHOP&prop=wikitext",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

@@ -2,8 +2,8 @@
   "className": "TextSOP",
   "displayName": "TextSOP",
   "category": "Operator",
-  "description": "",
-  "inherits": "SOP",
+  "description": "References a specific Text SOP. Inherits the members and methods of the SOP and OP classes.",
+  "inherits": "SOP, OP",
   "members": [
     {
       "name": "numLines",
@@ -51,14 +51,20 @@
   "methods": [
     {
       "name": "fontSupportsChars",
-      "signature": "fontSupportsCharsfontSupportsChars(str)",
+      "signature": "fontSupportsChars(str)",
       "returns": "bool",
-      "parameters": [],
-      "description": "Returns True if every character maps to a glyph. This doesn't mean the font supports the language in all cases. Glyphs that come from ligatures etc. may still be missing from the font. *str - The string to be analyzed."
+      "parameters": [
+        {
+          "name": "str",
+          "type": "Any",
+          "description": "The string to be analyzed."
+        }
+      ],
+      "description": "Returns True if every character maps to a glyph. This doesn't mean the font supports the language in all cases. Glyphs that come from ligatures etc. may still be missing from the font."
     },
     {
       "name": "lines",
-      "signature": "lineslines()",
+      "signature": "lines()",
       "returns": "List[TextLine]",
       "parameters": [],
       "description": "Get the number of lines of the outputted text, after operations such as word-wrap have been applied."
@@ -66,13 +72,13 @@
   ],
   "url": "https://docs.derivative.ca/TextSOP_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=TextSOP_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the TextSOP Class wiki page",
+      "fact": "scraped from the TextSOP_Class wiki page",
       "url": "https://docs.derivative.ca/TextSOP_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

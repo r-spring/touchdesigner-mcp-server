@@ -2,8 +2,8 @@
   "className": "ClipblenderCHOP",
   "displayName": "ClipblenderCHOP",
   "category": "Operator",
-  "description": "",
-  "inherits": "CHOP",
+  "description": "References a specific Clip Blender CHOP. Inherits the members and methods of the CHOP and OP classes.",
+  "inherits": "CHOP, OP",
   "members": [
     {
       "name": "clipA",
@@ -93,21 +93,32 @@
   "methods": [
     {
       "name": "trigger",
-      "signature": "triggertrigger(clipCHOP, waitEnd=False)",
+      "signature": "trigger(clipCHOP, waitEnd=False)",
       "returns": "None",
-      "parameters": [],
-      "description": "Trigger the next clip in sequence. *clipCHOP - (Optional) If specified, the Clip CHOP it is inserted into the queue. *waitEnd - When True, wait until the end of the current clip before triggering."
+      "parameters": [
+        {
+          "name": "clipCHOP",
+          "type": "Any",
+          "description": "(Optional) If specified, the Clip CHOP it is inserted into the queue."
+        },
+        {
+          "name": "waitEnd=False",
+          "type": "Any",
+          "description": "When True, wait until the end of the current clip before triggering."
+        }
+      ],
+      "description": "Trigger the next clip in sequence."
     }
   ],
   "url": "https://docs.derivative.ca/ClipblenderCHOP_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=ClipblenderCHOP_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the ClipblenderCHOP Class wiki page",
+      "fact": "scraped from the ClipblenderCHOP_Class wiki page",
       "url": "https://docs.derivative.ca/ClipblenderCHOP_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

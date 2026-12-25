@@ -5,14 +5,15 @@
   "category": "DAT",
   "subcategory": "",
   "url": "https://docs.derivative.ca/UDT_In_DAT",
-  "description": "'''NOTE This DAT has been removed from TouchDesigner 2021 Official builds and later.''' The UDT In DAT is used for receiving information over a [[UDT]] connection between two remotely located computers. It captures all the messages without any queuing or buffering, and allows you to send it any messages you want. UDT Streaming is a reliable, streaming, connection orientated protocol. A single server can send to multiple clients at the same time. Handle received messages using the callback DAT attached to the UDT In DAT. Send replies using the [[udtinDAT_Class]]. See also [[Peer Class]], [[UDT Out DAT]], [[Network Protocols]]. '''NOTE for Windows OS - If experiencing connection issues make sure Windows Firewall is disabled.'''",
+  "description": "NOTE This DAT has been removed from TouchDesigner 2021 Official builds and later. The UDT In DAT is used for receiving information over a UDT connection between two remotely located computers. It captures all the messages without any queuing or buffering, and allows you to send it any messages you want. UDT Streaming is a reliable, streaming, connection orientated protocol. A single server can send to multiple clients at the same time. Handle received messages using the callback DAT attached to the UDT In DAT. Send replies using the udtinDAT_Class. See also Peer Class, UDT Out DAT, Network Protocols. NOTE for Windows OS - If experiencing connection issues make sure Windows Firewall is disabled.",
   "parameters": [
     {
       "name": "Protocol",
       "parName": "protocol",
       "label": "Protocol",
       "type": "",
-      "description": "Select which protocol to use, refer to the [[Network Protocols]] article for more information.",
+      "page": "Connect",
+      "description": "Select which protocol to use, refer to the Network Protocols article for more information.",
       "isReadOnly": false,
       "menuItems": [
         "faststreaming",
@@ -28,6 +29,7 @@
       "parName": "address",
       "label": "Network Address",
       "type": "",
+      "page": "Connect",
       "description": "You can put an IP address to listen on (224.0.0.1). This parameter is only needed for multicast protocols.",
       "isReadOnly": false
     },
@@ -36,6 +38,7 @@
       "parName": "port",
       "label": "Port",
       "type": "",
+      "page": "Connect",
       "description": "The network port the listen on.",
       "isReadOnly": false
     },
@@ -44,6 +47,7 @@
       "parName": "shared",
       "label": "Shared Connection",
       "type": "",
+      "page": "Connect",
       "description": "Use the same connection as other networking DATs using the same network protocol.",
       "isReadOnly": false
     },
@@ -52,6 +56,7 @@
       "parName": "format",
       "label": "Row/Callback Format",
       "type": "",
+      "page": "Connect",
       "description": "Determines how the incoming data is parsed into the table.",
       "isReadOnly": false,
       "menuItems": [
@@ -70,6 +75,7 @@
       "parName": "active",
       "label": "Active",
       "type": "",
+      "page": "Connect",
       "description": "This check box enables the connection.",
       "isReadOnly": false
     },
@@ -78,7 +84,8 @@
       "parName": "callbacks",
       "label": "Callbacks DAT",
       "type": "",
-      "description": "The Callbacks DAT will execute once for each message coming in. See [[udtinDAT_Class]] for usage.",
+      "page": "Received Data",
+      "description": "The Callbacks DAT will execute once for each message coming in. See udtinDAT_Class for usage.",
       "isReadOnly": false
     },
     {
@@ -86,6 +93,7 @@
       "parName": "executeloc",
       "label": "Execute from",
       "type": "",
+      "page": "Received Data",
       "description": "Determines the location the script is run from.",
       "isReadOnly": false,
       "menuItems": [
@@ -104,7 +112,8 @@
       "parName": "fromop",
       "label": "From Operator",
       "type": "",
-      "description": "The operator whose state change will trigger the DAT to execute its script when <span class=\"tipTextDAT\">Execute from</span> is set to <span class=\"tipTextDAT\">Specified Operator</span>. This operator is also the path that the script will be executed from if the <span class=\"tipTextDAT\">Execute from</span> parameter is set to <span class=\"tipTextDAT\">Specified Operator</span>.",
+      "page": "Received Data",
+      "description": "The operator whose state change will trigger the DAT to execute its script when Execute from is set to Specified Operator. This operator is also the path that the script will be executed from if the Execute from parameter is set to Specified Operator.",
       "isReadOnly": false
     },
     {
@@ -112,6 +121,7 @@
       "parName": "clamp",
       "label": "Clamp Output",
       "type": "",
+      "page": "Received Data",
       "description": "The DAT is limited to 100 messages by default but with Clamp Output, this can be set to anything including unlimited.",
       "isReadOnly": false
     },
@@ -120,6 +130,7 @@
       "parName": "maxlines",
       "label": "Maximum Lines",
       "type": "",
+      "page": "Received Data",
       "description": "Limits the number of messages, older messages are removed from the list first.",
       "isReadOnly": false
     },
@@ -128,7 +139,8 @@
       "parName": "clear",
       "label": "Clear Output",
       "type": "",
-      "description": "Deletes all lines except the heading. To clear with a python script <code>op(''\"opname\"'').par.clear.pulse()</code>",
+      "page": "Received Data",
+      "description": "Deletes all lines except the heading. To clear with a python script `op(\"opname\").par.clear.pulse()`",
       "isReadOnly": false
     },
     {
@@ -136,8 +148,73 @@
       "parName": "bytes",
       "label": "Bytes Column",
       "type": "",
+      "page": "Received Data",
       "description": "Outputs the raw bytes of the message in a separate column.",
       "isReadOnly": false
+    },
+    {
+      "name": "Language",
+      "parName": "language",
+      "label": "Language",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Select how the DAT decides which script language to operate on.",
+      "isReadOnly": false,
+      "menuItems": [
+        "input",
+        "node"
+      ],
+      "menuLabels": [
+        "Input",
+        "Node"
+      ]
+    },
+    {
+      "name": "Edit/View Extension",
+      "parName": "extension",
+      "label": "Edit/View Extension",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Select the file extension this DAT should expose to external editors.",
+      "isReadOnly": false,
+      "menuItems": [
+        "dat",
+        "language",
+        "custom"
+      ],
+      "menuLabels": [
+        "dat",
+        "From Language",
+        "Custom Extension"
+      ]
+    },
+    {
+      "name": "Custom Extension",
+      "parName": "customext",
+      "label": "Custom Extension",
+      "type": "Str",
+      "page": "Common",
+      "description": "Specifiy the custom extension.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Word Wrap",
+      "parName": "wordwrap",
+      "label": "Word Wrap",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Enable Word Wrap for Node Display.",
+      "isReadOnly": false,
+      "menuItems": [
+        "input",
+        "on",
+        "off"
+      ],
+      "menuLabels": [
+        "Input",
+        "On",
+        "Off"
+      ]
     }
   ],
   "paramsVerified": true,
@@ -153,13 +230,13 @@
   "pythonExamples": [],
   "codeExamples": [],
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=UDT_In_DAT&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the live UDT_In_DAT wiki page",
+      "fact": "parameters and description scraped from the live UDT_In_DAT wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=UDT_In_DAT&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

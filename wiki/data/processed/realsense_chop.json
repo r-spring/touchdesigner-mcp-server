@@ -5,13 +5,14 @@
   "category": "CHOP",
   "subcategory": "",
   "url": "https://docs.derivative.ca/RealSense_CHOP",
-  "description": "'''DEPRECATED:''' Skeleton tracking features no longer licensable by Cubemos. [[RealSense]] is a tracking device from Intel. The RealSense CHOP references a [[RealSense TOP]] camera and fetches tracking data from it. The RealSense CHOP supports skeleton tracking through the [https://www.intelrealsense.com/skeleton-tracking/ Cubemos Skeleton Tracking API]. [[Cubemos]] is Windows only. A Cubemos license is required to use the skeleton tracking. ==== Skeleton Tracking Setup ==== The [[RealSense CHOP]] supports skeleton tracking through the [https://www.intelrealsense.com/skeleton-tracking/ Cubemos RealSense Skeleton Tracking API]. The Cubemos API requires a license to use in TouchDesigner. A full license can be purchased [https://www.intelrealsense.com/skeleton-tracking here]; a trial license is also available. Installing their SDK is required to setup the license file. After installation of the SDK, the license can be setup with the <code>post_installation.bat</code> script in the <code>C:/Program Files/Cubemos/SkeletonTracking/scripts</code> folder. A model file (<code>.cubemos</code>) is also required for the skeleton tracking, two of which are packaged with the Cubemos Skeleton Tracking SDK, located in their <code>Cubemos/SkeletonTracking/models/skeleton-tracking</code> folder. '''NOTE:''' The [https://github.com/IntelRealSense/librealsense/releases librealsense SDK v2.50.0] does not look like it will be updated for Apple Silicon, so it is not an option to add to these builds. See also: [[RealSense]], [[RealSense TOP]]",
+  "description": "DEPRECATED: Skeleton tracking features no longer licensable by Cubemos. RealSense is a tracking device from Intel. The RealSense CHOP references a RealSense TOP camera and fetches tracking data from it. The RealSense CHOP supports skeleton tracking through the Cubemos Skeleton Tracking API. Cubemos is Windows only. A Cubemos license is required to use the skeleton tracking. ==== Skeleton Tracking Setup ==== The RealSense CHOP supports skeleton tracking through the Cubemos RealSense Skeleton Tracking API. The Cubemos API requires a license to use in TouchDesigner. A full license can be purchased here; a trial license is also available. Installing their SDK is required to setup the license file. After installation of the SDK, the license can be setup with the `post_installation.bat` script in the `C:/Program Files/Cubemos/SkeletonTracking/scripts` folder. A model file (`.cubemos`) is also required for the skeleton tracking, two of which are packaged with the Cubemos Skeleton Tracking SDK, located in their `Cubemos/SkeletonTracking/models/skeleton-tracking` folder. NOTE: The librealsense SDK v2.50.0 does not look like it will be updated for Apple Silicon, so it is not an option to add to these builds. See also: RealSense, RealSense TOP",
   "parameters": [
     {
       "name": "Active",
       "parName": "active",
       "label": "Active",
       "type": "Toggle",
+      "page": "Setup",
       "description": "When enabled, actively fetches skeleton tracking data from a RealSense TOP.",
       "isReadOnly": false
     },
@@ -20,6 +21,7 @@
       "parName": "top",
       "label": "RealSense TOP",
       "type": "TOP",
+      "page": "Setup",
       "description": "The RealSense TOP camera to fetch skeleton data from.",
       "isReadOnly": false
     },
@@ -28,6 +30,7 @@
       "parName": "skeletons",
       "label": "Skeletons",
       "type": "Toggle",
+      "page": "Setup",
       "description": "When enabled, displays the skeleton channels.",
       "isReadOnly": false
     },
@@ -36,6 +39,7 @@
       "parName": "maxplayers",
       "label": "Max Players",
       "type": "Int",
+      "page": "Setup",
       "description": "Specify the max number of players tracked.",
       "isReadOnly": false
     },
@@ -44,6 +48,7 @@
       "parName": "pos",
       "label": "Image Position Pixels",
       "type": "Toggle",
+      "page": "Setup",
       "description": "When enabled, will display positions of each landmark in image pixels as x/y channels.",
       "isReadOnly": false
     },
@@ -52,6 +57,7 @@
       "parName": "norm",
       "label": "Image Positions Normalized",
       "type": "Toggle",
+      "page": "Setup",
       "description": "When enabled, will display normalized position values of each landmark as u/v channels.",
       "isReadOnly": false
     },
@@ -60,7 +66,84 @@
       "parName": "confidence",
       "label": "Confidence",
       "type": "Toggle",
+      "page": "Setup",
       "description": "When enabled, will display the confidence value of each landmark. When the confidence channel value is 0 the landmark is untracked.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Time Slice",
+      "parName": "timeslice",
+      "label": "Time Slice",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Turning this on forces the channels to be \"Time Sliced\". A Time Slice is the time between the last cook frame and the current cook frame.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Scope",
+      "parName": "scope",
+      "label": "Scope",
+      "type": "StrMenu",
+      "page": "Common",
+      "description": "To determine which channels get affected, some CHOPs use a Scope string on the Common page.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Sample Rate Match",
+      "parName": "srselect",
+      "label": "Sample Rate Match",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Handle cases where multiple input CHOPs' sample rates are different. When Resampling occurs, the curves are interpolated according to the Interpolation Method Option, or \"Linear\" if the Interpolate Options are not available.",
+      "isReadOnly": false,
+      "menuItems": [
+        "first",
+        "max",
+        "min",
+        "err"
+      ],
+      "menuLabels": [
+        "Resample At First Input's Rate",
+        "Resample At Maximum Rate",
+        "Resample At Minimum Rate",
+        "Error If Rates Differ"
+      ]
+    },
+    {
+      "name": "Export Method",
+      "parName": "exportmethod",
+      "label": "Export Method",
+      "type": "Menu",
+      "page": "Common",
+      "description": "This will determine how to connect the CHOP channel to the parameter. Refer to the Export article for more information.",
+      "isReadOnly": false,
+      "menuItems": [
+        "datindex",
+        "datname",
+        "autoname"
+      ],
+      "menuLabels": [
+        "DAT Table by Index",
+        "DAT Table by Name",
+        "Channel Name is Path:Parameter"
+      ]
+    },
+    {
+      "name": "Export Root",
+      "parName": "autoexportroot",
+      "label": "Export Root",
+      "type": "OP",
+      "page": "Common",
+      "description": "This path points to the root node where all of the paths that exporting by Channel Name is Path:Parameter are relative to.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Export Table",
+      "parName": "exporttable",
+      "label": "Export Table",
+      "type": "DAT",
+      "page": "Common",
+      "description": "The DAT used to hold the export information when using the DAT Table Export Methods (See above).",
       "isReadOnly": false
     }
   ],
@@ -77,13 +160,13 @@
   "pythonExamples": [],
   "codeExamples": [],
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=RealSense_CHOP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the live RealSense_CHOP wiki page",
+      "fact": "parameters and description scraped from the live RealSense_CHOP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=RealSense_CHOP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

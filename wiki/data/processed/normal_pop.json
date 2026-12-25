@@ -10,6 +10,7 @@
       "parName": "nml",
       "label": "Normals Action",
       "type": "Menu",
+      "page": "Normals",
       "description": "Choose what to do regarding normals.",
       "isReadOnly": false,
       "menuItems": [
@@ -30,6 +31,7 @@
       "parName": "inputposattrn",
       "label": "Input Position Attribute",
       "type": "StrMenu",
+      "page": "Normals",
       "description": "Input Position attribute used to calculate normals.",
       "isReadOnly": false
     },
@@ -38,6 +40,7 @@
       "parName": "attrclass",
       "label": "Attribute Class",
       "type": "Menu",
+      "page": "Normals",
       "description": "Makes the POP operate on point attributes, vertex attributes or primitive attributes where applicable.",
       "isReadOnly": false,
       "menuItems": [
@@ -56,6 +59,7 @@
       "parName": "nmlweighting",
       "label": "Normals Weighting",
       "type": "Menu",
+      "page": "Normals",
       "description": "For point normals, choose how to weight the normals of the primitives the point is a part of.",
       "isReadOnly": false,
       "menuItems": [
@@ -74,6 +78,7 @@
       "parName": "compnmltech",
       "label": "Compute Normals Technique",
       "type": "Menu",
+      "page": "Normals",
       "description": "Specify which technique to use to calculate point normals.",
       "isReadOnly": false,
       "menuItems": [
@@ -92,6 +97,7 @@
       "parName": "maxprimsperpoint",
       "label": "Max Number of Primitives per Point",
       "type": "Int",
+      "page": "Normals",
       "description": "Used to allocate temporary storage with the \"Loop over Primitives Per Point\" method, it should be set to the maximum number of primitives a point can be a part of in the input geometry.",
       "isReadOnly": false
     },
@@ -100,6 +106,7 @@
       "parName": "angle",
       "label": "Angle",
       "type": "",
+      "page": "Normals",
       "description": "For vertex normals, the threshold angle between faces above which the shared edge vertices don't share normals.",
       "isReadOnly": false
     },
@@ -108,6 +115,7 @@
       "parName": "outputattrscopen",
       "label": "Normal Output Attribute Scope",
       "type": "StrMenu",
+      "page": "Normals",
       "description": "Output attribute scope for the normal.",
       "isReadOnly": false,
       "menuItems": [
@@ -162,6 +170,7 @@
       "parName": "tang",
       "label": "Tangents Action",
       "type": "Menu",
+      "page": "Tangents",
       "description": "Sets the tangent operation.",
       "isReadOnly": false,
       "menuItems": [
@@ -182,6 +191,7 @@
       "parName": "inputposattrt",
       "label": "Input Position Attribute",
       "type": "StrMenu",
+      "page": "Tangents",
       "description": "Input Position attribute used to calculate tangents.",
       "isReadOnly": false
     },
@@ -190,6 +200,7 @@
       "parName": "inputnormalattr",
       "label": "Input Normal Attribute",
       "type": "StrMenu",
+      "page": "Tangents",
       "description": "Input normal attribute used to calculate tangents.",
       "isReadOnly": false
     },
@@ -198,6 +209,7 @@
       "parName": "inputtexattrib",
       "label": "Input Texture Coord Attribute",
       "type": "StrMenu",
+      "page": "Tangents",
       "description": "Input texture coordinate attribute used to calculate tangents.",
       "isReadOnly": false
     },
@@ -206,6 +218,7 @@
       "parName": "comptangtech",
       "label": "Compute Tangents Technique",
       "type": "Menu",
+      "page": "Tangents",
       "description": "Specify which technique to use to calculate tangents.",
       "isReadOnly": false,
       "menuItems": [
@@ -222,6 +235,7 @@
       "parName": "outputattrscopet",
       "label": "Tangent Output Attribute Scope",
       "type": "StrMenu",
+      "page": "Tangents",
       "description": "Output attribute scope for the tangent.",
       "isReadOnly": false,
       "menuItems": [
@@ -274,6 +288,33 @@
         "Default Value",
         "Default Value"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -293,13 +334,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Normal_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Normal_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Normal_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

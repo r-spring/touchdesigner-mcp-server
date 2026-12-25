@@ -5,10 +5,10 @@
   "category": "TOP",
   "subcategory": "Filters",
   "version": "Available since TouchDesigner 2019+",
-  "lastUpdated": "2026-02-21T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "sourceFile": "",
   "url": "https://docs.derivative.ca/Feedback_TOP",
-  "description": "The Feedback TOP creates feedback effects by routing a portion of its downstream output back as its own input each frame. It is the foundation of feedback-zoom trails, motion blur simulation, reaction-diffusion systems, and any effect that accumulates visual history over time. When Bypass Feedback is 0 (active), the operator outputs the contents of its Target TOP from the previous frame instead of passing through its input. This allows a chain of filter TOPs (Transform, Level, Blur, GLSL) to be inserted between the Feedback TOP and its target Null TOP, producing an iterative, self-modifying image stream.",
+  "description": "The Feedback TOP can be used to create feedback effects in TOPs. It can give fake motion blur by not clearing the color buffer. The Feedback TOP's input image will be passed through whenever Feedback is bypassed (by setting the Bypass Feedback parameter = 1). When feedback is activated (Bypass Feedback parameter = 0) the Feedback TOP will output an image stream sourced from its Target TOP. By selecting a Target TOP downstream in the feedback network, other filter TOPs can be added in between the Feedback TOP and its Target TOP to achive feedback effects. See the example networks below. See OP Snippets for some examples on how to use the Feedback TOP. Note: This TOP supports 3D Textures and 2D Texture Arrays.",
   "summary": "Creates iterative visual feedback effects by re-routing a downstream image back as input each frame. Essential for trails, motion blur, and generative accumulation effects.",
   "details": "The feedback loop is formed by pointing the Target TOP parameter at a Null TOP that is positioned DOWNSTREAM of the Feedback TOP. Operators placed between the Feedback output and the target Null modulate the feedback buffer each frame: a Transform TOP zooms or rotates, a Level TOP decays brightness, a Blur TOP smooths aliasing. The loop runs entirely on the GPU.",
   "usage": "1. Place a Feedback TOP in your network.\n2. Wire your source image (Noise TOP, Movie File In TOP, etc.) into Feedback input 0.\n3. Add filter TOPs after Feedback output: Transform -> Level -> Blur.\n4. Place a Null TOP at the end of the chain.\n5. Set the Feedback TOP Target TOP parameter to the path of that Null TOP.\n6. The loop is now active — output accumulates each frame.",
@@ -32,80 +32,55 @@
   ],
   "parameters": [
     {
-      "id": null,
       "name": "Target TOP",
+      "parName": "top",
       "label": "Target TOP",
-      "group": "Feedback",
+      "type": "TOP",
       "page": "Feedback",
-      "type": "string",
-      "dataType": "string",
-      "style": "OP",
-      "defaultValue": "",
-      "description": "Path to the Null TOP (or any TOP) that is downstream of the Feedback TOP. This closes the feedback loop — the output of that target node is fed back as the input to the Feedback TOP on the next frame. Must point to a node AFTER the Feedback TOP in the cook order.",
+      "description": "Specifies a TOP for feedback to use as its source when activated.",
+      "isReadOnly": false,
       "tooltip": "The downstream Null TOP that closes the feedback loop.",
       "examples": [
         "null1",
         "project/feedback_target"
-      ],
-      "isReadOnly": false,
-      "isAdvanced": false,
-      "isHidden": false,
-      "isAnimatable": false,
-      "order": 0,
-      "isVisible": true,
-      "isValid": true
+      ]
     },
     {
-      "id": null,
       "name": "Reset",
-      "label": "Bypass Feedback",
-      "group": "Feedback",
+      "parName": "reset",
+      "label": "Reset",
+      "type": "Toggle",
       "page": "Feedback",
-      "type": "int",
-      "dataType": "int",
-      "style": "Toggle",
+      "description": "Activates feedback when set to 0. Disables feedback when set to 1. When disabled, the Feedback TOP passes thru the image connected to its input.",
+      "isReadOnly": false,
       "defaultValue": 0,
       "minValue": 0,
       "maxValue": 1,
-      "description": "When set to 1 (On), the Feedback TOP acts as a passthrough — it outputs whatever is connected to its input instead of the feedback buffer. When set to 0 (Off, default), feedback is active and the loop runs.",
       "tooltip": "Toggle to disable the feedback loop and pass the input image through.",
       "commonExpressions": [
         "0",
         "1",
         "int(absTime.frame % 2 == 0)"
-      ],
-      "isReadOnly": false,
-      "isAnimatable": true,
-      "order": 1,
-      "isValid": true
+      ]
     },
     {
-      "id": null,
       "name": "Reset Pulse",
+      "parName": "resetpulse",
       "label": "Reset Pulse",
-      "group": "Feedback",
+      "type": "Pulse",
       "page": "Feedback",
-      "type": "pulse",
-      "dataType": "pulse",
-      "style": "Pulse",
-      "description": "Clears the feedback buffer to black in a single frame. Useful for resetting the accumulated state on demand.",
-      "tooltip": "Click to clear the feedback buffer immediately.",
-      "commonExpressions": [],
+      "description": "Resets the feedback in a single frame when clicked.",
       "isReadOnly": false,
-      "isAnimatable": false,
-      "order": 2,
-      "isValid": true
+      "tooltip": "Click to clear the feedback buffer immediately."
     },
     {
-      "id": null,
       "name": "Output Resolution",
+      "parName": "outputresolution",
       "label": "Output Resolution",
-      "group": "Common",
+      "type": "Menu",
       "page": "Common",
-      "type": "menu",
-      "dataType": "int",
-      "style": "Menu",
-      "defaultValue": "useinput",
+      "description": "quickly change the resolution of the TOP's data.",
+      "isReadOnly": false,
       "menuItems": [
         "useinput",
         "eighth",
@@ -118,34 +93,240 @@
         "limit",
         "custom"
       ],
-      "description": "Controls the resolution of the output texture. 'Use Input' matches the input image resolution. Custom enables the Resolution W/H parameters.",
-      "isReadOnly": false,
-      "isAnimatable": false,
-      "order": 3,
-      "isValid": true
+      "menuLabels": [
+        "Use Input",
+        "Eighth",
+        "Quarter",
+        "Half",
+        "2X",
+        "4X",
+        "8X",
+        "Fit Resolution",
+        "Limit Resolution",
+        "Custom Resolution"
+      ],
+      "defaultValue": "useinput"
     },
     {
-      "id": null,
-      "name": "Pixel Format",
-      "label": "Pixel Format",
-      "group": "Common",
+      "name": "Resolution",
+      "parName": "resolution",
+      "label": "Resolution",
+      "type": "Int",
       "page": "Common",
-      "type": "menu",
-      "dataType": "int",
-      "style": "Menu",
-      "defaultValue": "useinput",
+      "description": "Enabled only when the Resolution parameter is set to Custom Resolution. Some Generators like Constant and Ramp do not use inputs and only use this field to determine their size. The drop down menu on the right provides some commonly used resolutions.",
+      "isReadOnly": false,
+      "components": [
+        "resolutionw",
+        "resolutionh"
+      ]
+    },
+    {
+      "name": "Resolution Menu",
+      "parName": "resmenu",
+      "label": "Resolution Menu",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "A drop-down menu with some commonly used resolutions.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Use Global Res Multiplier",
+      "parName": "resmult",
+      "label": "Use Global Res Multiplier",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Uses the Global Resolution Multiplier found in Edit&gt;Preferences&gt;TOPs. This multiplies all the TOPs resolutions by the set amount. This is handy when working on computers with different hardware specifications. If a project is designed on a desktop workstation with lots of graphics memory, a user on a laptop with only 64MB VRAM can set the Global Resolution Multiplier to a value of half or quarter so it runs at an acceptable speed. By checking this checkbox on, this TOP is affected by the global multiplier.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Output Aspect",
+      "parName": "outputaspect",
+      "label": "Output Aspect",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Sets the image aspect ratio allowing any textures to be viewed in any size. Watch for unexpected results when compositing TOPs with different aspect ratios. (You can define images with non-square pixels using xres, yres, aspectx, aspecty where xres/yres != aspectx/aspecty.)",
+      "isReadOnly": false,
       "menuItems": [
         "useinput",
-        "rgba8",
-        "rgba16",
-        "rgba16f",
-        "rgba32f"
+        "resolution",
+        "custom"
       ],
-      "description": "Pixel format of the feedback buffer. Use RGBA16Float or RGBA32Float for smooth decay without banding. 8-bit formats can show stepping when brightness decays below 1/255.",
+      "menuLabels": [
+        "Use Input",
+        "Resolution",
+        "Custom Aspect"
+      ]
+    },
+    {
+      "name": "Aspect",
+      "parName": "aspect",
+      "label": "Aspect",
+      "type": "Float",
+      "page": "Common",
+      "description": "Use when Output Aspect parameter is set to Custom Aspect.",
       "isReadOnly": false,
-      "isAnimatable": false,
-      "order": 4,
-      "isValid": true
+      "components": [
+        "aspect1",
+        "aspect2"
+      ]
+    },
+    {
+      "name": "Aspect Menu",
+      "parName": "armenu",
+      "label": "Aspect Menu",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "A drop-down menu with some commonly used aspect ratios.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Input Smoothness",
+      "parName": "inputfiltertype",
+      "label": "Input Smoothness",
+      "type": "Menu",
+      "page": "Common",
+      "description": "This controls pixel filtering on the input image of the TOP.",
+      "isReadOnly": false,
+      "menuItems": [
+        "nearest",
+        "linear",
+        "mipmap"
+      ],
+      "menuLabels": [
+        "Nearest Pixel",
+        "Interpolate Pixels",
+        "Mipmap Pixels"
+      ]
+    },
+    {
+      "name": "Fill Viewer",
+      "parName": "fillmode",
+      "label": "Fill Viewer",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Determine how the TOP image is displayed in the viewer. NOTE:To get an understanding of how TOPs work with images, you will want to set this to Native Resolution as you lay down TOPs when starting out. This will let you see what is actually happening without any automatic viewer resizing.",
+      "isReadOnly": false,
+      "menuItems": [
+        "useinput",
+        "fill",
+        "width",
+        "height",
+        "best",
+        "outside",
+        "nativeres"
+      ],
+      "menuLabels": [
+        "Use Input",
+        "Fill",
+        "Fit Horizontal",
+        "Fit Vertical",
+        "Fit Best",
+        "Fit Outside",
+        "Native Resolution"
+      ]
+    },
+    {
+      "name": "Viewer Smoothness",
+      "parName": "filtertype",
+      "label": "Viewer Smoothness",
+      "type": "Menu",
+      "page": "Common",
+      "description": "This controls pixel filtering in the viewers.",
+      "isReadOnly": false,
+      "menuItems": [
+        "nearest",
+        "linear",
+        "mipmap"
+      ],
+      "menuLabels": [
+        "Nearest Pixel",
+        "Interpolate Pixels",
+        "Mipmap Pixels"
+      ]
+    },
+    {
+      "name": "Passes",
+      "parName": "npasses",
+      "label": "Passes",
+      "type": "Int",
+      "page": "Common",
+      "description": "Duplicates the operation of the TOP the specified number of times. Making this larger than 1 is essentially the same as taking the output from each pass, and passing it into the first input of the node and repeating the process. Other inputs and parameters remain the same for each pass.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Channel Mask",
+      "parName": "chanmask",
+      "label": "Channel Mask",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Allows you to choose which channels (R, G, B, or A) the TOP will operate on. All channels are selected by default.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Pixel Format",
+      "parName": "format",
+      "label": "Pixel Format",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Format used to store data for each channel in the image (ie. R, G, B, and A). Refer to Pixel Formats for more information.",
+      "isReadOnly": false,
+      "menuItems": [
+        "useinput",
+        "rgba8fixed",
+        "srgba8fixed",
+        "rgba16float",
+        "rgba32float",
+        "rgb10a2fixed",
+        "rgba16fixed",
+        "rgba11float",
+        "rgb16float",
+        "rgb32float",
+        "mono8fixed",
+        "mono16fixed",
+        "mono16float",
+        "mono32float",
+        "rg8fixed",
+        "rg16fixed",
+        "rg16float",
+        "rg32float",
+        "a8fixed",
+        "a16fixed",
+        "a16float",
+        "a32float",
+        "monoalpha8fixed",
+        "monoalpha16fixed",
+        "monoalpha16float",
+        "monoalpha32float"
+      ],
+      "menuLabels": [
+        "Use Input",
+        "8-bit fixed (RGBA)",
+        "sRGB 8-bit fixed (RGBA)",
+        "16-bit float (RGBA)",
+        "32-bit float (RGBA)",
+        "10-bit RGB, 2-bit Alpha, fixed (RGBA)",
+        "16-bit fixed (RGBA)",
+        "11-bit float (RGB), Positive Values Only",
+        "16-bit float (RGB)",
+        "32-bit float (RGB)",
+        "8-bit fixed (Mono)",
+        "16-bit fixed (Mono)",
+        "16-bit float (Mono)",
+        "32-bit float (Mono)",
+        "8-bit fixed (RG)",
+        "16-bit fixed (RG)",
+        "16-bit float (RG)",
+        "32-bit float (RG)",
+        "8-bit fixed (A)",
+        "16-bit fixed (A)",
+        "16-bit float (A)",
+        "32-bit float (A)",
+        "8-bit fixed (Mono+Alpha)",
+        "16-bit fixed (Mono+Alpha)",
+        "16-bit float (Mono+Alpha)",
+        "32-bit float (Mono+Alpha)"
+      ],
+      "defaultValue": "useinput"
     }
   ],
   "parameterGroups": {
@@ -271,7 +452,16 @@
   "searchWeight": 2,
   "contentHash": "",
   "processingDate": "2026-02-21T00:00:00.000Z",
-  "processingVersion": "2.10.0",
+  "processingVersion": "3.0.0",
   "isValid": true,
-  "validationErrors": []
+  "validationErrors": [],
+  "paramsVerified": true,
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Feedback_TOP&prop=wikitext",
+  "_provenance": [
+    {
+      "fact": "parameters and description scraped from the live Feedback_TOP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
+      "url": "https://docs.derivative.ca/api.php?action=parse&page=Feedback_TOP&prop=wikitext",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

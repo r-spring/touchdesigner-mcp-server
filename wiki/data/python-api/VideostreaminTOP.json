@@ -2,8 +2,8 @@
   "className": "VideostreaminTOP",
   "displayName": "VideostreaminTOP",
   "category": "Operator",
-  "description": "",
-  "inherits": "TOP",
+  "description": "References a specific Video Stream In TOP. Inherits the members and methods of the TOP and OP classes.",
+  "inherits": "TOP, OP",
   "members": [
     {
       "name": "connectionsFailed",
@@ -57,21 +57,27 @@
   "methods": [
     {
       "name": "unload",
-      "signature": "unloadunload(cacheMemory=False)",
+      "signature": "unload(cacheMemory=False)",
       "returns": "None",
-      "parameters": [],
-      "description": "Unloads the video stream and frees it's memory usage. The stream will open again next time it cooks, so make sure nothing is still using it to keep it closed. *cacheMemory - (Keyword, Optional) If True the memory (textures, upload buffers) of the movie will be cached for use by another movie later on. Useful if you are opening/closing many movies with the same codec and resolution."
+      "parameters": [
+        {
+          "name": "cacheMemory=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If True the memory (textures, upload buffers) of the movie will be cached for use by another movie later on. Useful if you are opening/closing many movies with the same codec and resolution."
+        }
+      ],
+      "description": "Unloads the video stream and frees it's memory usage. The stream will open again next time it cooks, so make sure nothing is still using it to keep it closed."
     }
   ],
   "url": "https://docs.derivative.ca/VideostreaminTOP_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=VideostreaminTOP_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the VideostreaminTOP Class wiki page",
+      "fact": "scraped from the VideostreaminTOP_Class wiki page",
       "url": "https://docs.derivative.ca/VideostreaminTOP_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

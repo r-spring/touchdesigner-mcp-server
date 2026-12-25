@@ -8,7 +8,12 @@
       "name": "fileTypes",
       "returnType": "dict",
       "readOnly": true,
-      "description": "A dictionary of all supported file types, organized by category. Note: Acceptable file types can be both uppercase and lowercase, so if `suffix` is a suffix string, you need to force it to lowercase by using `suffix.lower()`:"
+      "description": "A dictionary of all supported file types, organized by category. Note: Acceptable file types can be both uppercase and lowercase, so if `suffix` is a suffix string, you need to force it to lowercase by using `suffix.lower()`:",
+      "examples": [
+        "# example of various file types accepted by Movie File In TOP\ntdu.fileTypes['movie']\ntdu.fileTypes['image']",
+        "# other file types\ntdu.fileTypes['audio']",
+        "for suffix.lower() in tdu.fileTypes['movie']:\n\tprint(suffix)"
+      ]
     },
     {
       "name": "Matrix",
@@ -75,152 +80,382 @@
       "returnType": "TDU.Timecode",
       "readOnly": true,
       "description": "The Timecode definition class."
+    },
+    {
+      "name": "MenuObject",
+      "returnType": "TDU.MenuObject",
+      "readOnly": true,
+      "description": "A named tuple with `menuNames` and `menuLabels` fields. Generally for use with `Par.menuSource`. Use `tdu.ParMenu` and `tdu.TableMenu` to easily create these.",
+      "examples": [
+        "tdu.MenuObject(['name1', 'name2'], ['Label One', 'Label Two'])"
+      ]
     }
   ],
   "methods": [
     {
       "name": "rand",
-      "signature": "randrand(seed)",
+      "signature": "rand(seed)",
       "returns": "float",
-      "parameters": [],
-      "description": "Return a random value in the range [0.0, 1.0) given the input seed value. That is, it will never return 1.0, but it may return 0.0. For a given seed, it will always return the same random number. The seed does not need to be a number. If the seed is not numeric, it resolves it to its string representation to produce a unique value. In the case of OPs for example, its string representation is a constant path. Thus one can produce a unique random value for each OP which remains the same for that OP each time you reload TouchDesigner."
+      "parameters": [
+        {
+          "name": "seed",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Return a random value in the range [0.0, 1.0) given the input seed value. That is, it will never return 1.0, but it may return 0.0. For a given seed, it will always return the same random number. The seed does not need to be a number. If the seed is not numeric, it resolves it to its string representation to produce a unique value. In the case of OPs for example, its string representation is a constant path. Thus one can produce a unique random value for each OP which remains the same for that OP each time you reload TouchDesigner.",
+      "examples": [
+        "tdu.rand(me) # return a specific random number based on path\ntdu.rand(5) # return a specific random number\ntdu.rand(absTime.frame) # return a different number every frame"
+      ]
     },
     {
       "name": "clamp",
-      "signature": "clampclamp(inputVal, min, max)",
+      "signature": "clamp(inputVal, min, max)",
       "returns": "float int",
-      "parameters": [],
+      "parameters": [
+        {
+          "name": "inputVal",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "min",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "max",
+          "type": "Any",
+          "description": ""
+        }
+      ],
       "description": "Returns the input value clamped between min and max values. Arguments can be any type that can be compared (float, int, str, etc)."
     },
     {
       "name": "remap",
-      "signature": "remapremap(inputVal, fromMin, fromMax, toMin, toMax)",
+      "signature": "remap(inputVal, fromMin, fromMax, toMin, toMax)",
       "returns": "float",
-      "parameters": [],
-      "description": "Returns the input value remapped from the first range to the second."
+      "parameters": [
+        {
+          "name": "inputVal",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "fromMin",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "fromMax",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "toMin",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "toMax",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Returns the input value remapped from the first range to the second.",
+      "examples": [
+        "tdu.remap(0.5, 0, 1,  -180, 180)  #remap slider value to angle range"
+      ]
     },
     {
       "name": "base",
-      "signature": "basebase(str)",
+      "signature": "base(str)",
       "returns": "str",
-      "parameters": [],
-      "description": "Returns the beginning portion of the string occurring before any digits. The search begins after the last slash if any are present. *str - The string to extract the base name from. Note this method will work on any string, but when given a specific operator, its more efficient to use its local base member:"
+      "parameters": [
+        {
+          "name": "str",
+          "type": "Any",
+          "description": "The string to extract the base name from."
+        }
+      ],
+      "description": "Returns the beginning portion of the string occurring before any digits. The search begins after the last slash if any are present. Note this method will work on any string, but when given a specific operator, its more efficient to use its local base member:",
+      "examples": [
+        "tdu.base('arm123') # returns 'arm'\ntdu.base('arm123/leg456') # returns 'leg'",
+        "n = op('arm123/leg456')\nb = n.base #returns 'leg'"
+      ]
     },
     {
       "name": "digits",
-      "signature": "digitsdigits(str)",
+      "signature": "digits(str)",
       "returns": "int None",
-      "parameters": [],
-      "description": "Returns the numeric value of the last consecutive group of digits in the string, or None if not found. The search begins after the last slash if any are present. The digits do not nessearily need to be at the end of the string. Note this method will work on any string, but when given a specific operator, its more efficient to use its local digits member:"
+      "parameters": [
+        {
+          "name": "str",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Returns the numeric value of the last consecutive group of digits in the string, or None if not found. The search begins after the last slash if any are present. The digits do not nessearily need to be at the end of the string. Note this method will work on any string, but when given a specific operator, its more efficient to use its local digits member:",
+      "examples": [
+        "tdu.digits('arm123') # returns 123\ntdu.digits('arm123/leg456') # returns 456\ntdu.digits('arm123/leg') # returns None, searching is only done after the last /\ntdu.digits('arm123/456leg') # returns 456",
+        "n = op('arm123/leg456')\nd = n.digits # returns 456"
+      ]
     },
     {
       "name": "validName",
-      "signature": "validNamevalidName(str)",
+      "signature": "validName(str)",
       "returns": "str",
-      "parameters": [],
-      "description": "Returns a version of the string suitable for an operator name. Converts illegal characters to underscores. Slashes are converted to underscores. To preserve forward slashes, use validPath() instead."
+      "parameters": [
+        {
+          "name": "str",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Returns a version of the string suitable for an operator name. Converts illegal characters to underscores. Slashes are converted to underscores. To preserve forward slashes, use validPath() instead.",
+      "examples": [
+        "tdu.validName('a#bc def') # returns 'a_bc_def'"
+      ]
     },
     {
       "name": "validPath",
-      "signature": "validPathvalidPath(str)",
+      "signature": "validPath(str)",
       "returns": "str",
-      "parameters": [],
-      "description": "Returns a version of the string suitable for an operator path, including slashes. Converts illegal characters to underscores."
+      "parameters": [
+        {
+          "name": "str",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Returns a version of the string suitable for an operator path, including slashes. Converts illegal characters to underscores.",
+      "examples": [
+        "tdu.validPath('/a#bc d/ef') # returns '/a_bc_d/ef'"
+      ]
     },
     {
       "name": "expand",
-      "signature": "expandexpand(pattern)",
+      "signature": "expand(pattern)",
       "returns": "list",
-      "parameters": [],
-      "description": "Return a list of the expanded items, following the rules of Pattern Expansion."
+      "parameters": [
+        {
+          "name": "pattern",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Return a list of the expanded items, following the rules of Pattern Expansion.",
+      "examples": [
+        "tdu.expand('A[1-3] B[xyz]') # return ['A1', 'A2', 'A3', 'Bx', 'By', 'Bz']"
+      ]
     },
     {
       "name": "expandPath",
-      "signature": "expandPathexpandPath(path)",
+      "signature": "expandPath(path)",
       "returns": "str",
-      "parameters": [],
-      "description": "Expand the file path, using project.paths, the current folder, and any other relevant information."
+      "parameters": [
+        {
+          "name": "path",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Expand the file path, using project.paths, the current folder, and any other relevant information.",
+      "examples": [
+        "tdu.expandPath('movies:/test.bmp') # looks at project.paths for 'movies' entry."
+      ]
     },
     {
       "name": "collapsePath",
-      "signature": "collapsePathcollapsePath(path, asExpression=False)",
+      "signature": "collapsePath(path, asExpression=False)",
       "returns": "str",
-      "parameters": [],
-      "description": "Collapse the file path, using project.paths, the current folder, and any other relevant information. *path - The path to be shortened. *asExpression - (Keyword, Optional) If True, result can be used as an expression, including App Class members and quoted strings."
+      "parameters": [
+        {
+          "name": "path",
+          "type": "Any",
+          "description": "The path to be shortened."
+        },
+        {
+          "name": "asExpression=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If True, result can be used as an expression, including App Class members and quoted strings."
+        }
+      ],
+      "description": "Collapse the file path, using project.paths, the current folder, and any other relevant information.",
+      "examples": [
+        "tdu.collapsePath('C:/downloads/test.bmp') # looks at project.paths for any entries matching the path, and removes current folder from prefix."
+      ]
     },
     {
       "name": "split",
-      "signature": "splitsplit(string, eval=False)",
+      "signature": "split(string, eval=False)",
       "returns": "list",
-      "parameters": [],
-      "description": "Return a list from a space separated string, allowing quote delimiters. *string - Any Python object, as it will be evaluated as str(string). Parameters will work. *eval - (Keyword, Optional) If True convert any valid Python literal structures: strings, numbers, tuples, lists, dicts, booleans, and None."
+      "parameters": [
+        {
+          "name": "string",
+          "type": "Any",
+          "description": "Any Python object, as it will be evaluated as str(string). Parameters will work."
+        },
+        {
+          "name": "eval=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If True convert any valid Python literal structures: strings, numbers, tuples, lists, dicts, booleans, and None."
+        }
+      ],
+      "description": "Return a list from a space separated string, allowing quote delimiters.",
+      "examples": [
+        "split('1 2.3 None fred \"one \\'2\\'\" \"[1,2]\"') #yields ['1', '2.3', 'None', 'fred', \"one '2'\", '[1, 2]']\nsplit('1 2.3 None fred \"one \\'2\\'\" \"[1,2]\"', True) #yields [1, 2.3, None, 'fred', \"one '2'\", [1, 2]]"
+      ]
     },
     {
       "name": "match",
-      "signature": "matchmatch(pattern, inputList, caseSensitive=True)",
+      "signature": "match(pattern, inputList, caseSensitive=True)",
       "returns": "list",
-      "parameters": [],
-      "description": "Return a subset of inputList, in which each element matches the pattern. Wildcards are supported."
+      "parameters": [
+        {
+          "name": "pattern",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "inputList",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "caseSensitive=True",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Return a subset of inputList, in which each element matches the pattern. Wildcards are supported.",
+      "examples": [
+        "tdu.match('foo*', ['foo', 'bar']) # return ['foo']\ntdu.match('ba?', ['foo', 'bar']) # return ['bar']"
+      ]
     },
     {
       "name": "calibrateCamera",
-      "signature": "calibrateCameracalibrateCamera()",
+      "signature": "calibrateCamera()",
       "returns": "None",
       "parameters": [],
-      "description": "Returns a set of values based on the input calibration data. This Method is not necessary anymore due to the inclusion of openCV in TouchDesigner. Refer to [http://docs.opencv.org/3.1.0/d4/d94/tutorial_camera_calibration.html OpenCV Documentation]"
+      "description": "Returns a set of values based on the input calibration data. This Method is not necessary anymore due to the inclusion of openCV in TouchDesigner. Refer to OpenCV Documentation"
     },
     {
       "name": "forceCrash",
-      "signature": "forceCrashforceCrash()",
+      "signature": "forceCrash()",
       "returns": "None",
       "parameters": [],
       "description": "forces a crash for debugging and crash recovery purposes"
     },
     {
       "name": "tryExcept",
-      "signature": "tryExcepttryExcept(func1 : Callable, func2val : Any)",
+      "signature": "tryExcept(func1 : Callable, func2val : Any)",
       "returns": "Any",
-      "parameters": [],
-      "description": "Evaluate the first function (func1). If an exception is raised, return second argument instead. Second argument can be either a function, which will be called, or a final result. Note: If the second argument is a function, it is only called if the first function fails. * func1: the function that will be \"tried\" * func2val: a value (returned if func1 fails) or a function (return result if func1 fails) This is a one-liner try/except function for use in parameter expressions to handle simple errors. Tip: always be careful when hiding errors with try/except, because it can make real problems in your code/network invisible."
+      "parameters": [
+        {
+          "name": "func1 : Callable",
+          "type": "Any",
+          "description": "the function that will be \"tried\""
+        },
+        {
+          "name": "func2val : Any",
+          "type": "Any",
+          "description": "a value (returned if func1 fails) or a function (return result if func1 fails)"
+        }
+      ],
+      "description": "Evaluate the first function (func1). If an exception is raised, return second argument instead. Second argument can be either a function, which will be called, or a final result. Note: If the second argument is a function, it is only called if the first function fails. This is a one-liner try/except function for use in parameter expressions to handle simple errors. Tip: always be careful when hiding errors with try/except, because it can make real problems in your code/network invisible.",
+      "examples": [
+        "    tdu.tryExcept(lambda: 1/me.par.w, 0.0) # second argument is simply 0.0\n    tdu.tryExcept(lambda: 1/me.par.w, me.GetDefaultValue)   # Good:  me.GetDefaultValue not called until needed.\n    tdu.tryExcept(lambda: 1/me.par.w, me.GetDefaultValue()) # >> INCORRECT <<.  Always calls second function even if not needed."
+      ]
     },
     {
       "name": "ParMenu",
-      "signature": "ParMenuParMenu(menuNames, menuLabels=None)",
+      "signature": "ParMenu(menuNames, menuLabels=None)",
       "returns": "TDU.MenuObject",
-      "parameters": [],
-      "description": "This method uses a list of strings to create an object meant to be used as a parameter menu source. *menuNames - A list of strings for menu values. *menuLabels - (Optional) A list of strings for menu labels. Defaults to menuNames."
+      "parameters": [
+        {
+          "name": "menuNames",
+          "type": "Any",
+          "description": "A list of strings for menu values."
+        },
+        {
+          "name": "menuLabels=None",
+          "type": "Any",
+          "description": "(Optional) A list of strings for menu labels. Defaults to menuNames."
+        }
+      ],
+      "description": "This method uses a list of strings to create an object meant to be used as a parameter menu source."
     },
     {
       "name": "TableMenu",
-      "signature": "TableMenuTableMenu(table, nameCol=0, labelCol=None, includeFirstRow=False)",
+      "signature": "TableMenu(table, nameCol=0, labelCol=None, includeFirstRow=False)",
       "returns": "TDU.MenuObject",
-      "parameters": [],
-      "description": "Create a parameter menu source object based on a DAT table. This method uses a table to create an object meant to be used as a parameter menu source. *table - a DAT table to get the menu information from *nameCol - (Keyword, Optional) Column name or number for menuNames. Defaults to 0. *labelCol - (Keyword, Optional) Column name or number for menuLabels. Defaults to None, which means to use names as labels. *includeFirstRow - (Keyword, Optional) if True, include first row of table in menu entries. Defaults to False. Generally you will use this in the menuSource field in the Component Editor as follows"
+      "parameters": [
+        {
+          "name": "table",
+          "type": "Any",
+          "description": "a DAT table to get the menu information from"
+        },
+        {
+          "name": "nameCol=0",
+          "type": "Any",
+          "description": "(Keyword, Optional) Column name or number for menuNames. Defaults to 0."
+        },
+        {
+          "name": "labelCol=None",
+          "type": "Any",
+          "description": "(Keyword, Optional) Column name or number for menuLabels. Defaults to None, which means to use names as labels."
+        },
+        {
+          "name": "includeFirstRow=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) if True, include first row of table in menu entries. Defaults to False."
+        }
+      ],
+      "description": "Create a parameter menu source object based on a DAT table. This method uses a table to create an object meant to be used as a parameter menu source. Generally you will use this in the menuSource field in the Component Editor as follows",
+      "examples": [
+        "    tdu.TableMenu(op('table1')) # use the first column of table1 as a list of menu names and labels \n    tdu.TableMenu(op('table2'), nameCol='names', labelCol='labels') # from table2, use the column labeled 'names' as menu names, and the column labeled 'labels' as menu names\n    tdu.TableMenu(op('table3'), labelCol=1, includeFirstRow=True) # from table3, use the first column as menu names and the second column as menu labels. Include the first row of the table in those lists"
+      ]
     },
     {
       "name": "isPointCloudFile",
-      "signature": "isPointCloudFileisPointCloudFile(path)",
+      "signature": "isPointCloudFile(path)",
       "returns": "bool",
-      "parameters": [],
-      "description": "Check if the input file is a point cloud file. For .exr, the channel headers are checked. Returns true if channels ending in X,Y,Z or x,y,z are found, or if the file was saved out using Movie File Out TOP with \"Save as Point Cloud\" set. For all other types, only the file extension is checked. *path - Path to the input file."
+      "parameters": [
+        {
+          "name": "path",
+          "type": "Any",
+          "description": "Path to the input file."
+        }
+      ],
+      "description": "Check if the input file is a point cloud file. For .exr, the channel headers are checked. Returns true if channels ending in X,Y,Z or x,y,z are found, or if the file was saved out using Movie File Out TOP with \"Save as Point Cloud\" set. For all other types, only the file extension is checked."
     },
     {
       "name": "parSummary",
-      "signature": "parSummaryparSummary(OPType)",
+      "signature": "parSummary(OPType)",
       "returns": "dict",
-      "parameters": [],
-      "description": "Returns a dictionary describing the builtin parameters of the OP class provided. *OPType - The OP type to describe."
+      "parameters": [
+        {
+          "name": "OPType",
+          "type": "Any",
+          "description": "The OP type to describe."
+        }
+      ],
+      "description": "Returns a dictionary describing the builtin parameters of the OP class provided.",
+      "examples": [
+        "tdu.parSummary(mathCHOP) # Works on td.OP types or strings, not actual operator instances."
+      ]
     }
   ],
   "url": "https://docs.derivative.ca/TDU_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=TDU_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the TDU Class wiki page",
+      "fact": "scraped from the TDU_Class wiki page",
       "url": "https://docs.derivative.ca/TDU_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

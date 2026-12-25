@@ -31,6 +31,22 @@
   ],
   "methods": [
     {
+      "name": "colorSpacePrimaries",
+      "signature": "colorSpacePrimaries(workingColorSpace)",
+      "returns": "ColorSpacePrimaries",
+      "parameters": [
+        {
+          "name": "workingColorSpace",
+          "type": "Any",
+          "description": "One of the 'WorkngColorSpace' enum values."
+        }
+      ],
+      "description": "This is a static function, can be called without a Color instance. Returns a ColorSpacePrimaries named tuple, for the given WorkingColorSpace.",
+      "examples": [
+        "Color.workingColorSpace(WorkingColorSpace.ACES_CG)"
+      ]
+    },
+    {
       "name": "[]",
       "signature": "[index]",
       "returns": "float",
@@ -39,7 +55,7 @@
     },
     {
       "name": "copy",
-      "signature": "copycopy()",
+      "signature": "copy()",
       "returns": "TDU.Color",
       "parameters": [],
       "description": "Returns a new color that is a copy of the color."
@@ -47,13 +63,13 @@
   ],
   "url": "https://docs.derivative.ca/Color_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Color_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the Color Class wiki page",
+      "fact": "scraped from the Color_Class wiki page",
       "url": "https://docs.derivative.ca/Color_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

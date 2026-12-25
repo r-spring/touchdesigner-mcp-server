@@ -3,13 +3,14 @@
   "id": "delete_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Delete POP removes (or keeps) points or primitives using 5 methods found on the Attribute, Thin, Pattern, Group and Bounding pages. You can choose to delete points or primitives. On the Attribute page you can delete based on the values of point or primitive attributes. On the Thin page you can delete based on parameter-defined ranges, steps or randomly. You can delete based on patterns using [[Pattern Matching]] on the Pattern page. You can delete based on point or primitive groups on the Group page. You can delete based on bounding ranges on any attribute on the Bounding page. Four of the methods let you build the logic using sequential blocks of parameters. For example on the Attribute page, one block selects <code>P(0) > 0</code> and another that selects <code>P(1) < 0</code> and ANDed together they will delete points in a quarter of the space. Otherwise is common to build an attribute in a [[Math Mix POP]] and use it in the Delete POP. When deleting primitives, if points or vertices are no longer used, they are deleted. When deleting points, the vertices and primitives that use them can be deleted in part or entirely. Deleted points can cause like strips to be split, trimmed or deleted entirely. For pattern matching on the Pattern page, see [[Pattern Matching]]. Note: Deleting attributes can be done with the [[Attribute POP]], the [[Select POP]] and all the Math POPs. See also [[Group POP]]. The [[Field POP]] also can delete points.",
+  "description": "The Delete POP removes (or keeps) points or primitives using 5 methods found on the Attribute, Thin, Pattern, Group and Bounding pages. You can choose to delete points or primitives. On the Attribute page you can delete based on the values of point or primitive attributes. On the Thin page you can delete based on parameter-defined ranges, steps or randomly. You can delete based on patterns using Pattern Matching on the Pattern page. You can delete based on point or primitive groups on the Group page. You can delete based on bounding ranges on any attribute on the Bounding page. Four of the methods let you build the logic using sequential blocks of parameters. For example on the Attribute page, one block selects `P(0) > 0` and another that selects P(1) < 0 and ANDed together they will delete points in a quarter of the space. Otherwise is common to build an attribute in a Math Mix POP and use it in the Delete POP. When deleting primitives, if points or vertices are no longer used, they are deleted. When deleting points, the vertices and primitives that use them can be deleted in part or entirely. Deleted points can cause like strips to be split, trimmed or deleted entirely. For pattern matching on the Pattern page, see Pattern Matching. Note: Deleting attributes can be done with the Attribute POP, the Select POP and all the Math POPs. See also Group POP. The Field POP also can delete points.",
   "parameters": [
     {
       "name": "Operation",
       "parName": "invert",
       "label": "Operation",
       "type": "Menu",
+      "page": "Delete",
       "description": "Inverts the selection of elements being deleted.",
       "isReadOnly": false,
       "menuItems": [
@@ -28,6 +29,7 @@
       "parName": "entity",
       "label": "Entity",
       "type": "Menu",
+      "page": "Delete",
       "description": "Sets the attribute class to use.",
       "isReadOnly": false,
       "menuItems": [
@@ -44,6 +46,7 @@
       "parName": "linestripbehavior",
       "label": "Line Strip Behavior",
       "type": "Menu",
+      "page": "Delete",
       "description": "What to do when points of a line strip are deleted.",
       "isReadOnly": false,
       "menuItems": [
@@ -62,6 +65,7 @@
       "parName": "cpureadback",
       "label": "Copy Topology Info Back to CPU",
       "type": "Toggle",
+      "page": "Delete",
       "description": "Enable copying the point count and topology information held on the GPU to the CPU.",
       "isReadOnly": false
     },
@@ -70,150 +74,19 @@
       "parName": "attr",
       "label": "Attribute",
       "type": "Sequence",
+      "page": "Attribute",
       "description": "Start of Sequential Parameter Blocks to create new attributes.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Combine",
+      "parName": "attr0combine",
+      "label": "Combine",
+      "type": "Menu",
+      "page": "Attribute",
+      "description": "Specify how to combine the current attribute condition block with the one above.",
       "isReadOnly": false,
-      "menuItems": [
-        "and",
-        "or",
-        "xor",
-        "nand",
-        "nor",
-        "lt",
-        "lte",
-        "gt",
-        "gte",
-        "eq",
-        "ne"
-      ],
-      "menuLabels": [
-        "And",
-        "Or",
-        "Exclusive Or",
-        "Not And",
-        "Not Or",
-        "<",
-        "<=",
-        ">",
-        ">=",
-        "==",
-        "!="
-      ]
-    },
-    {
-      "name": "Enabled",
-      "parName": "thinenabled",
-      "label": "Enabled",
-      "type": "Toggle",
-      "description": "Enable thinning by index range, index step or random index.",
-      "isReadOnly": false
-    },
-    {
-      "name": "Thin Out Range",
-      "parName": "thinoutrange",
-      "label": "Thin Out Range",
-      "type": "Toggle",
-      "description": "Enable index-based point filtering.",
-      "isReadOnly": false
-    },
-    {
-      "name": "Thin Range Start",
-      "parName": "thinrangestart",
-      "label": "Thin Range Start",
-      "type": "Int",
-      "description": "Determines the starting index for range-based point filtering.",
-      "isReadOnly": false
-    },
-    {
-      "name": "Thin Range Length",
-      "parName": "thinrangelength",
-      "label": "Thin Range Length",
-      "type": "Int",
-      "description": "Determines the number of points being filtered by index range.",
-      "isReadOnly": false
-    },
-    {
-      "name": "Thin Step",
-      "parName": "thinstep",
-      "label": "Thin Step",
-      "type": "Int",
-      "description": "Filters every Nth point.",
-      "isReadOnly": false
-    },
-    {
-      "name": "Thin Random",
-      "parName": "thinrandom",
-      "label": "Thin Random",
-      "type": "Float",
-      "description": "Determines the proportion of points randomly filtered.",
-      "isReadOnly": false
-    },
-    {
-      "name": "Thin Random Seed",
-      "parName": "thinrandomseed",
-      "label": "Thin Random Seed",
-      "type": "Float",
-      "description": "Sets the random seed for points being randomly filtered.",
-      "isReadOnly": false
-    },
-    {
-      "name": "Invert",
-      "parName": "thininvert",
-      "label": "Invert",
-      "type": "Toggle",
-      "description": "Invert the selection resulting from the current conditions in the block.",
-      "isReadOnly": false
-    },
-    {
-      "name": "Pattern",
-      "parName": "pattern",
-      "label": "Pattern",
-      "type": "Sequence",
-      "description": "Start of Sequential Parameter Blocks for index-matching pattern.",
-      "isReadOnly": false,
-      "menuItems": [
-        "and",
-        "or",
-        "xor",
-        "nand",
-        "nor",
-        "*",
-        "0-50",
-        "0-50:2",
-        "[*]",
-        "[*:4]",
-        "[0-49]",
-        "[0-49:2]",
-        "^[*:4]",
-        "[*:5:7]",
-        "[1,4,9]",
-        "1 4 [7-9]"
-      ],
-      "menuLabels": [
-        "And",
-        "Or",
-        "Exclusive Or",
-        "Not And",
-        "Not Or",
-        "*",
-        "0-50",
-        "0-50:2",
-        "[*]",
-        "[*:4]",
-        "[0-49]",
-        "[0-49:2]",
-        "^[*:4]",
-        "[*:5:7]",
-        "[1,4,9]",
-        "1 4 [7-9]"
-      ]
-    },
-    {
-      "name": "Group",
-      "parName": "group",
-      "label": "Group",
-      "type": "Sequence",
-      "description": "Start of Sequential Parameter Blocks for input groups, specifying a group name in this field will cause this POP to act only upon the group specified.",
-      "isReadOnly": false,
+      "sequence": "attr",
       "menuItems": [
         "and",
         "or",
@@ -230,48 +103,407 @@
       ]
     },
     {
-      "name": "Bound",
-      "parName": "bound",
-      "label": "Bound",
-      "type": "Sequence",
-      "description": "Start of Sequential Parameter Blocks for bounding volumes.",
+      "name": "Attribute",
+      "parName": "attr0inattr",
+      "label": "Attribute",
+      "type": "StrMenu",
+      "page": "Attribute",
+      "description": "Name of attribute for conditions.",
       "isReadOnly": false,
+      "sequence": "attr"
+    },
+    {
+      "name": "Function",
+      "parName": "attr0func",
+      "label": "Function",
+      "type": "Menu",
+      "page": "Attribute",
+      "description": "Comparison function used to determine which elements are selected based on its attribute value.",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "menuItems": [
+        "lt",
+        "lte",
+        "gt",
+        "gte",
+        "eq",
+        "ne"
+      ],
+      "menuLabels": [
+        "<",
+        "<=",
+        ">",
+        ">=",
+        "==",
+        "!="
+      ]
+    },
+    {
+      "name": "Value",
+      "parName": "attr0value",
+      "label": "Value",
+      "type": "Float",
+      "page": "Attribute",
+      "description": "Attribute value.",
+      "isReadOnly": false,
+      "sequence": "attr"
+    },
+    {
+      "name": "Invert",
+      "parName": "attr0invert",
+      "label": "Invert",
+      "type": "Toggle",
+      "page": "Attribute",
+      "description": "Invert the selection resulting from the current conditions in the block.",
+      "isReadOnly": false,
+      "sequence": "attr"
+    },
+    {
+      "name": "Enabled",
+      "parName": "thinenabled",
+      "label": "Enabled",
+      "type": "Toggle",
+      "page": "Thin",
+      "description": "Enable point/primitive deletion using index range or randomly.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Thin Out Range",
+      "parName": "thinoutrange",
+      "label": "Thin Out Range",
+      "type": "Toggle",
+      "page": "Thin",
+      "description": "Enable index-based point/primitive deletion.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Thin Range Start",
+      "parName": "thinrangestart",
+      "label": "Thin Range Start",
+      "type": "Int",
+      "page": "Thin",
+      "description": "The starting index for range-based point/primitive deletion.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Thin Range Length",
+      "parName": "thinrangelength",
+      "label": "Thin Range Length",
+      "type": "Int",
+      "page": "Thin",
+      "description": "The number of points/primitives in the delete range.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Thin Step",
+      "parName": "thinstep",
+      "label": "Thin Step",
+      "type": "Int",
+      "page": "Thin",
+      "description": "Keeps every Nth point/primitive in the delete range.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Thin Random",
+      "parName": "thinrandom",
+      "label": "Thin Random",
+      "type": "Float",
+      "page": "Thin",
+      "description": "Randomly deletes the number of points/primitives as parameter value increases. All points deleted at value 1.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Thin Random Seed",
+      "parName": "thinrandomseed",
+      "label": "Thin Random Seed",
+      "type": "Float",
+      "page": "Thin",
+      "description": "Sets the random seed for points/primitives being randomly deleted.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Invert",
+      "parName": "thininvert",
+      "label": "Invert",
+      "type": "Toggle",
+      "page": "Thin",
+      "description": "Invert the selection resulting from the current conditions in the block.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Pattern",
+      "parName": "pattern",
+      "label": "Pattern",
+      "type": "Sequence",
+      "page": "Pattern",
+      "description": "Start of Sequential Parameter Blocks for index-matching pattern.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Combine",
+      "parName": "pattern0combine",
+      "label": "Combine",
+      "type": "Menu",
+      "page": "Pattern",
+      "description": "Specify how to combine the current pattern block with the one above.",
+      "isReadOnly": false,
+      "sequence": "pattern",
       "menuItems": [
         "and",
         "or",
         "xor",
         "nand",
-        "nor",
-        "boundingbox",
-        "boundingsphere",
-        "bound0translatex",
-        "bound0translatey",
-        "bound0translatez",
-        "bound0rotatex",
-        "bound0rotatey",
-        "bound0rotatez",
-        "bound0scalex",
-        "bound0scaley",
-        "bound0scalez"
+        "nor"
       ],
       "menuLabels": [
         "And",
         "Or",
         "Exclusive Or",
         "Not And",
-        "Not Or",
-        "Bounding Box",
-        "Bounding Sphere",
-        "Translate",
-        "Translate",
-        "Translate",
-        "Rotate",
-        "Rotate",
-        "Rotate",
-        "Scale",
-        "Scale",
-        "Scale"
+        "Not Or"
       ]
+    },
+    {
+      "name": "Pattern",
+      "parName": "pattern0pattern",
+      "label": "Pattern",
+      "type": "StrMenu",
+      "page": "Pattern",
+      "description": "Index-matching pattern. see Pattern Expansion in wiki.",
+      "isReadOnly": false,
+      "sequence": "pattern",
+      "menuItems": [
+        "*",
+        "0-50",
+        "0-50:2",
+        "[*]",
+        "[*:4]",
+        "[0-49]",
+        "[0-49:2]",
+        "^[*:4]",
+        "[*:5:7]",
+        "[1,4,9]",
+        "1 4 [7-9]"
+      ],
+      "menuLabels": [
+        "*",
+        "0-50",
+        "0-50:2",
+        "[*]",
+        "[*:4]",
+        "[0-49]",
+        "[0-49:2]",
+        "^[*:4]",
+        "[*:5:7]",
+        "[1,4,9]",
+        "1 4 [7-9]"
+      ]
+    },
+    {
+      "name": "Invert",
+      "parName": "pattern0invert",
+      "label": "Invert",
+      "type": "Toggle",
+      "page": "Pattern",
+      "description": "Invert the selection resulting from the current conditions in the block.",
+      "isReadOnly": false,
+      "sequence": "pattern"
+    },
+    {
+      "name": "Group",
+      "parName": "group",
+      "label": "Group",
+      "type": "Sequence",
+      "page": "Group",
+      "description": "Start of Sequential Parameter Blocks for input groups, specifying a group name in this field will cause this POP to act only upon the group specified.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Combine",
+      "parName": "group0combine",
+      "label": "Combine",
+      "type": "Menu",
+      "page": "Group",
+      "description": "Specify how to combine the current group block with the one above.",
+      "isReadOnly": false,
+      "sequence": "group",
+      "menuItems": [
+        "and",
+        "or",
+        "xor",
+        "nand",
+        "nor"
+      ],
+      "menuLabels": [
+        "And",
+        "Or",
+        "Exclusive Or",
+        "Not And",
+        "Not Or"
+      ]
+    },
+    {
+      "name": "Group",
+      "parName": "group0name",
+      "label": "Group",
+      "type": "StrMenu",
+      "page": "Group",
+      "description": "The name of the group to use.",
+      "isReadOnly": false,
+      "sequence": "group"
+    },
+    {
+      "name": "Invert",
+      "parName": "group0invert",
+      "label": "Invert",
+      "type": "Toggle",
+      "page": "Group",
+      "description": "Invert the selection resulting from the current conditions in the block.",
+      "isReadOnly": false,
+      "sequence": "group"
+    },
+    {
+      "name": "Bound",
+      "parName": "bound",
+      "label": "Bound",
+      "type": "Sequence",
+      "page": "Bounding",
+      "description": "Start of Sequential Parameter Blocks for bounding volumes.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Combine",
+      "parName": "bound0combine",
+      "label": "Combine",
+      "type": "Menu",
+      "page": "Bounding",
+      "description": "Specify how to combine the current bounding volume block with the one above.",
+      "isReadOnly": false,
+      "sequence": "bound",
+      "menuItems": [
+        "and",
+        "or",
+        "xor",
+        "nand",
+        "nor"
+      ],
+      "menuLabels": [
+        "And",
+        "Or",
+        "Exclusive Or",
+        "Not And",
+        "Not Or"
+      ]
+    },
+    {
+      "name": "Attribute",
+      "parName": "bound0inattr",
+      "label": "Attribute",
+      "type": "StrMenu",
+      "page": "Bounding",
+      "description": "Name of position attribute for bounding volume.",
+      "isReadOnly": false,
+      "sequence": "bound"
+    },
+    {
+      "name": "Bounding Type",
+      "parName": "bound0type",
+      "label": "Bounding Type",
+      "type": "Menu",
+      "page": "Bounding",
+      "description": "The type of bounding volume, Sphere or Box.",
+      "isReadOnly": false,
+      "sequence": "bound",
+      "menuItems": [
+        "boundingbox",
+        "boundingsphere"
+      ],
+      "menuLabels": [
+        "Bounding Box",
+        "Bounding Sphere"
+      ]
+    },
+    {
+      "name": "Translate",
+      "parName": "bound0translate",
+      "label": "Translate",
+      "type": "XYZW",
+      "page": "Bounding",
+      "description": "These three fields translate the bound in the three axes.",
+      "isReadOnly": false,
+      "sequence": "bound",
+      "components": [
+        "bound0translatex",
+        "bound0translatey",
+        "bound0translatez"
+      ]
+    },
+    {
+      "name": "Rotate",
+      "parName": "bound0rotate",
+      "label": "Rotate",
+      "type": "XYZW",
+      "page": "Bounding",
+      "description": "The rotation of the bounding volume.",
+      "isReadOnly": false,
+      "sequence": "bound",
+      "components": [
+        "bound0rotatex",
+        "bound0rotatey",
+        "bound0rotatez"
+      ]
+    },
+    {
+      "name": "Scale",
+      "parName": "bound0scale",
+      "label": "Scale",
+      "type": "XYZW",
+      "page": "Bounding",
+      "description": "The scale of the bounding volume.",
+      "isReadOnly": false,
+      "sequence": "bound",
+      "components": [
+        "bound0scalex",
+        "bound0scaley",
+        "bound0scalez"
+      ]
+    },
+    {
+      "name": "Invert",
+      "parName": "bound0invert",
+      "label": "Invert",
+      "type": "Toggle",
+      "page": "Bounding",
+      "description": "Invert the selection resulting from the current conditions in the block.",
+      "isReadOnly": false,
+      "sequence": "bound"
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -291,13 +523,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Delete_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Delete_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Delete_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

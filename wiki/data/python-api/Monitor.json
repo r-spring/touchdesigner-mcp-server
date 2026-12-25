@@ -1,18 +1,152 @@
 {
   "className": "Monitor",
   "displayName": "Monitor Class",
+  "category": "UI",
   "description": "The Monitor class describes a single instance of a monitor display. They can be accessed from the monitors object.",
-  "category": "General",
-  "fileName": "Monitor_Class.htm",
   "members": [
     {
       "name": "index",
-      "id": "content",
       "returnType": "int",
       "readOnly": true,
-      "description": ""
+      "description": "The monitor position in the list."
+    },
+    {
+      "name": "isPrimary",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "Returns true, if this monitor is the primary display."
+    },
+    {
+      "name": "isAffinity",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "Returns true, if this monitor is connected to the GPU that has been selected for GPU Affinity. Always True if GPU Affinity is not used."
+    },
+    {
+      "name": "connectedGPUName",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The name associated with this monitor's GPU."
+    },
+    {
+      "name": "connectedGPUIndex",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The index of this monitor's GPU."
+    },
+    {
+      "name": "width",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The width of the monitor area, measured in pixels."
+    },
+    {
+      "name": "height",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The height of the monitor area, measured in pixels."
+    },
+    {
+      "name": "left",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The position of left edge of the monitor area, measured in pixels."
+    },
+    {
+      "name": "right",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The position of right edge of the monitor area, measured in pixels."
+    },
+    {
+      "name": "top",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The position of top edge of the monitor area, measured in pixels."
+    },
+    {
+      "name": "bottom",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The position of bottom edge of the monitor area, measured in pixels."
+    },
+    {
+      "name": "displayName",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The unique display name associated with this monitor."
+    },
+    {
+      "name": "description",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "A description of the monitor or its display adapter."
+    },
+    {
+      "name": "dpiScale",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "The DPI Scaling factor the monitor is current set to."
+    },
+    {
+      "name": "scaledWidth",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The width of the monitor area, measured in points."
+    },
+    {
+      "name": "scaledHeight",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The height of the monitor area, measured in points."
+    },
+    {
+      "name": "scaledLeft",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The position of left edge of the monitor area, measured in points."
+    },
+    {
+      "name": "scaledRight",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The position of right edge of the monitor area, measured in points."
+    },
+    {
+      "name": "scaledTop",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The position of top edge of the monitor area, measured in points."
+    },
+    {
+      "name": "scaledBottom",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The position of bottom edge of the monitor area, measured in points."
+    },
+    {
+      "name": "serialNumber",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The serial number name associated with this monitor. May be blank."
+    },
+    {
+      "name": "refreshRate",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "The refresh rate the monitor is currently running at."
     }
   ],
   "methods": [],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/Monitor_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Monitor_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the Monitor_Class wiki page",
+      "url": "https://docs.derivative.ca/Monitor_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

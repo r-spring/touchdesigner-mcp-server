@@ -1,24 +1,201 @@
 {
   "className": "scriptSOP",
   "displayName": "scriptSOP Class",
-  "description": "This class inherits from the  SOP class.\nIt references a specific Script SOP.",
-  "category": "General",
-  "fileName": "ScriptSOP_Class.htm",
+  "category": "Operator",
+  "description": "References a specific Script SOP. Inherits the members and methods of the SOP and OP classes.",
+  "inherits": "SOP, OP",
   "members": [],
   "methods": [
     {
-      "name": "content",
+      "name": "clear",
       "signature": "clear()",
-      "returnType": "None",
-      "description": "clear() method",
-      "parameters": []
+      "returns": "None",
+      "parameters": [],
+      "description": "Remove all geometry."
     },
     {
-      "name": "bodyContent",
-      "signature": "clear()",
-      "returnType": "None",
-      "description": "clear() method",
-      "parameters": []
+      "name": "copy",
+      "signature": "copy(sop)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "sop",
+          "type": "Any",
+          "description": "The SOP to copy geometry from. Geometry currently in this SOP will be removed."
+        }
+      ],
+      "description": "Copy geometry from the specified SOP operator."
+    },
+    {
+      "name": "appendPoint",
+      "signature": "appendPoint()",
+      "returns": "Point",
+      "parameters": [],
+      "description": "Append a point to this SOP. The appended point will be returned."
+    },
+    {
+      "name": "appendPoly",
+      "signature": "appendPoly(numVertices, closed=True, addPoints=True)",
+      "returns": "Poly",
+      "parameters": [
+        {
+          "name": "numVertices",
+          "type": "Any",
+          "description": "Specifies the initial number of vertices."
+        },
+        {
+          "name": "closed=True",
+          "type": "Any",
+          "description": "(Keyword, Optional) Specifies whether or not the last vertex of the polygon will connect to the first. An open polygon will be drawn as a line."
+        },
+        {
+          "name": "addPoints=True",
+          "type": "Any",
+          "description": "(Keyword, Optional) If True, a new point will be attached to each vertex, otherwise the vertex point references will need to be manually set afterwards. Manually add them when creating polygons with shared vertices."
+        }
+      ],
+      "description": "Append a poly to this SOP. Returns the appended polygon. The returned polygon, is a list of vertices, and if `addPoints=True`, then `polygon[0].point.x` can be set to the x value of the first point of the polygon, for example."
+    },
+    {
+      "name": "appendBezier",
+      "signature": "appendBezier(numVertices, closed=False, order=4, addPoints=True)",
+      "returns": "Bezier",
+      "parameters": [
+        {
+          "name": "numVertices",
+          "type": "Any",
+          "description": "Specifies the initial number of vertices. The number of vertices must correspond to the order (degree-1) and closed/open state of the curve. For closed curves, the number of vertices must be a multiple of the degree. For open curves, it must be one more than a multiple of the degree."
+        },
+        {
+          "name": "closed=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) Specifies whether or not the last vertex of the curve will connect to the first. An open Bezier will be drawn as a line."
+        },
+        {
+          "name": "order=4",
+          "type": "Any",
+          "description": "(Keyword, Optional) Specifies the degree of the Bezier. By default it creates cubic (order=4) Beziers."
+        },
+        {
+          "name": "addPoints=True",
+          "type": "Any",
+          "description": "(Keyword, Optional) If True, a new point will be attached to each vertex, otherwise the vertex point references will need to be manually set afterwards. Use this option when creating Beziers with shared vertices."
+        }
+      ],
+      "description": "Append a Bezier to this SOP. Returns the appended Bezier.",
+      "examples": [
+        "scriptOp.appendBezier(6, closed=True) #closed, cubic, 6 vertices, or 2 spans",
+        "scriptOp.appendBezier(7) #open, cubic, 7 vertices, or 2 spans"
+      ]
+    },
+    {
+      "name": "appendMesh",
+      "signature": "appendMesh(numRows, numCols, closedU=False, closedV=False, addPoints=True)",
+      "returns": "Mesh",
+      "parameters": [
+        {
+          "name": "numRows",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "numCols",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "closedU=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) Specifies whether or not the grid is wrapped in the u direction."
+        },
+        {
+          "name": "closedV=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) Specifies whether or not the grid is wrapped in the v direction."
+        },
+        {
+          "name": "addPoints=True",
+          "type": "Any",
+          "description": "(Keyword, Optional) If True, a new point will be attached to each vertex, otherwise the vertex point references will need to be manually set afterwards. Use this option when creating meshes with shared vertices."
+        }
+      ],
+      "description": "Append a mesh to this SOP. Returns the appended mesh. *numRows, numCols - Specifies the initial number of rows and columns."
+    },
+    {
+      "name": "createPointGroup",
+      "signature": "createPointGroup(str)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "str",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Creates a point group with input string name. Raises an exception if the group already exists."
+    },
+    {
+      "name": "createPrimGroup",
+      "signature": "createPrimGroup(str)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "str",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Creates a primitive group with input string name. Raises an exception if the group already exists."
+    },
+    {
+      "name": "appendCustomPage",
+      "signature": "appendCustomPage(name)",
+      "returns": "Page",
+      "parameters": [
+        {
+          "name": "name",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Add a new page of custom parameters. See Page Class for more details.",
+      "examples": [
+        "page = scriptOp.appendCustomPage('Custom1')\npage.appendFloat('X1')"
+      ]
+    },
+    {
+      "name": "destroyCustomPars",
+      "signature": "destroyCustomPars()",
+      "returns": "int",
+      "parameters": [],
+      "description": "Remove all custom parameters from the Script SOP. Returns number of destroyed pars."
+    },
+    {
+      "name": "sortCustomPages",
+      "signature": "sortCustomPages(*pages)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "*pages",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Reorder custom parameter pages. * `pages` - any number of page names in their new order",
+      "examples": [
+        "scriptOp.sortPages('Definition','Controls')"
+      ]
+    }
+  ],
+  "url": "https://docs.derivative.ca/scriptSOP_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=scriptSOP_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the scriptSOP_Class wiki page",
+      "url": "https://docs.derivative.ca/scriptSOP_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

@@ -3,14 +3,50 @@
   "id": "dat_to_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The DAT to POP converts a DAT table into a POP point list, where each column is a name heading followed by values, one row per POP point. The table must be structured as you get with POP to DAT, though for DAT to POP you don't need an <code>index</code> column as it is automatically implied. The column headers need to be in the usual POP form. Vectors (like float3) must be expressed as one column per component of the vector, with headings, for example, <code>P(0)</code> or <code>Color(3)</code>. Arrays components must be in <code>MyArray[0]</code> etc form. In each [[Sequential_Parameters#Sequence_Blocks|sequential block]], you need to specify an attribute to create. You can use <code>?</code> in <code>P(?)</code> to specify that columns <code>P(0)</code>, <code>P(1)</code> and <code>P(2)</code> will form a float3 vector <code>P</code>. At present, DAT to POP cannot convert or specify primitives or vertices of primitives. This will we implemented at a later date, at which time you will be able to represent any POP as three or four DATs.",
+  "description": "The DAT to POP converts DAT tables into POP geometry. Columns can be used to create attributes, primitives, groups, and dimensions, with each column providing the data needed for construction. The table must be structured as you get with POP to DAT, though for DAT to POP you don't need an `index` column as it is automatically implied. The column headers need to be in the usual POP form. Vectors (like float3) must be expressed as one column per component of the vector, with headings, for example, `P(0)` or `Color(3)`. Arrays components must be in `MyArray[0]` etc form. Attributes can be generated automatically from the DAT’s column names. They can also be generated manually using sequential block. In each sequential block, you need to specify an attribute to create. You can use `?` in `P(?)` to specify that columns `P(0)`, `P(1)` and `P(2)` will form a float3 vector `P`.",
   "parameters": [
     {
       "name": "Points DAT",
       "parName": "pointsdat",
       "label": "Points DAT",
       "type": "DAT",
+      "page": "Points",
       "description": "DAT containing point attributes.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Create Point Primitives",
+      "parName": "createpointprim",
+      "label": "Create Point Primitives",
+      "type": "Toggle",
+      "page": "Points",
+      "description": "Enables creation of point primitives if no Primitive DAT is provided",
+      "isReadOnly": false
+    },
+    {
+      "name": "Convert All Excluding",
+      "parName": "cnvrtallpointcols",
+      "label": "Convert All Excluding",
+      "type": "Toggle",
+      "page": "Points",
+      "description": "Toggles automatic attribute creation from column names",
+      "isReadOnly": false,
+      "menuItems": [
+        "cnvrtallpointcols",
+        "excludepointcols"
+      ],
+      "menuLabels": [
+        "Convert All Excluding",
+        "Exclude Columns"
+      ]
+    },
+    {
+      "name": "Group Names Column",
+      "parName": "pointgroupnamescol",
+      "label": "Group Names Column",
+      "type": "StrMenu",
+      "page": "Points",
+      "description": "Column containing the group information",
       "isReadOnly": false
     },
     {
@@ -18,11 +54,48 @@
       "parName": "attr",
       "label": "New Attribute",
       "type": "Sequence",
+      "page": "Points",
       "description": "Start of Sequential Parameter Blocks to create new attributes.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Select Columns by",
+      "parName": "attr0columnstype",
+      "label": "Select Columns by",
+      "type": "Menu",
+      "page": "Points",
+      "description": "Specifies the columns selection method.",
       "isReadOnly": false,
+      "sequence": "attr",
       "menuItems": [
         "name",
-        "number",
+        "number"
+      ],
+      "menuLabels": [
+        "Name",
+        "Number"
+      ]
+    },
+    {
+      "name": "Columns",
+      "parName": "attr0columns",
+      "label": "Columns",
+      "type": "StrMenu",
+      "page": "Points",
+      "description": "The pattern of DAT columns to convert to an attribute.",
+      "isReadOnly": false,
+      "sequence": "attr"
+    },
+    {
+      "name": "Output Attribute Scope",
+      "parName": "attr0outputscope",
+      "label": "Output Attribute Scope",
+      "type": "StrMenu",
+      "page": "Points",
+      "description": "Name of attribute to output (can choose components of attribute), can choose from menu.",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "menuItems": [
         "P",
         "N",
         "Color",
@@ -30,22 +103,454 @@
         "Tex",
         "PointScale",
         "LineWidth",
+        "Tex.i01"
+      ],
+      "menuLabels": [
+        "P",
+        "N",
+        "Color",
+        "Color.rgb",
+        "Tex",
+        "PointScale",
+        "LineWidth",
+        "Tex.i01"
+      ]
+    },
+    {
+      "name": "Override Automatic Attribute",
+      "parName": "attr0overrideauto",
+      "label": "Override Automatic Attribute",
+      "type": "Toggle",
+      "page": "Points",
+      "description": "Whether to override the kind of attribute automatically created based on the POP input and parameters. Allows to specify manually the type and number of components of the new attribute.",
+      "isReadOnly": false,
+      "sequence": "attr"
+    },
+    {
+      "name": "Attribute Type",
+      "parName": "attr0type",
+      "label": "Attribute Type",
+      "type": "Menu",
+      "page": "Points",
+      "description": "Determines the type.",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "menuItems": [
         "attr0type",
         "attr0numcomps"
       ],
       "menuLabels": [
+        "Attribute Type",
+        "Components"
+      ]
+    },
+    {
+      "name": "Array",
+      "parName": "attr0isarray",
+      "label": "Array",
+      "type": "Toggle",
+      "page": "Points",
+      "description": "Attribute is an array, for example 5 float3 values is an array of size 5.",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "menuItems": [
+        "attr0isarray",
+        "attr0arraysize"
+      ],
+      "menuLabels": [
+        "Array",
+        "Array Size"
+      ]
+    },
+    {
+      "name": "Array Size",
+      "parName": "attr0arraysize",
+      "label": "Array Size",
+      "type": "Int",
+      "page": "Points",
+      "description": "Number of elements in the array.",
+      "isReadOnly": false,
+      "sequence": "attr"
+    },
+    {
+      "name": "Primitives DAT",
+      "parName": "primitivesdat",
+      "label": "Primitives DAT",
+      "type": "DAT",
+      "page": "Primitives",
+      "description": "DAT containing primitives and the primitive attributes.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Prim Type",
+      "parName": "primtype",
+      "label": "Prim Type",
+      "type": "Menu",
+      "page": "Primitives",
+      "description": "Sets the primitive type source",
+      "isReadOnly": false,
+      "menuItems": [
+        "fromcolumn",
+        "points",
+        "lines",
+        "triangles",
+        "quads",
+        "linestrips"
+      ],
+      "menuLabels": [
+        "From Column",
+        "Point Primitives",
+        "Lines",
+        "Triangles",
+        "Quads",
+        "Line Strips"
+      ]
+    },
+    {
+      "name": "Type Column",
+      "parName": "primtypecol",
+      "label": "Type Column",
+      "type": "StrMenu",
+      "page": "Primitives",
+      "description": "Column that contains the primitive type. Accepted values in that column are `point`, `line`, `triangle`, `quad` and `linestrip`.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Vertices Column",
+      "parName": "primvertices",
+      "label": "Vertices Column",
+      "type": "StrMenu",
+      "page": "Primitives",
+      "description": "Column that contains the primitive vertex indices",
+      "isReadOnly": false
+    },
+    {
+      "name": "Convert All Excluding",
+      "parName": "cnvrtallprimcols",
+      "label": "Convert All Excluding",
+      "type": "Toggle",
+      "page": "Primitives",
+      "description": "Toggles automatic attribute creation from column names",
+      "isReadOnly": false,
+      "menuItems": [
+        "cnvrtallprimcols",
+        "excludeprimcols"
+      ],
+      "menuLabels": [
+        "Convert All Excluding",
+        "Exclude Columns"
+      ]
+    },
+    {
+      "name": "Group Names Column",
+      "parName": "primgroupnamescol",
+      "label": "Group Names Column",
+      "type": "StrMenu",
+      "page": "Primitives",
+      "description": "Column containing the group information",
+      "isReadOnly": false
+    },
+    {
+      "name": "New Attribute",
+      "parName": "primattr",
+      "label": "New Attribute",
+      "type": "Sequence",
+      "page": "Primitives",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Select Columns by",
+      "parName": "primattr0columnstype",
+      "label": "Select Columns by",
+      "type": "Menu",
+      "page": "Primitives",
+      "description": "Specifies the columns selection method.",
+      "isReadOnly": false,
+      "sequence": "primattr",
+      "menuItems": [
+        "name",
+        "number"
+      ],
+      "menuLabels": [
         "Name",
-        "Number",
-        "P",
+        "Number"
+      ]
+    },
+    {
+      "name": "Columns",
+      "parName": "primattr0columns",
+      "label": "Columns",
+      "type": "StrMenu",
+      "page": "Primitives",
+      "description": "The pattern of DAT columns to convert to an attribute.",
+      "isReadOnly": false,
+      "sequence": "primattr"
+    },
+    {
+      "name": "Output Attribute Scope",
+      "parName": "primattr0outputscope",
+      "label": "Output Attribute Scope",
+      "type": "StrMenu",
+      "page": "Primitives",
+      "description": "Name of attribute to output (can choose components of attribute), can choose from menu.",
+      "isReadOnly": false,
+      "sequence": "primattr",
+      "menuItems": [
         "N",
         "Color",
         "Color.rgb",
         "Tex",
+        "Tex.i01",
         "PointScale",
-        "LineWidth",
+        "LineWidth"
+      ],
+      "menuLabels": [
+        "N",
+        "Color",
+        "Color.rgb",
+        "Tex",
+        "Tex.i01",
+        "PointScale",
+        "LineWidth"
+      ]
+    },
+    {
+      "name": "Override Automatic Attribute",
+      "parName": "primattr0overrideauto",
+      "label": "Override Automatic Attribute",
+      "type": "Toggle",
+      "page": "Primitives",
+      "description": "Whether to override the kind of attribute automatically created based on the POP input and parameters. Allows to specify manually the type and number of components of the new attribute.",
+      "isReadOnly": false,
+      "sequence": "primattr"
+    },
+    {
+      "name": "Attribute Type",
+      "parName": "primattr0type",
+      "label": "Attribute Type",
+      "type": "Menu",
+      "page": "Primitives",
+      "description": "Determines the type.",
+      "isReadOnly": false,
+      "sequence": "primattr",
+      "menuItems": [
+        "primattr0type",
+        "primattr0numcomps"
+      ],
+      "menuLabels": [
         "Attribute Type",
         "Components"
       ]
+    },
+    {
+      "name": "Array",
+      "parName": "primattr0isarray",
+      "label": "Array",
+      "type": "Toggle",
+      "page": "Primitives",
+      "description": "Attribute is an array, for example 5 float3 values is an array of size 5.",
+      "isReadOnly": false,
+      "sequence": "primattr",
+      "menuItems": [
+        "primattr0isarray",
+        "primattr0arraysize"
+      ],
+      "menuLabels": [
+        "Array",
+        "Array Size"
+      ]
+    },
+    {
+      "name": "Vertices DAT",
+      "parName": "verticesdat",
+      "label": "Vertices DAT",
+      "type": "DAT",
+      "page": "Vertices",
+      "description": "DAT containing vertex attributes.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Convert All Excluding",
+      "parName": "cnvrtallvertcols",
+      "label": "Convert All Excluding",
+      "type": "Toggle",
+      "page": "Vertices",
+      "description": "Toggles automatic attribute creation from column names",
+      "isReadOnly": false,
+      "menuItems": [
+        "cnvrtallvertcols",
+        "excludevertcols"
+      ],
+      "menuLabels": [
+        "Convert All Excluding",
+        "Exclude Columns"
+      ]
+    },
+    {
+      "name": "New Attribute",
+      "parName": "vertattr",
+      "label": "New Attribute",
+      "type": "Sequence",
+      "page": "Vertices",
+      "description": "",
+      "isReadOnly": false
+    },
+    {
+      "name": "Select Columns by",
+      "parName": "vertattr0columnstype",
+      "label": "Select Columns by",
+      "type": "Menu",
+      "page": "Vertices",
+      "description": "Specifies the columns selection method.",
+      "isReadOnly": false,
+      "sequence": "vertattr",
+      "menuItems": [
+        "name",
+        "number"
+      ],
+      "menuLabels": [
+        "Name",
+        "Number"
+      ]
+    },
+    {
+      "name": "Columns",
+      "parName": "vertattr0columns",
+      "label": "Columns",
+      "type": "StrMenu",
+      "page": "Vertices",
+      "description": "The pattern of DAT columns to convert to an attribute.",
+      "isReadOnly": false,
+      "sequence": "vertattr"
+    },
+    {
+      "name": "Output Attribute Scope",
+      "parName": "vertattr0outputscope",
+      "label": "Output Attribute Scope",
+      "type": "StrMenu",
+      "page": "Vertices",
+      "description": "Name of attribute to output (can choose components of attribute), can choose from menu.",
+      "isReadOnly": false,
+      "sequence": "vertattr",
+      "menuItems": [
+        "N",
+        "Color",
+        "Color.rgb",
+        "Tex",
+        "Tex.i01",
+        "PointScale",
+        "LineWidth"
+      ],
+      "menuLabels": [
+        "N",
+        "Color",
+        "Color.rgb",
+        "Tex",
+        "Tex.i01",
+        "PointScale",
+        "LineWidth"
+      ]
+    },
+    {
+      "name": "Override Automatic Attribute",
+      "parName": "vertattr0overrideauto",
+      "label": "Override Automatic Attribute",
+      "type": "Toggle",
+      "page": "Vertices",
+      "description": "Whether to override the kind of attribute automatically created based on the POP input and parameters. Allows to specify manually the type and number of components of the new attribute.",
+      "isReadOnly": false,
+      "sequence": "vertattr"
+    },
+    {
+      "name": "Attribute Type",
+      "parName": "vertattr0type",
+      "label": "Attribute Type",
+      "type": "Menu",
+      "page": "Vertices",
+      "description": "Determines the type.",
+      "isReadOnly": false,
+      "sequence": "vertattr",
+      "menuItems": [
+        "vertattr0type",
+        "vertattr0numcomps"
+      ],
+      "menuLabels": [
+        "Attribute Type",
+        "Components"
+      ]
+    },
+    {
+      "name": "Array",
+      "parName": "vertattr0isarray",
+      "label": "Array",
+      "type": "Toggle",
+      "page": "Vertices",
+      "description": "Attribute is an array, for example 5 float3 values is an array of size 5.",
+      "isReadOnly": false,
+      "sequence": "vertattr",
+      "menuItems": [
+        "vertattr0isarray",
+        "vertattr0arraysize"
+      ],
+      "menuLabels": [
+        "Array",
+        "Array Size"
+      ]
+    },
+    {
+      "name": "Details DAT",
+      "parName": "detailsdat",
+      "label": "Details DAT",
+      "type": "DAT",
+      "page": "Details",
+      "description": "DAT containing detail attributes.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Dimensions DAT",
+      "parName": "dimensionsdat",
+      "label": "Dimensions DAT",
+      "type": "DAT",
+      "page": "Dimensions",
+      "description": "DAT containing dimensions.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Dimension Column",
+      "parName": "dimcol",
+      "label": "Dimension Column",
+      "type": "StrMenu",
+      "page": "Dimensions",
+      "description": "Column containing the dimension information",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -65,13 +570,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=DAT_to_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live DAT_to_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=DAT_to_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

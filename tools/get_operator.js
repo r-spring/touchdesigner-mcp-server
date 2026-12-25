@@ -149,12 +149,17 @@ export async function handler({ name, show_examples = true, show_tips = true, ve
         if (param.label && param.label !== param.name) {
           text += ` (${param.label})`;
         }
+        // scripting name(s): what op.par.<name> and td_set_parameter take
+        const parNames = param.components?.length ? param.components : (param.parName ? [param.parName] : []);
+        if (parNames.length) text += ` ${parNames.map(n => `\`${n}\``).join(' ')}`;
         text += ` (${param.type || 'Unknown'})`;
+        // block 0 is documented; further blocks repeat the names with the next index (vec0name, vec1name, ...)
+        if (param.sequence) text += ` [repeats per \`${param.sequence}\` block]`;
         text += `: ${param.description || 'No description'}`;
         
         // Add range info if available
-        if (param.minValue !== null || param.maxValue !== null) {
-          text += ` [Range: ${param.minValue ?? '∞'} to ${param.maxValue ?? '∞'}]`;
+        if ((param.minValue ?? null) !== null || (param.maxValue ?? null) !== null) {
+          text += ` [Range: ${param.minValue ?? '-∞'} to ${param.maxValue ?? '∞'}]`;
         }
         
         // Add default value if available

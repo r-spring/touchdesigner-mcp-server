@@ -1,8 +1,12 @@
 """
 td_mcp bridge — one-time bootstrap.
 
-Paste this whole script into TouchDesigner's Textport (Alt+T) ONCE and run it.
-It constructs, using ONLY documented TD APIs:
+Run it in TouchDesigner's Textport (Alt+T) by pasting this one line:
+
+    import urllib.request as u; exec(u.urlopen('https://raw.githubusercontent.com/r-spring/touchdesigner-mcp-server/main/td-bridge/bootstrap.py').read().decode())
+
+or paste this whole file. Running it again updates an existing bridge in place and
+keeps its token and sandbox. It constructs, using ONLY documented TD APIs:
 
     /td_mcp                     Base COMP   (the bridge container)
       ├─ router      Text DAT   (holds router.py — the Web Server callbacks)
@@ -23,31 +27,59 @@ Documented APIs used (see also router.py for the per-call doc citations):
 """
 
 # ---------------------------------------------------------------------------
-# 0) Where router.py lives. The bootstrap loads router.py's source into the
-#    'router' Text DAT. Adjust this path to wherever you saved td-bridge/.
-#    If the file can't be read, the script falls back to leaving the router DAT
-#    empty with a TODO note so you can paste the contents manually.
+# 0) Where router.py comes from: this file if it can be read, else the copy on
+#    GitHub. To use your own checkout (or to work offline), set ROUTER_PY_PATH to
+#    its absolute path.
 # ---------------------------------------------------------------------------
 ROUTER_PY_PATH = 'router.py'   # e.g. 'C:/dev/touchdesigner-mcp-server/td-bridge/router.py'
+ROUTER_URL = ('https://raw.githubusercontent.com/r-spring/touchdesigner-mcp-server/'
+              'main/td-bridge/router.py')
 
 BRIDGE_PATH = '/td_mcp'
 SANDBOX_PATH = '/td_mcp/sandbox'
 WEB_PORT = 9981
+# Address the bridge listens on (builds 2025.33070+). '127.0.0.1' = this machine
+# only. To drive TouchDesigner from another computer, put that network card's IP
+# here (or on the Web Server DAT's 'Local Address' parameter) and keep the token.
+LOCAL_ADDRESS = '127.0.0.1'
 
 
-def _read_router_source():
-    """Try to read router.py from disk; return its text or a placeholder."""
+def _is_router(src):
+    return 'def onHTTPRequest(' in src and '_COMMANDS' in src
+
+
+def _read_router_source(current=''):
+    """
+    Return (source, where it came from). Tries the local file, then GitHub. If
+    neither works, a router that is already installed is kept as it is, so a
+    failed update never breaks a working bridge.
+    """
+    problems = []
     try:
         with open(ROUTER_PY_PATH, 'r', encoding='utf-8') as fh:
-            return fh.read()
+            src = fh.read()
+        if _is_router(src):
+            return src, ROUTER_PY_PATH
+        problems.append('%s is not the bridge router' % ROUTER_PY_PATH)
     except Exception as e:
-        return ("# TODO: paste the contents of td-bridge/router.py here.\n"
-                "# bootstrap could not read %r (%s).\n"
-                "def onHTTPRequest(dat, request, response):\n"
-                "    response['statusCode'] = 503\n"
-                "    response['statusReason'] = 'Router not installed'\n"
-                "    response['data'] = 'paste router.py into this DAT'\n"
-                "    return response\n" % (ROUTER_PY_PATH, e))
+        problems.append(str(e))
+    try:
+        import urllib.request
+        with urllib.request.urlopen(ROUTER_URL, timeout=15) as res:
+            src = res.read().decode('utf-8')
+        if _is_router(src):
+            return src, 'GitHub'
+        problems.append('unexpected reply from GitHub')
+    except Exception as e:
+        problems.append('download failed: %s' % e)
+    if _is_router(current):
+        return current, 'NOT UPDATED, kept the installed copy (%s)' % '; '.join(problems)
+    return ("# TODO: paste the contents of td-bridge/router.py here.\n"
+            "def onHTTPRequest(dat, request, response):\n"
+            "    response['statusCode'] = 503\n"
+            "    response['statusReason'] = 'Router not installed'\n"
+            "    response['data'] = 'paste router.py into this DAT'\n"
+            "    return response\n"), 'MISSING, paste router.py into /td_mcp/router (%s)' % '; '.join(problems)
 
 
 def build():
@@ -69,7 +101,8 @@ def build():
     router = bridge.op('router')
     if router is None:
         router = bridge.create(textDAT, 'router')       # COMP_Class.create
-    router.text = _read_router_source()                 # DAT_Class.text
+    source, source_from = _read_router_source(str(router.text or ''))
+    router.text = source                                # DAT_Class.text
     router.nodeX, router.nodeY = 0, 0
 
     # -- token Text DAT (private store) -------------------------------------
@@ -132,12 +165,16 @@ def build():
     #   callbacks — DAT holding the callbacks (op reference / path)
     #   active    — start/stop the server
     #   secure    — TLS on/off (left default = off)
-    # NOTE: the Web Server DAT has NO bind-address / "Local Address" parameter on
-    # this build (the wiki-documented 'localaddress' does not exist on the live
-    # operator — confirmed by enumerating its parameters). The server listens on
-    # all interfaces; localhost-only protection therefore relies on the token +
-    # the Origin/Referer CSRF guard in router.py + the OS firewall. See the
-    # security model in td-bridge/README.md.
+    #   localaddress — IP address to listen on; blank means every interface.
+    # 'localaddress' was added in build 2025.33070 (release notes) and does not
+    # exist on 2025.32820, so it is set only when present. On older builds the
+    # server listens on all interfaces, and localhost-only protection relies on
+    # the token + the Origin/Referer CSRF guard in router.py + the OS firewall.
+    # See the security model in td-bridge/README.md.
+    local_only = getattr(web.par, 'localaddress', None)
+    if local_only is not None:
+        if not str(local_only.eval()).strip():          # keep a user's own choice on rebuild
+            local_only.val = LOCAL_ADDRESS
     web.par.port = WEB_PORT                             # Par_Class
     try:
         # callbacks par takes a DAT reference / path. Assign the router DAT.
@@ -150,7 +187,13 @@ def build():
     print('[td_mcp] Bridge built.')
     print('[td_mcp]   bridge   :', bridge.path)
     print('[td_mcp]   sandbox  :', sandbox.path)
+    print('[td_mcp]   router   :', source_from)
     print('[td_mcp]   web server: port', WEB_PORT, '(active =', web.par.active.eval(), ')')
+    if local_only is not None:
+        print('[td_mcp]   listening on:', local_only.eval())
+    else:
+        print('[td_mcp]   listening on: ALL interfaces (this build has no Local Address')
+        print('[td_mcp]                 parameter; 2025.33070 or newer binds to localhost)')
     print('[td_mcp]')
     print('[td_mcp] SET THIS ENV VAR FOR THE MCP SERVER:')
     print('[td_mcp]   TD_MCP_TOKEN =', str(token_dat.text).strip())

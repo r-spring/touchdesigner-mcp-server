@@ -3,13 +3,14 @@
   "id": "polygonize_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Polygonize POP takes as input a TOP that is a 3D texture (see [[Texture 3D TOP]]), or a POP that is arranged as a 3-dimensoinal grid of points (See [[Dimension]]) and creates a 3D polygonal surface that encloses pixels or points exceeding a specified threshold. When the input is a 3D texture, it uses one of the 3D texture's RGBA channels or a combination of them (the Channel menu) to compare against the Threshold parameter. When the input is a POP, it uses a single value float attribute (or component of a vector attribute) to compare against the Threshold parameter. It makes a closed polygonal surface that encloses all the points/pixels whose values are above the threshold. i.e. All the pixels/points inside the surface are above the threshold, and all pixels/points whose values are below the threshold are outside the surface. (A polygon passes through each pixel where the value is above the Threshold and a neighbor point's/pixels' value is less than the threshold.) ( An example of an input POP that is arranged as a 3-dimensoinal grid of points is a Grid POP with Slices > 1, passed to a Noise POP that creates a single-float Noise attribute whose vaues are between -1 and 1. The Polygonize POP's Threshold parameter would be around 0. ) The density of points in the output can be redued using the Resolution Multiplier parameter. The surface at the borders of the volume are controlled with the Extend menu - the boundary can be closed or open. When using a 3D texture, the pixels are assumed to be cubes and the output <code>P(0)</code> range is -.5 to .5. The output can be re-ranged using ReRange P parameters. See also [[Trace POP]].",
+  "description": "The Polygonize POP takes as input a TOP that is a 3D texture (see Texture 3D TOP), or a POP that is arranged as a 3-dimensoinal grid of points (See Dimension) and creates a 3D polygonal surface that encloses pixels or points exceeding a specified threshold. When the input is a 3D texture, it uses one of the 3D texture's RGBA channels or a combination of them (the Channel menu) to compare against the Threshold parameter. When the input is a POP, it uses a single value float attribute (or component of a vector attribute) to compare against the Threshold parameter. It makes a closed polygonal surface that encloses all the points/pixels whose values are above the threshold. i.e. All the pixels/points inside the surface are above the threshold, and all pixels/points whose values are below the threshold are outside the surface. (A polygon passes through each pixel where the value is above the Threshold and a neighbor point's/pixels' value is less than the threshold.) ( An example of an input POP that is arranged as a 3-dimensoinal grid of points is a Grid POP with Slices > 1, passed to a Noise POP that creates a single-float Noise attribute whose vaues are between -1 and 1. The Polygonize POP's Threshold parameter would be around 0. ) The density of points in the output can be redued using the Resolution Multiplier parameter. The surface at the borders of the volume are controlled with the Extend menu - the boundary can be closed or open. When using a 3D texture, the pixels are assumed to be cubes and the output `P(0)` range is -.5 to .5. The output can be re-ranged using ReRange P parameters. See also Trace POP.",
   "parameters": [
     {
       "name": "Input Attribute Scope",
       "parName": "inputattrscope",
       "label": "Input Attribute Scope",
       "type": "StrMenu",
+      "page": "",
       "description": "When using a POP with dimension 3 as an input, the attribute scope to sample.",
       "isReadOnly": false
     },
@@ -18,6 +19,7 @@
       "parName": "posattrib",
       "label": "Use Position Attribute",
       "type": "Toggle",
+      "page": "",
       "description": "When using a POP with dimension 3 as an input, whether to use the P attribute to position the surface.",
       "isReadOnly": false
     },
@@ -26,6 +28,7 @@
       "parName": "top",
       "label": "TOP",
       "type": "TOP",
+      "page": "Polygonize",
       "description": "TOP to use as image to polygonize.",
       "isReadOnly": false
     },
@@ -34,6 +37,7 @@
       "parName": "channel",
       "label": "Channel",
       "type": "Menu",
+      "page": "Polygonize",
       "description": "When using a TOP input, the color channel to sample.",
       "isReadOnly": false,
       "menuItems": [
@@ -64,6 +68,7 @@
       "parName": "resmult",
       "label": "Resolution Multiplier",
       "type": "Float",
+      "page": "Polygonize",
       "description": "Resolution multiplier to apply to the input.",
       "isReadOnly": false
     },
@@ -72,6 +77,7 @@
       "parName": "inside",
       "label": "Inside",
       "type": "Menu",
+      "page": "Polygonize",
       "description": "Whether values above the threshold or below or equal the threshold are considered inside. Determines the winding of triangles and subsequently the orientation of their normals.",
       "isReadOnly": false,
       "menuItems": [
@@ -88,6 +94,7 @@
       "parName": "threshold",
       "label": "Threshold",
       "type": "Float",
+      "page": "Polygonize",
       "description": "The threshold value is where the surface will be created.",
       "isReadOnly": false
     },
@@ -96,6 +103,7 @@
       "parName": "extend",
       "label": "Extend",
       "type": "Menu",
+      "page": "Polygonize",
       "description": "Sets the Extend mode when sampling the TOP.",
       "isReadOnly": false,
       "menuItems": [
@@ -116,6 +124,7 @@
       "parName": "uniquepoints",
       "label": "Unique Points",
       "type": "Toggle",
+      "page": "Polygonize",
       "description": "Whether the points are shared between the triangles or unique to each triangle.",
       "isReadOnly": false
     },
@@ -124,6 +133,7 @@
       "parName": "rerangep",
       "label": "ReRange P",
       "type": "Toggle",
+      "page": "Polygonize",
       "description": "Whether to re-range P.",
       "isReadOnly": false
     },
@@ -132,17 +142,13 @@
       "parName": "tolow",
       "label": "Map to Low",
       "type": "Float",
+      "page": "Polygonize",
       "description": "The low value of the new range in XYZ.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "tolow0",
         "tolow1",
         "tolow2"
-      ],
-      "menuLabels": [
-        "Map to Low",
-        "Map to Low",
-        "Map to Low"
       ]
     },
     {
@@ -150,17 +156,13 @@
       "parName": "tohigh",
       "label": "Map to High",
       "type": "Float",
+      "page": "Polygonize",
       "description": "The high value of the new range in XYZ.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "tohigh0",
         "tohigh1",
         "tohigh2"
-      ],
-      "menuLabels": [
-        "Map to High",
-        "Map to High",
-        "Map to High"
       ]
     },
     {
@@ -168,6 +170,7 @@
       "parName": "nmlmethod",
       "label": "Normals Method",
       "type": "Menu",
+      "page": "Polygonize",
       "description": "How to compute normals for the triangles.",
       "isReadOnly": false,
       "menuItems": [
@@ -186,6 +189,7 @@
       "parName": "nmlstepmul",
       "label": "Step Multiplier",
       "type": "Float",
+      "page": "Polygonize",
       "description": "When the method is Field Gradient, a multiplier on the size of the step used to calculate the gradient using neighboring field values.",
       "isReadOnly": false
     },
@@ -194,6 +198,7 @@
       "parName": "texture",
       "label": "Texture Coordinates",
       "type": "Toggle",
+      "page": "Polygonize",
       "description": "Whether to output a point Texture Coordinates attribute (Tex).",
       "isReadOnly": false
     },
@@ -202,6 +207,7 @@
       "parName": "allocfract",
       "label": "Fraction of Max Allocation",
       "type": "Float",
+      "page": "Polygonize",
       "description": "This POP doesn't know in advance how much GPU memory it will need, but except in rare cases (very high amount of detail, a lot of variation in neighboring voxels in the source) it doesn't need the maximum allocation. This allows to save GPU memory. If points and primitives are missing or the info popup shows the max numbers are reached, it means the fraction is too low.",
       "isReadOnly": false
     },
@@ -210,7 +216,35 @@
       "parName": "cpureadback",
       "label": "Copy Topology Info Back to CPU",
       "type": "Toggle",
+      "page": "Polygonize",
       "description": "Enable copying the point count and topology information held on the GPU to the CPU.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
       "isReadOnly": false
     }
   ],
@@ -231,13 +265,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Polygonize_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Polygonize_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Polygonize_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

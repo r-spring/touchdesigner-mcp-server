@@ -3,13 +3,14 @@
   "id": "curve_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Curve POP is used to generate a curve in XY (Z=0) that can be used as a lookup curve for a [[Lookup Attribute POP]] or elsewhere. It is a \"function\" in that the <code>P(0)</code> X-value steps forward uniformly from point to point, while the <code>P(1)</code> Y-value takes on different interpolated shapes. The curve it generates is also in an attribute <code>Curve</code>, which you can use instead of <code>P(1)</code> for clarity. Like the [[S Curve CHOP]], it defaults to an ease-in ease-out curve, but the Curve POP lets you add multiple segments (sequential blocks) that enable a greater range of curves. The curve can be made of several segments defined by [[Sequential Blocks]] of parameters, each with its own start and end values and Curve Type. The Curve Type includes Constant, Linear, the Eases and Bezier. The Alpha and Beta values affect the curve, where Alpha makes it more- or less-sloped, and Beta makes it more biased to the start or end of the segment. When Bezier is selected, Slope In and Slope Out affect the slopes at the end-points of the segment. More generally, we treat the 2 axes as U and V. The curves can output as points-only, a linestrip, or as an RGBA color curves. Because the U values can start and end at any value, you can normalize the curve so the U values (<code>P(0)</code>) are between 0 and 1. The curve can be extended to double length and made symmetric using the Symmetric toggle. The Lookup page lets you apply the curve as a lookup without first converting anything to points. This preerves maximum accuracy, and avoids interpolation problems when a lookup curve sharply steps from one value to another as may occur between two segments. In this case you attach an input POP where you want to modify one or more attributes with the curve. In this mode it behaves similar to the [[Lookup Attribute POP]]. Tip: If you want specific points to exactly hit your U keyframe values, make sure your (Number of Points - 1) is divisible evenly by your U values. See also [[S Curve CHOP]], [[Line POP]], [[Lookup Attribute POP]], [[Pattern POP]]",
+  "description": "The Curve POP is used to generate a curve in XY (Z=0) that can be used as a lookup curve for a Lookup Attribute POP or elsewhere. It is a \"function\" in that the `P(0)` X-value steps forward uniformly from point to point, while the `P(1)` Y-value takes on different interpolated shapes. The curve it generates is also in an attribute `Curve`, which you can use instead of `P(1)` for clarity. Like the S Curve CHOP, it defaults to an ease-in ease-out curve, but the Curve POP lets you add multiple segments (sequential blocks) that enable a greater range of curves. The curve can be made of several segments defined by Sequential Blocks of parameters, each with its own start and end values and Curve Type. The Curve Type includes Constant, Linear, the Eases and Bezier. The Alpha and Beta values affect the curve, where Alpha makes it more- or less-sloped, and Beta makes it more biased to the start or end of the segment. When Bezier is selected, Slope In and Slope Out affect the slopes at the end-points of the segment. More generally, we treat the 2 axes as U and V. The curves can output as points-only, a linestrip, or as an RGBA color curves. Because the U values can start and end at any value, you can normalize the curve so the U values (`P(0)`) are between 0 and 1. The curve can be extended to double length and made symmetric using the Symmetric toggle. The Lookup page lets you apply the curve as a lookup without first converting anything to points. This preerves maximum accuracy, and avoids interpolation problems when a lookup curve sharply steps from one value to another as may occur between two segments. In this case you attach an input POP where you want to modify one or more attributes with the curve. In this mode it behaves similar to the Lookup Attribute POP. Tip: If you want specific points to exactly hit your U keyframe values, make sure your (Number of Points - 1) is divisible evenly by your U values. See also S Curve CHOP, Line POP, Lookup Attribute POP, Pattern POP",
   "parameters": [
     {
       "name": "Total Length",
       "parName": "totallength",
       "label": "Total Length",
       "type": "Int",
+      "page": "Curve",
       "description": "Determines the number of points.",
       "isReadOnly": false
     },
@@ -18,6 +19,7 @@
       "parName": "outputcurve",
       "label": "Output Curve",
       "type": "Menu",
+      "page": "Curve",
       "description": "Selects the type of primitive to output.",
       "isReadOnly": false,
       "menuItems": [
@@ -36,6 +38,7 @@
       "parName": "normalizeu",
       "label": "Normalize U",
       "type": "Toggle",
+      "page": "Curve",
       "description": "Normalize all the U values so their range is 0 to 1.",
       "isReadOnly": false
     },
@@ -44,6 +47,7 @@
       "parName": "symmetric",
       "label": "Symmetric",
       "type": "Toggle",
+      "page": "Curve",
       "description": "Enable mirroring the curve segments.",
       "isReadOnly": false
     },
@@ -52,6 +56,7 @@
       "parName": "parsize",
       "label": "Parameter Size",
       "type": "Menu",
+      "page": "Curve",
       "description": "Number of independent configurable parameter values.",
       "isReadOnly": false,
       "menuItems": [
@@ -72,6 +77,7 @@
       "parName": "startu",
       "label": "Start U",
       "type": "Float",
+      "page": "Curve",
       "description": "Start U position for the first segment.",
       "isReadOnly": false
     },
@@ -80,8 +86,19 @@
       "parName": "seg",
       "label": "Segment",
       "type": "Sequence",
+      "page": "Curve",
       "description": "Start of Sequential Parameter Blocks for creating curve segments.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Curve Type",
+      "parName": "seg0type",
+      "label": "Curve Type",
+      "type": "Menu",
+      "page": "Curve",
+      "description": "The interponation type of the curve between the start and end of the segment.",
       "isReadOnly": false,
+      "sequence": "seg",
       "menuItems": [
         "constant",
         "linear",
@@ -100,10 +117,91 @@
       ]
     },
     {
+      "name": "U",
+      "parName": "seg0u",
+      "label": "U",
+      "type": "Float",
+      "page": "Curve",
+      "description": "Sets the segments end U.",
+      "isReadOnly": false,
+      "sequence": "seg"
+    },
+    {
+      "name": "Specify Start Value",
+      "parName": "seg0specstartval",
+      "label": "Specify Start Value",
+      "type": "Toggle",
+      "page": "Curve",
+      "description": "When set, the segment has a start value, otherwise it is a continuation of the previous segment.",
+      "isReadOnly": false,
+      "sequence": "seg"
+    },
+    {
+      "name": "Start Value",
+      "parName": "seg0startval",
+      "label": "Start Value",
+      "type": "Float",
+      "page": "Curve",
+      "description": "When set, the segment has a start value, otherwise it is a continuation of the previous segment.",
+      "isReadOnly": false,
+      "sequence": "seg"
+    },
+    {
+      "name": "End Value",
+      "parName": "seg0endval",
+      "label": "End Value",
+      "type": "Float",
+      "page": "Curve",
+      "description": "The value at the end of a curve segment.",
+      "isReadOnly": false,
+      "sequence": "seg"
+    },
+    {
+      "name": "Alpha",
+      "parName": "seg0alpha",
+      "label": "Alpha",
+      "type": "Float",
+      "page": "Curve",
+      "description": "One paramter that affects the curve, usually a form of steepness.",
+      "isReadOnly": false,
+      "sequence": "seg"
+    },
+    {
+      "name": "Beta",
+      "parName": "seg0beta",
+      "label": "Beta",
+      "type": "Float",
+      "page": "Curve",
+      "description": "A second paramter that affects the curve, usually a form of bias to the start or end of a curve segment.",
+      "isReadOnly": false,
+      "sequence": "seg"
+    },
+    {
+      "name": "Slope in",
+      "parName": "seg0slopein",
+      "label": "Slope in",
+      "type": "Float",
+      "page": "Curve",
+      "description": "Bezier slope factor for the incoming curve segment.",
+      "isReadOnly": false,
+      "sequence": "seg"
+    },
+    {
+      "name": "Slope Out",
+      "parName": "seg0slopeout",
+      "label": "Slope Out",
+      "type": "Float",
+      "page": "Curve",
+      "description": "Bezier slope factor for the outgoing curve segment.",
+      "isReadOnly": false,
+      "sequence": "seg"
+    },
+    {
       "name": "Apply Lookup",
       "parName": "applylookup",
       "label": "Apply Lookup",
       "type": "Toggle",
+      "page": "Lookup",
       "description": "The Lookup page lets you apply the curve as a lookup without first converting anything to points.",
       "isReadOnly": false
     },
@@ -112,6 +210,7 @@
       "parName": "lookupindexattr",
       "label": "Lookup Index Attribute",
       "type": "StrMenu",
+      "page": "Lookup",
       "description": "Attribute to use as the index for the lookup.",
       "isReadOnly": false
     },
@@ -120,6 +219,7 @@
       "parName": "fromlow",
       "label": "From Low High",
       "type": "Float",
+      "page": "Lookup",
       "description": "Reranges the attribute value.",
       "isReadOnly": false,
       "menuItems": [
@@ -136,6 +236,7 @@
       "parName": "tolow",
       "label": "To Low High",
       "type": "Float",
+      "page": "Lookup",
       "description": "Reranges the input lookup attribute value.",
       "isReadOnly": false,
       "menuItems": [
@@ -152,6 +253,7 @@
       "parName": "extendleft",
       "label": "Extend Left and Right",
       "type": "Menu",
+      "page": "Lookup",
       "description": "What happens when the lookup samples outside of the range.",
       "isReadOnly": false,
       "menuItems": [
@@ -176,63 +278,154 @@
       "parName": "lookup",
       "label": "Lookup",
       "type": "Sequence",
+      "page": "Lookup",
       "description": "Start of Sequential Parameter Blocks of lookups.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Multiply",
+      "parName": "lookup0multiply",
+      "label": "Multiply",
+      "type": "Float",
+      "page": "Lookup",
+      "description": "A multiplier that is applied to the lookup result.",
       "isReadOnly": false,
+      "sequence": "lookup"
+    },
+    {
+      "name": "Add",
+      "parName": "lookup0add",
+      "label": "Add",
+      "type": "Float",
+      "page": "Lookup",
+      "description": "A value you add to the result of a lookup.",
+      "isReadOnly": false,
+      "sequence": "lookup"
+    },
+    {
+      "name": "Combine Operation",
+      "parName": "lookup0combineop",
+      "label": "Combine Operation",
+      "type": "Menu",
+      "page": "Lookup",
+      "description": "After a value is retrieved doing the lookup, it can be added or multiplied with an attribute.",
+      "isReadOnly": false,
+      "sequence": "lookup",
       "menuItems": [
         "set",
         "add",
         "mult",
         "min",
-        "max",
-        "P",
-        "N",
-        "Color",
-        "Color.rgb",
-        "Tex",
-        "PointScale",
-        "LineWidth",
-        "float",
-        "double",
-        "int",
-        "uint",
-        "dir",
-        "ddir",
-        "1",
-        "2",
-        "3",
-        "4",
-        "lookup0attrdefaultval0",
-        "lookup0attrdefaultval1",
-        "lookup0attrdefaultval2",
-        "lookup0attrdefaultval3"
+        "max"
       ],
       "menuLabels": [
         "Set",
         "Add",
         "Multiply",
         "Minimum",
-        "Maximum",
+        "Maximum"
+      ]
+    },
+    {
+      "name": "Output Attribute Scope",
+      "parName": "lookup0outputattrscope",
+      "label": "Output Attribute Scope",
+      "type": "StrMenu",
+      "page": "Lookup",
+      "description": "Name of attribute to output (can choose components of attribute), can choose from menu.",
+      "isReadOnly": false,
+      "sequence": "lookup",
+      "menuItems": [
         "P",
         "N",
         "Color",
         "Color.rgb",
         "Tex",
         "PointScale",
-        "LineWidth",
+        "LineWidth"
+      ],
+      "menuLabels": [
+        "P",
+        "N",
+        "Color",
+        "Color.rgb",
+        "Tex",
+        "PointScale",
+        "LineWidth"
+      ]
+    },
+    {
+      "name": "Override Automatic Attribute",
+      "parName": "lookup0overrideautoattr",
+      "label": "Override Automatic Attribute",
+      "type": "Toggle",
+      "page": "Lookup",
+      "description": "Whether to override the kind of attribute automatically created based on the POP input and parameters. Allows to specify manually the type and number of components of the new attribute.",
+      "isReadOnly": false,
+      "sequence": "lookup0outputattrscope"
+    },
+    {
+      "name": "Attribute Type",
+      "parName": "lookup0attrtype",
+      "label": "Attribute Type",
+      "type": "Menu",
+      "page": "Lookup",
+      "description": "The lookup attribute type.",
+      "isReadOnly": false,
+      "sequence": "lookup0outputattrscope",
+      "menuItems": [
         "float",
         "double",
         "int",
         "uint",
         "dir",
-        "dbl dir",
+        "ddir"
+      ],
+      "menuLabels": [
+        "float",
+        "double",
+        "int",
+        "uint",
+        "dir",
+        "dbl dir"
+      ]
+    },
+    {
+      "name": "Components",
+      "parName": "lookup0attrnumcomps",
+      "label": "Components",
+      "type": "Menu",
+      "page": "Lookup",
+      "description": "The number of components in the new custom attribute.",
+      "isReadOnly": false,
+      "sequence": "lookup0outputattrscope",
+      "menuItems": [
         "1",
         "2",
         "3",
-        "4",
-        "Default Value",
-        "Default Value",
-        "Default Value",
-        "Default Value"
+        "4"
+      ],
+      "menuLabels": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "name": "Default Value",
+      "parName": "lookup0attrdefaultval",
+      "label": "Default Value",
+      "type": "Float",
+      "page": "Lookup",
+      "description": "Default values of the output attribute components if they cannot be computed.",
+      "isReadOnly": false,
+      "sequence": "lookup0outputattrscope",
+      "components": [
+        "lookup0attrdefaultval0",
+        "lookup0attrdefaultval1",
+        "lookup0attrdefaultval2",
+        "lookup0attrdefaultval3"
       ]
     },
     {
@@ -240,6 +433,7 @@
       "parName": "extendright",
       "label": "Extend Right",
       "type": "Menu",
+      "page": "Lookup",
       "description": "",
       "isReadOnly": false,
       "menuItems": [
@@ -254,6 +448,33 @@
         "Cycle",
         "Mirror"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -273,13 +494,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Curve_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Curve_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Curve_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

@@ -1,71 +1,278 @@
 {
   "className": "App",
   "displayName": "App Class",
-  "description": "This class contains specific application details, such as its version and installation folders. It can be accessed with the app object, found in the automatically imported td module.",
   "category": "General",
-  "fileName": "App_Class.htm",
+  "description": "This class contains specific application details, such as its version and installation folders. It can be accessed with the app object, found in the automatically imported td module. NOTE: See also Variables and Dialogs -> Variables where more built-in paths and strings are available via expressions in the form `var('DESKTOP')`, `var('MYDOCUMENTS')` and `var('TOENAME')`.",
   "members": [
     {
-      "name": "applicationsFolder",
-      "id": "content",
+      "name": "architecture",
       "returnType": "str",
       "readOnly": true,
-      "description": ""
+      "description": "The architecture of the compile. Generally 32 or 64 bit."
+    },
+    {
+      "name": "build",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Application build number."
+    },
+    {
+      "name": "version",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Application version number."
+    },
+    {
+      "name": "compileDate",
+      "returnType": "Tuple[int, int, int]",
+      "readOnly": true,
+      "description": "The date the application was compiled, expressed as a tuple (year, month, day)."
+    },
+    {
+      "name": "enableCachedParameters",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set caching parameter values instead of always evaluating."
+    },
+    {
+      "name": "enableOptimizedExprs",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set if Python expression optimization is enabled. Defaults to True every time TouchDesigner starts."
+    },
+    {
+      "name": "experimental",
+      "returnType": "bool",
+      "readOnly": true,
+      "description": "Returns true if the App is an experimental build, false otherwise."
+    },
+    {
+      "name": "launchTime",
+      "returnType": "float",
+      "readOnly": true,
+      "description": "Total time required to launch and begin playing the toe file, measured in seconds."
+    },
+    {
+      "name": "logExtensionCompiles",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set if extra messages for starting and ending compiling extensions is sent to the textport. Additional error stack will be printed if compilation fails. Defaults to False every time TouchDesigner starts."
+    },
+    {
+      "name": "osName",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The operating system name."
+    },
+    {
+      "name": "osVersion",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The operating system version."
+    },
+    {
+      "name": "power",
+      "returnType": "bool",
+      "readOnly": false,
+      "description": "Get or set the overall processing state of the process. When True, processing is enabled. When False processing is halted. This is identical to pressing the power button on the main interface. This has a greater effect than simply pausing or stopping the playbar.",
+      "examples": [
+        "app.power = False #turn off the power button."
+      ]
+    },
+    {
+      "name": "processId",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The ID of the current running process."
+    },
+    {
+      "name": "product",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Type of executable the project is running under. Values are 'TouchDesigner', 'TouchPlayer' or 'TouchEngine'."
+    },
+    {
+      "name": "pythonExecutable",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Path to TouchDesigner's Python executable. This executable is not used directly by TouchDesigner but can be used to test pure Python code in an environment with all the packages and modules included with TouchDesigner. The executable can also be used to run external Python scripts without installing a separate Python installation."
+    },
+    {
+      "name": "recentFiles",
+      "returnType": "list",
+      "readOnly": false,
+      "description": "Get or set the list of most recently saved or loaded files."
+    },
+    {
+      "name": "applicationsFolder",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "The primary location for installing applications on the system eg. 'C:/Program Files' on Windows."
+    },
+    {
+      "name": "binFolder",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Installation folder containing the binaries."
+    },
+    {
+      "name": "configFolder",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Installation folder containing configuration files."
+    },
+    {
+      "name": "desktopFolder",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Current user's desktop folder."
+    },
+    {
+      "name": "installFolder",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Main installation folder."
+    },
+    {
+      "name": "preferencesFolder",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Folder where the preferences file is located."
+    },
+    {
+      "name": "samplesFolder",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Installation folder containing configuration files."
+    },
+    {
+      "name": "paletteFolder",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Installation folder containing palette files."
+    },
+    {
+      "name": "userPaletteFolder",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Folder where custom user palettes are located."
+    },
+    {
+      "name": "callbackScriptsFolder",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Folder where default python callback scripts are located."
+    },
+    {
+      "name": "systemFolder",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Installation folder containing system files."
+    },
+    {
+      "name": "tempFolder",
+      "returnType": "str",
+      "readOnly": true,
+      "description": "Folder used for temporary files."
+    },
+    {
+      "name": "windowColorBits",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The number of color bits per color channel the TouchDesigner window is running at. By default this will be 8-bits per channel, but can be increased to 10-bits by settings env var TOUCH_10_BIT_COLOR=1. Only works on displays that support 10-bit color."
+    },
+    {
+      "name": "pyEnvHelper",
+      "returnType": "TDPyEnvManagerHelper",
+      "readOnly": true,
+      "description": "Returns access to the global python environment helper."
     }
   ],
   "methods": [
     {
       "name": "addNonCommercialLimit",
+      "signature": "addNonCommercialLimit(password=None)",
+      "returns": "None",
       "parameters": [
         {
           "name": "password=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Password to later remove the restriction."
         }
       ],
-      "returns": "None :",
-      "signature": "addNonCommercialLimit(password=None)"
+      "description": "Limits the application to operate at non-commercial license level. Multiple calls can be made, but each can be undone with a matching removeNonCommercialLimit(password). If the password is blank the operation cannot be undone. (See also licenses.disablePro) member.",
+      "examples": [
+        "app.addNonCommercialLimit(password='secret123')  #undoable with password\napp.addNonCommercialLimit()  #permanent during length of session."
+      ]
     },
     {
       "name": "removeNonCommercialLimit",
+      "signature": "removeNonCommercialLimit(password=None)",
+      "returns": "bool",
       "parameters": [
         {
           "name": "password=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword) Password previously used when restriction added."
         }
       ],
-      "returns": "bool :",
-      "signature": "removeNonCommercialLimit(password=None)"
+      "description": "Removes the restriction previously added. Returns True if successful.",
+      "examples": [
+        "app.removeNonCommercialLimit(password='secret123')"
+      ]
     },
     {
       "name": "addResolutionLimit",
+      "signature": "addResolutionLimit(width, height, password=None)",
+      "returns": "None",
       "parameters": [
         {
-          "name": "x",
-          "type": "Any"
+          "name": "width",
+          "type": "Any",
+          "description": "Width of maximum texture resolution, measured in pixels."
         },
         {
-          "name": "y",
-          "type": "Any"
+          "name": "height",
+          "type": "Any",
+          "description": "Height of maximum texture resolution, measured in pixels."
         },
         {
           "name": "password=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Password to later remove the restriction."
         }
       ],
-      "returns": "None :",
-      "signature": "addResolutionLimit(x, y, password=None)"
+      "description": "Limits all textures to the specified amount. Multiple calls can be made, but each can be undone with a matching removeResolutionLimit(password). The final resolution limit will be the minimum of all calls. If the password is blank the operation cannot be undone.",
+      "examples": [
+        "app.addResolutionLimit(600, 480, password='secret123')  #undoable with password\napp.addResolutionLimit(600, 480)  #permanent during length of session."
+      ]
     },
     {
       "name": "removeResolutionLimit",
+      "signature": "removeResolutionLimit(password=None)",
+      "returns": "bool",
       "parameters": [
         {
           "name": "password=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword) Password previously used when restriction added."
         }
       ],
-      "returns": "bool :",
-      "signature": "removeResolutionLimit(password=None)"
+      "description": "Removes the restriction previously added. Returns True if successful.",
+      "examples": [
+        "app.removeResolutionLimit(password='secret123')"
+      ]
     }
   ],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/App_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=App_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the App_Class wiki page",
+      "url": "https://docs.derivative.ca/App_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

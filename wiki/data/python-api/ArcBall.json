@@ -7,91 +7,228 @@
   "methods": [
     {
       "name": "beginPan",
-      "signature": "beginPanbeginPan(u, v)",
+      "signature": "beginPan(u, v)",
       "returns": "None",
-      "parameters": [],
-      "description": "Begin a pan at at the given u and v."
+      "parameters": [
+        {
+          "name": "u",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "v",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Begin a pan at at the given u and v.",
+      "examples": [
+        "m.beginPan(.1, .2)"
+      ]
     },
     {
       "name": "beginRotate",
-      "signature": "beginRotatebeginRotate(u, v)",
+      "signature": "beginRotate(u, v)",
       "returns": "None",
-      "parameters": [],
-      "description": "Begin an arcball rotation at the given u and v."
+      "parameters": [
+        {
+          "name": "u",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "v",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Begin an arcball rotation at the given u and v.",
+      "examples": [
+        "m.beginRotate(.1, .2)"
+      ]
     },
     {
       "name": "beginDolly",
-      "signature": "beginDollybeginDolly(u, v)",
+      "signature": "beginDolly(u, v)",
       "returns": "None",
-      "parameters": [],
-      "description": "Begin a dolly at at the given u and v."
+      "parameters": [
+        {
+          "name": "u",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "v",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Begin a dolly at at the given u and v.",
+      "examples": [
+        "m.beginDolly(.1, .2)"
+      ]
     },
     {
       "name": "pan",
-      "signature": "panpan(u, v)",
+      "signature": "pan(u, v)",
       "returns": "None",
-      "parameters": [],
-      "description": "Pan the view by the given x and y."
+      "parameters": [
+        {
+          "name": "u",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "v",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Pan the view by the given x and y.",
+      "examples": [
+        "m.pan(.1, .2)"
+      ]
     },
     {
       "name": "panTo",
-      "signature": "panTopanTo(u, v, scale=1.0)",
+      "signature": "panTo(u, v, scale=1.0)",
       "returns": "None",
-      "parameters": [],
-      "description": "Pan from the u,v given in the last call to beginPan() to the given u and v, applying a scale as well to the pan amount. *scale - (Keyword, Optional) Scale the operation by this amount."
+      "parameters": [
+        {
+          "name": "u",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "v",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "scale=1.0",
+          "type": "Any",
+          "description": "(Keyword, Optional) Scale the operation by this amount."
+        }
+      ],
+      "description": "Pan from the u,v given in the last call to beginPan() to the given u and v, applying a scale as well to the pan amount.",
+      "examples": [
+        "m.panTo(.1, .2)"
+      ]
     },
     {
       "name": "rotateTo",
-      "signature": "rotateTorotateTo(u, v, scale=1.0)",
+      "signature": "rotateTo(u, v, scale=1.0)",
       "returns": "None",
-      "parameters": [],
-      "description": "Rotates the arcball to the given u and v position. *scale - (Keyword, Optional) Scale the operation by this amount."
+      "parameters": [
+        {
+          "name": "u",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "v",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "scale=1.0",
+          "type": "Any",
+          "description": "(Keyword, Optional) Scale the operation by this amount."
+        }
+      ],
+      "description": "Rotates the arcball to the given u and v position.",
+      "examples": [
+        "m.rotateTo(.1, .2)"
+      ]
     },
     {
       "name": "dolly",
-      "signature": "dollydolly(z)",
+      "signature": "dolly(z)",
       "returns": "None",
-      "parameters": [],
-      "description": "Dolly the view by the given z value."
+      "parameters": [
+        {
+          "name": "z",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Dolly the view by the given z value.",
+      "examples": [
+        "m.dolly(.3)"
+      ]
     },
     {
       "name": "dollyTo",
-      "signature": "dollyTodollyTo(u, v, scale=1.0)",
+      "signature": "dollyTo(u, v, scale=1.0)",
       "returns": "None",
-      "parameters": [],
-      "description": "Dolly from the u,v given in the last call to beginDolly() to the given u and v, applying a scale as well to the dolly amount.(Keyword, Optional) *scale - Scale the operation by this amount."
+      "parameters": [
+        {
+          "name": "u",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "v",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "scale=1.0",
+          "type": "Any",
+          "description": "Scale the operation by this amount."
+        }
+      ],
+      "description": "Dolly from the u,v given in the last call to beginDolly() to the given u and v, applying a scale as well to the dolly amount.(Keyword, Optional)",
+      "examples": [
+        "m.dollyTo(.1, .2)"
+      ]
     },
     {
       "name": "transform",
-      "signature": "transformtransform()",
+      "signature": "transform()",
       "returns": "TDU.Matrix",
       "parameters": [],
-      "description": "Gets the current transform matrix for the arcball."
+      "description": "Gets the current transform matrix for the arcball.",
+      "examples": [
+        "m.transform()"
+      ]
     },
     {
       "name": "setTransform",
-      "signature": "setTransformsetTransform(matrix:[[Matrix Class|TDU.Matrix]])",
+      "signature": "setTransform(matrix:TDU.Matrix)",
       "returns": "None",
-      "parameters": [],
-      "description": "Sets the current transform matrix for the arcball. Scales in the given matrix will be ignored."
+      "parameters": [
+        {
+          "name": "matrix:TDU.Matrix",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Sets the current transform matrix for the arcball. Scales in the given matrix will be ignored.",
+      "examples": [
+        "m.setTransform(m)"
+      ]
     },
     {
       "name": "identity",
-      "signature": "identityidentity()",
+      "signature": "identity()",
       "returns": "None",
       "parameters": [],
-      "description": "Resets all values of the ArcBall to the default state."
+      "description": "Resets all values of the ArcBall to the default state.",
+      "examples": [
+        "m.identity()"
+      ]
     }
   ],
   "url": "https://docs.derivative.ca/ArcBall_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=ArcBall_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the ArcBall Class wiki page",
+      "fact": "scraped from the ArcBall_Class wiki page",
       "url": "https://docs.derivative.ca/ArcBall_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

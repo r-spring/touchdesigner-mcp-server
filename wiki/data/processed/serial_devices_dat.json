@@ -12,7 +12,8 @@
       "parName": "callbacks",
       "label": "Callbacks DAT",
       "type": "DAT",
-      "description": "Runs this script once for each change to the table. See [[serialdevicesDAT_Class]] for usage.",
+      "page": "Serial Devices",
+      "description": "Runs this script once for each change to the table. See serialdevicesDAT_Class for usage.",
       "isReadOnly": false
     },
     {
@@ -20,6 +21,7 @@
       "parName": "usage",
       "label": "Usage",
       "type": "Menu",
+      "page": "Serial Devices",
       "description": "Specify which serial devices to report information about based on their availability.",
       "isReadOnly": false,
       "menuItems": [
@@ -38,6 +40,7 @@
       "parName": "refreshpulse",
       "label": "Refresh Pulse",
       "type": "Pulse",
+      "page": "Serial Devices",
       "description": "Instantly poll for serial device changes and update the table.",
       "isReadOnly": false
     },
@@ -46,6 +49,7 @@
       "parName": "enablepolling",
       "label": "Enable Polling",
       "type": "Toggle",
+      "page": "Serial Devices",
       "description": "While on, poll for serial device changes periodically and update the table.",
       "isReadOnly": false
     },
@@ -54,8 +58,73 @@
       "parName": "pollingtime",
       "label": "Polling Time",
       "type": "Float",
+      "page": "Serial Devices",
       "description": "Time in seconds to wait for the next poll.",
       "isReadOnly": false
+    },
+    {
+      "name": "Language",
+      "parName": "language",
+      "label": "Language",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Select how the DAT decides which script language to operate on.",
+      "isReadOnly": false,
+      "menuItems": [
+        "input",
+        "node"
+      ],
+      "menuLabels": [
+        "Input",
+        "Node"
+      ]
+    },
+    {
+      "name": "Edit/View Extension",
+      "parName": "extension",
+      "label": "Edit/View Extension",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Select the file extension this DAT should expose to external editors.",
+      "isReadOnly": false,
+      "menuItems": [
+        "dat",
+        "language",
+        "custom"
+      ],
+      "menuLabels": [
+        "dat",
+        "From Language",
+        "Custom Extension"
+      ]
+    },
+    {
+      "name": "Custom Extension",
+      "parName": "customext",
+      "label": "Custom Extension",
+      "type": "Str",
+      "page": "Common",
+      "description": "Specifiy the custom extension.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Word Wrap",
+      "parName": "wordwrap",
+      "label": "Word Wrap",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Enable Word Wrap for Node Display.",
+      "isReadOnly": false,
+      "menuItems": [
+        "input",
+        "on",
+        "off"
+      ],
+      "menuLabels": [
+        "Input",
+        "On",
+        "Off"
+      ]
     }
   ],
   "paramsVerified": true,
@@ -71,13 +140,13 @@
   "pythonExamples": [],
   "codeExamples": [],
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Serial_Devices_DAT&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the live Serial_Devices_DAT wiki page",
+      "fact": "parameters and description scraped from the live Serial_Devices_DAT wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Serial_Devices_DAT&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

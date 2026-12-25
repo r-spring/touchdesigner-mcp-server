@@ -3,13 +3,14 @@
   "id": "rectangle_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Rectangle POP creates a 4-point rectangle with optional rounded corners, and outputs it as a line strip, a pair of triangles, a quad, separate 2-point lines, unconnected point primitives, or without any primitives. The mode Fill Camera View uses a [[Camera COMP]] and extra viewing information (aspect ratio) to put the four points of the rectangle at the corners of the camera view at a certain distance away from the camera. This is useful for rendering a background plate that fills the field of view of a camera, behind the geometry of a scene, or for aligning geometry in the field of view of a camera. If a POP is connected to the input, it will translate / scale the rectangle to the bounding box of the input. If a POP is connected to the input and if Modify Bounds is set, it will scale / translate the rectangle to the bounding box of the input, and you can further translate/scale/rotate the rectangle. You can add texture coordinates (<code>Tex</code>), or normal (<code>N</code>) attributes to the points or to the vertices. Orientation is in the XY plane. The left, middle or right side of the rectangle can be anchored to X=0. Similar for Y, and then the rectangle can be further scaled, rotated and translated. See also [[Circle POP]], [[Primitive POP]], [[Line POP]], [[Point POP]].",
+  "description": "The Rectangle POP creates a 4-point rectangle with optional rounded corners, and outputs it as a line strip, a pair of triangles, a quad, separate 2-point lines, unconnected point primitives, or without any primitives. The mode Fill Camera View uses a Camera COMP and extra viewing information (aspect ratio) to put the four points of the rectangle at the corners of the camera view at a certain distance away from the camera. This is useful for rendering a background plate that fills the field of view of a camera, behind the geometry of a scene, or for aligning geometry in the field of view of a camera. If a POP is connected to the input, it will translate / scale the rectangle to the bounding box of the input. If a POP is connected to the input and if Modify Bounds is set, it will scale / translate the rectangle to the bounding box of the input, and you can further translate/scale/rotate the rectangle. You can add texture coordinates (`Tex`), or normal (`N`) attributes to the points or to the vertices. Orientation is in the XY plane. The left, middle or right side of the rectangle can be anchored to X=0. Similar for Y, and then the rectangle can be further scaled, rotated and translated. See also Circle POP, Primitive POP, Line POP, Point POP.",
   "parameters": [
     {
       "name": "Connectivity",
       "parName": "surftype",
       "label": "Connectivity",
       "type": "Menu",
+      "page": "Rectangle",
       "description": "Determines the primitive used to connect the points.",
       "isReadOnly": false,
       "menuItems": [
@@ -34,6 +35,7 @@
       "parName": "modifybounds",
       "label": "Modify Bounds",
       "type": "Toggle",
+      "page": "Rectangle",
       "description": "Available only when an input is connected to the POP to set bounds for the POP. When Modify Bounds is On the parameters below will further modify the shape of the POP.",
       "isReadOnly": false
     },
@@ -42,6 +44,7 @@
       "parName": "orient",
       "label": "Orientation",
       "type": "Menu",
+      "page": "Rectangle",
       "description": "Sets the rectangle orientation.",
       "isReadOnly": false,
       "menuItems": [
@@ -62,6 +65,7 @@
       "parName": "camera",
       "label": "Camera",
       "type": "Object",
+      "page": "Rectangle",
       "description": "Specify the camera component.",
       "isReadOnly": false
     },
@@ -70,6 +74,7 @@
       "parName": "distfromcam",
       "label": "Dist from Camera",
       "type": "Float",
+      "page": "Rectangle",
       "description": "Sets the distance of the rectangle from the camera when orienting it to face the camera",
       "isReadOnly": false
     },
@@ -78,15 +83,12 @@
       "parName": "cameraaspect",
       "label": "Camera Aspect",
       "type": "XYZW",
+      "page": "Rectangle",
       "description": "The aspect ratio for the projection.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "cameraaspectx",
         "cameraaspecty"
-      ],
-      "menuLabels": [
-        "Camera Aspect",
-        "Camera Aspect"
       ]
     },
     {
@@ -94,15 +96,12 @@
       "parName": "size",
       "label": "Size",
       "type": "XYZW",
+      "page": "Rectangle",
       "description": "The geometry 3D size.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "sizex",
         "sizey"
-      ],
-      "menuLabels": [
-        "Size",
-        "Size"
       ]
     },
     {
@@ -110,6 +109,7 @@
       "parName": "roundcorners",
       "label": "Round Corners",
       "type": "Toggle",
+      "page": "Rectangle",
       "description": "Enable round corners.",
       "isReadOnly": false
     },
@@ -118,6 +118,7 @@
       "parName": "cornerradius",
       "label": "Corner Radius",
       "type": "Float",
+      "page": "Rectangle",
       "description": "Set the corner radius for the round corners rectagle",
       "isReadOnly": false
     },
@@ -126,6 +127,7 @@
       "parName": "cornersides",
       "label": "Corner Sides",
       "type": "Int",
+      "page": "Rectangle",
       "description": "Sets the number of sides on round corners",
       "isReadOnly": false
     },
@@ -134,6 +136,7 @@
       "parName": "anchoru",
       "label": "Anchor U",
       "type": "Float",
+      "page": "Rectangle",
       "description": "Puts the left side, the middle or the right side at the origin 0.",
       "isReadOnly": false
     },
@@ -142,6 +145,7 @@
       "parName": "anchorv",
       "label": "Anchor V",
       "type": "Float",
+      "page": "Rectangle",
       "description": "Puts the bottom side, the middle or the top side at the origin 0.",
       "isReadOnly": false
     },
@@ -150,17 +154,13 @@
       "parName": "t",
       "label": "Translate",
       "type": "XYZW",
+      "page": "Rectangle",
       "description": "Translate the points in the three axes.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "tx",
         "ty",
         "tz"
-      ],
-      "menuLabels": [
-        "Translate",
-        "Translate",
-        "Translate"
       ]
     },
     {
@@ -168,17 +168,13 @@
       "parName": "r",
       "label": "Rotate",
       "type": "XYZW",
+      "page": "Rectangle",
       "description": "Rotate the points around the corresponding X, Y and Z axes. Angles are given in degrees.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "rx",
         "ry",
         "rz"
-      ],
-      "menuLabels": [
-        "Rotate",
-        "Rotate",
-        "Rotate"
       ]
     },
     {
@@ -186,6 +182,7 @@
       "parName": "scale",
       "label": "Uniform Scale",
       "type": "Float",
+      "page": "Rectangle",
       "description": "Specifies a uniform scale factor in all axes.",
       "isReadOnly": false
     },
@@ -194,6 +191,7 @@
       "parName": "normal",
       "label": "Normal",
       "type": "Menu",
+      "page": "Rectangle",
       "description": "Choose whether to create a normal attribute and the attribute class of the normal attribute.",
       "isReadOnly": false,
       "menuItems": [
@@ -210,6 +208,7 @@
       "parName": "texture",
       "label": "Texture Coordinates",
       "type": "Menu",
+      "page": "Rectangle",
       "description": "Sets the attribute class where the texture coordinates should be created.",
       "isReadOnly": false,
       "menuItems": [
@@ -228,6 +227,7 @@
       "parName": "texturefit",
       "label": "Texture Fit",
       "type": "Menu",
+      "page": "Rectangle",
       "description": "Determines how the texture coordinates are scaled and positioned relative to the rectangle.",
       "isReadOnly": false,
       "menuItems": [
@@ -240,6 +240,33 @@
         "Fit Best",
         "Fit Outside"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -259,13 +286,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Rectangle_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Rectangle_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Rectangle_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

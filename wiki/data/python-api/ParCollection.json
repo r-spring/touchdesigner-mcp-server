@@ -17,18 +17,21 @@
       "signature": "[name]",
       "returns": "Par",
       "parameters": [],
-      "description": "Parameters may be easily accessed using the [] subscript and assignment operators. *name - Must be an exact string name. Wildcards are not supported. If not found None is returned."
+      "description": "Parameters may be easily accessed using the [] subscript and assignment operators. *name - Must be an exact string name. Wildcards are not supported. If not found None is returned.",
+      "examples": [
+        "p = op('base1').par['Myfloat5']"
+      ]
     }
   ],
   "url": "https://docs.derivative.ca/ParCollection_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=ParCollection_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the ParCollection Class wiki page",
+      "fact": "scraped from the ParCollection_Class wiki page",
       "url": "https://docs.derivative.ca/ParCollection_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

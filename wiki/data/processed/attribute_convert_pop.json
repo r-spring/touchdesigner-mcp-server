@@ -3,13 +3,14 @@
   "id": "attribute_convert_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Attribute Convert POP lets you copy a POP [[attribute]] from one \"attribute class\" to another. That is, attributes can be on a point, a vertex, or a primitive. You can, for example convert a primitive attribute to the points of that primitive. In some cases it is ambiguous, like when a point is shared between multiple primitives or multiple vertices, so the POP picks one value and doesn't complain. When it converts, it can delete the original attribute, and it can error or warning if the attribute it creates already exists. See the [[POP to DAT]] to find all the attributes of a POP. See [[Attribute POP]] to copy or rename an attribute within one attribute class. Note: There currently are no attributes on the POP as a whole.",
+  "description": "The Attribute Convert POP lets you copy a POP attribute from one \"attribute class\" to another. That is, attributes can be on a point, a vertex, or a primitive. You can, for example convert a primitive attribute to the points of that primitive. In some cases it is ambiguous, like when a point is shared between multiple primitives or multiple vertices, so the POP picks one value and doesn't complain. When it converts, it can delete the original attribute, and it can error or warning if the attribute it creates already exists. See the POP to DAT to find all the attributes of a POP. See Attribute POP to copy or rename an attribute within one attribute class. Note: There currently are no attributes on the POP as a whole.",
   "parameters": [
     {
       "name": "Convert Operation",
       "parName": "convertop",
       "label": "Convert Operation",
       "type": "Menu",
+      "page": "Attribute Convert",
       "description": "Chooses which attribute class (Point, Vertex, Primitive) for convert from and to.",
       "isReadOnly": false,
       "menuItems": [
@@ -36,6 +37,7 @@
       "parName": "inputattrs",
       "label": "Input Attributes",
       "type": "StrMenu",
+      "page": "Attribute Convert",
       "description": "Input attributes to convert to the new attribute class.",
       "isReadOnly": false,
       "menuItems": [
@@ -50,6 +52,7 @@
       "parName": "newattrs",
       "label": "New Attribute Name",
       "type": "Str",
+      "page": "Attribute Convert",
       "description": "Name of new attribute being created.",
       "isReadOnly": false
     },
@@ -58,6 +61,7 @@
       "parName": "deleteorig",
       "label": "Delete Original",
       "type": "Toggle",
+      "page": "Attribute Convert",
       "description": "Delete the selected incoming attribute.",
       "isReadOnly": false
     },
@@ -66,6 +70,7 @@
       "parName": "notificationifexists",
       "label": "Notification if Attribute Exists",
       "type": "Menu",
+      "page": "Attribute Convert",
       "description": "Whether to display a notification if the attribute already exists on the input.",
       "isReadOnly": false,
       "menuItems": [
@@ -84,7 +89,35 @@
       "parName": "overrideifexists",
       "label": "Override if Attribute Exists",
       "type": "Toggle",
+      "page": "Attribute Convert",
       "description": "When on, overrides an input attribute if a new attribute created by this POP has the same name.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
       "isReadOnly": false
     }
   ],
@@ -105,13 +138,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Attribute_Convert_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Attribute_Convert_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Attribute_Convert_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

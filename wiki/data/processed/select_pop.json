@@ -3,13 +3,14 @@
   "id": "select_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Select POP takes individual attributes from its single input and outputs the attributes unchanged. It is used frequently so you can work on attributes separately, and then after processing the attributes, you can combine them back together downstream with an [[Attribute Combine POP]]. The number of points does not change. The data in the selected attributes does not change. The topology does not change either - it outputs the same primitives and vertices as the input. Because attributes of operators in the POPs family that are not changed in a POP don't actually copy their data or allocate any more memory (they are simply a reference to the POP that does have the data), selecting attributes and combining them back does not make anything faster or memory-efficient. It's mostly a workflow preference that is more similar to the CHOPs workflow. Middle-mouse click on the Select POP node to see the info pop-up, and note that the GPU memory consumed is 0. Instead of a wired input you can use the POP parameter to reference another POP in the current or any other network. Note: Unlike the [[Attribute Combine POP]] that increases the number of point attributes and does not change the number of points, the [[Merge POP]] increases number of points by merging primitives and their vertices together with the point lists of each input. For example, it merges the <code>P</code> attribute of all the points together to make a longer point list. See also [[Attribute Combine POP]], [[Math Mix POP]] and [[math Combine POP]] (can also extract individual attributes), [[Merge POP]], [[Topology POP]]",
+  "description": "The Select POP takes individual attributes from its single input and outputs the attributes unchanged. It is used frequently so you can work on attributes separately, and then after processing the attributes, you can combine them back together downstream with an Attribute Combine POP. The number of points does not change. The data in the selected attributes does not change. The topology does not change either - it outputs the same primitives and vertices as the input. Because attributes of operators in the POPs family that are not changed in a POP don't actually copy their data or allocate any more memory (they are simply a reference to the POP that does have the data), selecting attributes and combining them back does not make anything faster or memory-efficient. It's mostly a workflow preference that is more similar to the CHOPs workflow. Middle-mouse click on the Select POP node to see the info pop-up, and note that the GPU memory consumed is 0. Instead of a wired input you can use the POP parameter to reference another POP in the current or any other network. Note: Unlike the Attribute Combine POP that increases the number of point attributes and does not change the number of points, the Merge POP increases number of points by merging primitives and their vertices together with the point lists of each input. For example, it merges the `P` attribute of all the points together to make a longer point list. See also Attribute Combine POP, Math Mix POP and math Combine POP (can also extract individual attributes), Merge POP, Topology POP",
   "parameters": [
     {
       "name": "POP",
       "parName": "pop",
       "label": "POP",
       "type": "POP",
+      "page": "Select",
       "description": "POP to select attributes from.",
       "isReadOnly": false
     },
@@ -18,6 +19,7 @@
       "parName": "pointattrscope",
       "label": "Point Attribute Scope",
       "type": "StrMenu",
+      "page": "Select",
       "description": "The Point attribute scope to blend.",
       "isReadOnly": false,
       "menuItems": [
@@ -32,6 +34,7 @@
       "parName": "primattrscope",
       "label": "Primitive Attribute Scope",
       "type": "StrMenu",
+      "page": "Select",
       "description": "The Primitive attribute scope to blend.",
       "isReadOnly": false,
       "menuItems": [
@@ -46,6 +49,7 @@
       "parName": "vertattrscope",
       "label": "Vertex Attribute Scope",
       "type": "StrMenu",
+      "page": "Select",
       "description": "The Vertex attribute scope to blend.",
       "isReadOnly": false,
       "menuItems": [
@@ -54,6 +58,33 @@
       "menuLabels": [
         "*"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -73,13 +104,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Select_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Select_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Select_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

@@ -4,7 +4,153 @@
   "category": "DAT",
   "subcategory": "Experimental",
   "description": "The DMX Map DAT references a DMX Out POP or a DMX Fixture POP and outputs their DMX universes in table format. The DMX Map DAT is useful for visualizing DMX universe layouts and in the case of the DMX Out POP it can be helpful for debugging channel conflicts between DMX Fixture POPs.",
-  "parameters": [],
+  "parameters": [
+    {
+      "name": "Active",
+      "parName": "active",
+      "label": "Active",
+      "type": "Toggle",
+      "page": "DMX Map",
+      "description": "When enabled, the DAT will grab up-to-date DMX universe data. When disabled, will hold the last universe state.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Update Value",
+      "parName": "updateval",
+      "label": "Update Value",
+      "type": "Toggle",
+      "page": "DMX Map",
+      "description": "When enabled, the value column will update with the latest value. When disabled, it will hold the last value unless there is some change in the universe that rearranges channels.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Update Value Pulse",
+      "parName": "updatevalpulse",
+      "label": "Update Value Pulse",
+      "type": "Pulse",
+      "page": "DMX Map",
+      "description": "When pulsed, will grab the update to the latest value.",
+      "isReadOnly": false
+    },
+    {
+      "name": "DMX Fixture/Out POP",
+      "parName": "dmxpop",
+      "label": "DMX Fixture/Out POP",
+      "type": "POP",
+      "page": "DMX Map",
+      "description": "The DMX Fixture POP or DMX Out POP from which to fetch the DMX universe data.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Net Filter",
+      "parName": "netfilter",
+      "label": "Net Filter",
+      "type": "Str",
+      "page": "DMX Map",
+      "description": "String pattern to filter the table by net value. See Pattern Matching.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Subnet Filter",
+      "parName": "subnetfilter",
+      "label": "Subnet Filter",
+      "type": "Str",
+      "page": "DMX Map",
+      "description": "String pattern to filter the table by subnet value. See Pattern Matching.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Universe Filter",
+      "parName": "universefilter",
+      "label": "Universe Filter",
+      "type": "Str",
+      "page": "DMX Map",
+      "description": "String pattern to filter the table by universe value. See Pattern Matching.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Network Address Filter",
+      "parName": "netaddressfilter",
+      "label": "Network Address Filter",
+      "type": "Str",
+      "page": "DMX Map",
+      "description": "String pattern to filter the table by netaddress value. See Pattern Matching.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Exclude Unused Channels",
+      "parName": "excludeunused",
+      "label": "Exclude Unused Channels",
+      "type": "Toggle",
+      "page": "DMX Map",
+      "description": "When disabled, all 512 channels of each DMX universe will be output to the table. When enabled, only the channels with a value set by the POP will be included in the output.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Language",
+      "parName": "language",
+      "label": "Language",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Select how the DAT decides which script language to operate on.",
+      "isReadOnly": false,
+      "menuItems": [
+        "input",
+        "node"
+      ],
+      "menuLabels": [
+        "Input",
+        "Node"
+      ]
+    },
+    {
+      "name": "Edit/View Extension",
+      "parName": "extension",
+      "label": "Edit/View Extension",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Select the file extension this DAT should expose to external editors.",
+      "isReadOnly": false,
+      "menuItems": [
+        "dat",
+        "language",
+        "custom"
+      ],
+      "menuLabels": [
+        "dat",
+        "From Language",
+        "Custom Extension"
+      ]
+    },
+    {
+      "name": "Custom Extension",
+      "parName": "customext",
+      "label": "Custom Extension",
+      "type": "Str",
+      "page": "Common",
+      "description": "Specifiy the custom extension.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Word Wrap",
+      "parName": "wordwrap",
+      "label": "Word Wrap",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Enable Word Wrap for Node Display.",
+      "isReadOnly": false,
+      "menuItems": [
+        "input",
+        "on",
+        "off"
+      ],
+      "menuLabels": [
+        "Input",
+        "On",
+        "Off"
+      ]
+    }
+  ],
   "experimental": true,
   "sourceFile": "Experimental-DMX_Map_DAT.htm",
   "parsedAt": "2025-08-08T03:03:55.323Z",
@@ -19,5 +165,16 @@
   "keywords": [],
   "tags": [],
   "pythonExamples": [],
-  "codeExamples": []
+  "codeExamples": [],
+  "paramsVerified": true,
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=DMX_Map_DAT&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "parameters and description scraped from the live DMX_Map_DAT wiki page ({{Parameter}}/{{ParameterItem}} templates)",
+      "url": "https://docs.derivative.ca/api.php?action=parse&page=DMX_Map_DAT&prop=wikitext",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

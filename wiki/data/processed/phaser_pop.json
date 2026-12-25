@@ -3,13 +3,14 @@
   "id": "phaser_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Phaser POP works like the [[Phaser CHOP]]. It does staggered (time-offset) animation interpolation on a POP attribute. Phaser outputs one new attribute <code>Phaser</code>. Each point animates <code>Phaser</code> from 0 to 1 over a cycle, but each point's value rises from 0 and arrives at 1 at different times. The Output Attribute Scope <code>Phase</code> can be used to blend or animate other attributes downstream. <code>Phase</code> is multi-component if the Phase Attribute Scope is multi-component. The Fraction parameter is by default clamped between 0 and 1. The Extend Input menu lets you control Fraction with numbers below 0 and above 1 with different effect. When Fraction goes above 1: * Clamp - default and current behavior - the values hold. * Cycle - the Phaser goes back to its 0 state and cycles the input time 0-1 * Mirror - the Phaser fully reverses and zig-zags the input time between 0-1 * Mirror Slope - the first sample starts decreasing first after the input time goes above 1 * Add - the Phaser outputs values that keep increasing when the input time goes beyond 1 See also [[Phaser CHOP]]",
+  "description": "The Phaser POP works like the Phaser CHOP. It does staggered (time-offset) animation interpolation on a POP attribute. Phaser outputs one new attribute `Phaser`. Each point animates `Phaser` from 0 to 1 over a cycle, but each point's value rises from 0 and arrives at 1 at different times. The Output Attribute Scope `Phase` can be used to blend or animate other attributes downstream. `Phase` is multi-component if the Phase Attribute Scope is multi-component. The Fraction parameter is by default clamped between 0 and 1. The Extend Input menu lets you control Fraction with numbers below 0 and above 1 with different effect. When Fraction goes above 1: * Clamp - default and current behavior - the values hold. * Cycle - the Phaser goes back to its 0 state and cycles the input time 0-1 * Mirror - the Phaser fully reverses and zig-zags the input time between 0-1 * Mirror Slope - the first sample starts decreasing first after the input time goes above 1 * Add - the Phaser outputs values that keep increasing when the input time goes beyond 1 See also Phaser CHOP",
   "parameters": [
     {
       "name": "Phase Attribute Scope",
       "parName": "phaseattrscope",
       "label": "Phase Attribute Scope",
       "type": "StrMenu",
+      "page": "Phaser",
       "description": "Input attribute scope.",
       "isReadOnly": false
     },
@@ -18,6 +19,7 @@
       "parName": "fract",
       "label": "Fraction",
       "type": "Float",
+      "page": "Phaser",
       "description": "Sets the phase fraction.",
       "isReadOnly": false
     },
@@ -26,6 +28,7 @@
       "parName": "parsize",
       "label": "Parameter Size",
       "type": "Menu",
+      "page": "Phaser",
       "description": "Number of independent configurable parameter values.",
       "isReadOnly": false,
       "menuItems": [
@@ -46,6 +49,7 @@
       "parName": "edge",
       "label": "Edge",
       "type": "Float",
+      "page": "Phaser",
       "description": "Set the separation edge of the phasing between two states",
       "isReadOnly": false
     },
@@ -54,6 +58,7 @@
       "parName": "reversephase",
       "label": "Reverse Phase",
       "type": "Toggle",
+      "page": "Phaser",
       "description": "Reverse the staggered animation interpolation.",
       "isReadOnly": false
     },
@@ -62,6 +67,7 @@
       "parName": "smoothstep",
       "label": "Smooth Step",
       "type": "Toggle",
+      "page": "Phaser",
       "description": "Enable value remapping with a smoothstep function.",
       "isReadOnly": false
     },
@@ -70,6 +76,7 @@
       "parName": "castto",
       "label": "Cast to",
       "type": "Menu",
+      "page": "Phaser",
       "description": "Allows to cast the output attribute to a different type if wanted.",
       "isReadOnly": false,
       "menuItems": [
@@ -88,6 +95,7 @@
       "parName": "outputattrscope",
       "label": "Output Attribute Scope",
       "type": "StrMenu",
+      "page": "Phaser",
       "description": "Name of attribute to output (can choose components of attribute), can choose from menu.",
       "isReadOnly": false,
       "menuItems": [
@@ -114,6 +122,7 @@
       "parName": "overrideautoattr",
       "label": "Override Automatic Attribute",
       "type": "Toggle",
+      "page": "Phaser",
       "description": "Whether to override the kind of attribute automatically created based on the POP input and parameters. Allows to specify manually the type and number of components of the new attribute.",
       "isReadOnly": false
     },
@@ -122,6 +131,7 @@
       "parName": "attrtype",
       "label": "Attribute Type",
       "type": "Menu",
+      "page": "Phaser",
       "description": "The output attribute's data type, default float.",
       "isReadOnly": false,
       "menuItems": [
@@ -150,6 +160,7 @@
       "parName": "attrnumcomps",
       "label": "Components",
       "type": "Menu",
+      "page": "Phaser",
       "description": "The number of components in the new custom attribute.",
       "isReadOnly": false,
       "menuItems": [
@@ -170,19 +181,14 @@
       "parName": "attrdefaultval",
       "label": "Default Value",
       "type": "Float",
+      "page": "Phaser",
       "description": "Default values of the output attribute components if they cannot be computed.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "attrdefaultval0",
         "attrdefaultval1",
         "attrdefaultval2",
         "attrdefaultval3"
-      ],
-      "menuLabels": [
-        "Default Value",
-        "Default Value",
-        "Default Value",
-        "Default Value"
       ]
     },
     {
@@ -190,6 +196,7 @@
       "parName": "attrclass",
       "label": "Attribute Class",
       "type": "Menu",
+      "page": "Phaser",
       "description": "Makes the POP operate on point attributes, vertex attributes or primitive attributes where applicable.",
       "isReadOnly": false,
       "menuItems": [
@@ -208,6 +215,7 @@
       "parName": "fromlow",
       "label": "From Low",
       "type": "Float",
+      "page": "Phaser",
       "description": "Reranges the phase attribute value.",
       "isReadOnly": false
     },
@@ -216,6 +224,7 @@
       "parName": "fromhigh",
       "label": "From High",
       "type": "Float",
+      "page": "Phaser",
       "description": "Reranges the phase attribute value.",
       "isReadOnly": false
     },
@@ -224,6 +233,7 @@
       "parName": "tolow",
       "label": "To Low",
       "type": "Float",
+      "page": "Phaser",
       "description": "Sets low value on the output range.",
       "isReadOnly": false
     },
@@ -232,7 +242,35 @@
       "parName": "tohigh",
       "label": "To High",
       "type": "Float",
+      "page": "Phaser",
       "description": "Sets high value on the output range.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
       "isReadOnly": false
     }
   ],
@@ -253,13 +291,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Phaser_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Phaser_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Phaser_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

@@ -44,49 +44,119 @@
   "methods": [
     {
       "name": "insertAnchor",
-      "signature": "insertAnchorinsertAnchor(u)",
+      "signature": "insertAnchor(u)",
       "returns": "Vertex",
-      "parameters": [],
+      "parameters": [
+        {
+          "name": "u",
+          "type": "Any",
+          "description": ""
+        }
+      ],
       "description": "inserts anchor at given position (u from 0..1) and returns anchor vertex."
     },
     {
       "name": "updateAnchor",
-      "signature": "updateAnchorupdateAnchor(anchorIndex, targetPosition, tangents=True)",
+      "signature": "updateAnchor(anchorIndex, targetPosition, tangents=True)",
       "returns": "tdu.Position",
-      "parameters": [],
+      "parameters": [
+        {
+          "name": "anchorIndex",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "targetPosition",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "tangents=True",
+          "type": "Any",
+          "description": ""
+        }
+      ],
       "description": "Modify the anchor vertex to the new position. If tangents is True, modify neighboring tangent vertices as well. Returns resulting position."
     },
     {
       "name": "appendAnchor",
-      "signature": "appendAnchorappendAnchor(targetPosition, preserveShape=True)",
+      "signature": "appendAnchor(targetPosition, preserveShape=True)",
       "returns": "Vertex",
-      "parameters": [],
-      "description": "Appends a set of vertices, creating a new segment on the curve, ending with the targetPosition. Returns final anchor vertex. *preserveShape - (Keyword, Optional) Specifies whether the new tangent will align with the previous segment or not."
+      "parameters": [
+        {
+          "name": "targetPosition",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "preserveShape=True",
+          "type": "Any",
+          "description": "(Keyword, Optional) Specifies whether the new tangent will align with the previous segment or not."
+        }
+      ],
+      "description": "Appends a set of vertices, creating a new segment on the curve, ending with the targetPosition. Returns final anchor vertex."
     },
     {
       "name": "updateTangent",
-      "signature": "updateTangentupdateTangent(tangentIndex, targetPosition, rotate=True, scale=True, rotateLock=True, scaleLock=True)",
+      "signature": "updateTangent(tangentIndex, targetPosition, rotate=True, scale=True, rotateLock=True, scaleLock=True)",
       "returns": "tdu.Position",
-      "parameters": [],
+      "parameters": [
+        {
+          "name": "tangentIndex",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "targetPosition",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "rotate=True",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "scale=True",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "rotateLock=True",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "scaleLock=True",
+          "type": "Any",
+          "description": ""
+        }
+      ],
       "description": "Modify the vertex vertex to the new position, constraining either rotation or scale. Locked controls matching tangent. Returns resulting position."
     },
     {
       "name": "deleteAnchor",
-      "signature": "deleteAnchordeleteAnchor(anchorIndex)",
+      "signature": "deleteAnchor(anchorIndex)",
       "returns": "None",
-      "parameters": [],
+      "parameters": [
+        {
+          "name": "anchorIndex",
+          "type": "Any",
+          "description": ""
+        }
+      ],
       "description": "Deletes the anchor and its neighbouring tangents."
     }
   ],
   "url": "https://docs.derivative.ca/Bezier_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Bezier_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the Bezier Class wiki page",
+      "fact": "scraped from the Bezier_Class wiki page",
       "url": "https://docs.derivative.ca/Bezier_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

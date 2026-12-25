@@ -5,13 +5,14 @@
   "category": "POP",
   "subcategory": "",
   "url": "https://docs.derivative.ca/ZED_POP",
-  "description": "The ZED POP uses the [[ZED]] StereoLabs SDK to scan and create geometry meshes (triangles) by moving it around the room or an object of interest. It also has the option to display a live point cloud from the depth image passed to it from the ZED TOP. After pressing start the ZED POP uses each frame of video to build up the mesh, with the preview of the captured points in the viewer. To know what ZED SDK we are using, refer to the [[ZED]] page. See also [[ZED]], [[ZED TOP]], [[ZED CHOP]] and [[ZED SOP]]",
+  "description": "The ZED POP uses the ZED StereoLabs SDK to scan and create geometry meshes (triangles) by moving it around the room or an object of interest. It also has the option to display a live point cloud from the depth image passed to it from the ZED TOP. After pressing start the ZED POP uses each frame of video to build up the mesh, with the preview of the captured points in the viewer. To know what ZED SDK we are using, refer to the ZED page. See also ZED, ZED TOP, ZED CHOP and ZED SOP",
   "parameters": [
     {
       "name": "Active",
       "parName": "active",
       "label": "Active",
       "type": "Toggle",
+      "page": "Zed",
       "description": "Extra pass to free unused GPU memory.",
       "isReadOnly": false
     },
@@ -20,6 +21,7 @@
       "parName": "zedtop",
       "label": "ZED TOP",
       "type": "TOP",
+      "page": "Zed",
       "description": "Reference to a ZED TOP.",
       "isReadOnly": false
     },
@@ -28,6 +30,7 @@
       "parName": "outputmode",
       "label": "Output Mode",
       "type": "Menu",
+      "page": "Zed",
       "description": "Whether to output a mesh or a point cloud.",
       "isReadOnly": false,
       "menuItems": [
@@ -44,6 +47,7 @@
       "parName": "connectivity",
       "label": "Connectivity",
       "type": "Menu",
+      "page": "Zed",
       "description": "Determines whether and how to connect the points.",
       "isReadOnly": false,
       "menuItems": [
@@ -62,6 +66,7 @@
       "parName": "initialize",
       "label": "Initialize",
       "type": "Pulse",
+      "page": "Zed",
       "description": "Clears the extracted geometry and resets spatial mapping.",
       "isReadOnly": false
     },
@@ -70,6 +75,7 @@
       "parName": "startpulse",
       "label": "Start",
       "type": "Pulse",
+      "page": "Zed",
       "description": "Start playback.",
       "isReadOnly": false
     },
@@ -78,6 +84,7 @@
       "parName": "play",
       "label": "Play",
       "type": "Toggle",
+      "page": "Zed",
       "description": "Enable playback.",
       "isReadOnly": false
     },
@@ -86,6 +93,7 @@
       "parName": "donepulse",
       "label": "Go to Done",
       "type": "Pulse",
+      "page": "Zed",
       "description": "Will immediately go to the done state.",
       "isReadOnly": false
     },
@@ -94,6 +102,7 @@
       "parName": "preview",
       "label": "Preview",
       "type": "Menu",
+      "page": "Zed",
       "description": "Camera preview mode.",
       "isReadOnly": false,
       "menuItems": [
@@ -112,6 +121,7 @@
       "parName": "maxmemory",
       "label": "Maximum Memory",
       "type": "Int",
+      "page": "Zed",
       "description": "Sets the maximum memory used for spatial mapping.",
       "isReadOnly": false
     },
@@ -120,6 +130,7 @@
       "parName": "resolution",
       "label": "Resolution",
       "type": "Float",
+      "page": "Zed",
       "description": "Spatial mapping resolution in meters.",
       "isReadOnly": false
     },
@@ -128,6 +139,7 @@
       "parName": "range",
       "label": "Range",
       "type": "Float",
+      "page": "Zed",
       "description": "Depth range in meters.",
       "isReadOnly": false
     },
@@ -136,6 +148,7 @@
       "parName": "normals",
       "label": "Normals",
       "type": "Toggle",
+      "page": "Zed",
       "description": "When enabled, the extracted geometry will have normals.",
       "isReadOnly": false
     },
@@ -144,6 +157,7 @@
       "parName": "color",
       "label": "Color",
       "type": "Toggle",
+      "page": "Zed",
       "description": "Output color information as an attribute.",
       "isReadOnly": false
     },
@@ -152,6 +166,7 @@
       "parName": "filter",
       "label": "Filter",
       "type": "Menu",
+      "page": "Zed",
       "description": "The greater the filtering, the more the resulting mesh is smoothed, small holes are filled, and small blobs of non-connected triangles are deleted.",
       "isReadOnly": false,
       "menuItems": [
@@ -170,6 +185,7 @@
       "parName": "perspective",
       "label": "Perspective",
       "type": "Menu",
+      "page": "Zed",
       "description": "Camera perspective.",
       "isReadOnly": false,
       "menuItems": [
@@ -186,6 +202,7 @@
       "parName": "rerangefromlow",
       "label": "Rerange from Low High",
       "type": "Float",
+      "page": "Zed",
       "description": "Range for input values.",
       "isReadOnly": false,
       "menuItems": [
@@ -202,6 +219,7 @@
       "parName": "rerangetolow",
       "label": "Rerange to Low High",
       "type": "Float",
+      "page": "Zed",
       "description": "Range for output values.",
       "isReadOnly": false,
       "menuItems": [
@@ -218,6 +236,7 @@
       "parName": "mirrorimage",
       "label": "Mirror Image",
       "type": "Toggle",
+      "page": "Zed",
       "description": "Mirrors the input image.",
       "isReadOnly": false
     },
@@ -226,6 +245,7 @@
       "parName": "camera",
       "label": "Camera",
       "type": "Object",
+      "page": "Zed",
       "description": "Specify the camera component.",
       "isReadOnly": false
     },
@@ -234,6 +254,7 @@
       "parName": "overridecamera",
       "label": "Override Camera View",
       "type": "Toggle",
+      "page": "Zed",
       "description": "When on, overrides the View settings from the selected camera object.",
       "isReadOnly": false
     },
@@ -242,6 +263,7 @@
       "parName": "viewanglemethod",
       "label": "View Angle Method",
       "type": "Menu",
+      "page": "Zed",
       "description": "Sets the method to convert the depth TOP.",
       "isReadOnly": false,
       "menuItems": [
@@ -260,6 +282,7 @@
       "parName": "fov",
       "label": "FOV Angle",
       "type": "Float",
+      "page": "Zed",
       "description": "Determines the camera's field of view angle.",
       "isReadOnly": false
     },
@@ -268,15 +291,12 @@
       "parName": "focallengths",
       "label": "Focal Length (Fx, Fy)",
       "type": "XYZW",
+      "page": "Zed",
       "description": "",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "focallengthsx",
         "focallengthsy"
-      ],
-      "menuLabels": [
-        "Focal Length (Fx, Fy)",
-        "Focal Length (Fx, Fy)"
       ]
     },
     {
@@ -284,15 +304,12 @@
       "parName": "center",
       "label": "Optical Center (Cx, Cy)",
       "type": "XYZW",
+      "page": "Zed",
       "description": "The location of the center of the camera for the depth projection.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "centerx",
         "centery"
-      ],
-      "menuLabels": [
-        "Optical Center (Cx, Cy)",
-        "Optical Center (Cx, Cy)"
       ]
     },
     {
@@ -300,6 +317,7 @@
       "parName": "deletenear",
       "label": "Delete Near Points",
       "type": "Toggle",
+      "page": "Zed",
       "description": "Enable removal of points that are close to the camera.",
       "isReadOnly": false
     },
@@ -308,6 +326,7 @@
       "parName": "depthnear",
       "label": "Near Depth",
       "type": "Float",
+      "page": "Zed",
       "description": "Depth of the near clipping plane.",
       "isReadOnly": false
     },
@@ -316,6 +335,7 @@
       "parName": "deletefar",
       "label": "Delete Far Points",
       "type": "Toggle",
+      "page": "Zed",
       "description": "Enable removal of points that are far from the camera.",
       "isReadOnly": false
     },
@@ -324,7 +344,35 @@
       "parName": "depthfar",
       "label": "Far Depth",
       "type": "Float",
+      "page": "Zed",
       "description": "Depth of the far clipping plane.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
       "isReadOnly": false
     }
   ],
@@ -341,13 +389,13 @@
   "pythonExamples": [],
   "codeExamples": [],
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=ZED_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the live ZED_POP wiki page",
+      "fact": "parameters and description scraped from the live ZED_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=ZED_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

@@ -1,18 +1,29 @@
 {
   "className": "Panel",
   "displayName": "Panel Class",
-  "description": "The Panel class manages Panel Components, and is used to access the state of a panel via its Panel Value Class.",
-  "category": "General",
-  "fileName": "Panel_Class.htm",
+  "category": "UI",
+  "description": "The Panel class manages Panel Components, and is used to access the state of a panel via its Panel Value Class. For a list of available panel values, see: Panel Value.",
   "members": [
     {
       "name": "owner",
-      "id": "content",
       "returnType": "OP",
       "readOnly": true,
-      "description": ""
+      "description": "The OP to which this object belongs. In addition to the above, this object contains a member for each panel value in the component.",
+      "examples": [
+        "a = op('button1').panel.u"
+      ]
     }
   ],
   "methods": [],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/Panel_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Panel_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the Panel_Class wiki page",
+      "url": "https://docs.derivative.ca/Panel_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

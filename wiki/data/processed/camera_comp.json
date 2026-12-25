@@ -5,10 +5,10 @@
   "category": "COMP",
   "subcategory": "3D",
   "version": "Available since TouchDesigner 2019+",
-  "lastUpdated": "2026-02-21T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "sourceFile": "",
   "url": "https://docs.derivative.ca/Camera_COMP",
-  "description": "The Camera COMP is a 3D scene object that defines the viewpoint and projection used when rendering a 3D scene with a Render TOP. It behaves like a real-world camera: it has position (Translate), orientation (Rotate), field-of-view (FOV), near/far clip planes, and optional look-at target. The Render TOP's Camera parameter must be set to the Camera COMP's path to use it. Multiple Camera COMPs can coexist in a scene, and different Render TOPs can each reference a different camera.",
+  "description": "The Camera Component is a 3D object that behaves like a real-world camera. You view your scene through it and render from its point of view using a Render TOP. See Geometry Viewer to learn about how you can inspect a scene from a camera. See cameraViewport in the Palette - it's a powerful interactive camera that can be used in place of the basic Camera COMP. A Camera Component can be attached or linked to any other 3D Component in a 3D hierarchy.",
   "summary": "Defines the 3D viewpoint and projection for a Render TOP. Controls position, orientation, FOV, near/far clip, and look-at target. Referenced by Render TOP via path parameter.",
   "details": "The Camera COMP supports both perspective and orthographic projections. The Transform page controls position and orientation identically to a Geometry COMP. The Projection page controls the field-of-view, near/far clip planes, and whether to use perspective or orthographic projection. The Look At parameter makes the camera always face a specified object, which is essential for tracking rigs and cinematic follow-cameras. Camera animation is typically done by driving Transform parameters with CHOP expressions or constraints.",
   "usage": "1. Place a Camera COMP in your network at the same level as your Geometry COMPs.\n2. Set its Translate and Rotate parameters to position and orient the camera.\n3. In your Render TOP, set the Camera parameter to the Camera COMP path.\n4. Adjust FOV and near/far clip planes on the Projection page as needed.\n5. Optionally set the Look At parameter to make the camera track a Geometry COMP.",
@@ -33,150 +33,1088 @@
   ],
   "parameters": [
     {
-      "id": null,
+      "name": "Transform Order",
+      "parName": "xord",
+      "label": "Transform Order",
+      "type": "Menu",
+      "page": "Xform",
+      "description": "This allows you to specify the order in which the changes to your Component will take place. Changing the Transform Order will change where things go much the same way as going a block and turning east gets you to a different place than turning east and then going a block. In matrix math terms, if we use the 'multiply vector on the right' (column vector) convention, a transform order of Scale, Rotate, Translate would be written as `T * R * S * Position`.",
+      "isReadOnly": false,
+      "menuItems": [
+        "srt",
+        "str",
+        "rst",
+        "rts",
+        "tsr",
+        "trs"
+      ],
+      "menuLabels": [
+        "Scale Rotate Translate",
+        "Scale Translate Rotate",
+        "Rotate Scale Translate",
+        "Rotate Translate Scale",
+        "Translate Scale Rotate",
+        "Translate Rotate Scale"
+      ]
+    },
+    {
+      "name": "Rotate Order",
+      "parName": "rord",
+      "label": "Rotate Order",
+      "type": "Menu",
+      "page": "Xform",
+      "description": "This allows you to set the transform order for the Component's rotations. As with transform order (above), changing the order in which the Component's rotations take place will alter the Component's final position. A Rotation order of Rx Ry Rz would create the final rotation matrix as follows `R = Rz * Ry * Rx`",
+      "isReadOnly": false,
+      "menuItems": [
+        "xyz",
+        "xzy",
+        "yxz",
+        "yzx",
+        "zxy",
+        "zyx"
+      ],
+      "menuLabels": [
+        "Rx Ry Rz",
+        "Rx Rz Ry",
+        "Ry Rx Rz",
+        "Ry Rz Rx",
+        "Rz Rx Ry",
+        "Rz Ry Rx"
+      ]
+    },
+    {
       "name": "Translate",
+      "parName": "t",
       "label": "Translate",
-      "group": "Transform",
-      "page": "Transform",
-      "type": "float",
-      "dataType": "float",
-      "style": "XYZ",
+      "type": "XYZ",
+      "page": "Xform",
+      "description": "This allows you to specify the amount of movement along any of the three axes; the amount, in degrees, of rotation around any of the three axes; and a non-uniform scaling along the three axes. As an alternative to entering the values directly into these fields, you can modify the values by manipulating the Component in the Viewport with the Select &amp; Transform state.",
+      "isReadOnly": false,
+      "components": [
+        "tx",
+        "ty",
+        "tz"
+      ],
       "defaultValue": [
         0,
         0,
         1
       ],
-      "description": "World-space position of the camera. Default Z=1 places camera looking down the -Z axis at the origin.",
       "tooltip": "Camera position in world space.",
       "commonExpressions": [
         "op('null_cam')['tx']",
         "sin(absTime.seconds * 0.5) * 5"
-      ],
-      "isReadOnly": false,
-      "isAnimatable": true,
-      "order": 0,
-      "isValid": true
+      ]
     },
     {
-      "id": null,
       "name": "Rotate",
+      "parName": "r",
       "label": "Rotate",
-      "group": "Transform",
-      "page": "Transform",
-      "type": "float",
-      "dataType": "float",
-      "style": "XYZ",
+      "type": "XYZ",
+      "page": "Xform",
+      "description": "Theis specifies the amount of movement along any of the three axes; the amount, in degrees, of rotation around any of the three axes; and a non-uniform scaling along the three axes. As an alternative to entering the values directly into these fields, you can modify the values by manipulating the Component in the Viewport with the Select &amp; Transform state.",
+      "isReadOnly": false,
+      "components": [
+        "rx",
+        "ry",
+        "rz"
+      ],
       "defaultValue": [
         0,
         0,
         0
       ],
-      "description": "Rotation of the camera in degrees. Positive Y rotation turns left; positive X rotation tilts up.",
       "tooltip": "Camera orientation in degrees.",
       "commonExpressions": [
         "op('null_cam')['ry']"
-      ],
-      "isReadOnly": false,
-      "isAnimatable": true,
-      "order": 1,
-      "isValid": true
+      ]
     },
     {
-      "id": null,
+      "name": "Scale",
+      "parName": "s",
+      "label": "Scale",
+      "type": "XYZ",
+      "page": "Xform",
+      "description": "This specifies the amount of movement along any of the three axes; the amount, in degrees, of rotation around any of the three axes; and a non-uniform scaling along the three axes. As an alternative to entering the values directly into these fields, you can modify the values by manipulating the Component in the Viewport with the Select &amp; Transform state.",
+      "isReadOnly": false,
+      "components": [
+        "sx",
+        "sy",
+        "sz"
+      ]
+    },
+    {
+      "name": "Pivot",
+      "parName": "p",
+      "label": "Pivot",
+      "type": "XYZ",
+      "page": "Xform",
+      "description": "The Pivot point edit fields allow you to define the point about which a Component scales and rotates. Altering the pivot point of a Component produces different results depending on the transformation performed on the Component. For example, during a scaling operation, if the pivot point of an Component is located at `-1, -1, 0` and you wanted to scale the Component by `0.5` (reduce its size by 50%), the Component would scale toward the pivot point and appear to slide down and to the left. Image:Objects17.gif In the example above, rotations performed on an Component with different pivot points produce very different results.",
+      "isReadOnly": false,
+      "components": [
+        "px",
+        "py",
+        "pz"
+      ]
+    },
+    {
+      "name": "Uniform Scale",
+      "parName": "scale",
+      "label": "Uniform Scale",
+      "type": "Float",
+      "page": "Xform",
+      "description": "This field allows you to change the size of an Component uniformly along the three axes. Note: Scaling a camera's channels is not generally recommended. However, should you decide to do so, the rendered output will match the Viewport as closely as possible when scales are involved.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Parent Transform Source",
+      "parName": "parentxformsrc",
+      "label": "Parent Transform Source",
+      "type": "Object",
+      "page": "Xform",
+      "description": "NOTE: This parameter replaces the previous 'Constrain To' parameter. Use 'Parent Transform Source' and to specify what initial position is used for this object. Can be one of \"Parent (Hierarchy)\", \"Specify Parent Object\", or \"World Origin\".",
+      "isReadOnly": false,
+      "menuItems": [
+        "hierarchy",
+        "specify",
+        "worldorigin"
+      ],
+      "menuLabels": [
+        "From Parent Object (Hierarchy)",
+        "Specify Parent Object",
+        "World Origin"
+      ]
+    },
+    {
+      "name": "Parent Object",
+      "parName": "parentobject",
+      "label": "Parent Object",
+      "type": "Object",
+      "page": "Xform",
+      "description": "Allows the location of the object to be constrained to any other object whose path is specified in this parameter.",
+      "isReadOnly": false
+    },
+    {
       "name": "Look At",
+      "parName": "lookat",
       "label": "Look At",
-      "group": "Transform",
-      "page": "Transform",
-      "type": "string",
-      "dataType": "string",
-      "style": "OP",
-      "defaultValue": "",
-      "description": "Path to an object that the camera will always face. When set, the Rotate parameters have no effect — the camera orientation is computed automatically to point at the Look At target each frame.",
+      "type": "Object",
+      "page": "Xform",
+      "description": "Allows you to orient this Component by naming another 3D Component you would like it to Look At, or point to. Once you have designated this Component to look at, it will continue to face that Component, even if you move it. This is useful if, for instance, you want a camera to follow another Component's movements. The Look At parameter points the Component in question at the other Component's origin. Tip: To designate a center of interest for the camera that doesn't appear in your scene, create a Null Component and disable its display flag. Then Parent the Camera to the newly created Null Component, and tell the camera to look at this Component using the Look At parameter. You can direct the attention of the camera by moving the Null Component with the Select state. If you want to see both the camera and the Null Component, enable the Null Component's display flag, and use the Select state in an additional Viewport by clicking one of the icons in the top-right corner of the TouchDesigner window.",
+      "isReadOnly": false,
       "tooltip": "Path to the object to track.",
       "examples": [
         "geo1",
         "/project1/scene/target_geo"
-      ],
-      "isReadOnly": false,
-      "isAnimatable": false,
-      "order": 2,
-      "isValid": true
+      ]
     },
     {
-      "id": null,
+      "name": "Forward Direction",
+      "parName": "forwarddir",
+      "label": "Forward Direction",
+      "type": "Menu",
+      "page": "Xform",
+      "description": "Sets which axis and direction is considered the forward direction.",
+      "isReadOnly": false,
+      "menuItems": [
+        "posx",
+        "negx",
+        "posy",
+        "negy",
+        "posz",
+        "negz"
+      ],
+      "menuLabels": [
+        "+X",
+        "-X",
+        "+Y",
+        "-Y",
+        "+Z",
+        "-Z"
+      ]
+    },
+    {
+      "name": "Look At Up Vector",
+      "parName": "lookup",
+      "label": "Look At Up Vector",
+      "type": "StrMenu",
+      "page": "Xform",
+      "description": "When specifying a Look At, it is possible to specify an up vector for the lookat. Without using an up vector, it is possible to get poor animation when the lookat Component, for example, passes through the Y axis of the target Component. * Don't Use Up Vector - Use this option if the look at Component does not pass through the Y axis of the target Component. * Use Up Vector - This precisely defines the rotates on the Component doing the looking. The Up Vector specified should not be parallel to the look at direction. See Up Vector below. * Use Quaternions - Quaternions are a mathematical representation of a 3D rotation. This method finds the most efficient means of moving from one point to another on a sphere.",
+      "isReadOnly": false,
+      "menuItems": [
+        "off",
+        "on",
+        "quat",
+        "roll"
+      ],
+      "menuLabels": [
+        "Don't use up vector",
+        "Use up vector",
+        "Use quaternions",
+        "Use Roll"
+      ]
+    },
+    {
+      "name": "Path SOP",
+      "parName": "pathsop",
+      "label": "Path SOP",
+      "type": "SOP",
+      "page": "Xform",
+      "description": "Names the SOP that functions as the path you want this Component to move along. For instance, you can name a SOP that provides a path for the camera to follow.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Roll",
+      "parName": "roll",
+      "label": "Roll",
+      "type": "Float",
+      "page": "Xform",
+      "description": "Using the angle control you can specify a Component's rotation as it animates along the path.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Position",
+      "parName": "pos",
+      "label": "Position",
+      "type": "Float",
+      "page": "Xform",
+      "description": "This parameter lets you specify the Position of the Component along the path. The values you can enter for this parameter range from `0` to `1`, where `0` equals the starting point and `1` equals the end point of the path. The value slider allows for values as high as `10` for multiple \"passes\" along the path.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Orient along Path",
+      "parName": "pathorient",
+      "label": "Orient along Path",
+      "type": "Toggle",
+      "page": "Xform",
+      "description": "If this option is selected, the Component will be oriented along the path. The positive Z axis of the Component will be pointing down the path.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Orient Up Vector",
+      "parName": "up",
+      "label": "Orient Up Vector",
+      "type": "XYZ",
+      "page": "Xform",
+      "description": "When orienting a Component, the Up Vector is used to determine where the positive Y axis points.",
+      "isReadOnly": false,
+      "components": [
+        "upx",
+        "upy",
+        "upz"
+      ]
+    },
+    {
+      "name": "Auto-Bank Factor",
+      "parName": "bank",
+      "label": "Auto-Bank Factor",
+      "type": "Float",
+      "page": "Xform",
+      "description": "The Auto-Bank Factor rolls the Component based on the curvature of the path at its current position. To turn off auto-banking, set the bank scale to `0`.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Apply Pre-Transform",
+      "parName": "pxform",
+      "label": "Apply Pre-Transform",
+      "type": "Toggle",
+      "page": "Pre-Xform",
+      "description": "Enables the transformation on this page.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Transform Order",
+      "parName": "pxord",
+      "label": "Transform Order",
+      "type": "Menu",
+      "page": "Pre-Xform",
+      "description": "Refer to the documentation on Xform page for more information.",
+      "isReadOnly": false,
+      "menuItems": [
+        "srt",
+        "str",
+        "rst",
+        "rts",
+        "tsr",
+        "trs"
+      ],
+      "menuLabels": [
+        "Scale Rotate Translate",
+        "Scale Translate Rotate",
+        "Rotate Scale Translate",
+        "Rotate Translate Scale",
+        "Translate Scale Rotate",
+        "Translate Rotate Scale"
+      ]
+    },
+    {
+      "name": "Rotate Order",
+      "parName": "prord",
+      "label": "Rotate Order",
+      "type": "Menu",
+      "page": "Pre-Xform",
+      "description": "Refer to the documentation on Xform page for more information.",
+      "isReadOnly": false,
+      "menuItems": [
+        "xyz",
+        "xzy",
+        "yxz",
+        "yzx",
+        "zxy",
+        "zyx"
+      ],
+      "menuLabels": [
+        "Rx Ry Rz",
+        "Rx Rz Ry",
+        "Ry Rx Rz",
+        "Ry Rz Rx",
+        "Rz Rx Ry",
+        "Rz Ry Rx"
+      ]
+    },
+    {
+      "name": "Translate",
+      "parName": "pt",
+      "label": "Translate",
+      "type": "XYZ",
+      "page": "Pre-Xform",
+      "description": "Refer to the documentation on Xform page for more information.",
+      "isReadOnly": false,
+      "components": [
+        "ptx",
+        "pty",
+        "ptz"
+      ],
+      "defaultValue": [
+        0,
+        0,
+        1
+      ],
+      "tooltip": "Camera position in world space.",
+      "commonExpressions": [
+        "op('null_cam')['tx']",
+        "sin(absTime.seconds * 0.5) * 5"
+      ]
+    },
+    {
+      "name": "Rotate",
+      "parName": "pr",
+      "label": "Rotate",
+      "type": "XYZ",
+      "page": "Pre-Xform",
+      "description": "Refer to the documentation on Xform page for more information.",
+      "isReadOnly": false,
+      "components": [
+        "prx",
+        "pry",
+        "prz"
+      ],
+      "defaultValue": [
+        0,
+        0,
+        0
+      ],
+      "tooltip": "Camera orientation in degrees.",
+      "commonExpressions": [
+        "op('null_cam')['ry']"
+      ]
+    },
+    {
+      "name": "Scale",
+      "parName": "ps",
+      "label": "Scale",
+      "type": "XYZ",
+      "page": "Pre-Xform",
+      "description": "Refer to the documentation on Xform page for more information.",
+      "isReadOnly": false,
+      "components": [
+        "psx",
+        "psy",
+        "psz"
+      ]
+    },
+    {
+      "name": "Pivot",
+      "parName": "pp",
+      "label": "Pivot",
+      "type": "XYZ",
+      "page": "Pre-Xform",
+      "description": "Refer to the documentation on Xform page for more information.",
+      "isReadOnly": false,
+      "components": [
+        "ppx",
+        "ppy",
+        "ppz"
+      ]
+    },
+    {
+      "name": "Uniform Scale",
+      "parName": "pscale",
+      "label": "Uniform Scale",
+      "type": "XYZ",
+      "page": "Pre-Xform",
+      "description": "Refer to the documentation on Xform page for more information.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Reset Transform",
+      "parName": "preset",
+      "label": "Reset Transform",
+      "type": "Pulse",
+      "page": "Pre-Xform",
+      "description": "This button will reset this page's transform so it has no translate/rotate/scale.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Commit to Main Transform",
+      "parName": "pcommit",
+      "label": "Commit to Main Transform",
+      "type": "Pulse",
+      "page": "Pre-Xform",
+      "description": "This button will copy the transform from this page to the main Xform page, and reset this page's transform.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Xform Matrix/CHOP/DAT",
+      "parName": "xformmatrixop",
+      "label": "Xform Matrix/CHOP/DAT",
+      "type": "OP",
+      "page": "Pre-Xform",
+      "description": "This parameter can be used to transform using a 4x4 matrix directly. For information on ways to specify a matrix directly, refer to the Matrix Parameters page. This transform will be applied after the regular Pre-Transform transformation. That is, it'll be applied in the oder XformMatrix * PreXForm * Position.",
+      "isReadOnly": false
+    },
+    {
       "name": "Projection",
+      "parName": "projection",
       "label": "Projection",
-      "group": "Projection",
-      "page": "Projection",
-      "type": "menu",
-      "dataType": "int",
-      "style": "Menu",
-      "defaultValue": "perspective",
+      "type": "Menu",
+      "page": "View",
+      "description": "A pop-up menu lets you choose from Perspective and Orthographic projection types. A third option Perpective to Ortho Blend enables the Projection Blend parameter below which can be used to blend between perspectives. A 4th option Custom Projection Matrix allows you to specify a custom 4x4 projection matrix using a tdu.Matrix, CHOP or a DAT.",
+      "isReadOnly": false,
       "menuItems": [
         "perspective",
-        "orthographic"
+        "ortho",
+        "persporthoblend",
+        "custommatrix"
       ],
-      "description": "Perspective creates realistic depth foreshortening. Orthographic produces a flat, depth-compressed view useful for 2D layouts, technical drawings, and isometric views.",
-      "isReadOnly": false,
-      "isAnimatable": false,
-      "order": 3,
-      "isValid": true
+      "menuLabels": [
+        "Perspective",
+        "Orthographic",
+        "Perspective to Ortho Blend",
+        "Custom Projection Matrix"
+      ],
+      "defaultValue": "perspective"
     },
     {
-      "id": null,
-      "name": "FOV",
-      "label": "Field of View",
-      "group": "Projection",
-      "page": "Projection",
-      "type": "float",
-      "dataType": "float",
-      "style": "Float",
+      "name": "Projection Blend",
+      "parName": "projectionblend",
+      "label": "Projection Blend",
+      "type": "Float",
+      "page": "View",
+      "description": "Blends between perspective projection and orthographic projection when the Projection parameter is set to Perspective to Ortho Blend.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Ortho Width",
+      "parName": "orthowidth",
+      "label": "Ortho Width",
+      "type": "Float",
+      "page": "View",
+      "description": "Only active if Orthographic is chosen from the Projection pop-up menu. This specifies the width of the orthographic projection.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Viewing Angle Method",
+      "parName": "viewanglemethod",
+      "label": "Viewing Angle Method",
+      "type": "Menu",
+      "page": "View",
+      "description": "This menu determines which method is used to define the camera's angle of view.",
+      "isReadOnly": false,
+      "menuItems": [
+        "horzfov",
+        "vertfov",
+        "focalaperture"
+      ],
+      "menuLabels": [
+        "Horizontal FOV",
+        "Vertical FOV",
+        "Focal Length and Aperture"
+      ]
+    },
+    {
+      "name": "FOV Angle",
+      "parName": "fov",
+      "label": "FOV Angle",
+      "type": "Float",
+      "page": "View",
+      "description": "The field of view (FOV) angle is the angular extend of the scene imaged by the camera. Useful Equations Field of View and Throw Angle: The FOV would be: :FOV = arctan( (screenWidth / 2) / (distanceToScreen) ) * 2 :FOV = arctan( 0.5 * (screenWidth / distanceToScreen) ) * 2 Throw is: :Throw = distanceToScreen / screenWidth :1/Throw = screenWidth / distanceToScreen In terms of throw, it's :FOV = arctan(0.5 * (1/Throw)) * 2 :FOV = arctan(0.5 / Throw) * 2 FOV calculations in x and y The above equations can be used to determine FOV_x and FOV_y (ie. horizontally and vertically) using Comera COMP parameters focal and aperture. In TouchDesigner's Camera COMP, screenWidth = aperture parameter and distanceToScreen = focal parameter (assuming infinity focus), from this :FOV_x = arctan( (aperture / 2) / focal) * 2 Furthermore, as mentioned above aperture parameter = aperture_x and if given the resolution in x and y of the rendered view (ie. aspect ratio) :aperture_y = resy/resx * aperture_x From this :FOV_y = arctan( (aperture_y / 2) / focal ) * 2",
+      "isReadOnly": false,
       "defaultValue": 45,
       "minValue": 1,
       "maxValue": 179,
-      "description": "Vertical field of view in degrees for perspective projection. 45 degrees is a natural lens angle. 20-30 is telephoto (compressed depth). 80-120 is wide angle.",
       "tooltip": "Vertical FOV in degrees.",
       "commonExpressions": [
         "45",
         "op('null1')['fov']"
-      ],
-      "isReadOnly": false,
-      "isAnimatable": true,
-      "order": 4,
-      "isValid": true
+      ]
     },
     {
-      "id": null,
+      "name": "Focal Length",
+      "parName": "focal",
+      "label": "Focal Length",
+      "type": "Float",
+      "page": "View",
+      "description": "The parameter sets the focal length of the lens, zooming in and out. Perspective is flattened or exaggerated depending on focal length. See FOV Angle parameter for relation of aperture, focal length and field of view angle. Some interesting distortion effects can be acheived with this parameter.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Aperture",
+      "parName": "aperture",
+      "label": "Aperture",
+      "type": "Float",
+      "page": "View",
+      "description": "This value relates to the area through which light can pass for the camera.",
+      "isReadOnly": false
+    },
+    {
       "name": "Near",
-      "label": "Near Clip",
-      "group": "Projection",
-      "page": "Projection",
-      "type": "float",
-      "dataType": "float",
-      "style": "Float",
-      "defaultValue": 0.1,
-      "minValue": 0.0001,
-      "description": "Objects closer than Near Clip are clipped (not rendered). Keep this as large as possible for your scene scale to preserve depth buffer precision.",
+      "parName": "near",
+      "label": "Near",
+      "type": "Float",
+      "page": "View",
+      "description": "This control allows you to designate the near clipping planes. Geometry closer from the lens than these distances will not be visible. NOTE: If geometry in your scene is producing z-depth artifacts, increase the resolution of the camera's z-depth buffer. To do this, decrease the difference between near and far clipping planes, starting with the near plane.",
       "isReadOnly": false,
-      "isAnimatable": false,
-      "order": 5,
-      "isValid": true
+      "defaultValue": 0.1,
+      "minValue": 0.0001
     },
     {
-      "id": null,
       "name": "Far",
-      "label": "Far Clip",
-      "group": "Projection",
-      "page": "Projection",
-      "type": "float",
-      "dataType": "float",
-      "style": "Float",
-      "defaultValue": 1000,
-      "description": "Objects farther than Far Clip are clipped. Avoid making Far/Near > 10000 or depth buffer precision degrades, causing z-fighting.",
+      "parName": "far",
+      "label": "Far",
+      "type": "Float",
+      "page": "View",
+      "description": "This control allows you to designate the far clipping planes. Geometry further away from the lens than these distances will not be visible. NOTE: If geometry in your scene is producing z-depth artifacts, increase the resolution of the camera's z-depth buffer. To do this, decrease the difference between near and far clipping planes, starting with the near plane.",
       "isReadOnly": false,
-      "isAnimatable": false,
-      "order": 6,
-      "isValid": true
+      "defaultValue": 1000
+    },
+    {
+      "name": "Window Roll Pivot",
+      "parName": "winrollpivot",
+      "label": "Window Roll Pivot",
+      "type": "Menu",
+      "page": "View",
+      "description": "",
+      "isReadOnly": false,
+      "menuItems": [
+        "viewport",
+        "camera",
+        "legacy"
+      ],
+      "menuLabels": [
+        "Viewport Origin",
+        "Camera Origin",
+        "Legacy Behavior"
+      ]
+    },
+    {
+      "name": "Window X/Y",
+      "parName": "win",
+      "label": "Window X/Y",
+      "type": "XY",
+      "page": "View",
+      "description": "These parameters define the center of the window during the rendering process. The window parameter takes the view and expands it to fit the camera's field of vision. It is important to note that this action is independent of perspective. In other words, it acts as though you are panning the camera without actually moving the camera. The units for this parameter are normalized. That is a Window X of -0.5 will move the previous center of the image to the left edge of the render.",
+      "isReadOnly": false,
+      "components": [
+        "winx",
+        "winy"
+      ]
+    },
+    {
+      "name": "Window Size",
+      "parName": "winsize",
+      "label": "Window Size",
+      "type": "XYZ",
+      "page": "View",
+      "description": "The Window Size parameter specifies the dimensions for expanding the view. Similar to Window X / Y, this parameter creates a zoom effect by scaling the screen before rendering to the viewport.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Window Roll",
+      "parName": "winroll",
+      "label": "Window Roll",
+      "type": "XYZ",
+      "page": "View",
+      "description": "This parameter sets the amount, in degrees, the window area rolls. This can be set as a static value or as an aspect that changes over the course of the animation. The roll occurs about the centre of the window.",
+      "isReadOnly": false
+    },
+    {
+      "name": "IPD Shift",
+      "parName": "ipdshift",
+      "label": "IPD Shift",
+      "type": "XYZ",
+      "page": "View",
+      "description": "This is the Interpupillary Distance which applies a translation on the X axis. It is separate from the other translations because when doing things such as a Cube Map rendering, the shift needs to occur after the rotation to the other cube face. If you apply the shift directly in the X translate parameter the cameras will be in the incorrect spot for many of the cube faces. To use the IPD with 2 cameras, the right eye camera should be set with +IPD/2 and the left eye camera to -IPD/2.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Proj Matrix/CHOP/DAT",
+      "parName": "projmatrixop",
+      "label": "Proj Matrix/CHOP/DAT",
+      "type": "OP",
+      "page": "View",
+      "description": "When Custom Projection Matrix is selected, this parameters should be filled in a custom 4x4 projection matrix. For ways to specify a matrix in a parameter, refer to the Matrix Parameters article. The projection matrix should generate depth values in Vulkan depth clip range [0,1], not OpenGL clip range [-1,1].",
+      "isReadOnly": false
+    },
+    {
+      "name": "Custom Projection GLSL DAT",
+      "parName": "customproj",
+      "label": "Custom Projection GLSL DAT",
+      "type": "DAT",
+      "page": "View",
+      "description": "Takes a DAT containing a GLSL shader to specify custom projection functions. You must provide one functions in this shader. As a starting point, here are the definitions for the function that is used when custom ones are not provided. This will only be used when the Render TOP is rendering a 2D output, not cubemaps or fisheye renders. Note that projection works using Vulkan depth clip range [0,1], not OpenGL's [-1,1]. So the position will be clipped when z is outside the range 0 <= z <= w. vec4 UserWorldToProj(vec4 worldSpaceVertPosition, int cameraIndex) { vec4 projP = uTDMats[cameraIndex].camProj * worldSpaceVertPosition; return projP; } `vec3 TDWorldToProj()` will automatically call this at the appropriate point. You can use uniforms/samplers in this shader code by declaring them here and providing them in the GLSL page of the Render TOP.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Quad Reproject SOP",
+      "parName": "quadreprojsop",
+      "label": "Quad Reproject SOP",
+      "type": "SOP",
+      "page": "View",
+      "description": "Quad Reprojection is a feature that allows reprojection an arbitrary quad in the scene so that portion of the render where it ends up will be blown up to fill the output of the render. Refer to the Quad Reprojection article for more information about this feature.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Quad Reproject Points",
+      "parName": "quadreprojpts",
+      "label": "Quad Reproject Points",
+      "type": "Int",
+      "page": "View",
+      "description": "Specifies 4 point indices in the SOP referenced by Quad Reproject SOP that make up the quad that determines the region to be reprojected. The indices should be listed in bottom left, bottom right, top left, top right order, as viewed from the camera. The SOP that is referenced should be in the COMP that is being rendered, so the world transform that will be applied to is can be taken into account.",
+      "isReadOnly": false,
+      "components": [
+        "quadreprojpts1",
+        "quadreprojpts2",
+        "quadreprojpts3",
+        "quadreprojpts4"
+      ]
+    },
+    {
+      "name": "Background Color",
+      "parName": "bgcolor",
+      "label": "Background Color",
+      "type": "RGBA",
+      "page": "Settings",
+      "description": "Sets the background color and alpha of the camera's view.",
+      "isReadOnly": false,
+      "components": [
+        "bgcolorr",
+        "bgcolorg",
+        "bgcolorb",
+        "bgcolora"
+      ]
+    },
+    {
+      "name": "Pre-Multiply RGB by Alpha",
+      "parName": "premultrgbbyalpha",
+      "label": "Pre-Multiply RGB by Alpha",
+      "type": "Toggle",
+      "page": "Settings",
+      "description": "This option allows the Background Color to be pre-multiplied by alpha.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Fog",
+      "parName": "fog",
+      "label": "Fog",
+      "type": "Menu",
+      "page": "Settings",
+      "description": "This menu determines the type of fog rendered in the viewport: Linear fog uses the following equation: Image:Objects14.gif Exponential fog uses the following equation: Image:Objects18.gif Squared Exponential fog uses the following equation: Image:Objects20.gif",
+      "isReadOnly": false,
+      "menuItems": [
+        "off",
+        "linear",
+        "exp",
+        "exp2"
+      ],
+      "menuLabels": [
+        "Off",
+        "Linear",
+        "Exponential",
+        "Squared Exponential"
+      ]
+    },
+    {
+      "name": "Fog Density",
+      "parName": "fogdensity",
+      "label": "Fog Density",
+      "type": "Float",
+      "page": "Settings",
+      "description": "A value that specifies density or thickness, used in both exponential fog types. Only non-negative densities are accepted.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Fog Near",
+      "parName": "fognear",
+      "label": "Fog Near",
+      "type": "Float",
+      "page": "Settings",
+      "description": "The starting distance of the fog. If geometry is closer to the camera than this distance, fog will not be calculated in the color of the geometry. Used in the linear fog equation.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Fog Far",
+      "parName": "fogfar",
+      "label": "Fog Far",
+      "type": "Float",
+      "page": "Settings",
+      "description": "The far distance used in the linear fog equation.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Fog Color",
+      "parName": "fogcolor",
+      "label": "Fog Color",
+      "type": "RGB",
+      "page": "Settings",
+      "description": "The color of the fog.",
+      "isReadOnly": false,
+      "components": [
+        "fogcolorr",
+        "fogcolorg",
+        "fogcolorb"
+      ]
+    },
+    {
+      "name": "Fog Alpha",
+      "parName": "fogalpha",
+      "label": "Fog Alpha",
+      "type": "Float",
+      "page": "Settings",
+      "description": "Used to control the background opacity of the scene.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Fog Map",
+      "parName": "fogmap",
+      "label": "Fog Map",
+      "type": "TOP",
+      "page": "Settings",
+      "description": "Use a TOP texture as a color map for the fog.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Camera Light Mask",
+      "parName": "camlightmask",
+      "label": "Camera Light Mask",
+      "type": "Object",
+      "page": "Settings",
+      "description": "Allows only specific lights to be used by this camera. This is used in conjunction with the Lights parameter in the Render TOP to determine what lights are used to illuminate the geometry. When this parameter is left blank, all lights specified in the Render TOP will be used. Lights specified in this parameter will limit the geometry's lighting with this camera to the light(s)specified assuming the light(s) is also listed in the Render TOP.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Material",
+      "parName": "material",
+      "label": "Material",
+      "type": "MAT",
+      "page": "Render",
+      "description": "Selects a MAT to apply to the geometry inside.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Render",
+      "parName": "render",
+      "label": "Render",
+      "type": "Toggle",
+      "page": "Render",
+      "description": "Whether the Component's geometry is visible in the Render TOP. This parameter works in conjunction (logical AND) with the Component's Render Flag.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Draw Priority",
+      "parName": "drawpriority",
+      "label": "Draw Priority",
+      "type": "Float",
+      "page": "Render",
+      "description": "Determines the order in which the Components are drawn. Smaller values get drawn after larger values. The value is compared with other Components in the same parent Component, or if the Component is the top level one listed in the Render TOP's 'Geometry' parameter, then against other top-level Components listed there. This value is most often used to help with Transparency.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Pick Priority",
+      "parName": "pickpriority",
+      "label": "Pick Priority",
+      "type": "Float",
+      "page": "Render",
+      "description": "When using a Render Pick CHOP or a Render Pick DAT, there is an option to have a 'Search Area'. If multiple objects are found within the search area, the pick priority can be used to select one object over another. A higher value will get picked over a lower value. This does not affect draw order, or objects that are drawn over each other on the same pixel. Only one will be visible for a pick per pixel.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Wireframe Color",
+      "parName": "wcolor",
+      "label": "Wireframe Color",
+      "type": "RGB",
+      "page": "Render",
+      "description": "Use the R, G, and B fields to set the Component's color when displayed in wireframe shading mode.",
+      "isReadOnly": false,
+      "components": [
+        "wcolorr",
+        "wcolorg",
+        "wcolorb"
+      ]
+    },
+    {
+      "name": "Light Mask",
+      "parName": "lightmask",
+      "label": "Light Mask",
+      "type": "OBJ",
+      "page": "Render",
+      "description": "By default all lights used in the Render TOP will affect geometry renderer. This parameter can be used to specify a sub-set of lights to be used for this particular geometry. The lights must be listed in the Render TOP as well as this parameter to be used.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Re-Init Extensions",
+      "parName": "reinitextensions",
+      "label": "Re-Init Extensions",
+      "type": "Pulse",
+      "page": "Extensions",
+      "description": "Recompile all extension objects. Normally extension objects are compiled only when they are referenced and their definitions have changed.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Init Extensions On Start",
+      "parName": "initextonstart",
+      "label": "Init Extensions On Start",
+      "type": "Toggle",
+      "page": "Extensions",
+      "description": "Perform a Re-Init automatically when TouchDesigner Starts",
+      "isReadOnly": false
+    },
+    {
+      "name": "Extension",
+      "parName": "ext",
+      "label": "Extension",
+      "type": "Sequence",
+      "page": "Extensions",
+      "description": "Sequence of info for creating extensions on this component",
+      "isReadOnly": false
+    },
+    {
+      "name": "Object",
+      "parName": "ext0object",
+      "label": "Object",
+      "type": "Str",
+      "page": "Extensions",
+      "description": "A number of class instances that can be attached to the component.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "ext0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Extensions",
+      "description": "Optional name to search by, instead of the instance class name.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Promote",
+      "parName": "ext0promote",
+      "label": "Promote",
+      "type": "Toggle",
+      "page": "Extensions",
+      "description": "Controls whether or not the extensions are visible directly at the component level, or must be accessed through the `.ext` member. Example: `n.Somefunction` vs `n.ext.Somefunction`",
+      "isReadOnly": false
+    },
+    {
+      "name": "Parent Shortcut",
+      "parName": "parentshortcut",
+      "label": "Parent Shortcut",
+      "type": "COMP",
+      "page": "Common",
+      "description": "Specifies a name you can use anywhere inside the component as the path to that component. See Parent Shortcut.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Global OP Shortcut",
+      "parName": "opshortcut",
+      "label": "Global OP Shortcut",
+      "type": "COMP",
+      "page": "Common",
+      "description": "Specifies a name you can use anywhere at all as the path to that component. See Global OP Shortcut.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Internal OP",
+      "parName": "iop",
+      "label": "Internal OP",
+      "type": "Sequence",
+      "page": "Common",
+      "description": "Sequence header for internal operators.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Shortcut",
+      "parName": "iop0shortcut",
+      "label": "Shortcut",
+      "type": "COMP",
+      "page": "Common",
+      "description": "Specifies a name you can use anywhere inside the component as a path to \"Internal OP\" below. See Internal Operators.",
+      "isReadOnly": false,
+      "sequence": "iop"
+    },
+    {
+      "name": "OP",
+      "parName": "iop0op",
+      "label": "OP",
+      "type": "COMP",
+      "page": "Common",
+      "description": "The path to the Internal OP inside this component. See Internal Operators.",
+      "isReadOnly": false,
+      "sequence": "iop"
+    },
+    {
+      "name": "Node View",
+      "parName": "nodeview",
+      "label": "Node View",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Determines what is displayed in the node viewer, also known as the Node Viewer. Some options will not be available depending on the Component type (Object Component, Panel Component, Misc.)",
+      "isReadOnly": false,
+      "menuItems": [
+        "default",
+        "opviewer"
+      ],
+      "menuLabels": [
+        "Default Viewer",
+        "Operator Viewer"
+      ]
+    },
+    {
+      "name": "Operator Viewer",
+      "parName": "opviewer",
+      "label": "Operator Viewer",
+      "type": "OP",
+      "page": "Common",
+      "description": "Select which operator's node viewer to use when the Node View parameter above is set to Operator Viewer.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Enable Cloning",
+      "parName": "enablecloning",
+      "label": "Enable Cloning",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Control if the OP should be actively cloneing. Turning this off causes this node to stop cloning it's 'Clone Master'.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Enable Cloning Pulse",
+      "parName": "enablecloningpulse",
+      "label": "Enable Cloning Pulse",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Instantaneously clone the contents.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Clone Master",
+      "parName": "clone",
+      "label": "Clone Master",
+      "type": "COMP",
+      "page": "Common",
+      "description": "Path to a component used as the Master Clone.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Load on Demand",
+      "parName": "loadondemand",
+      "label": "Load on Demand",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Loads the component into memory only when required. Good to use for components that are not always used in the project.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Enable External .tox",
+      "parName": "enableexternaltox",
+      "label": "Enable External .tox",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "When on (default), the external .tox file will be loaded when the .toe starts and the contents of the COMP will match that of the external .tox. This can be turned off to avoid loading from the referenced external .tox on startup if desired (the contents of the COMP are instead loaded from the .toe file). Useful if you wish to have a COMP reference an external .tox but not always load from it unless you specifically push the Re-Init Network parameter button.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Enable External .tox Pulse",
+      "parName": "enableexternaltoxpulse",
+      "label": "Enable External .tox Pulse",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "This button will re-load from the external `.tox` file (if present).",
+      "isReadOnly": false
+    },
+    {
+      "name": "External .tox Path",
+      "parName": "externaltox",
+      "label": "External .tox Path",
+      "type": "File",
+      "page": "Common",
+      "description": "Path to a `.tox` file on disk which will source the component's contents upon start of a `.toe`. This allows for components to contain networks that can be updated independently. If the `.tox` file can not be found, whatever the `.toe` file was saved with will be loaded.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Reload Custom Parameters",
+      "parName": "reloadcustom",
+      "label": "Reload Custom Parameters",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "When this checkbox is enabled, the values of the component's Custom Parameters are reloaded when the .tox is reloaded. This only affects top-level parameters on the component, all parameters on nodes inside the component are always reloaded with the .tox.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Reload Built-In Parameters",
+      "parName": "reloadbuiltin",
+      "label": "Reload Built-In Parameters",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "When this checkbox is enabled, the values of the component's built-in parameters are reloaded when the .tox is reloaded. This only affects top-level parameters on the component, all parameters on nodes inside the component are always reloaded with the .tox.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Save Backup of External",
+      "parName": "savebackup",
+      "label": "Save Backup of External",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "When this checkbox is enabled, a backup copy of the component specified by the External `.tox` parameter is saved in the `.toe` file. This backup copy will be used if the External `.tox` can not be found. This may happen if the `.tox` was renamed, deleted, or the `.toe` file is running on another computer that is missing component media.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Sub-Component to Load",
+      "parName": "subcompname",
+      "label": "Sub-Component to Load",
+      "type": "Str",
+      "page": "Common",
+      "description": "When loading from an External `.tox` file, this option allows you to reach into the `.tox` and pull out a COMP and make that the top-level COMP, ignoring everything else in the file (except for the contents of that COMP). For example if a `.tox` file named `project1.tox` contains `project1/geo1`, putting `geo1` as the Sub-Component to Load, will result in `geo1` being loaded in place of the current COMP. If this parameter is blank, it just loads the `.tox` file normally using the top level COMP in the file.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Relative File Path Behavior",
+      "parName": "relpath",
+      "label": "Relative File Path Behavior",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Set whether the child file paths within this COMP are relative to the .toe itself or the .tox, or inherit from parent.",
+      "isReadOnly": false,
+      "menuItems": [
+        "inherit",
+        "project",
+        "externaltox"
+      ],
+      "menuLabels": [
+        "Use Parent's Behavior",
+        "Relative to Project File (.toe)",
+        "Relative to External COMP File (.tox)"
+      ]
     }
   ],
   "parameterGroups": {
@@ -273,7 +1211,16 @@
   "searchWeight": 2,
   "contentHash": "",
   "processingDate": "2026-02-21T00:00:00.000Z",
-  "processingVersion": "2.10.0",
+  "processingVersion": "3.0.0",
   "isValid": true,
-  "validationErrors": []
+  "validationErrors": [],
+  "paramsVerified": true,
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Camera_COMP&prop=wikitext",
+  "_provenance": [
+    {
+      "fact": "parameters and description scraped from the live Camera_COMP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
+      "url": "https://docs.derivative.ca/api.php?action=parse&page=Camera_COMP&prop=wikitext",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

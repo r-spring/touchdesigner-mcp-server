@@ -1,24 +1,129 @@
 {
   "className": "scriptTOP",
   "displayName": "scriptTOP Class",
-  "description": "This class inherits from the  TOP class.\nIt references a specific Script TOP.",
-  "category": "General",
-  "fileName": "ScriptTOP_Class.htm",
+  "category": "Operator",
+  "description": "References a specific Script TOP. Inherits the members and methods of the TOP and OP classes.",
+  "inherits": "TOP, OP",
   "members": [],
   "methods": [
     {
-      "name": "content",
-      "signature": "copyNumpyArray(numpyArray)",
-      "returnType": "None",
-      "description": "copyNumpyArray(numpyArray) method",
-      "parameters": []
+      "name": "copyNumpyArray",
+      "signature": "copyNumpyArray(numpyArray, is3D=False, isCube=False)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "numpyArray",
+          "type": "Any",
+          "description": "The NumPy Array to copy. Must be `shape(h, w, numComponents)` for a 2D texture, `(d, h, w, numComponents)` for a 2D Array or 3D texture, or `(6, h, w, numComponents)` for a Cube Map texture. Where numComponents is 1, 2, 3, or 4. The data type must be uint8, uint16 or float32."
+        },
+        {
+          "name": "is3D=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) Set to `True` if the texture created will be a 3D texture, instead of a 2D Array."
+        },
+        {
+          "name": "isCube=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) Set to `True` if the texture created will be a Cube Map. Can be set at the same time as `is3D`."
+        }
+      ],
+      "description": "Copies the contents of the numpyArary into the TOPs texture."
     },
     {
-      "name": "bodyContent",
-      "signature": "copyNumpyArray(numpyArray)",
-      "returnType": "None",
-      "description": "copyNumpyArray(numpyArray) method",
-      "parameters": []
+      "name": "copyCUDAMemory",
+      "signature": "copyCUDAMemory(address, size, shape, stream=None)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "address",
+          "type": "Any",
+          "description": "The source CUDA memory address."
+        },
+        {
+          "name": "size",
+          "type": "Any",
+          "description": "The size of the CUDA memory."
+        },
+        {
+          "name": "shape",
+          "type": "Any",
+          "description": "A CUDAMemoryShape object describing the shape of the texture to create. See the help for that class for notes about the channel order requirements for different data types."
+        },
+        {
+          "name": "stream=None",
+          "type": "Any",
+          "description": "(Optional) A CUDA Stream handle that the copy operation will use to synchronize the copy. It will ensure all current operations on that stream have completed before the copy occurs. If this is left as None, then the default CUDA stream will be used (which results in poor performance)."
+        }
+      ],
+      "description": "Copies the contents of the ptr, with given size and shape (CUDAMemoryShape) into the TOPs texture. If you obtained your data from `cudaMemory()`, these pieces of data are available in the CUDAMemory that `cudaMemory()` returns."
+    },
+    {
+      "name": "loadByteArray",
+      "signature": "loadByteArray(extension, byteArray)",
+      "returns": "bool",
+      "parameters": [
+        {
+          "name": "extension",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "byteArray",
+          "type": "Any",
+          "description": "The bytearray (or bytes) object containing the file data to load."
+        }
+      ],
+      "description": "Load the compressed file stored in byteArray into the Script TOP. See .saveByteArray() for all TOPs which creates byte arrays of images in the same format. *fileType - The file extension of the type of file being loaded. E.g '.jpg', '.tiff', 'filename.jpg'. Must include the period, can contain data before the period as well, which is ignored."
+    },
+    {
+      "name": "appendCustomPage",
+      "signature": "appendCustomPage(name)",
+      "returns": "Page",
+      "parameters": [
+        {
+          "name": "name",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Add a new page of custom parameters. See Page Class for more details.",
+      "examples": [
+        "page = scriptOp.appendCustomPage('Custom1')\npage.appendFloat('X1')"
+      ]
+    },
+    {
+      "name": "destroyCustomPars",
+      "signature": "destroyCustomPars()",
+      "returns": "int",
+      "parameters": [],
+      "description": "Remove all custom parameters from the Script TOP. Returns number of destroyed pars."
+    },
+    {
+      "name": "sortCustomPages",
+      "signature": "sortCustomPages(*pages)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "*pages",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Reorder custom parameter pages. * `pages` - any number of page names in their new order",
+      "examples": [
+        "scriptOp.sortPages('Definition','Controls')"
+      ]
+    }
+  ],
+  "url": "https://docs.derivative.ca/scriptTOP_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=scriptTOP_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the scriptTOP_Class wiki page",
+      "url": "https://docs.derivative.ca/scriptTOP_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

@@ -3,13 +3,14 @@
   "id": "copy_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Copy POP makes copies of its input using (1) the Number of Copies parameter that specifies the number of copies to make with the transform applied to each copy, and (2) a second-input Template POP where a copy is placed at each point of the template. For each copy in (1), the transforms are cumulative, that is, the transform is applied to the transform of the previous copy, with no transform applied to the first copy. Once (1) is done, then (2) is applied to the result. The Template page chooses which attributes of the template are used to define the transform for each copy-per-template point. The Template Attributes page determines what attributes are added to the output, and how the attributes are combinations of the first input and the template input, multiplying or adding them together. If the number of copies is greater than 1, The Dimension of the first input is increased by one, and the number of dimensions is increased by the second (template) input's dimension. See [[Dimension]]. See also: [[GLSL Copy POP]].",
+  "description": "The Copy POP makes copies of its input using (1) the Number of Copies parameter that specifies the number of copies to make with the transform applied to each copy, and (2) a second-input Template POP where a copy is placed at each point of the template. For each copy in (1), the transforms are cumulative, that is, the transform is applied to the transform of the previous copy, with no transform applied to the first copy. Once (1) is done, then (2) is applied to the result. The Template page chooses which attributes of the template are used to define the transform for each copy-per-template point. The Template Attributes page determines what attributes are added to the output, and how the attributes are combinations of the first input and the template input, multiplying or adding them together. If the number of copies is greater than 1, The Dimension of the first input is increased by one, and the number of dimensions is increased by the second (template) input's dimension. See Dimension. See also: GLSL Copy POP, POP Rotations",
   "parameters": [
     {
       "name": "Number of Copies",
       "parName": "ncy",
       "label": "Number of Copies",
       "type": "Int",
+      "page": "Copy",
       "description": "Sets the number of copies. If the template input is used, that's the number of copies per template point.",
       "isReadOnly": false
     },
@@ -18,6 +19,7 @@
       "parName": "xord",
       "label": "Transform Order",
       "type": "Menu",
+      "page": "Copy",
       "description": "Sets the overall transform order for the transformations.",
       "isReadOnly": false,
       "menuItems": [
@@ -42,6 +44,7 @@
       "parName": "rord",
       "label": "Rotate Order",
       "type": "Menu",
+      "page": "Copy",
       "description": "Sets the order of the rotations within the overall transform order.",
       "isReadOnly": false,
       "menuItems": [
@@ -66,17 +69,13 @@
       "parName": "t",
       "label": "Translate",
       "type": "XYZW",
+      "page": "Copy",
       "description": "Translate the points in the three axes.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "tx",
         "ty",
         "tz"
-      ],
-      "menuLabels": [
-        "Translate",
-        "Translate",
-        "Translate"
       ]
     },
     {
@@ -84,17 +83,13 @@
       "parName": "r",
       "label": "Rotate",
       "type": "XYZW",
+      "page": "Copy",
       "description": "Rotate the points around the corresponding X, Y and Z axes. Angles are given in degrees.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "rx",
         "ry",
         "rz"
-      ],
-      "menuLabels": [
-        "Rotate",
-        "Rotate",
-        "Rotate"
       ]
     },
     {
@@ -102,17 +97,13 @@
       "parName": "s",
       "label": "Scale",
       "type": "XYZW",
+      "page": "Copy",
       "description": "These three fields scale the Source geometry in the three axes.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "sx",
         "sy",
         "sz"
-      ],
-      "menuLabels": [
-        "Scale",
-        "Scale",
-        "Scale"
       ]
     },
     {
@@ -120,17 +111,13 @@
       "parName": "p",
       "label": "Pivot",
       "type": "XYZW",
+      "page": "Copy",
       "description": "The pivot point for the transform rotates and scales.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "px",
         "py",
         "pz"
-      ],
-      "menuLabels": [
-        "Pivot",
-        "Pivot",
-        "Pivot"
       ]
     },
     {
@@ -138,6 +125,7 @@
       "parName": "scale",
       "label": "Uniform Scale",
       "type": "Float",
+      "page": "Copy",
       "description": "Specifies a uniform scale factor in all axes.",
       "isReadOnly": false
     },
@@ -146,6 +134,7 @@
       "parName": "copyid",
       "label": "CopyId Attribute",
       "type": "Menu",
+      "page": "Copy",
       "description": "Whether to output an attribute containing the copy index and where.",
       "isReadOnly": false,
       "menuItems": [
@@ -162,6 +151,7 @@
       "parName": "lookat",
       "label": "Look At",
       "type": "Object",
+      "page": "Copy",
       "description": "Orients the copied geometry (Z axis) to look at, or point to, the object component specified in the parameter.",
       "isReadOnly": false
     },
@@ -170,17 +160,13 @@
       "parName": "upvector",
       "label": "Up Vector",
       "type": "XYZW",
+      "page": "Copy",
       "description": "Sets the up vector when setting up the look at transform.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "upvectorx",
         "upvectory",
         "upvectorz"
-      ],
-      "menuLabels": [
-        "Up Vector",
-        "Up Vector",
-        "Up Vector"
       ]
     },
     {
@@ -188,6 +174,7 @@
       "parName": "forwarddir",
       "label": "Forward Direction",
       "type": "Menu",
+      "page": "Copy",
       "description": "Determines the forward direction for look at transformation.",
       "isReadOnly": false,
       "menuItems": [
@@ -212,6 +199,7 @@
       "parName": "vlength",
       "label": "Vectors Maintain Length",
       "type": "Toggle",
+      "page": "Copy",
       "description": "Enable preserving the original vector length after applying transformations.",
       "isReadOnly": false
     },
@@ -220,6 +208,7 @@
       "parName": "dimension",
       "label": "Append Dimension",
       "type": "Menu",
+      "page": "Copy",
       "description": "Always add a dimension, or only add a dimesion when its size is 2 or more.",
       "isReadOnly": false,
       "menuItems": [
@@ -236,6 +225,7 @@
       "parName": "dotemplatematrix",
       "label": "Template Matrix Transform",
       "type": "Toggle",
+      "page": "Template",
       "description": "Whether to use a transform matrix attribute on the template points.",
       "isReadOnly": false,
       "menuItems": [
@@ -252,6 +242,7 @@
       "parName": "templatexord",
       "label": "Template Transform Order",
       "type": "Menu",
+      "page": "Template",
       "description": "Sets the overall transform order for the template transformations.",
       "isReadOnly": false,
       "menuItems": [
@@ -276,6 +267,7 @@
       "parName": "templaterord",
       "label": "Template Rotate Order",
       "type": "Menu",
+      "page": "Template",
       "description": "Sets the order of the X, Y and Z rotations within the overall template transform.",
       "isReadOnly": false,
       "menuItems": [
@@ -300,6 +292,7 @@
       "parName": "dotemplatetranslate",
       "label": "Template Translate",
       "type": "Toggle",
+      "page": "Template",
       "description": "Whether to use a translate attribute on the template points.",
       "isReadOnly": false,
       "menuItems": [
@@ -316,7 +309,8 @@
       "parName": "dotemplaterotate",
       "label": "Template Rotate",
       "type": "Toggle",
-      "description": "Whether to use a rotate attribute on the template points.",
+      "page": "Template",
+      "description": "Whether to use a rotate attribute on the template points. Can be Euler angles or quaternions. For Euler angles, the rotation order is determined by the Template Rotate Order parameter.",
       "isReadOnly": false,
       "menuItems": [
         "dotemplaterotate",
@@ -332,6 +326,7 @@
       "parName": "dotemplatescale",
       "label": "Template Scale",
       "type": "Toggle",
+      "page": "Template",
       "description": "Whether to use a scale attribute on the template points.",
       "isReadOnly": false,
       "menuItems": [
@@ -348,6 +343,7 @@
       "parName": "dotemplatepivot",
       "label": "Template Pivot",
       "type": "Toggle",
+      "page": "Template",
       "description": "Whether to use a pivot attribute on the template points.",
       "isReadOnly": false,
       "menuItems": [
@@ -364,6 +360,7 @@
       "parName": "dotemplaterotateto",
       "label": "Template Rotate to Vector",
       "type": "Toggle",
+      "page": "Template",
       "description": "Enable align to vector rotation, using the template input as a reference.",
       "isReadOnly": false
     },
@@ -372,6 +369,7 @@
       "parName": "templaterottoord",
       "label": "Template Rotate to Order",
       "type": "Menu",
+      "page": "Template",
       "description": "Sets the order of axis and align to vector rotations within the overall template transform.",
       "isReadOnly": false,
       "menuItems": [
@@ -390,6 +388,7 @@
       "parName": "instanceforward",
       "label": "Rotate to Vector : Forward Direction",
       "type": "Menu",
+      "page": "Template",
       "description": "Base forward direction used to compute the rotation to vector.",
       "isReadOnly": false,
       "menuItems": [
@@ -414,6 +413,7 @@
       "parName": "vecattr",
       "label": "Rotate to Vector Attribute",
       "type": "StrMenu",
+      "page": "Template",
       "description": "Input attribute used to compute the rotation to vector.",
       "isReadOnly": false
     },
@@ -422,6 +422,7 @@
       "parName": "upvectoratype",
       "label": "Up Vector Type",
       "type": "Menu",
+      "page": "Template",
       "description": "Specifies the up vector source.",
       "isReadOnly": false,
       "menuItems": [
@@ -438,6 +439,7 @@
       "parName": "upattr",
       "label": "Up Attribute",
       "type": "StrMenu",
+      "page": "Template",
       "description": "Defines the scope of the up attribute used for alignment with template vectors.",
       "isReadOnly": false
     },
@@ -446,17 +448,13 @@
       "parName": "upconstant",
       "label": "Up Constant",
       "type": "XYZW",
+      "page": "Template",
       "description": "Sets the up vector to align with the template vectors.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "upconstantx",
         "upconstanty",
         "upconstantz"
-      ],
-      "menuLabels": [
-        "Up Constant",
-        "Up Constant",
-        "Up Constant"
       ]
     },
     {
@@ -464,6 +462,7 @@
       "parName": "templateid",
       "label": "TemplateId Attribute",
       "type": "Menu",
+      "page": "Template",
       "description": "Output a template ID attribute to points, vertices or primitives.",
       "isReadOnly": false,
       "menuItems": [
@@ -480,6 +479,7 @@
       "parName": "doattr",
       "label": "Use Template Point Attribs",
       "type": "Toggle",
+      "page": "Template Attributes",
       "description": "Enable additional operations on template input attributes.",
       "isReadOnly": false
     },
@@ -488,28 +488,94 @@
       "parName": "templateattr",
       "label": "Template Attribute",
       "type": "Sequence",
+      "page": "Template Attributes",
       "description": "Start of Sequential Parameter Blocks for attributes as combinations of the first input and the template input.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Operation",
+      "parName": "templateattr0op",
+      "label": "Operation",
+      "type": "Menu",
+      "page": "Template Attributes",
+      "description": "Choose how to combine the template attribute with the matching attribute on the copy if it exists.",
       "isReadOnly": false,
+      "sequence": "templateattr",
       "menuItems": [
         "copy",
         "mul",
         "add",
-        "subtract",
-        "point",
-        "vertex",
-        "primitive",
-        "*"
+        "subtract"
       ],
       "menuLabels": [
         "Copy",
         "Multiply",
         "Add",
-        "Subtract",
+        "Subtract"
+      ]
+    },
+    {
+      "name": "Destination",
+      "parName": "templateattr0dest",
+      "label": "Destination",
+      "type": "Menu",
+      "page": "Template Attributes",
+      "description": "Sets the attribute class where the template point attribute operation will happen.",
+      "isReadOnly": false,
+      "sequence": "templateattr",
+      "menuItems": [
+        "point",
+        "vertex",
+        "primitive"
+      ],
+      "menuLabels": [
         "Point",
         "Vertex",
-        "Primitive",
+        "Primitive"
+      ]
+    },
+    {
+      "name": "Names",
+      "parName": "templateattr0names",
+      "label": "Names",
+      "type": "StrMenu",
+      "page": "Template Attributes",
+      "description": "Names of the attributes on the template input to use.",
+      "isReadOnly": false,
+      "sequence": "templateattr",
+      "menuItems": [
+        "*"
+      ],
+      "menuLabels": [
         "*"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -529,13 +595,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Copy_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Copy_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Copy_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

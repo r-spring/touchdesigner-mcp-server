@@ -1,0 +1,104 @@
+{
+  "className": "ScriptPOP",
+  "displayName": "ScriptPOP",
+  "category": "Operator",
+  "description": "References a specific Script POP. Inherits the members and methods of the POP and OP classes.",
+  "members": [],
+  "methods": [
+    {
+      "name": "appendCustomPage",
+      "signature": "appendCustomPage(name)",
+      "returns": "Page",
+      "parameters": [
+        {
+          "name": "name",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Add a new page of custom parameters. See Page Class for more details. Example:",
+      "examples": [
+        "page = scriptOp.appendCustomPage('Custom1')\npage.appendFloat('X1')"
+      ]
+    },
+    {
+      "name": "buildGeometry",
+      "signature": "buildGeometry(geometryStagingData, forceCopy=False)",
+      "returns": "bool",
+      "parameters": [
+        {
+          "name": "geometryStagingData",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "forceCopy=False",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Allocates the attributes and the primitive memory and uploads the staging data to the GPU. The staging data is cleared by default. * `geometryStagingData` - Staging information that defines the geometry to be created. * `forceCopy` - (Keyword, Optional) If set to True, the function copies the geometry staging data and doesn't clear it."
+    },
+    {
+      "name": "clear",
+      "signature": "clear()",
+      "returns": "None",
+      "parameters": [],
+      "description": "Clears the built geometry."
+    },
+    {
+      "name": "createGeometryStagingData",
+      "signature": "createGeometryStagingData()",
+      "returns": "GeometryStagingData",
+      "parameters": [],
+      "description": "Creates a GeometryStagingData object to hold the intermediate geometry definition. This is a static method."
+    },
+    {
+      "name": "destroyCustomPars",
+      "signature": "destroyCustomPars()",
+      "returns": "int",
+      "parameters": [],
+      "description": "Remove all custom parameters from the Script POP. Returns number of destroyed pars."
+    },
+    {
+      "name": "loadByteArray",
+      "signature": "loadByteArray(bytearray)",
+      "returns": "bool",
+      "parameters": [
+        {
+          "name": "bytearray",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Load the compressed file stored in byteArray into the Script POP. See POP.saveByteArray() for all POPs which creates byte array of the POP in the .pop format."
+    },
+    {
+      "name": "sortCustomPages",
+      "signature": "sortCustomPages(*pages)",
+      "returns": "None",
+      "parameters": [
+        {
+          "name": "*pages",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Reorder custom parameter pages. * `pages` - any number of page names in their new order Example:",
+      "examples": [
+        "scriptOp.sortCustomPages('Definition','Controls')"
+      ]
+    }
+  ],
+  "url": "https://docs.derivative.ca/ScriptPOP_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=ScriptPOP_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the ScriptPOP_Class wiki page",
+      "url": "https://docs.derivative.ca/ScriptPOP_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
+}

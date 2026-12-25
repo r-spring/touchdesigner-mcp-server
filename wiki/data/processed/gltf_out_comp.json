@@ -1,0 +1,823 @@
+{
+  "id": "gltf_out_comp",
+  "name": "GlTF Out COMP",
+  "displayName": "GlTF Out COMP",
+  "category": "COMP",
+  "subcategory": "",
+  "url": "https://docs.derivative.ca/GlTF_Out_COMP",
+  "description": "The glTF Out COMP exports meshes, animations, blend shapes, textures, and scenes to a glTF 2.0 file (`.gltf` or `.glb`). glTF 1.0 files are not supported. There are two main glTF file extensions: * `.gltf'`: ASCII formatted JSON structure, often with external texture files stored on disk, and an external .bin file for the buffer data. * `.glb`: A self-contained binary of the JSON scene structure, textures, and buffer data in a single lightweight compressed file. glTF (Graphics Library Transmission Format) is an open-standard 3D file format created by the Khronos Group. It is designed for efficient loading of 3D models, sometimes referred to as the JPEG of 3D file formats. glTF uses JSON format to describe the scene and its structure with accessors to buffers that contain the actual scene data (eg. positions, attributes etc.), which is formatted to allow for seamless GPU copy. The buffer data can either be stored internally (like in the case of .glb files), or externally in a separate .bin file. Because the underlying data is separate from the scene structure, it allows the scene structure to be much more human-readable in its JSON format. === Exporting === The glTF Out COMP can export networks internally or networks referenced by its Component Path parameter. Two network traversal modes, Automatic and Manual, determine which OPs within the network are exported to the glTF file. In Automatic mode glTF COMP traverses the network and will export any valid OPs that have their render flag enabled. Valid OPs are * Geometry COMP representing glTF nodes * Camera COMP representing glTF cameras * Null COMP representing a glTF node that corresponds to a joint in a skin * POPs (with any Blend POP, Skin Deform POP and Null POP being treated as special cases) representing meshes and mesh primitives See also: glTF, glTF In COMP",
+  "parameters": [
+    {
+      "name": "Extension",
+      "parName": "extension",
+      "label": "Extension",
+      "type": "Menu",
+      "page": "glTF Out",
+      "description": "Specifies what format to export the glTF 2.0 (`.gltf` or `.glb`) as.",
+      "isReadOnly": false,
+      "menuItems": [
+        "gltf",
+        "glb"
+      ],
+      "menuLabels": [
+        "gltf",
+        "glb"
+      ]
+    },
+    {
+      "name": "glTF File",
+      "parName": "file",
+      "label": "glTF File",
+      "type": "File",
+      "page": "glTF Out",
+      "description": "Specifies the filename for the glTF 2.0 (`.gltf` or `.glb`) file to export.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Export Method",
+      "parName": "exportmethod",
+      "label": "Export Method",
+      "type": "Menu",
+      "page": "glTF Out",
+      "description": "Specifies which network to export, either within the glTF Out COMP or a different external COMP.",
+      "isReadOnly": false,
+      "menuItems": [
+        "internal",
+        "compref"
+      ],
+      "menuLabels": [
+        "Internal Network",
+        "Component Reference"
+      ]
+    },
+    {
+      "name": "Export",
+      "parName": "exp",
+      "label": "Export",
+      "type": "Pulse",
+      "page": "glTF Out",
+      "description": "When pulsed, will export the glTF file scene to the specififed filename.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Cameras",
+      "parName": "cameras",
+      "label": "Cameras",
+      "type": "Toggle",
+      "page": "glTF Out",
+      "description": "When enabled, the glTF Out COMP will export any cameras in the file.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Network Mode",
+      "parName": "netmode",
+      "label": "Network Mode",
+      "type": "Menu",
+      "page": "glTF Out",
+      "description": "Specify what mode glTF Out COMP uses to determine which nodes to export.",
+      "isReadOnly": false,
+      "menuItems": [
+        "automatic",
+        "manual"
+      ],
+      "menuLabels": [
+        "Automatic",
+        "Manual"
+      ]
+    },
+    {
+      "name": "Transform Order",
+      "parName": "xord",
+      "label": "Transform Order",
+      "type": "Menu",
+      "page": "Xform",
+      "description": "This allows you to specify the order in which the changes to your Component will take place. Changing the Transform Order will change where things go much the same way as going a block and turning east gets you to a different place than turning east and then going a block. In matrix math terms, if we use the 'multiply vector on the right' (column vector) convention, a transform order of Scale, Rotate, Translate would be written as `T * R * S * Position`.",
+      "isReadOnly": false,
+      "menuItems": [
+        "srt",
+        "str",
+        "rst",
+        "rts",
+        "tsr",
+        "trs"
+      ],
+      "menuLabels": [
+        "Scale Rotate Translate",
+        "Scale Translate Rotate",
+        "Rotate Scale Translate",
+        "Rotate Translate Scale",
+        "Translate Scale Rotate",
+        "Translate Rotate Scale"
+      ]
+    },
+    {
+      "name": "Rotate Order",
+      "parName": "rord",
+      "label": "Rotate Order",
+      "type": "Menu",
+      "page": "Xform",
+      "description": "This allows you to set the transform order for the Component's rotations. As with transform order (above), changing the order in which the Component's rotations take place will alter the Component's final position. A Rotation order of Rx Ry Rz would create the final rotation matrix as follows `R = Rz * Ry * Rx`",
+      "isReadOnly": false,
+      "menuItems": [
+        "xyz",
+        "xzy",
+        "yxz",
+        "yzx",
+        "zxy",
+        "zyx"
+      ],
+      "menuLabels": [
+        "Rx Ry Rz",
+        "Rx Rz Ry",
+        "Ry Rx Rz",
+        "Ry Rz Rx",
+        "Rz Rx Ry",
+        "Rz Ry Rx"
+      ]
+    },
+    {
+      "name": "Translate",
+      "parName": "t",
+      "label": "Translate",
+      "type": "XYZ",
+      "page": "Xform",
+      "description": "This allows you to specify the amount of movement along any of the three axes; the amount, in degrees, of rotation around any of the three axes; and a non-uniform scaling along the three axes. As an alternative to entering the values directly into these fields, you can modify the values by manipulating the Component in the Viewport with the Select &amp; Transform state.",
+      "isReadOnly": false,
+      "components": [
+        "tx",
+        "ty",
+        "tz"
+      ]
+    },
+    {
+      "name": "Rotate",
+      "parName": "r",
+      "label": "Rotate",
+      "type": "XYZ",
+      "page": "Xform",
+      "description": "Theis specifies the amount of movement along any of the three axes; the amount, in degrees, of rotation around any of the three axes; and a non-uniform scaling along the three axes. As an alternative to entering the values directly into these fields, you can modify the values by manipulating the Component in the Viewport with the Select &amp; Transform state.",
+      "isReadOnly": false,
+      "components": [
+        "rx",
+        "ry",
+        "rz"
+      ]
+    },
+    {
+      "name": "Scale",
+      "parName": "s",
+      "label": "Scale",
+      "type": "XYZ",
+      "page": "Xform",
+      "description": "This specifies the amount of movement along any of the three axes; the amount, in degrees, of rotation around any of the three axes; and a non-uniform scaling along the three axes. As an alternative to entering the values directly into these fields, you can modify the values by manipulating the Component in the Viewport with the Select &amp; Transform state.",
+      "isReadOnly": false,
+      "components": [
+        "sx",
+        "sy",
+        "sz"
+      ]
+    },
+    {
+      "name": "Pivot",
+      "parName": "p",
+      "label": "Pivot",
+      "type": "XYZ",
+      "page": "Xform",
+      "description": "The Pivot point edit fields allow you to define the point about which a Component scales and rotates. Altering the pivot point of a Component produces different results depending on the transformation performed on the Component. For example, during a scaling operation, if the pivot point of an Component is located at `-1, -1, 0` and you wanted to scale the Component by `0.5` (reduce its size by 50%), the Component would scale toward the pivot point and appear to slide down and to the left. Image:Objects17.gif In the example above, rotations performed on an Component with different pivot points produce very different results.",
+      "isReadOnly": false,
+      "components": [
+        "px",
+        "py",
+        "pz"
+      ]
+    },
+    {
+      "name": "Uniform Scale",
+      "parName": "scale",
+      "label": "Uniform Scale",
+      "type": "Float",
+      "page": "Xform",
+      "description": "This field allows you to change the size of an Component uniformly along the three axes. Note: Scaling a camera's channels is not generally recommended. However, should you decide to do so, the rendered output will match the Viewport as closely as possible when scales are involved.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Parent Transform Source",
+      "parName": "parentxformsrc",
+      "label": "Parent Transform Source",
+      "type": "Object",
+      "page": "Xform",
+      "description": "NOTE: This parameter replaces the previous 'Constrain To' parameter. Use 'Parent Transform Source' and to specify what initial position is used for this object. Can be one of \"Parent (Hierarchy)\", \"Specify Parent Object\", or \"World Origin\".",
+      "isReadOnly": false,
+      "menuItems": [
+        "hierarchy",
+        "specify",
+        "worldorigin"
+      ],
+      "menuLabels": [
+        "From Parent Object (Hierarchy)",
+        "Specify Parent Object",
+        "World Origin"
+      ]
+    },
+    {
+      "name": "Parent Object",
+      "parName": "parentobject",
+      "label": "Parent Object",
+      "type": "Object",
+      "page": "Xform",
+      "description": "Allows the location of the object to be constrained to any other object whose path is specified in this parameter.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Look At",
+      "parName": "lookat",
+      "label": "Look At",
+      "type": "Object",
+      "page": "Xform",
+      "description": "Allows you to orient this Component by naming another 3D Component you would like it to Look At, or point to. Once you have designated this Component to look at, it will continue to face that Component, even if you move it. This is useful if, for instance, you want a camera to follow another Component's movements. The Look At parameter points the Component in question at the other Component's origin. Tip: To designate a center of interest for the camera that doesn't appear in your scene, create a Null Component and disable its display flag. Then Parent the Camera to the newly created Null Component, and tell the camera to look at this Component using the Look At parameter. You can direct the attention of the camera by moving the Null Component with the Select state. If you want to see both the camera and the Null Component, enable the Null Component's display flag, and use the Select state in an additional Viewport by clicking one of the icons in the top-right corner of the TouchDesigner window.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Forward Direction",
+      "parName": "forwarddir",
+      "label": "Forward Direction",
+      "type": "Menu",
+      "page": "Xform",
+      "description": "Sets which axis and direction is considered the forward direction.",
+      "isReadOnly": false,
+      "menuItems": [
+        "posx",
+        "negx",
+        "posy",
+        "negy",
+        "posz",
+        "negz"
+      ],
+      "menuLabels": [
+        "+X",
+        "-X",
+        "+Y",
+        "-Y",
+        "+Z",
+        "-Z"
+      ]
+    },
+    {
+      "name": "Look At Up Vector",
+      "parName": "lookup",
+      "label": "Look At Up Vector",
+      "type": "StrMenu",
+      "page": "Xform",
+      "description": "When specifying a Look At, it is possible to specify an up vector for the lookat. Without using an up vector, it is possible to get poor animation when the lookat Component, for example, passes through the Y axis of the target Component. * Don't Use Up Vector - Use this option if the look at Component does not pass through the Y axis of the target Component. * Use Up Vector - This precisely defines the rotates on the Component doing the looking. The Up Vector specified should not be parallel to the look at direction. See Up Vector below. * Use Quaternions - Quaternions are a mathematical representation of a 3D rotation. This method finds the most efficient means of moving from one point to another on a sphere.",
+      "isReadOnly": false,
+      "menuItems": [
+        "off",
+        "on",
+        "quat",
+        "roll"
+      ],
+      "menuLabels": [
+        "Don't use up vector",
+        "Use up vector",
+        "Use quaternions",
+        "Use Roll"
+      ]
+    },
+    {
+      "name": "Path SOP",
+      "parName": "pathsop",
+      "label": "Path SOP",
+      "type": "SOP",
+      "page": "Xform",
+      "description": "Names the SOP that functions as the path you want this Component to move along. For instance, you can name a SOP that provides a path for the camera to follow.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Roll",
+      "parName": "roll",
+      "label": "Roll",
+      "type": "Float",
+      "page": "Xform",
+      "description": "Using the angle control you can specify a Component's rotation as it animates along the path.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Position",
+      "parName": "pos",
+      "label": "Position",
+      "type": "Float",
+      "page": "Xform",
+      "description": "This parameter lets you specify the Position of the Component along the path. The values you can enter for this parameter range from `0` to `1`, where `0` equals the starting point and `1` equals the end point of the path. The value slider allows for values as high as `10` for multiple \"passes\" along the path.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Orient along Path",
+      "parName": "pathorient",
+      "label": "Orient along Path",
+      "type": "Toggle",
+      "page": "Xform",
+      "description": "If this option is selected, the Component will be oriented along the path. The positive Z axis of the Component will be pointing down the path.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Orient Up Vector",
+      "parName": "up",
+      "label": "Orient Up Vector",
+      "type": "XYZ",
+      "page": "Xform",
+      "description": "When orienting a Component, the Up Vector is used to determine where the positive Y axis points.",
+      "isReadOnly": false,
+      "components": [
+        "upx",
+        "upy",
+        "upz"
+      ]
+    },
+    {
+      "name": "Auto-Bank Factor",
+      "parName": "bank",
+      "label": "Auto-Bank Factor",
+      "type": "Float",
+      "page": "Xform",
+      "description": "The Auto-Bank Factor rolls the Component based on the curvature of the path at its current position. To turn off auto-banking, set the bank scale to `0`.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Apply Pre-Transform",
+      "parName": "pxform",
+      "label": "Apply Pre-Transform",
+      "type": "Toggle",
+      "page": "Pre-Xform",
+      "description": "Enables the transformation on this page.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Transform Order",
+      "parName": "pxord",
+      "label": "Transform Order",
+      "type": "Menu",
+      "page": "Pre-Xform",
+      "description": "Refer to the documentation on Xform page for more information.",
+      "isReadOnly": false,
+      "menuItems": [
+        "srt",
+        "str",
+        "rst",
+        "rts",
+        "tsr",
+        "trs"
+      ],
+      "menuLabels": [
+        "Scale Rotate Translate",
+        "Scale Translate Rotate",
+        "Rotate Scale Translate",
+        "Rotate Translate Scale",
+        "Translate Scale Rotate",
+        "Translate Rotate Scale"
+      ]
+    },
+    {
+      "name": "Rotate Order",
+      "parName": "prord",
+      "label": "Rotate Order",
+      "type": "Menu",
+      "page": "Pre-Xform",
+      "description": "Refer to the documentation on Xform page for more information.",
+      "isReadOnly": false,
+      "menuItems": [
+        "xyz",
+        "xzy",
+        "yxz",
+        "yzx",
+        "zxy",
+        "zyx"
+      ],
+      "menuLabels": [
+        "Rx Ry Rz",
+        "Rx Rz Ry",
+        "Ry Rx Rz",
+        "Ry Rz Rx",
+        "Rz Rx Ry",
+        "Rz Ry Rx"
+      ]
+    },
+    {
+      "name": "Translate",
+      "parName": "pt",
+      "label": "Translate",
+      "type": "XYZ",
+      "page": "Pre-Xform",
+      "description": "Refer to the documentation on Xform page for more information.",
+      "isReadOnly": false,
+      "components": [
+        "ptx",
+        "pty",
+        "ptz"
+      ]
+    },
+    {
+      "name": "Rotate",
+      "parName": "pr",
+      "label": "Rotate",
+      "type": "XYZ",
+      "page": "Pre-Xform",
+      "description": "Refer to the documentation on Xform page for more information.",
+      "isReadOnly": false,
+      "components": [
+        "prx",
+        "pry",
+        "prz"
+      ]
+    },
+    {
+      "name": "Scale",
+      "parName": "ps",
+      "label": "Scale",
+      "type": "XYZ",
+      "page": "Pre-Xform",
+      "description": "Refer to the documentation on Xform page for more information.",
+      "isReadOnly": false,
+      "components": [
+        "psx",
+        "psy",
+        "psz"
+      ]
+    },
+    {
+      "name": "Pivot",
+      "parName": "pp",
+      "label": "Pivot",
+      "type": "XYZ",
+      "page": "Pre-Xform",
+      "description": "Refer to the documentation on Xform page for more information.",
+      "isReadOnly": false,
+      "components": [
+        "ppx",
+        "ppy",
+        "ppz"
+      ]
+    },
+    {
+      "name": "Uniform Scale",
+      "parName": "pscale",
+      "label": "Uniform Scale",
+      "type": "XYZ",
+      "page": "Pre-Xform",
+      "description": "Refer to the documentation on Xform page for more information.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Reset Transform",
+      "parName": "preset",
+      "label": "Reset Transform",
+      "type": "Pulse",
+      "page": "Pre-Xform",
+      "description": "This button will reset this page's transform so it has no translate/rotate/scale.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Commit to Main Transform",
+      "parName": "pcommit",
+      "label": "Commit to Main Transform",
+      "type": "Pulse",
+      "page": "Pre-Xform",
+      "description": "This button will copy the transform from this page to the main Xform page, and reset this page's transform.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Xform Matrix/CHOP/DAT",
+      "parName": "xformmatrixop",
+      "label": "Xform Matrix/CHOP/DAT",
+      "type": "OP",
+      "page": "Pre-Xform",
+      "description": "This parameter can be used to transform using a 4x4 matrix directly. For information on ways to specify a matrix directly, refer to the Matrix Parameters page. This transform will be applied after the regular Pre-Transform transformation. That is, it'll be applied in the oder XformMatrix * PreXForm * Position.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Material",
+      "parName": "material",
+      "label": "Material",
+      "type": "MAT",
+      "page": "Render",
+      "description": "Selects a MAT to apply to the geometry inside.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Render",
+      "parName": "render",
+      "label": "Render",
+      "type": "Toggle",
+      "page": "Render",
+      "description": "Whether the Component's geometry is visible in the Render TOP. This parameter works in conjunction (logical AND) with the Component's Render Flag.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Draw Priority",
+      "parName": "drawpriority",
+      "label": "Draw Priority",
+      "type": "Float",
+      "page": "Render",
+      "description": "Determines the order in which the Components are drawn. Smaller values get drawn after larger values. The value is compared with other Components in the same parent Component, or if the Component is the top level one listed in the Render TOP's 'Geometry' parameter, then against other top-level Components listed there. This value is most often used to help with Transparency.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Pick Priority",
+      "parName": "pickpriority",
+      "label": "Pick Priority",
+      "type": "Float",
+      "page": "Render",
+      "description": "When using a Render Pick CHOP or a Render Pick DAT, there is an option to have a 'Search Area'. If multiple objects are found within the search area, the pick priority can be used to select one object over another. A higher value will get picked over a lower value. This does not affect draw order, or objects that are drawn over each other on the same pixel. Only one will be visible for a pick per pixel.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Wireframe Color",
+      "parName": "wcolor",
+      "label": "Wireframe Color",
+      "type": "RGB",
+      "page": "Render",
+      "description": "Use the R, G, and B fields to set the Component's color when displayed in wireframe shading mode.",
+      "isReadOnly": false,
+      "components": [
+        "wcolorr",
+        "wcolorg",
+        "wcolorb"
+      ]
+    },
+    {
+      "name": "Light Mask",
+      "parName": "lightmask",
+      "label": "Light Mask",
+      "type": "OBJ",
+      "page": "Render",
+      "description": "By default all lights used in the Render TOP will affect geometry renderer. This parameter can be used to specify a sub-set of lights to be used for this particular geometry. The lights must be listed in the Render TOP as well as this parameter to be used.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Re-Init Extensions",
+      "parName": "reinitextensions",
+      "label": "Re-Init Extensions",
+      "type": "Pulse",
+      "page": "Extensions",
+      "description": "Recompile all extension objects. Normally extension objects are compiled only when they are referenced and their definitions have changed.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Init Extensions On Start",
+      "parName": "initextonstart",
+      "label": "Init Extensions On Start",
+      "type": "Toggle",
+      "page": "Extensions",
+      "description": "Perform a Re-Init automatically when TouchDesigner Starts",
+      "isReadOnly": false
+    },
+    {
+      "name": "Extension",
+      "parName": "ext",
+      "label": "Extension",
+      "type": "Sequence",
+      "page": "Extensions",
+      "description": "Sequence of info for creating extensions on this component",
+      "isReadOnly": false
+    },
+    {
+      "name": "Object",
+      "parName": "ext0object",
+      "label": "Object",
+      "type": "Str",
+      "page": "Extensions",
+      "description": "A number of class instances that can be attached to the component.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Name",
+      "parName": "ext0name",
+      "label": "Name",
+      "type": "Str",
+      "page": "Extensions",
+      "description": "Optional name to search by, instead of the instance class name.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Promote",
+      "parName": "ext0promote",
+      "label": "Promote",
+      "type": "Toggle",
+      "page": "Extensions",
+      "description": "Controls whether or not the extensions are visible directly at the component level, or must be accessed through the `.ext` member. Example: `n.Somefunction` vs `n.ext.Somefunction`",
+      "isReadOnly": false
+    },
+    {
+      "name": "Parent Shortcut",
+      "parName": "parentshortcut",
+      "label": "Parent Shortcut",
+      "type": "COMP",
+      "page": "Common",
+      "description": "Specifies a name you can use anywhere inside the component as the path to that component. See Parent Shortcut.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Global OP Shortcut",
+      "parName": "opshortcut",
+      "label": "Global OP Shortcut",
+      "type": "COMP",
+      "page": "Common",
+      "description": "Specifies a name you can use anywhere at all as the path to that component. See Global OP Shortcut.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Internal OP",
+      "parName": "iop",
+      "label": "Internal OP",
+      "type": "Sequence",
+      "page": "Common",
+      "description": "Sequence header for internal operators.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Shortcut",
+      "parName": "iop0shortcut",
+      "label": "Shortcut",
+      "type": "COMP",
+      "page": "Common",
+      "description": "Specifies a name you can use anywhere inside the component as a path to \"Internal OP\" below. See Internal Operators.",
+      "isReadOnly": false,
+      "sequence": "iop"
+    },
+    {
+      "name": "OP",
+      "parName": "iop0op",
+      "label": "OP",
+      "type": "COMP",
+      "page": "Common",
+      "description": "The path to the Internal OP inside this component. See Internal Operators.",
+      "isReadOnly": false,
+      "sequence": "iop"
+    },
+    {
+      "name": "Node View",
+      "parName": "nodeview",
+      "label": "Node View",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Determines what is displayed in the node viewer, also known as the Node Viewer. Some options will not be available depending on the Component type (Object Component, Panel Component, Misc.)",
+      "isReadOnly": false,
+      "menuItems": [
+        "default",
+        "opviewer"
+      ],
+      "menuLabels": [
+        "Default Viewer",
+        "Operator Viewer"
+      ]
+    },
+    {
+      "name": "Operator Viewer",
+      "parName": "opviewer",
+      "label": "Operator Viewer",
+      "type": "OP",
+      "page": "Common",
+      "description": "Select which operator's node viewer to use when the Node View parameter above is set to Operator Viewer.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Enable Cloning",
+      "parName": "enablecloning",
+      "label": "Enable Cloning",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Control if the OP should be actively cloneing. Turning this off causes this node to stop cloning it's 'Clone Master'.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Enable Cloning Pulse",
+      "parName": "enablecloningpulse",
+      "label": "Enable Cloning Pulse",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Instantaneously clone the contents.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Clone Master",
+      "parName": "clone",
+      "label": "Clone Master",
+      "type": "COMP",
+      "page": "Common",
+      "description": "Path to a component used as the Master Clone.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Load on Demand",
+      "parName": "loadondemand",
+      "label": "Load on Demand",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Loads the component into memory only when required. Good to use for components that are not always used in the project.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Enable External .tox",
+      "parName": "enableexternaltox",
+      "label": "Enable External .tox",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "When on (default), the external .tox file will be loaded when the .toe starts and the contents of the COMP will match that of the external .tox. This can be turned off to avoid loading from the referenced external .tox on startup if desired (the contents of the COMP are instead loaded from the .toe file). Useful if you wish to have a COMP reference an external .tox but not always load from it unless you specifically push the Re-Init Network parameter button.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Enable External .tox Pulse",
+      "parName": "enableexternaltoxpulse",
+      "label": "Enable External .tox Pulse",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "This button will re-load from the external `.tox` file (if present).",
+      "isReadOnly": false
+    },
+    {
+      "name": "External .tox Path",
+      "parName": "externaltox",
+      "label": "External .tox Path",
+      "type": "File",
+      "page": "Common",
+      "description": "Path to a `.tox` file on disk which will source the component's contents upon start of a `.toe`. This allows for components to contain networks that can be updated independently. If the `.tox` file can not be found, whatever the `.toe` file was saved with will be loaded.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Reload Custom Parameters",
+      "parName": "reloadcustom",
+      "label": "Reload Custom Parameters",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "When this checkbox is enabled, the values of the component's Custom Parameters are reloaded when the .tox is reloaded. This only affects top-level parameters on the component, all parameters on nodes inside the component are always reloaded with the .tox.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Reload Built-In Parameters",
+      "parName": "reloadbuiltin",
+      "label": "Reload Built-In Parameters",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "When this checkbox is enabled, the values of the component's built-in parameters are reloaded when the .tox is reloaded. This only affects top-level parameters on the component, all parameters on nodes inside the component are always reloaded with the .tox.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Save Backup of External",
+      "parName": "savebackup",
+      "label": "Save Backup of External",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "When this checkbox is enabled, a backup copy of the component specified by the External `.tox` parameter is saved in the `.toe` file. This backup copy will be used if the External `.tox` can not be found. This may happen if the `.tox` was renamed, deleted, or the `.toe` file is running on another computer that is missing component media.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Sub-Component to Load",
+      "parName": "subcompname",
+      "label": "Sub-Component to Load",
+      "type": "Str",
+      "page": "Common",
+      "description": "When loading from an External `.tox` file, this option allows you to reach into the `.tox` and pull out a COMP and make that the top-level COMP, ignoring everything else in the file (except for the contents of that COMP). For example if a `.tox` file named `project1.tox` contains `project1/geo1`, putting `geo1` as the Sub-Component to Load, will result in `geo1` being loaded in place of the current COMP. If this parameter is blank, it just loads the `.tox` file normally using the top level COMP in the file.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Relative File Path Behavior",
+      "parName": "relpath",
+      "label": "Relative File Path Behavior",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Set whether the child file paths within this COMP are relative to the .toe itself or the .tox, or inherit from parent.",
+      "isReadOnly": false,
+      "menuItems": [
+        "inherit",
+        "project",
+        "externaltox"
+      ],
+      "menuLabels": [
+        "Use Parent's Behavior",
+        "Relative to Project File (.toe)",
+        "Relative to External COMP File (.tox)"
+      ]
+    }
+  ],
+  "paramsVerified": true,
+  "summary": "",
+  "tips": [],
+  "warnings": [],
+  "relatedOperators": [],
+  "commonInputs": [],
+  "commonOutputs": [],
+  "workflowPatterns": [],
+  "keywords": [],
+  "tags": [],
+  "pythonExamples": [],
+  "codeExamples": [],
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=GlTF_Out_COMP&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "parameters and description scraped from the live GlTF_Out_COMP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
+      "url": "https://docs.derivative.ca/api.php?action=parse&page=GlTF_Out_COMP&prop=wikitext",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
+}

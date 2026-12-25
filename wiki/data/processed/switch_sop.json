@@ -5,7 +5,7 @@
   "category": "SOP",
   "subcategory": "Generators",
   "version": "",
-  "lastUpdated": "2025-08-07T07:50:10.255Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "sourceFile": "C:\\Program Files\\Derivative\\TouchDesigner\\Samples\\Learn\\OfflineHelp\\https.docs.derivative.ca\\Switch_SOP.htm",
   "url": "https://docs.derivative.ca/Switch_SOP",
   "description": "The Switch SOP switches between up to 9999 possible inputs. The output of this SOP is specified by the Select Input field. This is useful for switching the output between several inputs depending on the evaluation of an expression placed in the Select Input field.",
@@ -16,51 +16,32 @@
   "warnings": [],
   "parameters": [
     {
-      "id": null,
       "name": "Select Input",
+      "parName": "input",
       "label": "Select Input",
-      "group": "General",
+      "type": "Int",
       "page": "",
-      "type": "float",
-      "dataType": "number",
-      "style": "",
-      "defaultValue": null,
-      "minValue": null,
-      "maxValue": null,
-      "step": null,
-      "menuItems": [],
-      "menuLabels": [],
-      "allowCustom": false,
-      "maxLength": null,
-      "pattern": null,
-      "isArray": false,
-      "arraySize": 1,
-      "dimensions": 1,
-      "description": "Parameter of this operator. See operator description for details.",
-      "tooltip": "",
-      "help": "",
-      "units": "",
-      "examples": [],
+      "description": "The index of the source to use, where the first source is 0, the second 1, and so on.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Extend",
+      "parName": "extend",
+      "label": "Extend",
+      "type": "Menu",
+      "page": "",
+      "description": "Determines extend behaviour when index is out of range. Allows negative indices.",
       "isReadOnly": false,
-      "isAdvanced": false,
-      "isHidden": false,
-      "isAnimatable": true,
-      "isExpression": false,
-      "isPython": false,
-      "dependsOn": [],
-      "affects": [],
-      "linkedTo": [],
-      "expressionLanguage": "",
-      "defaultExpression": "",
-      "commonExpressions": [],
-      "order": 0,
-      "isVisible": true,
-      "conditionalDisplay": null,
-      "isValid": true,
-      "validationErrors": [],
-      "lastUpdated": "2025-08-07T07:50:10.252Z",
-      "rawData": {},
-      "sourceElement": null
+      "menuItems": [
+        "clamp",
+        "loop",
+        "zigzag"
+      ],
+      "menuLabels": [
+        "Clamp",
+        "Loop",
+        "ZigZag"
+      ]
     }
   ],
   "parameterGroups": {},
@@ -95,7 +76,16 @@
   "searchWeight": 1,
   "contentHash": "",
   "processingDate": "2025-08-07T07:50:10.255Z",
-  "processingVersion": "1.0.0",
+  "processingVersion": "3.0.0",
   "isValid": true,
-  "validationErrors": []
+  "validationErrors": [],
+  "paramsVerified": true,
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Switch_SOP&prop=wikitext",
+  "_provenance": [
+    {
+      "fact": "parameters and description scraped from the live Switch_SOP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
+      "url": "https://docs.derivative.ca/api.php?action=parse&page=Switch_SOP&prop=wikitext",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

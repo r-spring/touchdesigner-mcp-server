@@ -50,21 +50,27 @@
   "methods": [
     {
       "name": "install",
-      "signature": "installinstall(key)",
+      "signature": "install(key)",
       "returns": "bool",
-      "parameters": [],
+      "parameters": [
+        {
+          "name": "key",
+          "type": "Any",
+          "description": ""
+        }
+      ],
       "description": "Install a license with the specified key. Returns True if successful."
     }
   ],
   "url": "https://docs.derivative.ca/Licenses_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Licenses_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the Licenses Class wiki page",
+      "fact": "scraped from the Licenses_Class wiki page",
       "url": "https://docs.derivative.ca/Licenses_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

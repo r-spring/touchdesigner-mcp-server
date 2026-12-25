@@ -1,73 +1,125 @@
 {
   "className": "Cell",
   "displayName": "Cell Class",
-  "description": "The Cell Class describes the contents of a single cell from a DAT operator table.\nThe DAT Class offers many ways of accessing its individual cells.\nDAT cells are always internally stored as strings, but may be accessed as numeric values.",
   "category": "General",
-  "fileName": "Cell_Class.htm",
+  "description": "The Cell Class describes the contents of a single cell from a DAT operator table. The DAT Class offers many ways of accessing its individual cells. DAT cells are always internally stored as strings, but may be accessed as numeric values. IMPORTANT: `op('table1')[1,2]` is this python cell object which usually gets converted for you to the string in the cell. More safely use `op('table1')[1,2].val` which always gives you the string.",
   "members": [
     {
       "name": "valid",
-      "id": "content",
       "returnType": "bool",
       "readOnly": true,
-      "description": ""
+      "description": "True if the referenced cell currently exists, False if it has been deleted."
+    },
+    {
+      "name": "row",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The numeric row of the cell."
+    },
+    {
+      "name": "col",
+      "returnType": "int",
+      "readOnly": true,
+      "description": "The numeric column of the cell."
+    },
+    {
+      "name": "owner",
+      "returnType": "OP",
+      "readOnly": true,
+      "description": "The OP to which this object belongs."
+    },
+    {
+      "name": "val",
+      "returnType": "str",
+      "readOnly": false,
+      "description": "Get or set the cell contents, which are always stored as a string value."
     }
   ],
   "methods": [
     {
       "name": "run",
+      "signature": "run(*args, endFrame=False, fromOP=None, asParameter=False, group=None, delayFrames=0, delayMilliSeconds=0, wallTime=False, delayRef=None)",
+      "returns": "td.Run",
       "parameters": [
         {
           "name": "*args",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "endFrame=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If set to True, the execution will be delayed until the end of the current frame."
         },
         {
           "name": "fromOP=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Specifies an optional operator from which the execution will be run relative to."
         },
         {
           "name": "asParameter=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) When fromOP used, run relative to a parameter of fromOP."
         },
         {
           "name": "group=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Can be used to specify a group label string. This label can then be used with the td.runs object to modify its execution."
         },
         {
           "name": "delayFrames=0",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Can be used to delay the execution a specific amount of frames."
         },
         {
           "name": "delayMilliSeconds=0",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Can be used to delay the execution a specific amount of milliseconds. This value is rounded to the nearest frame."
+        },
+        {
+          "name": "wallTime=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) Setting this to True results in the delay options being based on actual elapsed time instead of elapsed frames."
         },
         {
           "name": "delayRef=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) Specifies an optional operator from which the delay time is derived. If none is provided, will use the cell owner."
         }
       ],
-      "returns": "td.Run :",
-      "signature": "run(*args, endFrame=False, fromOP=None, asParameter=False, group=None, delayFrames=0, delayMilliSeconds=0, delayRef=None)"
+      "description": "Run the contents of the cell as a script, returning a Run object which can be used to optionally modify its execution. *arg - (Optional) Arguments that will be made available to the script in a local tuple named args."
     },
     {
       "name": "offset",
+      "signature": "offset(r, c)",
+      "returns": "Cell None",
       "parameters": [
         {
           "name": "r",
-          "type": "Any"
+          "type": "Any",
+          "description": "The number of rows from the cell. Positive values count down, while negative values count up."
         },
         {
           "name": "c",
-          "type": "Any"
+          "type": "Any",
+          "description": "The number of columns from the cell. Positive values count right, while negative values count left."
         }
       ],
-      "returns": "Cell | None :",
-      "signature": "offset(r, c)"
+      "description": "The cell offset to this cell by the specified amount, or None.",
+      "examples": [
+        "c = op('table1')['March', 'Sales']\nd = c.offset(-1, 2)  # one row up, two columns right of cell C"
+      ]
     }
   ],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/Cell_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Cell_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the Cell_Class wiki page",
+      "url": "https://docs.derivative.ca/Cell_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

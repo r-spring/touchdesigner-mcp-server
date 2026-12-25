@@ -3,13 +3,14 @@
   "id": "noise_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Noise POP affects every point with a noise field, which can be thought of as smooth, randomly-rising and falling values in 3D space. By default the Noise POP moves every point's <code>P</code> attribute a distance in X, Y and Z based on the point's position in the noise space. You can visualize the field by sending a [[Grid POP]] into a Noise POP. Turn on the toggle parameter Compute Point Normals to see proper shading. The Type menu lets you choose between Simplex, Perlin in 2-4 dimensions. Simplex has the least grid-like field appearance. The Period determines the approximate distance between two peaks in each dimension (if you set Harmonics to 0). Harmonics adds more detail by adding to the field another half-period noise field, and recursively for the number of \"harmonics\". Harmonic Spread is the ratio of period of one applied harmonic to the next. Furthermore the entire noise field can be translated, rotated or scaled via the Transform page. The noise field value averages 0 in X, Y and Z. The Amplitude and Exponent parameters affect the magnitude of the resulting value, and the Offset is added to the resulting noise values. '''Output attributes''' - On the Output page, you can output and name the raw noise values to an attribute named <code>Noise</code> by default. Because the Noise Size menu parameter on the Noise page defaults to Scalar, the <code>Noise</code> attribute is a single scalar float. If the Noise Size menu parameter is set to Vector, the <code>Noise</code> attribute is a 3-component float, or 4 if the Parameter Size is set to 4. On the Output page you can also output several math functions that are derived from the noise field, like Gradient and Curl. The Gradient is the rate-of-change of a scalar noise around each point in X Y and Z (aka the \"first order derivative\") and is a float3 named <code>NoiseGradient</code> Curl is an expression of how much the slope twists around each point. A 3D Curl is a float3 named <code>NoiseCurl</code>. A 2D Curl is float2 named <code>NoiseCurl2</code> If Combine Operation is Add (default) or Multiply, a float3 noise is always applied to <code>P</code>, even though the noise may be set to scalar. With Combine Attribute Scope, the noise can be applied to any scalar or vector attribute (one component to 4 components), and output to any new or existing attribute. With Combine Entity you can instead combine the <code>NoiseCurl</code> with any attribute. With Noise Size set to Vector, changing the Parameters Size to 2, 3 or 4 gives you individual parameter controls of Amplitude, Exponent and Offset per X Y Z W dimension. To animate the noise, put something like <code>absTime.seconds</code> in any of the Translate or Translate 4D parameters on the Transform page. '''Per-point mapping of parameters''' - The Noise POP has a Map page, which allows every point to get a different value for Amplitude, Offset, Exponent, Period, Harmonic Spread and Harmonic Gain parameters. In this mechanism, a separate attribute in the input contains values that override (or add to / multiply by) the parameter value. See [[Mapping POP Attributes to Parameters]]. See also [[Random POP]].",
+  "description": "The Noise POP affects every point with a noise field, which can be thought of as smooth, randomly-rising and falling values in 3D space. By default the Noise POP moves every point's `P` attribute a distance in X, Y and Z based on the point's position in the noise space. You can visualize the field by sending a Grid POP into a Noise POP. Turn on the toggle parameter Compute Point Normals to see proper shading. The Type menu lets you choose between Simplex, Perlin in 2-4 dimensions. Simplex has the least grid-like field appearance. The Period determines the approximate distance between two peaks in each dimension (if you set Harmonics to 0). Harmonics adds more detail by adding to the field another half-period noise field, and recursively for the number of \"harmonics\". Harmonic Spread is the ratio of period of one applied harmonic to the next. Furthermore the entire noise field can be translated, rotated or scaled via the Transform page. The noise field value averages 0 in X, Y and Z. The Amplitude and Exponent parameters affect the magnitude of the resulting value, and the Offset is added to the resulting noise values. Output attributes - On the Output page, you can output and name the raw noise values to an attribute named `Noise` by default. Because the Noise Size menu parameter on the Noise page defaults to Scalar, the `Noise` attribute is a single scalar float. If the Noise Size menu parameter is set to Vector, the `Noise` attribute is a 3-component float, or 4 if the Parameter Size is set to 4. On the Output page you can also output several math functions that are derived from the noise field, like Gradient and Curl. The Gradient is the rate-of-change of a scalar noise around each point in X Y and Z (aka the \"first order derivative\") and is a float3 named `NoiseGradient` Curl is an expression of how much the slope twists around each point. A 3D Curl is a float3 named `NoiseCurl`. A 2D Curl is float2 named `NoiseCurl2` If Combine Operation is Add (default) or Multiply, a float3 noise is always applied to `P`, even though the noise may be set to scalar. With Combine Attribute Scope, the noise can be applied to any scalar or vector attribute (one component to 4 components), and output to any new or existing attribute. With Combine Entity you can instead combine the `NoiseCurl` with any attribute. With Noise Size set to Vector, changing the Parameters Size to 2, 3 or 4 gives you individual parameter controls of Amplitude, Exponent and Offset per X Y Z W dimension. To animate the noise, put something like `absTime.seconds` in any of the Translate or Translate 4D parameters on the Transform page. Per-point mapping of parameters - The Noise POP has a Map page, which allows every point to get a different value for Amplitude, Offset, Exponent, Period, Harmonic Spread and Harmonic Gain parameters. In this mechanism, a separate attribute in the input contains values that override (or add to / multiply by) the parameter value. See Mapping POP Attributes to Parameters. See also Random POP.",
   "parameters": [
     {
       "name": "Noise Lookup Attribute",
       "parName": "noiselookupattrib",
       "label": "Noise Lookup Attribute",
       "type": "StrMenu",
+      "page": "Noise",
       "description": "Point input attribute to use when computing the noise.",
       "isReadOnly": false
     },
@@ -18,6 +19,7 @@
       "parName": "type",
       "label": "Type",
       "type": "Menu",
+      "page": "Noise",
       "description": "Determines the noise type.",
       "isReadOnly": false,
       "menuItems": [
@@ -42,6 +44,7 @@
       "parName": "noisesize",
       "label": "Noise Size",
       "type": "Menu",
+      "page": "Noise",
       "description": "Number of noise components to compute.",
       "isReadOnly": false,
       "menuItems": [
@@ -62,6 +65,7 @@
       "parName": "seed",
       "label": "Seed",
       "type": "Float",
+      "page": "Noise",
       "description": "Numerical value that initializes the randomization.",
       "isReadOnly": false
     },
@@ -70,6 +74,7 @@
       "parName": "period",
       "label": "Period",
       "type": "Float",
+      "page": "Noise",
       "description": "Period (scale) of the noise field.",
       "isReadOnly": false
     },
@@ -78,6 +83,7 @@
       "parName": "harmon",
       "label": "Harmonics",
       "type": "Int",
+      "page": "Noise",
       "description": "The number of higher frequency components to layer on top of the base frequency. 0 harmonics give the base shape.",
       "isReadOnly": false
     },
@@ -86,6 +92,7 @@
       "parName": "spread",
       "label": "Harmonic Spread",
       "type": "Float",
+      "page": "Noise",
       "description": "The factor by which the frequency of a harmonic increases relative to the previous harmonic.",
       "isReadOnly": false
     },
@@ -94,6 +101,7 @@
       "parName": "gain",
       "label": "Harmonic Gain",
       "type": "Float",
+      "page": "Noise",
       "description": "Amplitude of the Harmonics layered on top of the base frequency.",
       "isReadOnly": false
     },
@@ -102,6 +110,7 @@
       "parName": "parsize",
       "label": "Parameter Size",
       "type": "Menu",
+      "page": "Noise",
       "description": "Number of independent configurable parameter values.",
       "isReadOnly": false,
       "menuItems": [
@@ -122,6 +131,7 @@
       "parName": "amp",
       "label": "Amplitude",
       "type": "Float",
+      "page": "Noise",
       "description": "The noise values amplitude (a scale on the values output).",
       "isReadOnly": false
     },
@@ -130,6 +140,7 @@
       "parName": "exp",
       "label": "Exponent",
       "type": "Float",
+      "page": "Noise",
       "description": "Sets the exponent. The internal value is raised by the power of the exponent",
       "isReadOnly": false
     },
@@ -138,6 +149,7 @@
       "parName": "offset",
       "label": "Offset",
       "type": "Float",
+      "page": "Noise",
       "description": "Adds an offset to the resulting value.",
       "isReadOnly": false
     },
@@ -146,6 +158,7 @@
       "parName": "attrclass",
       "label": "Attribute Class",
       "type": "Menu",
+      "page": "Noise",
       "description": "Makes the POP operate on point attributes, vertex attributes or primitive attributes where applicable.",
       "isReadOnly": false,
       "menuItems": [
@@ -164,6 +177,7 @@
       "parName": "group",
       "label": "Group",
       "type": "StrMenu",
+      "page": "Noise",
       "description": "If there are input groups, specifying a group name in this field will cause this POP to act only upon the group specified.",
       "isReadOnly": false
     },
@@ -172,6 +186,7 @@
       "parName": "xord",
       "label": "Transform Order",
       "type": "Menu",
+      "page": "Transform",
       "description": "Sets the overall transform order for the transformations.",
       "isReadOnly": false,
       "menuItems": [
@@ -196,6 +211,7 @@
       "parName": "rord",
       "label": "Rotate Order",
       "type": "Menu",
+      "page": "Transform",
       "description": "Sets the order of the rotations within the overall transform order.",
       "isReadOnly": false,
       "menuItems": [
@@ -220,17 +236,13 @@
       "parName": "t",
       "label": "Translate",
       "type": "XYZW",
+      "page": "Transform",
       "description": "Translate the points through the noise space.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "tx",
         "ty",
         "tz"
-      ],
-      "menuLabels": [
-        "Translate",
-        "Translate",
-        "Translate"
       ]
     },
     {
@@ -238,17 +250,13 @@
       "parName": "r",
       "label": "Rotate",
       "type": "XYZW",
+      "page": "Transform",
       "description": "Rotate the points around the corresponding X, Y and Z axes. Angles are given in degrees.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "rx",
         "ry",
         "rz"
-      ],
-      "menuLabels": [
-        "Rotate",
-        "Rotate",
-        "Rotate"
       ]
     },
     {
@@ -256,17 +264,13 @@
       "parName": "s",
       "label": "Scale",
       "type": "XYZW",
+      "page": "Transform",
       "description": "These three fields scale the Source geometry in the three axes.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "sx",
         "sy",
         "sz"
-      ],
-      "menuLabels": [
-        "Scale",
-        "Scale",
-        "Scale"
       ]
     },
     {
@@ -274,17 +278,13 @@
       "parName": "p",
       "label": "Pivot",
       "type": "XYZW",
+      "page": "Transform",
       "description": "The pivot point for the transform rotates and scales.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "px",
         "py",
         "pz"
-      ],
-      "menuLabels": [
-        "Pivot",
-        "Pivot",
-        "Pivot"
       ]
     },
     {
@@ -292,6 +292,7 @@
       "parName": "t4d",
       "label": "Translate 4D",
       "type": "Float",
+      "page": "Transform",
       "description": "Translates the points through the 4th noise dimension.",
       "isReadOnly": false
     },
@@ -300,15 +301,12 @@
       "parName": "noise",
       "label": "Noise",
       "type": "Toggle",
+      "page": "Output",
       "description": "Enable the addition of the noise attribute.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "noise",
         "noiseoutputattscope"
-      ],
-      "menuLabels": [
-        "Noise",
-        "Noise Output Attribute Scope"
       ]
     },
     {
@@ -316,15 +314,12 @@
       "parName": "gradient",
       "label": "Gradient",
       "type": "Toggle",
+      "page": "Output",
       "description": "Whether to output the noise gradient.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "gradient",
         "gradientoutputattrscope"
-      ],
-      "menuLabels": [
-        "Gradient",
-        "Gradient Output Attribute Scope"
       ]
     },
     {
@@ -332,15 +327,12 @@
       "parName": "curl3d",
       "label": "Curl 3D",
       "type": "Toggle",
+      "page": "Output",
       "description": "Whether to output the 3D curl of the noise.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "curl3d",
         "curl3doutputattscope"
-      ],
-      "menuLabels": [
-        "Curl 3D",
-        "Curl 3D Output Attribute Scope"
       ]
     },
     {
@@ -348,15 +340,12 @@
       "parName": "curl2d",
       "label": "Curl 2D",
       "type": "Toggle",
+      "page": "Output",
       "description": "Whether to output the 2D curl of the noise.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "curl2d",
         "curl2doutputattscope"
-      ],
-      "menuLabels": [
-        "Curl 2D",
-        "Curl 2D Output Attribute Scope"
       ]
     },
     {
@@ -364,6 +353,7 @@
       "parName": "combineop",
       "label": "Combine Operation",
       "type": "Menu",
+      "page": "Output",
       "description": "Specify how to combine the output value with the combine attribute value.",
       "isReadOnly": false,
       "menuItems": [
@@ -384,6 +374,7 @@
       "parName": "combineentity",
       "label": "Combine Entity",
       "type": "Menu",
+      "page": "Output",
       "description": "Specify which computed value to use for the combine operation.",
       "isReadOnly": false,
       "menuItems": [
@@ -402,6 +393,7 @@
       "parName": "combineattrscope",
       "label": "Combine Attribute Scope",
       "type": "StrMenu",
+      "page": "Output",
       "description": "Input attribute scope for the combine operation.",
       "isReadOnly": false
     },
@@ -410,6 +402,7 @@
       "parName": "outputattrscope",
       "label": "Output Attribute Scope",
       "type": "StrMenu",
+      "page": "Output",
       "description": "Name of attribute to output (can choose components of attribute), can choose from menu.",
       "isReadOnly": false,
       "menuItems": [
@@ -436,6 +429,7 @@
       "parName": "overrideautoattr",
       "label": "Override Automatic Attribute",
       "type": "Toggle",
+      "page": "Output",
       "description": "Whether to override the kind of attribute automatically created based on the POP input and parameters. Allows to specify manually the type and number of components of the new attribute.",
       "isReadOnly": false
     },
@@ -444,6 +438,7 @@
       "parName": "attrtype",
       "label": "Attribute Type",
       "type": "Menu",
+      "page": "Output",
       "description": "The output attribute's data type, default float.",
       "isReadOnly": false,
       "menuItems": [
@@ -472,6 +467,7 @@
       "parName": "attrnumcomps",
       "label": "Components",
       "type": "Menu",
+      "page": "Output",
       "description": "The number of components in the new custom attribute.",
       "isReadOnly": false,
       "menuItems": [
@@ -492,19 +488,14 @@
       "parName": "attrdefaultval",
       "label": "Default Value",
       "type": "Float",
+      "page": "Output",
       "description": "Default values of the output attribute components if they cannot be computed.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "attrdefaultval0",
         "attrdefaultval1",
         "attrdefaultval2",
         "attrdefaultval3"
-      ],
-      "menuLabels": [
-        "Default Value",
-        "Default Value",
-        "Default Value",
-        "Default Value"
       ]
     },
     {
@@ -512,6 +503,7 @@
       "parName": "computenormals",
       "label": "Compute Point Normals",
       "type": "Toggle",
+      "page": "Output",
       "description": "Whether to compute point normals as a post operation.",
       "isReadOnly": false
     },
@@ -520,6 +512,7 @@
       "parName": "mode",
       "label": "Mode",
       "type": "Menu",
+      "page": "Output",
       "description": "Selects the shape of the field.",
       "isReadOnly": false,
       "menuItems": [
@@ -536,18 +529,46 @@
       "parName": "map",
       "label": "Mapping",
       "type": "Sequence",
+      "page": "Map",
       "description": "Start of Sequential Parameter Blocks for attribute-to-parameter mapping.",
+      "isReadOnly": false
+    },
+    {
+      "name": "OP",
+      "parName": "map0op",
+      "label": "OP",
+      "type": "POP",
+      "page": "Map",
+      "description": "Source OP for parameter mapping. The default of _in0 means the input POP.",
       "isReadOnly": false,
+      "sequence": "map"
+    },
+    {
+      "name": "Element",
+      "parName": "map0element",
+      "label": "Element",
+      "type": "StrMenu",
+      "page": "Map",
+      "description": "The attribute (or component of an attribute) that will be mapped to a parameter per-point.",
+      "isReadOnly": false,
+      "sequence": "map"
+    },
+    {
+      "name": "Target Parameter",
+      "parName": "map0parm",
+      "label": "Target Parameter",
+      "type": "StrMenu",
+      "page": "Map",
+      "description": "Parameter on the current POP that will be mapped from the Element (the attribute).",
+      "isReadOnly": false,
+      "sequence": "map",
       "menuItems": [
         "period",
         "offset",
         "amp",
         "exp",
         "spread",
-        "gain",
-        "set",
-        "mult",
-        "add"
+        "gain"
       ],
       "menuLabels": [
         "period (Period)",
@@ -555,11 +576,55 @@
         "amp (Amplitude)",
         "exp (Exponent)",
         "spread (Harmonic Spread)",
-        "gain (Harmonic Gain)",
+        "gain (Harmonic Gain)"
+      ]
+    },
+    {
+      "name": "Combine Operation",
+      "parName": "map0combineop",
+      "label": "Combine Operation",
+      "type": "Menu",
+      "page": "Map",
+      "description": "Combine operation for attribute value with parameter value.",
+      "isReadOnly": false,
+      "sequence": "map",
+      "menuItems": [
+        "set",
+        "mult",
+        "add"
+      ],
+      "menuLabels": [
         "Set",
         "Multiply",
         "Add"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -579,13 +644,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Noise_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Noise_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Noise_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

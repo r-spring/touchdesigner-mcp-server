@@ -3,13 +3,14 @@
   "id": "facet_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Facet POP does operations to make points ve shared between multiple primitives, or create new points so that the points are not shared. Unique Points will create new points so that each vertex of each primitive does not shared a point with any other vertex. (exception: on closed line strips the first vertex and the last vertex refer to the same point, by definition) Consolidate Points will potentially reduce the number of points by combining points that are within a specified distance tolerance into one point. Then multiple vertices may refer to each point, i.e. \"share\" a point. Cusp Polygon will look at all edges between polygons, and if the adjacent two faces to an edge are not aligned within a specified angle tolerance, it will make the edge point unique. You may follow the Facet POP with a [[Normal POP]] which computes the point or vertex normals, giving the surfaces a faceted loop or not.",
+  "description": "The Facet POP does operations to make points ve shared between multiple primitives, or create new points so that the points are not shared. Unique Points will create new points so that each vertex of each primitive does not shared a point with any other vertex. (exception: on closed line strips the first vertex and the last vertex refer to the same point, by definition) Consolidate Points will potentially reduce the number of points by combining points that are within a specified distance tolerance into one point. Then multiple vertices may refer to each point, i.e. \"share\" a point. Cusp Polygon will look at all edges between polygons, and if the adjacent two faces to an edge are not aligned within a specified angle tolerance, it will make the edge point unique. You may follow the Facet POP with a Normal POP which computes the point or vertex normals, giving the surfaces a faceted loop or not.",
   "parameters": [
     {
       "name": "Group",
       "parName": "group",
       "label": "Group",
       "type": "StrMenu",
+      "page": "Facet",
       "description": "If there are input groups, specifying a group name in this field will cause this POP to act only upon the group specified.",
       "isReadOnly": false
     },
@@ -18,6 +19,7 @@
       "parName": "operation",
       "label": "Operation",
       "type": "Menu",
+      "page": "Facet",
       "description": "Selects the operation to perform.",
       "isReadOnly": false,
       "menuItems": [
@@ -38,6 +40,7 @@
       "parName": "angle",
       "label": "Angle",
       "type": "",
+      "page": "Facet",
       "description": "The threshold angle between faces above which the shared edge vertices don't share points.",
       "isReadOnly": false
     },
@@ -46,6 +49,7 @@
       "parName": "dist",
       "label": "Distance",
       "type": "Float",
+      "page": "Facet",
       "description": "Sets the maximum distance between points when consolidating points.",
       "isReadOnly": false
     },
@@ -54,6 +58,7 @@
       "parName": "maxtries",
       "label": "Max Tries",
       "type": "Int",
+      "page": "Facet",
       "description": "Max number of iterations when trying to consolidate points, in case the target point has already been consolidated.",
       "isReadOnly": false
     },
@@ -62,6 +67,7 @@
       "parName": "removedegenerate",
       "label": "Remove Degenerate",
       "type": "Toggle",
+      "page": "Facet",
       "description": "Remove primitives where consecutive vertices reference the same point.",
       "isReadOnly": false
     },
@@ -70,6 +76,7 @@
       "parName": "removeunusedpoints",
       "label": "Remove Unused Points",
       "type": "Toggle",
+      "page": "Facet",
       "description": "Removes unused points not referenced by primitives.",
       "isReadOnly": false
     },
@@ -78,6 +85,7 @@
       "parName": "technique",
       "label": "Technique",
       "type": "Menu",
+      "page": "Facet",
       "description": "Points consolidation technique.",
       "isReadOnly": false,
       "menuItems": [
@@ -98,6 +106,7 @@
       "parName": "gridres",
       "label": "Voxels Grid Resolution",
       "type": "Int",
+      "page": "Facet",
       "description": "Defines the voxel grid resolution used when consolidating points via the Spatial Grid Per Voxel method.",
       "isReadOnly": false
     },
@@ -106,6 +115,7 @@
       "parName": "specifybbox",
       "label": "Specify Bounding Box",
       "type": "Toggle",
+      "page": "Facet",
       "description": "Enable specifying a bounding box when consolidating points with the spacial grid per voxel method.",
       "isReadOnly": false
     },
@@ -114,6 +124,7 @@
       "parName": "bbox",
       "label": "Bounding Box",
       "type": "SOP",
+      "page": "Facet",
       "description": "SOP to use as bounding box when specifying a bounding box when consolidating points with the Spatial Grid method.",
       "isReadOnly": false
     },
@@ -122,6 +133,7 @@
       "parName": "computenormals",
       "label": "Compute Point Normals",
       "type": "Toggle",
+      "page": "Facet",
       "description": "Whether to compute point normals as a post operation.",
       "isReadOnly": false
     },
@@ -130,7 +142,35 @@
       "parName": "cpureadback",
       "label": "Copy Topology Info Back to CPU",
       "type": "Toggle",
+      "page": "Facet",
       "description": "Enable copying the point count and topology information held on the GPU to the CPU.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
       "isReadOnly": false
     }
   ],
@@ -151,13 +191,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Facet_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Facet_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Facet_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

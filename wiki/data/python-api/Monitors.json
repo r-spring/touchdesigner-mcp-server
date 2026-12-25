@@ -50,14 +50,25 @@
   "methods": [
     {
       "name": "locate",
-      "signature": "locatelocate(x,y)",
+      "signature": "locate(x,y)",
       "returns": "td.Monitor",
-      "parameters": [],
+      "parameters": [
+        {
+          "name": "x",
+          "type": "Any",
+          "description": ""
+        },
+        {
+          "name": "y",
+          "type": "Any",
+          "description": ""
+        }
+      ],
       "description": "Return the monitor at the specified mouse coordinates, or None."
     },
     {
       "name": "refresh",
-      "signature": "refreshrefresh()",
+      "signature": "refresh()",
       "returns": "None",
       "parameters": [],
       "description": "Causes the application to behave as if a monitor device has changed. Monitors DAT and other sources will be updated. This is typically done automatically by the operating system, but in special cases can be triggered manually with this method."
@@ -65,13 +76,13 @@
   ],
   "url": "https://docs.derivative.ca/Monitors_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Monitors_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the Monitors Class wiki page",
+      "fact": "scraped from the Monitors_Class wiki page",
       "url": "https://docs.derivative.ca/Monitors_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

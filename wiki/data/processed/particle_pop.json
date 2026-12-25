@@ -3,13 +3,14 @@
   "id": "particle_pop",
   "category": "POP",
   "subcategory": "Experimental",
-  "description": "The Particle POP is used for creating and controlling motion of \"particles\" for particle system simulations. A particle is simply a POP point with special attributes that are created by the Particle POP or added/modified manually by the user in a feedback-type loop, making it easy for customization. POPs are able to handle millions+ of points as they fully run on the GPUThe initial position comes from the input P attribute, parameters allow you to define initial states for mass, drag, and the Map page lets you get these states from the input attributes. Particles are created with an initial position (<code>P</code>) and a velocity (<code>PartVel</code>) as well as mass (<code>PartMass</code>). (1) Position comes from the input POP's <code>P</code> attribute, (2) Velocity, mass, etc come from the Particle POP's parameters, (3) the Map page lets you get these initial states from some of the input attributes. Particles can be emitted based on a constant emission rate or can be emitted based on an input attribute. When emitting based on an input attribute, the Particle POP checks the emitting attribute for each input point and emits that many particles at that position every frame (the emission value is converted to an integer). The Map page lets you override some particle parameters by reading per-point values coming from attributes. This includes mass (Initial Mass parameter creating <code>PartMass</code> attribute), Life Expect and Life Variance (<code>PartLifeSpan</code>), Initial Drag and Velocity Damping (<code>PartDrag</code>), and Initial Velocity (<code>PartVel</code>). Any new attributes feed back from the target POP. The particle system is open and highly customizable. It is based on a feedback loop where the output of the Particle POP is sent to standard POP nodes and the [[Force Radial POP]] node that adds force, constrain points, change states to dying/etc, leading to a Null POP at the end of the feedback chain. That Null POP is used by the Particle POP to retrieve the system's state for the next frame (specified by the Target Feedback Loop POP parameter). The Particle POP looks for the attributes <code>PartForce</code> and <code>PartVel</code> to compute the positions for the current frame. The Particle POP is based on the features and behavior of the [[Feedback POP]]. To Initialize, Start, end, pause, speed, pre-roll the particle system, it uses the TouchDesigner \"Initialize / Start\" standard based on the [[Timer CHOP]]. It shares several of the same parameters, and if you attach an [[Info CHOP]] to the Particle POP, you will see the same state channels and timer channels as the Timer CHOP. You can Pre-Roll the simulation some number of seconds when you Initialize, so that when you press Start, the simulation will be already underway and not be adding its first particles. When a particle is born from a point of the input POP, you can transfer attributes to that particle from the input point and rename them, using the Attributes page. You can create new attributes as well with an initial value. topic: These attributes modified every loop cycle thereafter. See examples in POP <code>Examples/</code> and <code>Overview.toe</code> See [https://www.notion.so/touchdesigner/Learning-About-POPs-3f7645a368a043f99cd143e2382b8ab0?source=copy_link#b5c2dbaa61024dd888bc4661f98fef42 Learning about POPs] Pro tip: If you turn off \"Enable Time Integration\" so you can compute velocity and position yourself, the simulation speed parameter still affects birth rate and how long particles stay alive, but it needs to be taken into account by your custom integration to have an effect on the actual speed of the simulation. Built-in damping and drag are also disabled since they're part of the integration and dependent on the time step (<code>PartDrag</code> attribute still gets created though) See also [[Feedback POP]], [[POP]]",
+  "description": "The Particle POP is used for creating and controlling motion of \"particles\" for particle system simulations. A particle is simply a POP point with special attributes that are created by the Particle POP or added/modified manually by the user in a feedback-type loop, making it easy for customization. POPs are able to handle millions+ of points as they fully run on the GPUThe initial position comes from the input P attribute, parameters allow you to define initial states for mass, drag, and the Map page lets you get these states from the input attributes. Particles are created with an initial position (`P`) and a velocity (`PartVel`) as well as mass (`PartMass`). (1) Position comes from the input POP's `P` attribute, (2) Velocity, mass, etc come from the Particle POP's parameters, (3) the Map page lets you get these initial states from some of the input attributes. Particles can be emitted based on a constant emission rate or can be emitted based on an input attribute. When emitting based on an input attribute, the Particle POP checks the emitting attribute for each input point and emits that many particles at that position every frame (the emission value is converted to an integer). Unless a value is set on the Jitter Birth Position parameter, these particles will all spawn from the exact same position. The Map page lets you override some particle parameters by reading per-point values coming from attributes. This includes mass (Initial Mass parameter creating `PartMass` attribute), Life Expect and Life Variance (`PartLifeSpan`), Initial Drag and Velocity Damping (`PartDrag`), and Initial Velocity (`PartVel`). Any new attributes feed back from the target POP. The particle system is open and highly customizable. It is based on a feedback loop where the output of the Particle POP is sent to standard POP nodes and the Force Radial POP node that adds force, constrain points, change states to dying/etc, leading to a Null POP at the end of the feedback chain. That Null POP is used by the Particle POP to retrieve the system's state for the next frame (specified by the Target Feedback Loop POP parameter). The Particle POP looks for the attributes `PartForce` and `PartVel` to compute the positions for the current frame. The Particle POP is based on the features and behavior of the Feedback POP. To Initialize, Start, end, pause, speed, pre-roll the particle system, it uses the TouchDesigner \"Initialize / Start\" standard based on the Timer CHOP. It shares several of the same parameters, and if you attach an Info CHOP to the Particle POP, you will see the same state channels and timer channels as the Timer CHOP. You can Pre-Roll the simulation some number of seconds when you Initialize, so that when you press Start, the simulation will be already underway and not be adding its first particles. When a particle is born from a point of the input POP, you can transfer attributes to that particle from the input point and rename them, using the Attributes page. You can create new attributes as well with an initial value. topic: These attributes modified every loop cycle thereafter. Particle rotation: When particles are rendered or instanced with 3D geometry per-point, their rotation can be controlled with rotation attributes - matrices, quaternions or euler angles. See POP Rotations. See examples in POP `Examples/` and `Overview.toe` See Learning About POPs. Pro tip: If you turn off \"Enable Time Integration\" so you can compute velocity and position yourself, the simulation speed parameter still affects birth rate and how long particles stay alive, but it needs to be taken into account by your custom integration to have an effect on the actual speed of the simulation. Built-in damping and drag are also disabled since they're part of the integration and dependent on the time step (`PartDrag` attribute still gets created though) See also Feedback POP, POP, POP Rotations",
   "parameters": [
     {
       "name": "Target Feedback Loop POP",
       "parName": "targetpop",
       "label": "Target Feedback Loop POP",
       "type": "POP",
+      "page": "Particles",
       "description": "A reference to a POP node downstream in the network. This reference will cause a feedback loop and re-injects the particles next frame",
       "isReadOnly": false
     },
@@ -18,6 +19,7 @@
       "parName": "createpointprim",
       "label": "Create Point Primitives",
       "type": "Toggle",
+      "page": "Particles",
       "description": "Enable creating point primitives",
       "isReadOnly": false
     },
@@ -26,6 +28,7 @@
       "parName": "pointidreuse",
       "label": "Point Id Reuse",
       "type": "Menu",
+      "page": "Particles",
       "description": "Point Id recycling mode.",
       "isReadOnly": false,
       "menuItems": [
@@ -44,6 +47,7 @@
       "parName": "maxparticles",
       "label": "Maximum Particles",
       "type": "Int",
+      "page": "Particles",
       "description": "Sets the maximum number of particles.",
       "isReadOnly": false
     },
@@ -52,6 +56,7 @@
       "parName": "emissionmode",
       "label": "Emission from",
       "type": "Menu",
+      "page": "Particles",
       "description": "Determines how particles are emitted",
       "isReadOnly": false,
       "menuItems": [
@@ -68,15 +73,12 @@
       "parName": "birthrate",
       "label": "Birth Rate",
       "type": "Float",
-      "description": "Number of particles born each unit of time",
+      "page": "Particles",
+      "description": "Specifies a constant number of particles emitted per unit of time when Emission from is set to Birth Rate.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "birthrate",
         "birthrateunit"
-      ],
-      "menuLabels": [
-        "Birth Rate",
-        "Birth Rate Unit"
       ]
     },
     {
@@ -84,7 +86,8 @@
       "parName": "birthattr",
       "label": "Input Birth Attribute",
       "type": "StrMenu",
-      "description": "Input attribute to specify birth rate.",
+      "page": "Particles",
+      "description": "Specifies the attribute used to determine the number of particles emitted per input point each frame when Emission from is set to Birth Attribute. Unless a value is set on the Jitter Birth Position parameter, these particles will all spawn from the exact same position.",
       "isReadOnly": false
     },
     {
@@ -92,6 +95,7 @@
       "parName": "rndinputpts",
       "label": "Randomize Input Points",
       "type": "Toggle",
+      "page": "Particles",
       "description": "Enable source points shuffling.",
       "isReadOnly": false
     },
@@ -100,15 +104,12 @@
       "parName": "life",
       "label": "Life Expect",
       "type": "Float",
+      "page": "Particles",
       "description": "Life Expectancy average time.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "life",
         "lifeunit"
-      ],
-      "menuLabels": [
-        "Life Expect",
-        "Life Expect Unit"
       ]
     },
     {
@@ -116,6 +117,7 @@
       "parName": "lifevariance",
       "label": "Life Variance (Fraction)",
       "type": "Float",
+      "page": "Particles",
       "description": "Life Expectancy variation as fraction of life expectancy. Particle lifetime distribution is repeating over time. Animate the Random Seed parameter to avoid this.",
       "isReadOnly": false
     },
@@ -124,6 +126,7 @@
       "parName": "randomseed",
       "label": "Random Seed",
       "type": "Float",
+      "page": "Particles",
       "description": "Life variance and source position random seed.",
       "isReadOnly": false
     },
@@ -132,6 +135,7 @@
       "parName": "timeintegration",
       "label": "Enable Time Integration",
       "type": "Toggle",
+      "page": "Particles",
       "description": "Determines whether particles update their positions and velocities over time.",
       "isReadOnly": false
     },
@@ -140,6 +144,7 @@
       "parName": "jitterbirthtime",
       "label": "Jitter Births During Frame",
       "type": "Toggle",
+      "page": "Particles",
       "description": "Randomizes the exact spawn time of particles within each frame.",
       "isReadOnly": false
     },
@@ -148,6 +153,7 @@
       "parName": "jitterbirthpos",
       "label": "Jitter Birth Position",
       "type": "Float",
+      "page": "Particles",
       "description": "Randomly displaces particle birth positions within a defined radius around the source.",
       "isReadOnly": false
     },
@@ -156,17 +162,13 @@
       "parName": "initvelocity",
       "label": "Initial Velocity",
       "type": "XYZW",
+      "page": "Particles",
       "description": "Determines the particle's initial velocity in Units per second.",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "initvelocityx",
         "initvelocityy",
         "initvelocityz"
-      ],
-      "menuLabels": [
-        "Initial Velocity",
-        "Initial Velocity",
-        "Initial Velocity"
       ]
     },
     {
@@ -174,6 +176,7 @@
       "parName": "initmass",
       "label": "Initial Mass",
       "type": "Float",
+      "page": "Particles",
       "description": "Determines the particle's mass.",
       "isReadOnly": false
     },
@@ -182,6 +185,7 @@
       "parName": "initdrag",
       "label": "Initial Drag",
       "type": "Float",
+      "page": "Particles",
       "description": "Determines the drag factor applied to the particle causing it to decelerate.",
       "isReadOnly": false
     },
@@ -190,6 +194,7 @@
       "parName": "damping",
       "label": "Velocity Damping",
       "type": "Float",
+      "page": "Particles",
       "description": "Sets a multiplicative coefficient applied each frame to the particle's velocity to reduce its speed over time. It scales velocity down each frame exponentially.",
       "isReadOnly": false
     },
@@ -198,6 +203,7 @@
       "parName": "initializepulse",
       "label": "Initialize",
       "type": "Pulse",
+      "page": "Particles",
       "description": "Initializes the POP from its input and parameters, it indicates it’s ready by turning on the ready channel in an attached Info CHOP, awaiting a Start pulse.",
       "isReadOnly": false
     },
@@ -206,6 +212,7 @@
       "parName": "startpulse",
       "label": "Start",
       "type": "Pulse",
+      "page": "Particles",
       "description": "Start the particle simulation.",
       "isReadOnly": false
     },
@@ -214,6 +221,7 @@
       "parName": "play",
       "label": "Play",
       "type": "Toggle",
+      "page": "Particles",
       "description": "Pause or play the feedback loop.",
       "isReadOnly": false,
       "menuItems": [
@@ -230,6 +238,7 @@
       "parName": "speed",
       "label": "Speed",
       "type": "Float",
+      "page": "Particles",
       "description": "Simulation speed.",
       "isReadOnly": false
     },
@@ -238,15 +247,12 @@
       "parName": "preroll",
       "label": "Pre-Roll",
       "type": "Float",
+      "page": "Particles",
       "description": "Run the loop for this time before it is ready during initialization..",
       "isReadOnly": false,
-      "menuItems": [
+      "components": [
         "preroll",
         "prerollunit"
-      ],
-      "menuLabels": [
-        "Pre-Roll",
-        "Pre-Roll Unit"
       ]
     },
     {
@@ -254,6 +260,7 @@
       "parName": "donepulse",
       "label": "Go to Done",
       "type": "Pulse",
+      "page": "Particles",
       "description": "Will immediately go to the done state.",
       "isReadOnly": false
     },
@@ -262,6 +269,7 @@
       "parName": "attrs",
       "label": "Input Attributes",
       "type": "StrMenu",
+      "page": "Attributes",
       "description": "Input attributes to copy to new particles.",
       "isReadOnly": false,
       "menuItems": [
@@ -276,6 +284,7 @@
       "parName": "renameto",
       "label": "Rename to",
       "type": "Str",
+      "page": "Attributes",
       "description": "Change the input attributes to a new name.",
       "isReadOnly": false
     },
@@ -284,6 +293,7 @@
       "parName": "usedeathattr",
       "label": "Use Death Attribute",
       "type": "Toggle",
+      "page": "Attributes",
       "description": "Enable using the Death Attribute to force-kill particles.",
       "isReadOnly": false
     },
@@ -292,27 +302,60 @@
       "parName": "attr",
       "label": "New Attribute",
       "type": "Sequence",
+      "page": "Attributes",
       "description": "Name of sequential block to create new attributes.",
+      "isReadOnly": false
+    },
+    {
+      "name": "New Attribute Name",
+      "parName": "attr0name",
+      "label": "New Attribute Name",
+      "type": "Menu",
+      "page": "Attributes",
+      "description": "Choose to create a predefined attribute or a custom attribute.",
       "isReadOnly": false,
+      "sequence": "attr",
       "menuItems": [
         "attr0name",
-        "attr0customname",
+        "attr0customname"
+      ],
+      "menuLabels": [
+        "New Attribute Name",
+        "Custom Name"
+      ]
+    },
+    {
+      "name": "Attribute Type",
+      "parName": "attr0type",
+      "label": "Attribute Type",
+      "type": "Menu",
+      "page": "Attributes",
+      "description": "Determines the type.",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "menuItems": [
         "attr0type",
-        "attr0numcomps",
+        "attr0numcomps"
+      ],
+      "menuLabels": [
+        "Attribute Type",
+        "Components"
+      ]
+    },
+    {
+      "name": "Default Value",
+      "parName": "attr0value",
+      "label": "Default Value",
+      "type": "Float",
+      "page": "Attributes",
+      "description": "Default values of the attribute components.",
+      "isReadOnly": false,
+      "sequence": "attr",
+      "components": [
         "attr0value0",
         "attr0value1",
         "attr0value2",
         "attr0value3"
-      ],
-      "menuLabels": [
-        "New Attribute Name",
-        "Custom Name",
-        "Attribute Type",
-        "Components",
-        "Default Value",
-        "Default Value",
-        "Default Value",
-        "Default Value"
       ]
     },
     {
@@ -320,8 +363,39 @@
       "parName": "map",
       "label": "Mapping",
       "type": "Sequence",
+      "page": "Map",
       "description": "Start of Sequential Parameter Blocks for attribute-to-parameter mapping.",
+      "isReadOnly": false
+    },
+    {
+      "name": "OP",
+      "parName": "map0op",
+      "label": "OP",
+      "type": "POP",
+      "page": "Map",
+      "description": "Source OP for parameter mapping. The default of _in0 means the input POP.",
       "isReadOnly": false,
+      "sequence": "map"
+    },
+    {
+      "name": "Element",
+      "parName": "map0element",
+      "label": "Element",
+      "type": "StrMenu",
+      "page": "Map",
+      "description": "The attribute (or component of an attribute) that will be mapped to a parameter per-point.",
+      "isReadOnly": false,
+      "sequence": "map"
+    },
+    {
+      "name": "Parameter",
+      "parName": "map0parm",
+      "label": "Parameter",
+      "type": "StrMenu",
+      "page": "Map",
+      "description": "Parameter on the current POP that will be mapped from the Element (the attribute).",
+      "isReadOnly": false,
+      "sequence": "map",
       "menuItems": [
         "life",
         "lifevariance",
@@ -331,10 +405,7 @@
         "initvelocityy",
         "initvelocityz",
         "initmass",
-        "initdrag",
-        "set",
-        "mult",
-        "add"
+        "initdrag"
       ],
       "menuLabels": [
         "life (Life Expect)",
@@ -345,11 +416,55 @@
         "initvelocityy",
         "initvelocityz",
         "initmass (Initial Mass)",
-        "initdrag (Initial Drag)",
+        "initdrag (Initial Drag)"
+      ]
+    },
+    {
+      "name": "Combine Operation",
+      "parName": "map0combineop",
+      "label": "Combine Operation",
+      "type": "Menu",
+      "page": "Map",
+      "description": "Combine operation for attribute value with parameter value.",
+      "isReadOnly": false,
+      "sequence": "map",
+      "menuItems": [
+        "set",
+        "mult",
+        "add"
+      ],
+      "menuLabels": [
         "Set",
         "Multiply",
         "Add"
       ]
+    },
+    {
+      "name": "Bypass",
+      "parName": "bypass",
+      "label": "Bypass",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Pass through the first input to the output unchanged.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Free Extra GPU Memory",
+      "parName": "freeextragpumem",
+      "label": "Free Extra GPU Memory",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "Free memory that has accumulated when output memory has grown and shrunk.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Delete Input Attributes",
+      "parName": "delinputattrs",
+      "label": "Delete Input Attributes",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Only output which attributes you specify in this POP - helps isolate attributes into a separate branch.",
+      "isReadOnly": false
     }
   ],
   "experimental": true,
@@ -369,13 +484,13 @@
   "codeExamples": [],
   "paramsVerified": true,
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Particle_POP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
       "fact": "parameters and description scraped from the live Particle_POP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=Particle_POP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

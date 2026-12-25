@@ -5,14 +5,15 @@
   "category": "TOP",
   "subcategory": "",
   "url": "https://docs.derivative.ca/ST2110_In_TOP",
-  "description": "Support for [[Blackmagic_Design|Blackmagic IP range]], [https://www.aja.com/products/kona-ip25 AJA IP25] and Deltacast DELTA-ip-ST2110 devices. See also [[ST2110 Out TOP]], [[ST2110 Device CHOP]].",
+  "description": "Support for Blackmagic IP range and AJA IP25. Note: Support for Deltacast IP devices will be removed in future builds. This operator allows you to read a Timecode from its input using an `OP.timecode` expression. See also ST2110 Out TOP, ST2110 Device CHOP.",
   "parameters": [
     {
       "name": "Active",
       "parName": "active",
       "label": "Active",
       "type": "Toggle",
-      "description": "Controls if this input has it's connection open and is capturing data.",
+      "page": "ST2110 In",
+      "description": "Controls if this input has its connection open and is capturing data.",
       "isReadOnly": false
     },
     {
@@ -20,7 +21,8 @@
       "parName": "st2110devicechop",
       "label": "ST2110 Device CHOP",
       "type": "CHOP",
-      "description": "Since a NIC has one set of settings such as DHCP/IP settings, that is controlled for each device using the [[ST2110 Device CHOP]]. This node will use that device to discover available input channels, and use the settings configured in that node for it's operation.",
+      "page": "ST2110 In",
+      "description": "Since a NIC has one set of settings such as DHCP/IP settings, that is controlled for each device using the ST2110 Device CHOP. This node will use that device to discover available input channels, and use the settings configured in that node for it's operation.",
       "isReadOnly": false
     },
     {
@@ -28,7 +30,8 @@
       "parName": "device",
       "label": "Device",
       "type": "Menu",
-      "description": "Will be populated when the [[ST2110 Device CHOP]] is active and configured properly. Select which input channel on the device to use.",
+      "page": "ST2110 In",
+      "description": "Will be populated when the ST2110 Device CHOP is active and configured properly. Select which input channel on the device to use.",
       "isReadOnly": false
     },
     {
@@ -36,6 +39,7 @@
       "parName": "setupmode",
       "label": "Setup Mode",
       "type": "Menu",
+      "page": "ST2110 In",
       "description": "Controls how this node configures it's input streams.",
       "isReadOnly": false,
       "menuItems": [
@@ -52,6 +56,7 @@
       "parName": "videosdp",
       "label": "Video SDP",
       "type": "Str",
+      "page": "ST2110 In",
       "description": "The SDP string for the video essence.",
       "isReadOnly": false
     },
@@ -60,6 +65,7 @@
       "parName": "audiosdp",
       "label": "Audio SDP",
       "type": "Str",
+      "page": "ST2110 In",
       "description": "The SDP string for the audio essence.",
       "isReadOnly": false
     },
@@ -68,6 +74,7 @@
       "parName": "ancillarysdp",
       "label": "Ancillary SDP",
       "type": "Str",
+      "page": "ST2110 In",
       "description": "The SDP string for the ancillary essence.",
       "isReadOnly": false
     },
@@ -76,6 +83,7 @@
       "parName": "setsourceipfromsdp",
       "label": "Set Source IP from SDP",
       "type": "Toggle",
+      "page": "ST2110 In",
       "description": "On devices that support it, this causes the Source IP to also be assigned to the device's configuration, based on what is in the SDP.",
       "isReadOnly": false
     },
@@ -84,6 +92,7 @@
       "parName": "mainstreamidentifier",
       "label": "Main Stream Identifier",
       "type": "Str",
+      "page": "ST2110 In",
       "description": "Default's to 'primary' when blank, controls the name of identifier to select the section of the SDP to use, for the main stream.",
       "isReadOnly": false
     },
@@ -92,6 +101,7 @@
       "parName": "spsstreamidentifier",
       "label": "SPS Stream Identifier",
       "type": "Str",
+      "page": "ST2110 In",
       "description": "Default's to 'secondary' when blank, controls the name of identifier to select the section of the SDP to use, for the SPS stream.",
       "isReadOnly": false
     },
@@ -100,6 +110,7 @@
       "parName": "deinterlace",
       "label": "Deinterlace",
       "type": "Menu",
+      "page": "ST2110 In",
       "description": "Controls how the content is deinterlaced, if desired.",
       "isReadOnly": false,
       "menuItems": [
@@ -120,6 +131,7 @@
       "parName": "precedence",
       "label": "Field Precedence",
       "type": "Menu",
+      "page": "ST2110 In",
       "description": "When using 'Bob (Split)' deinterlacing, controls which field is used as the first frame of the two fields.",
       "isReadOnly": false,
       "menuItems": [
@@ -136,6 +148,7 @@
       "parName": "inputpixelformat",
       "label": "Input Pixel Format",
       "type": "Menu",
+      "page": "ST2110 In",
       "description": "Controls the bit depth to convert the input signal into when uploading the data to the GPU.",
       "isReadOnly": false,
       "menuItems": [
@@ -148,10 +161,75 @@
       ]
     },
     {
+      "name": "Input Color Space",
+      "parName": "inputcolorspace",
+      "label": "Input Color Space",
+      "type": "Menu",
+      "page": "ST2110 In",
+      "description": "Controls what color space the input data will be treated as. It will be converted to the Working Color Space when uploaded to the GPU.",
+      "isReadOnly": false,
+      "menuItems": [
+        "automatic",
+        "srgb",
+        "srgblinear",
+        "rec601ntsc",
+        "rec709",
+        "rec2020",
+        "rec2020st2084pq",
+        "rec2020hlg",
+        "dcip3",
+        "dcip3d60",
+        "displayp3d65",
+        "displayp3d65linear",
+        "aces2065-1",
+        "acescg",
+        "acesproxy",
+        "passthrough"
+      ],
+      "menuLabels": [
+        "Automatic",
+        "sRGB",
+        "sRGB - Linear",
+        "Rec.601 (NTSC)",
+        "Rec.709",
+        "Rec.2020",
+        "Rec.2020 ST2084PQ",
+        "Rec.2020 HLG",
+        "DCI-P3",
+        "DCI-P3 (D60)",
+        "Display-P3 (D65)",
+        "Display-P3 (D65) - Linear",
+        "ACES2065-1",
+        "ACEScg",
+        "ACESproxy",
+        "Passthrough"
+      ]
+    },
+    {
+      "name": "Input Reference White",
+      "parName": "inputreferencewhite",
+      "label": "Input Reference White",
+      "type": "Menu",
+      "page": "ST2110 In",
+      "description": "When converting the input color values to the Working Color Space, this controls how they should be treated with respect to Reference White. If the Working Color Space is the same Reference White, then no adjustment is done. If they are different, then the Reference White level (brightness) of the colors will be adjusted to the range expected by the Working Color Space. For example if the project is set to have a SDR Reference White of 120 nits, and the HDR Reference White is 80 nits, then a color of (1, 1, 1), which is 120 nits in the SDR color space, will be converted to be (1.5, 1.5, 1.5), which is 120 nits still in the HDR Working Color Space.",
+      "isReadOnly": false,
+      "menuItems": [
+        "default",
+        "sdr",
+        "hdr"
+      ],
+      "menuLabels": [
+        "Default For Color Space",
+        "Standard (SDR)",
+        "High (HDR)"
+      ]
+    },
+    {
       "name": "Transfer Mode",
       "parName": "transfermode",
       "label": "Transfer Mode",
       "type": "Menu",
+      "page": "ST2110 In",
       "description": "Controls the strategy used to upload images to the GPU.",
       "isReadOnly": false,
       "menuItems": [
@@ -170,8 +248,262 @@
       "parName": "resetstats",
       "label": "Reset Stats",
       "type": "Pulse",
-      "description": "Reset the stats given from the [[Info CHOP]].",
+      "page": "ST2110 In",
+      "description": "Reset the stats given from the Info CHOP.",
       "isReadOnly": false
+    },
+    {
+      "name": "Output Resolution",
+      "parName": "outputresolution",
+      "label": "Output Resolution",
+      "type": "Menu",
+      "page": "Common",
+      "description": "quickly change the resolution of the TOP's data.",
+      "isReadOnly": false,
+      "menuItems": [
+        "useinput",
+        "eighth",
+        "quarter",
+        "half",
+        "2x",
+        "4x",
+        "8x",
+        "fit",
+        "limit",
+        "custom"
+      ],
+      "menuLabels": [
+        "Use Input",
+        "Eighth",
+        "Quarter",
+        "Half",
+        "2X",
+        "4X",
+        "8X",
+        "Fit Resolution",
+        "Limit Resolution",
+        "Custom Resolution"
+      ]
+    },
+    {
+      "name": "Resolution",
+      "parName": "resolution",
+      "label": "Resolution",
+      "type": "Int",
+      "page": "Common",
+      "description": "Enabled only when the Resolution parameter is set to Custom Resolution. Some Generators like Constant and Ramp do not use inputs and only use this field to determine their size. The drop down menu on the right provides some commonly used resolutions.",
+      "isReadOnly": false,
+      "components": [
+        "resolutionw",
+        "resolutionh"
+      ]
+    },
+    {
+      "name": "Resolution Menu",
+      "parName": "resmenu",
+      "label": "Resolution Menu",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "A drop-down menu with some commonly used resolutions.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Use Global Res Multiplier",
+      "parName": "resmult",
+      "label": "Use Global Res Multiplier",
+      "type": "Toggle",
+      "page": "Common",
+      "description": "Uses the Global Resolution Multiplier found in Edit&gt;Preferences&gt;TOPs. This multiplies all the TOPs resolutions by the set amount. This is handy when working on computers with different hardware specifications. If a project is designed on a desktop workstation with lots of graphics memory, a user on a laptop with only 64MB VRAM can set the Global Resolution Multiplier to a value of half or quarter so it runs at an acceptable speed. By checking this checkbox on, this TOP is affected by the global multiplier.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Output Aspect",
+      "parName": "outputaspect",
+      "label": "Output Aspect",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Sets the image aspect ratio allowing any textures to be viewed in any size. Watch for unexpected results when compositing TOPs with different aspect ratios. (You can define images with non-square pixels using xres, yres, aspectx, aspecty where xres/yres != aspectx/aspecty.)",
+      "isReadOnly": false,
+      "menuItems": [
+        "useinput",
+        "resolution",
+        "custom"
+      ],
+      "menuLabels": [
+        "Use Input",
+        "Resolution",
+        "Custom Aspect"
+      ]
+    },
+    {
+      "name": "Aspect",
+      "parName": "aspect",
+      "label": "Aspect",
+      "type": "Float",
+      "page": "Common",
+      "description": "Use when Output Aspect parameter is set to Custom Aspect.",
+      "isReadOnly": false,
+      "components": [
+        "aspect1",
+        "aspect2"
+      ]
+    },
+    {
+      "name": "Aspect Menu",
+      "parName": "armenu",
+      "label": "Aspect Menu",
+      "type": "Pulse",
+      "page": "Common",
+      "description": "A drop-down menu with some commonly used aspect ratios.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Input Smoothness",
+      "parName": "inputfiltertype",
+      "label": "Input Smoothness",
+      "type": "Menu",
+      "page": "Common",
+      "description": "This controls pixel filtering on the input image of the TOP.",
+      "isReadOnly": false,
+      "menuItems": [
+        "nearest",
+        "linear",
+        "mipmap"
+      ],
+      "menuLabels": [
+        "Nearest Pixel",
+        "Interpolate Pixels",
+        "Mipmap Pixels"
+      ]
+    },
+    {
+      "name": "Fill Viewer",
+      "parName": "fillmode",
+      "label": "Fill Viewer",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Determine how the TOP image is displayed in the viewer. NOTE:To get an understanding of how TOPs work with images, you will want to set this to Native Resolution as you lay down TOPs when starting out. This will let you see what is actually happening without any automatic viewer resizing.",
+      "isReadOnly": false,
+      "menuItems": [
+        "useinput",
+        "fill",
+        "width",
+        "height",
+        "best",
+        "outside",
+        "nativeres"
+      ],
+      "menuLabels": [
+        "Use Input",
+        "Fill",
+        "Fit Horizontal",
+        "Fit Vertical",
+        "Fit Best",
+        "Fit Outside",
+        "Native Resolution"
+      ]
+    },
+    {
+      "name": "Viewer Smoothness",
+      "parName": "filtertype",
+      "label": "Viewer Smoothness",
+      "type": "Menu",
+      "page": "Common",
+      "description": "This controls pixel filtering in the viewers.",
+      "isReadOnly": false,
+      "menuItems": [
+        "nearest",
+        "linear",
+        "mipmap"
+      ],
+      "menuLabels": [
+        "Nearest Pixel",
+        "Interpolate Pixels",
+        "Mipmap Pixels"
+      ]
+    },
+    {
+      "name": "Passes",
+      "parName": "npasses",
+      "label": "Passes",
+      "type": "Int",
+      "page": "Common",
+      "description": "Duplicates the operation of the TOP the specified number of times. For every pass after the first it takes the result of the previous pass and replaces the node's first input with the result of the previous pass. One exception to this is the GLSL TOP when using compute shaders, where the input will continue to be the connected TOP's image.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Channel Mask",
+      "parName": "chanmask",
+      "label": "Channel Mask",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Allows you to choose which channels (R, G, B, or A) the TOP will operate on. All channels are selected by default.",
+      "isReadOnly": false
+    },
+    {
+      "name": "Pixel Format",
+      "parName": "format",
+      "label": "Pixel Format",
+      "type": "Menu",
+      "page": "Common",
+      "description": "Format used to store data for each channel in the image (ie. R, G, B, and A). Refer to Pixel Formats for more information.",
+      "isReadOnly": false,
+      "menuItems": [
+        "useinput",
+        "rgba8fixed",
+        "srgba8fixed",
+        "rgba16float",
+        "rgba32float",
+        "rgb10a2fixed",
+        "rgba16fixed",
+        "rgba11float",
+        "rgb16float",
+        "rgb32float",
+        "mono8fixed",
+        "mono16fixed",
+        "mono16float",
+        "mono32float",
+        "rg8fixed",
+        "rg16fixed",
+        "rg16float",
+        "rg32float",
+        "a8fixed",
+        "a16fixed",
+        "a16float",
+        "a32float",
+        "monoalpha8fixed",
+        "monoalpha16fixed",
+        "monoalpha16float",
+        "monoalpha32float"
+      ],
+      "menuLabels": [
+        "Use Input",
+        "8-bit fixed (RGBA)",
+        "sRGB 8-bit fixed (RGBA)",
+        "16-bit float (RGBA)",
+        "32-bit float (RGBA)",
+        "10-bit RGB, 2-bit Alpha, fixed (RGBA)",
+        "16-bit fixed (RGBA)",
+        "11-bit float (RGB), Positive Values Only",
+        "16-bit float (RGB)",
+        "32-bit float (RGB)",
+        "8-bit fixed (Mono)",
+        "16-bit fixed (Mono)",
+        "16-bit float (Mono)",
+        "32-bit float (Mono)",
+        "8-bit fixed (RG)",
+        "16-bit fixed (RG)",
+        "16-bit float (RG)",
+        "32-bit float (RG)",
+        "8-bit fixed (A)",
+        "16-bit fixed (A)",
+        "16-bit float (A)",
+        "32-bit float (A)",
+        "8-bit fixed (Mono+Alpha)",
+        "16-bit fixed (Mono+Alpha)",
+        "16-bit float (Mono+Alpha)",
+        "32-bit float (Mono+Alpha)"
+      ]
     }
   ],
   "paramsVerified": true,
@@ -187,13 +519,13 @@
   "pythonExamples": [],
   "codeExamples": [],
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=ST2110_In_TOP&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the live ST2110_In_TOP wiki page",
+      "fact": "parameters and description scraped from the live ST2110_In_TOP wiki page ({{Parameter}}/{{ParameterItem}} templates)",
       "url": "https://docs.derivative.ca/api.php?action=parse&page=ST2110_In_TOP&prop=wikitext",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

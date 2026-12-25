@@ -14,35 +14,50 @@
   "methods": [
     {
       "name": "len",
-      "signature": "lenlen(Points)",
+      "signature": "len(Points)",
       "returns": "int",
-      "parameters": [],
-      "description": "Returns the total number of points."
+      "parameters": [
+        {
+          "name": "Points",
+          "type": "Any",
+          "description": ""
+        }
+      ],
+      "description": "Returns the total number of points.",
+      "examples": [
+        "a = len(op('box1').points)"
+      ]
     },
     {
       "name": "[]",
       "signature": "[index]",
       "returns": "td.Point",
       "parameters": [],
-      "description": "Get a specific point given an integer index."
+      "description": "Get a specific point given an integer index.",
+      "examples": [
+        "n = op('box1').points[0]"
+      ]
     },
     {
       "name": "Iterator",
-      "signature": "IteratorIterator",
+      "signature": "Iterator",
       "returns": "td.Point",
       "parameters": [],
-      "description": "Iterate over each point."
+      "description": "Iterate over each point.",
+      "examples": [
+        "for m in op('box1').points:\n\t# do something with m, which is a Point"
+      ]
     }
   ],
   "url": "https://docs.derivative.ca/Points_Class",
   "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Points_Class&prop=wikitext",
-  "lastUpdated": "2026-06-25T00:00:00.000Z",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
   "processingVersion": "3.0.0",
   "_provenance": [
     {
-      "fact": "scraped from the Points Class wiki page",
+      "fact": "scraped from the Points_Class wiki page",
       "url": "https://docs.derivative.ca/Points_Class",
-      "fetchedAt": "2026-06-25T00:00:00.000Z"
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

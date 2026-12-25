@@ -1,391 +1,578 @@
 {
   "className": "Matrix",
   "displayName": "Matrix Class",
-  "description": "The matrix class holds a single 4x4 matrix for use in transformations. The matrix's data layout is in column-major format, which is to say that the matrix is multiplied from the left of vectors and positions. The translation values are stored in the last column of the matrix.\nA matrix is created with this line, and will always be initialized to the identity matrix.",
   "category": "General",
-  "fileName": "Matrix_Class.htm",
-  "members": [],
-  "methods": [
+  "description": "The matrix class holds a single 4x4 matrix for use in transformations. The matrix's data layout is in column-vector format, which is to say that the matrix is multiplied from the left of vectors and positions. `M * p`, `M * v`. The translation values are stored in the last column of the matrix. Note: tdu.Matrix and TDU.Matrix can be used interchangeably. In general, TDU.Matrix is used to represent the class, while tdu.Matrix is used for the instantiator function. A matrix is created with this line, and will always be initialized to the identity matrix. You can also initialize a matrix with starting values, including another matrix or an initial set of values. When specifiying start values, valid arguments include a list of 16 values or 4 lists of 4 values (among other formats, see the instantiators below). The entries are specified column-by-column. For example, the following lines of code will all produce the shown matrix Other valid instantiator arguments include a quaternion as a list of 4 values or transformation/projection matrices from Object COMP and Camera COMP using various methods such as `transform()`, `pretransform()`, or `projection()`.",
+  "members": [
     {
-      "name": "Matrix",
-      "parameters": [],
-      "returns": "tdu.Matrix :",
-      "signature": "Matrix()"
+      "name": "vals",
+      "returnType": "float",
+      "readOnly": false,
+      "description": "Get or set the set of Matrix values."
     },
     {
+      "name": "rows",
+      "returnType": "list[list]",
+      "readOnly": true,
+      "description": "The list of Matrix rows, each a list of values."
+    },
+    {
+      "name": "cols",
+      "returnType": "list[list]",
+      "readOnly": true,
+      "description": "The list of Matrix columns, each a list of values."
+    }
+  ],
+  "methods": [
+    {
       "name": "transpose",
+      "signature": "transpose()",
+      "returns": "None",
       "parameters": [],
-      "returns": "None :",
-      "signature": "transpose()"
+      "description": "Transpose the values in the matrix.",
+      "examples": [
+        "m.transpose() # m now contains the transpose of the matrix"
+      ]
     },
     {
       "name": "getTranspose",
+      "signature": "getTranspose()",
+      "returns": "None",
       "parameters": [],
-      "returns": "None :",
-      "signature": "getTranspose()"
+      "description": "Returns the transpose of the matrix, leaving the matrix itself unchanged.",
+      "examples": [
+        "m2 = m.getTranspose()"
+      ]
     },
     {
       "name": "invert",
+      "signature": "invert()",
+      "returns": "None",
       "parameters": [],
-      "returns": "None :",
-      "signature": "invert()"
+      "description": "Inverts the values in the matrix.",
+      "examples": [
+        "m.invert() # m now contains the inverse of the matrix"
+      ]
     },
     {
       "name": "getInverse",
+      "signature": "getInverse()",
+      "returns": "TDU.Matrix",
       "parameters": [],
-      "returns": "tdu.Matrix :",
-      "signature": "getInverse()"
+      "description": "Returns the inverse of the matrix, leaving the matrix itself unchanged.",
+      "examples": [
+        "m2 = m.getInverse()"
+      ]
     },
     {
       "name": "determinant",
+      "signature": "determinant()",
+      "returns": "float",
       "parameters": [],
-      "returns": "float :",
-      "signature": "determinant()"
+      "description": "Returns the determinant of the matrix.",
+      "examples": [
+        "l = m.determinant()"
+      ]
     },
     {
       "name": "mapUnitSquareToQuad",
+      "signature": "mapUnitSquareToQuad(blX, blY, brX, brY, tlX, tlY, trX, trY)",
+      "returns": "None",
       "parameters": [
         {
           "name": "blX",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "blY",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "brX",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "brY",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "tlX",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "tlY",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "trX",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "trY",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "None :",
-      "signature": "mapUnitSquareToQuad(blX, blY, brX, brY, tlX, tlY, trX, trY)"
+      "description": "Set the matrix to be a projection matrix that maps coordinates from to a unit square (0,0) -> (1,1) space to a space defined by an arbitrary quadrilateral (blX, blY) -> (trX, trY). The 4 corners of the quadrilateral are given ('bl' means bottom left, 'tr' means top right etc.)."
     },
     {
       "name": "mapQuadToUnitSquare",
+      "signature": "mapQuadToUnitSquare(blX, blY, brX, brY, tlX, tlY, trX, trY)",
+      "returns": "None",
       "parameters": [
         {
           "name": "blX",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "blY",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "brX",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "brY",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "tlX",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "tlY",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "trX",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "trY",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "None :",
-      "signature": "mapQuadToUnitSquare(blX, blY, brX, brY, tlX, tlY, trX, trY)"
+      "description": "Is the inverse of mapUnitSquareToQuad(). Mapping coordinates in an arbitrary quadrilateral into a space defined by the unit square."
     },
     {
       "name": "fillTable",
+      "signature": "fillTable(tableDAT)",
+      "returns": "None",
       "parameters": [
         {
           "name": "tableDAT",
-          "type": "Any"
+          "type": "Any",
+          "description": "The table to be filled."
         }
       ],
-      "returns": "None :",
-      "signature": "fillTable(tableDAT)"
+      "description": "Fill in the contents of a table from the matrix which the method is called upon."
     },
     {
       "name": "numpyArray",
+      "signature": "numpyArray()",
+      "returns": "numpy.ndarray",
       "parameters": [],
-      "returns": "numpy.array :",
-      "signature": "numpyArray()"
+      "description": "Returns this matrix as a 4x4 NumPy array. Note that the returned matrix follows a row-vector convention, so the translation will be in the last row. This matches the PyTorch3D standard, but many other libraries use column-vectors, so you may need to transpose the matrix."
     },
     {
       "name": "identity",
+      "signature": "identity()",
+      "returns": "None",
       "parameters": [],
-      "returns": "None :",
-      "signature": "identity()"
+      "description": "Replaces the values in the matrix with the identity matrix.",
+      "examples": [
+        "m.identity() # now contains the identity matrix"
+      ]
     },
     {
       "name": "copy",
+      "signature": "copy()",
+      "returns": "TDU.Matrix",
       "parameters": [],
-      "returns": "tdu.Matrix :",
-      "signature": "copy()"
+      "description": "Returns a new matrix that is a copy of the matrix.",
+      "examples": [
+        "newM = m.copy() # newM will have the same values as m, m is unchanged"
+      ]
     },
     {
       "name": "translate",
+      "signature": "translate(tx, ty, tz, fromRight=False)",
+      "returns": "None",
       "parameters": [
         {
           "name": "tx",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "ty",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "tz",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "fromRight=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If True, the translation matrix will be multiplied from the right instead of the left."
         }
       ],
-      "returns": "None :",
-      "signature": "translate(tx, ty, tz, fromRight=False)"
+      "description": "Multiplies the current matrix by a new translation matrix created from tx, ty and tz. The translation is applied from the left of the matrix by default. That is to say, if T is the new translation matrix, and M is the current matrix, then the result of this operation is M = T * M. *tx, ty, tz - The translation value in each axis.",
+      "examples": [
+        "m = tdu.Matrix()\nm.translate(5, 0, 10)"
+      ]
     },
     {
       "name": "rotate",
+      "signature": "rotate(rx, ry, rz, fromRight=False, pivot=None)",
+      "returns": "None",
       "parameters": [
         {
           "name": "rx",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "ry",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "rz",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "fromRight=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If True, the rotation matrix will be multiplied from the right instead of the left. In this case the operation is M = M * RZ * RY * RX."
         },
         {
           "name": "pivot=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If given, the rotation will be applied around the given pivot. The pivot should be a Vector, Position or a list with 3 entries."
         }
       ],
-      "returns": "None :",
-      "signature": "rotate(rx, ry, rz, fromRight=False, pivot=None)"
+      "description": "Multiplies the current matrix by 3 rotation matrices, first a rotation around the X axis by rx degrees, followed by a rotation around the Y axis by ry degrees, followed by the same for rz. The rotation values are in degrees. The rotation is applied from the left of the matrix by default. So if M is the current matrix, then the result of this operation is M = RZ * RY * RX * M. *rx, ry, rz - The rotation value around each X, Y and Z axis. The value is in degrees. The rotation is applied in XYZ order.",
+      "examples": [
+        "m = tdu.Matrix()\nm.rotate(45, 0, 0)\n\nm = tdu.Matrix()\nm.rotate(0, 0, 90, pivot=[0, 5, 0])\n\nm = tdu.Matrix()\np = tdu.Position(0, 5, 0)\nm.rotate(0, 90, 0, pivot=p)"
+      ]
     },
     {
       "name": "rotateOnAxis",
+      "signature": "rotateOnAxis(rotationAxis, angle, fromRight=False, pivot=None)",
+      "returns": "None",
       "parameters": [
         {
           "name": "rotationAxis",
-          "type": "Any"
+          "type": "Any",
+          "description": "A axis to rotate around. This should be a Vector or a list with 3 entries. It does not need to be normalized."
         },
         {
           "name": "angle",
-          "type": "Any"
+          "type": "Any",
+          "description": "The amount to rotate around the axis, specified in degrees."
         },
         {
           "name": "fromRight=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If True, the rotation matrix will be multiplied from the right instead of the left."
         },
         {
           "name": "pivot=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If given, the rotation will be applied around the given pivot. The pivot should be a Vector, Position or a list with 3 entries."
         }
       ],
-      "returns": "None :",
-      "signature": "rotateOnAxis(rotationAxis, angle, fromRight=False, pivot=None)"
+      "description": "Multiplies the current matrix by a new rotation matrix created by rotation angle degrees around the axis specified by rotationAxis. The angle is in degrees. The rotation is applied from the left of the matrix by default. That is to say, if R is the new rotation matrix specified by rotationAxis and angle, and M is the current matrix, then the result of this operation is M = R * M."
     },
     {
       "name": "scale",
+      "signature": "scale(sx, sy, sz, fromRight=False, pivot=None)",
+      "returns": "None",
       "parameters": [
         {
           "name": "sx",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "sy",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "sz",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "fromRight=False",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If True, the scale matrix will be multiplied from the right instead of the left."
         },
         {
           "name": "pivot=None",
-          "type": "Any"
+          "type": "Any",
+          "description": "(Keyword, Optional) If given, the scale will be applied around the given pivot. The pivot should be a Vector, Position or a list with 3 entries."
         }
       ],
-      "returns": "None :",
-      "signature": "scale(sx, sy, sz, fromRight=False, pivot=None)"
+      "description": "Multiplies the current matrix by a scale matrix created from sx, sy and sz. The scale is applied from the left of the matrix by default. That is to say, if S is the new scale matrix, and M is the current matrix, then the result of this operation is M = S * M. *sx, sy, sz - The scale value along each X, Y and Z axis.",
+      "examples": [
+        "m = tdu.Matrix()\nm.scale(2, 1, 1)\n\nm = tdu.Matrix()\nm.scale(2, 1, 2, pivot=[0, 5, 0])\n\nm = tdu.Matrix()\np = tdu.Position(0, 5, 0)\nm.scale(1, 2, 1, pivot=p)"
+      ]
     },
     {
       "name": "lookat",
+      "signature": "lookat(eyePos, target, up)",
+      "returns": "None",
       "parameters": [
         {
           "name": "eyePos",
-          "type": "Any"
+          "type": "Any",
+          "description": "The position in space of the eye/camera."
         },
         {
           "name": "target",
-          "type": "Any"
+          "type": "Any",
+          "description": "The position in space that should be looked at, from the eyePos."
         },
         {
           "name": "up",
-          "type": "Any"
+          "type": "Any",
+          "description": "The Up vector. Ensure the up vector isn't pointing in the same direction as the lookat direction."
         }
       ],
-      "returns": "None :",
-      "signature": "lookat(eyePos, target, up)"
+      "description": "Multiplies the current matrix by a lookat matrix created using the given values to the matrix. The lookat matrix is applied from the left of the matrix by default. That is to say, if L is the new lookat matrix, and M is the current matrix, then the result of this operation is M = L * M. The values for to parameters can be given as anything that can be treated as a list of 3 values. E.g a tdu.Vector, tdu.Position or simply a list of size 3.",
+      "examples": [
+        "m = tdu.Matrix()\neyeP = tdu.Position(0, 0, -5)\ntarget = tdu.Position(0, 5, 5)\nup = tdu.Position(0, 1, 0)\nm.lookat(eyeP, target, up)"
+      ]
     },
     {
       "name": "decompose",
+      "signature": "decompose()",
+      "returns": "tuple[tuple, tuple, tuple]",
       "parameters": [],
-      "returns": "Tuple(Tuple, Tuple, Tuple) :",
-      "signature": "decompose()"
+      "description": "Decomposes the matrix into its scale, rotate and translate values. These are the same as the translate, rotate and scale that are in the Geometry COMP and other Object components. However due to rotations being able to be solved in different ways, it's likely a decomposed transform matrix from a Geometry COMP will not have the same values as its parameter. The resulting transform is the same though. This function returns a tuple of tuples (3 tuples), which are the scale, rotate and translate values respectively.",
+      "examples": [
+        "s, r, t = m.decompose()"
+      ]
     },
     {
       "name": "projectionFrustum",
+      "signature": "projectionFrustum(left, right, bottom, top, near, far)",
+      "returns": "None",
       "parameters": [
         {
           "name": "left",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "right",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "bottom",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "top",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "near",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "far",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "None :",
-      "signature": "projectionFrustum(left, right, bottom, top, near, far)"
+      "description": "Replaces the contents of the matrix with a projection matrix using the given frustum extents. The left, right, bottom, top extents are located on the near plane. The depth range generated by this matrix will be [0,1] from near to far, as is required by Vulkan."
     },
     {
       "name": "projectionFovX",
+      "signature": "projectionFovX(fovX, aspectX, aspectY, near, far)",
+      "returns": "None",
       "parameters": [
         {
           "name": "fovX",
-          "type": "Any"
+          "type": "Any",
+          "description": "The horizontal FOV, specified in degrees."
         },
         {
           "name": "aspectX",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "aspectY",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "near",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         },
         {
           "name": "far",
-          "type": "Any"
+          "type": "Any",
+          "description": ""
         }
       ],
-      "returns": "None :",
-      "signature": "projectionFovX(fovX, aspectX, aspectY, near, far)"
+      "description": "Replaces the contents of the matrix with a projection matrix defined by the FOV(given in degrees), an aspect ratio and near/far planes. The depth range generated by this matrix will be [0,1] from near to far, as is required by Vulkan. *aspectX, aspectY - The aspect ration values. These can be something like 16 and 9 for an aspect or the render resolution such as 1920 and 1080. The results will be the same for the same ratio."
+    },
+    {
+      "name": "projectAndClip",
+      "signature": "projectAndClip(pos : TDU.Position)",
+      "returns": "TDU.Position None",
+      "parameters": [
+        {
+          "name": "pos : TDU.Position",
+          "type": "Any",
+          "description": "The position to be projected."
+        }
+      ],
+      "description": "Applies a projection matrix to a position if it's within the normalized clip space. Returns None if projected position is clipped."
     },
     {
       "name": "projectionStereo",
+      "signature": "projectionStereo(ipd : float, convergeZ : float, fovX : float, aspectX : float, aspectY : float, near : float, far : float, rightEye : bool=False)",
+      "returns": "None",
       "parameters": [
         {
-          "name": "ipd",
-          "type": "Any"
+          "name": "ipd : float",
+          "type": "Any",
+          "description": "Interpupillary distance of the user, generally specified in meters. Typically between 0.05 and 0.08"
         },
         {
-          "name": "convergeZ",
-          "type": "Any"
+          "name": "convergeZ : float",
+          "type": "Any",
+          "description": ""
         },
         {
-          "name": "fovX",
-          "type": "Any"
+          "name": "fovX : float",
+          "type": "Any",
+          "description": "The field of view in the X direction, in degrees."
         },
         {
-          "name": "aspectX",
-          "type": "Any"
+          "name": "aspectX : float",
+          "type": "Any",
+          "description": ""
         },
         {
-          "name": "aspectY",
-          "type": "Any"
+          "name": "aspectY : float",
+          "type": "Any",
+          "description": ""
         },
         {
-          "name": "near",
-          "type": "Any"
+          "name": "near : float",
+          "type": "Any",
+          "description": ""
         },
         {
-          "name": "far",
-          "type": "Any"
+          "name": "far : float",
+          "type": "Any",
+          "description": ""
         },
         {
-          "name": "rightEye = false",
-          "type": "Any"
+          "name": "rightEye : bool=False",
+          "type": "Any",
+          "description": "(Keyword, Optional) If set to True, the matrix will contain the projection for the right eye, otherwise it will contain the projection for the left eye."
         }
       ],
-      "returns": "None :",
-      "signature": "projectionStereo(ipd, convergeZ, fovX, aspectX, aspectY, near, far, rightEye = false)"
+      "description": "Replaces the contents of the matrix with an asymetrical projection matrix suitable for stereo rendering. The left eye's projection matrix is given by default, set rightEye=True to get the right eye's instead. For proper rendering, the cameras will also need to be translated in X by -ipd/2 and +ipd/2 for the left and right eyes respectively. The depth range generated by this matrix will be [0,1] from near to far, as is required by Vulkan. *covergeZ - distance in Z from the camera where the stereo convergence should occur, in the same units as ipd. *aspectX, aspectY - The aspect ratio values. These can be something like 16 and 9 for an aspect or the render resolution such as 1920 and 1080. The results will be the same for the same ratio. *near, far - The near and far plane distances."
     },
     {
-      "name": "square",
-      "parameters": [
-        {
-          "name": "0",
-          "type": "Any"
-        },
-        {
-          "name": "0",
-          "type": "Any"
-        }
-      ],
-      "returns": "&gt; (1,1) space to a space defined by an arbitrary quadrilateral (blX, blY) -&gt; (trX, trY). The 4 corners of the quadrilateral are given ('bl' means bottom left, 'tr' means top right etc.).  ",
-      "signature": "square(0,0)"
+      "name": "[]",
+      "signature": "[row, column]",
+      "returns": "float",
+      "parameters": [],
+      "description": "Gets or sets the specified entry in the matrix.",
+      "examples": [
+        "tx = m[0, 3]\nm[0, 3] = tx + 5"
+      ]
+    },
+    {
+      "name": "*",
+      "signature": "*Matrix * Matrix",
+      "returns": "TDU.Matrix",
+      "parameters": [],
+      "description": "Performs a matrix multiplication returns the results in a new matrix.",
+      "examples": [
+        "newM = m1 * m2"
+      ]
+    },
+    {
+      "name": "-",
+      "signature": "-Matrix - Matrix",
+      "returns": "TDU.Matrix",
+      "parameters": [],
+      "description": "Subtracts the matrices, component-by-component, and returns the results in a new matrix."
+    },
+    {
+      "name": "+",
+      "signature": "+Matrix + Matrix",
+      "returns": "TDU.Matrix",
+      "parameters": [],
+      "description": "Adds the matrices, component-by-component, and returns the results in a new matrix"
+    },
+    {
+      "name": "*v",
+      "signature": "*vMatrix * TDU.Vector",
+      "returns": "TDU.Vector",
+      "parameters": [],
+      "description": "Multiplies the vector by the matrix and returns the a new vector as the result. Since a Vector is direction only and has no notion of a position, the translate part of the matrix does not get applied to the vector.",
+      "examples": [
+        "newV = M * v"
+      ]
+    },
+    {
+      "name": "*p",
+      "signature": "*pMatrix * TDU.Position",
+      "returns": "TDU.Position",
+      "parameters": [],
+      "description": "Multiplies the position by the matrix and returns the a new position as the result. If the matrix was not an transformation matrix, such as a projection matrix instead, the perspective divide by W will automatically be applied to X, Y and Z.",
+      "examples": [
+        "newP = M * p"
+      ]
     }
   ],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/Matrix_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Matrix_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the Matrix_Class wiki page",
+      "url": "https://docs.derivative.ca/Matrix_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }

@@ -1,25 +1,73 @@
 {
   "className": "Point",
   "displayName": "Point Class",
-  "description": "A Point describes an instance to a single geometry point.  They are accessible through the SOP.points member.",
   "category": "General",
-  "fileName": "Point_Class.htm",
+  "description": "A Point describes an instance to a single geometry point. They are accessible through the SOP.points member.",
   "members": [
     {
       "name": "index",
-      "id": "content",
       "returnType": "int",
       "readOnly": true,
-      "description": ""
+      "description": "The point index in the list."
+    },
+    {
+      "name": "owner",
+      "returnType": "OP",
+      "readOnly": true,
+      "description": "The OP to which this object belongs."
+    },
+    {
+      "name": "P",
+      "returnType": "td.AttributeData",
+      "readOnly": false,
+      "description": "The coordinates as AttributeData. Individual components can be read or written with the [] operator.",
+      "examples": [
+        "point.P[0] = 5\npoint.P = (1,0,1)"
+      ]
+    },
+    {
+      "name": "x",
+      "returnType": "float",
+      "readOnly": false,
+      "description": "Get or set x coordinate value. This is the same as P[0]."
+    },
+    {
+      "name": "y",
+      "returnType": "float",
+      "readOnly": false,
+      "description": "Get or set y coordinate value. This is the same as P[1]."
+    },
+    {
+      "name": "z",
+      "returnType": "float",
+      "readOnly": false,
+      "description": "Get or set z coordinate value. This is the same as P[2]."
+    },
+    {
+      "name": "normP",
+      "returnType": "tdu.Position",
+      "readOnly": true,
+      "description": "The normalized position of this point within the bounding box of the SOP. Will always be in the range [0,1]. Expressed as tdu.Position object."
     }
   ],
   "methods": [
     {
       "name": "destroy",
+      "signature": "destroy()",
+      "returns": "None",
       "parameters": [],
-      "returns": "None :",
-      "signature": "destroy()"
+      "description": "Destroy and remove the actual point this object refers to. This operation is only valid when the primitive belongs to a scriptSOP. Note: after this call, other existing Point objects in this SOP may no longer be valid."
     }
   ],
-  "enhanced": true
+  "url": "https://docs.derivative.ca/Point_Class",
+  "sourceUrl": "https://docs.derivative.ca/api.php?action=parse&page=Point_Class&prop=wikitext",
+  "lastUpdated": "2026-12-25T00:00:00.000Z",
+  "processingVersion": "3.0.0",
+  "_provenance": [
+    {
+      "fact": "scraped from the Point_Class wiki page",
+      "url": "https://docs.derivative.ca/Point_Class",
+      "fetchedAt": "2026-12-25T00:00:00.000Z"
+    }
+  ]
 }
