@@ -92,7 +92,7 @@ async function main() {
     description: 'Authoritative create() tokens and parameter scripting-names per operator, scraped from docs.derivative.ca (Summary opClass + {{Parameter}} templates).',
     _provenance: [{ fact: 'createType = wiki Summary opClass minus "_Class"; parName = {{Parameter|parName}}', url: 'https://docs.derivative.ca/api.php?action=parse&prop=wikitext', fetchedAt: STAMP }],
     generatedAt: STAMP,
-    operators: map,
+    operators: Object.fromEntries(Object.entries(map).sort(([a], [b]) => (a < b ? -1 : 1))),  // stable order, readable diffs
   };
   await fs.writeFile(join(OUTDIR, 'operators.json'), JSON.stringify(out, null, 2) + '\n');
 
