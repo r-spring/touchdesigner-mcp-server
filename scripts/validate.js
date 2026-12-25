@@ -246,6 +246,28 @@ check('C5: accumulate_pop paramsVerified', accum.paramsVerified === true);
   if (stale.length) fails[fails.length - 1] += ' -> ' + stale.join('; ');
 }
 
+// C24 — every tool is documented, and relative links in the front-page docs resolve.
+{
+  const bad = [];
+  const toolNames = (await fs.readdir(join(d, 'tools'))).filter(f => f.endsWith('.js')).map(f => f.slice(0, -3));
+  for (const f of ['README.md', 'docs/tools.md', 'SETUP-INSTRUCTIONS.md', 'td-bridge/README.md']) {
+    const t = await fs.readFile(join(d, f), 'utf8');
+    if (f === 'README.md' || f === 'docs/tools.md') for (const n of toolNames) if (!t.includes(n)) bad.push(`${f}: ${n} undocumented`);
+    for (const [, a, b] of t.matchAll(/\]\(([^)\s]+)\)|(?:src|href)="([^"]+)"/g)) {
+      const link = a || b;
+      if (/^https?:/.test(link)) continue;
+      const [path, anchor] = link.split('#');
+      const target = path ? join(d, f, '..', path) : join(d, f);
+      const text = await fs.readFile(target, 'utf8').catch(() => null);
+      if (text === null) { bad.push(`${f} -> ${link}`); continue; }
+      const slugs = [...text.matchAll(/^#+ (.+)$/gm)].map(m => m[1].toLowerCase().replace(/[^\w\- ]/g, '').replace(/ /g, '-'));
+      if (anchor && !slugs.includes(anchor)) bad.push(`${f} -> ${link}`);
+    }
+  }
+  check('C24: tools documented, doc links resolve', bad.length === 0);
+  if (bad.length) fails[fails.length - 1] += ' -> ' + bad.join('; ');
+}
+
 // C14 GLSL output declarations
 const glsl = JSON.parse(await fs.readFile(join(d, 'wiki/data/experimental/glsl.json'), 'utf8'));
 const glslStr = JSON.stringify(glsl);

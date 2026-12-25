@@ -12,8 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Brings every data file up to the current official build, **2025.33550** (Dec 6 2026, Python
 3.11.18), and tracks the active experimental series, **2026.20000** (build 2026.20987, Python
 3.14.3 free-threading). All data comes from docs.derivative.ca; nothing was tested inside a
-running copy of 2025.33550. If your project already has the bridge, paste `bootstrap.py` into
-the Textport again to update it (see `td-bridge/README.md`).
+running copy of 2025.33550. If your project already has the bridge, update it with the one
+line in `td-bridge/README.md`.
 
 **Added**
 - 16 newly mapped operators. New to the catalog: Script POP, glTF In COMP, glTF Out COMP
@@ -27,10 +27,18 @@ the Textport again to update it (see `td-bridge/README.md`).
   now lists the inherited members and methods.
 - `td_set_parameter` adds sequence blocks as needed, so `const2value` on a Constant CHOP or
   `vec1name` on a GLSL TOP works without pressing + in TouchDesigner first.
+- The bridge installs and updates with one line in the Textport. `bootstrap.py` downloads
+  `router.py` when there is no local copy, and a failed download keeps the installed one
+  (before, re-running it without editing a path replaced the router with a placeholder).
+- New README. The full tool reference moved to `docs/tools.md`.
 - `scripts/rescrape-operators.js` (all families) and `scrape-python-class.js --refresh`, so the
   next TouchDesigner release can be picked up with one command each.
 
 **Fixed**
+- `td_run_python` could never run: it waited for a bridge flag that does not exist. It is
+  still off by default, and `TD_MCP_ALLOW_PYTHON=1` in the server's environment turns it on.
+- Install instructions named an npm package that was never published (`@r-spring/td-mcp`).
+  They now install from GitHub.
 - Parameters documented on shared wiki pages were missing everywhere: Geometry COMP had 0
   mapped parameters (now 113), and COMPs lacked translate/size, TOPs lacked
   resolution/pixel format. All 669 operators now carry documented parameters and scripting names
@@ -52,7 +60,7 @@ the Textport again to update it (see `td-bridge/README.md`).
 - Dependency lockfile updated within the existing version ranges, which clears the `npm audit`
   findings for the MCP SDK (1.29.0 to 1.32.3), cross-spawn and body-parser. Those left need a
   major upgrade of cheerio (offline doc processors only) or zod.
-- validate.js grew to 51 checks, including doc counts versus data.
+- validate.js grew to 52 checks, including doc counts versus data.
 
 ### Live Control
 

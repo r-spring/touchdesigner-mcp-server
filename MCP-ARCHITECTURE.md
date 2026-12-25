@@ -330,7 +330,7 @@ performDirectSearch(query, options) {
 
 #### Global Installation
 ```bash
-npm install -g @r-spring/td-mcp
+npm install -g github:r-spring/touchdesigner-mcp-server
 ```
 
 #### VS Code / Codium Configuration
@@ -338,7 +338,7 @@ npm install -g @r-spring/td-mcp
 {
   "td-mcp": {
     "command": "npx",
-    "args": ["@r-spring/td-mcp"]
+    "args": ["-y", "github:r-spring/touchdesigner-mcp-server"]
   }
 }
 ```
@@ -751,7 +751,7 @@ Operator data lives in `wiki/data/processed/` as JSON files. Each file follows t
 
 #### Test TD-MCP Documentation Server startup
 ```bash
-npx @r-spring/td-mcp
+npx -y github:r-spring/touchdesigner-mcp-server
 # Expected output (on stderr) includes:
 # Ready with 669 operators, 14 tutorials, and 209 Python classes
 # All 39 tools registered (21 knowledge + 18 live-control)

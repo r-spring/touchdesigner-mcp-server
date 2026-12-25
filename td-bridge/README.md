@@ -27,16 +27,20 @@ response : { "ok": true|false, "id", "result": <any>,
 
 You have two options.
 
-### Option A — paste `bootstrap.py` into the Textport (recommended)
+### Option A — one line in the Textport (recommended)
 
 1. Open TouchDesigner. Open the **Textport** (`Alt + T`).
-2. Open `td-bridge/bootstrap.py`, **edit the `ROUTER_PY_PATH` constant** at the
-   top to the absolute path of `td-bridge/router.py` on your machine, e.g.
-   `ROUTER_PY_PATH = 'C:/dev/touchdesigner-mcp-server/td-bridge/router.py'`.
-   (If you skip this, the bridge is still built but you must paste `router.py`
-   into the `router` Text DAT by hand.)
-3. Paste the whole edited `bootstrap.py` into the Textport and press Enter.
-4. The Textport prints your token:
+2. Paste this line and press Enter:
+
+   ```python
+   import urllib.request as u; exec(u.urlopen('https://raw.githubusercontent.com/r-spring/touchdesigner-mcp-server/main/td-bridge/bootstrap.py').read().decode())
+   ```
+
+   This downloads `bootstrap.py` and `router.py` from this repository's `main`
+   branch and runs them inside TouchDesigner. To use your own copy instead, or to
+   work offline, set `ROUTER_PY_PATH` at the top of `bootstrap.py` to the absolute
+   path of your `router.py` and paste the whole file.
+3. The Textport prints your token:
 
    ```
    [td_mcp] TD_MCP_TOKEN = <64 hex chars>
@@ -50,8 +54,9 @@ Execute DAT (mints the token on project start), a private `token` Text DAT, and
 ### Updating an existing bridge
 
 A project that already has `/td_mcp` keeps the old `router.py` until you replace it.
-Paste `bootstrap.py` into the Textport again (same steps as above): it refreshes the
-callbacks in place and keeps your token and sandbox. If you use a saved `.tox`, save it again.
+Paste the same line again: it refreshes the callbacks in place and keeps your token and
+sandbox. The `router   :` line it prints says where the new code came from; if the download
+fails, the installed copy is kept. Then save the project, and the `.tox` if you use one.
 
 ### Option B — save a `.tox` and drag it in
 
@@ -105,9 +110,10 @@ on request, so it is locked down in depth:
    `allow_outside_sandbox: true`. The MCP tools default their `parent`/`path`
    to `/td_mcp/sandbox`.
 4. **Python off by default.** The `run_python` command runs free-form Python
-   only when the request sets `allow_python: true`. The corresponding MCP tool
-   (`td_run_python`) documents this in its schema and is disabled unless you
-   opt in. Treat it as full code execution inside TD.
+   only when the request sets `allow_python: true`. The MCP tool `td_run_python`
+   sends that only when you set `TD_MCP_ALLOW_PYTHON=1` in the MCP server's
+   environment; the AI cannot turn it on itself. Treat it as full code
+   execution inside TD: it is not confined to the sandbox.
 5. **Bind / network exposure.** On TouchDesigner **2025.33070 or newer** the
    bootstrap sets the Web Server DAT's `Local Address` parameter to
    `127.0.0.1`, so only this machine can reach the bridge. To drive TD from

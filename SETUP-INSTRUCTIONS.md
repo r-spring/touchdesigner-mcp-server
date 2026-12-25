@@ -1,8 +1,8 @@
 # TD-MCP Setup Instructions
 
 This guide covers installing and configuring the TouchDesigner MCP Server (v3.0.0) for use with
-VS Code/Codium and Claude Desktop. Read the [README](README.md) for a feature overview and full
-tool reference.
+VS Code/Codium and Claude Desktop. Read the [README](README.md) for an overview and the
+[tool reference](docs/tools.md) for every option.
 
 ## Requirements
 
@@ -14,18 +14,23 @@ tool reference.
 
 ## Installation
 
-### Option A: Global npm install (recommended)
+The server installs straight from GitHub. (The npm package `@bottobot/td-mcp` is an old
+version, 2.8.0, without the live-control tools.) Options A and B also need
+[Git](https://git-scm.com).
+
+### Option A: npx (recommended)
+
+Nothing to install. Use the npx configuration shown below; npx downloads the server the
+first time your AI app starts it.
+
+### Option B: Global install
 
 ```bash
-npm install -g @r-spring/td-mcp
+npm install -g github:r-spring/touchdesigner-mcp-server
 ```
 
-After installation, `td-mcp` is available as a command on your PATH.
-
-### Option B: npx (no install required)
-
-Use `npx @r-spring/td-mcp` in place of `td-mcp` in all configuration examples below.
-npx downloads the package on first use and caches it locally.
+After installation, `td-mcp` is available as a command on your PATH. Run the same command
+again to update.
 
 ### Option C: Run from source
 
@@ -68,34 +73,66 @@ Add the server entry inside the `"mcpServers"` object:
   "mcpServers": {
     "td-mcp": {
       "command": "npx",
-      "args": ["@r-spring/td-mcp"]
+      "args": ["-y", "github:r-spring/touchdesigner-mcp-server"],
+      "env": { "TD_MCP_TOKEN": "paste-your-token" }
     }
   }
 }
 ```
 
-Restart Claude Desktop after saving the file.
+`TD_MCP_TOKEN` is only needed to control a running TouchDesigner; see
+[Connect TouchDesigner](#connect-touchdesigner). Restart Claude Desktop after saving the file.
+
+### Claude Code
+
+```bash
+claude mcp add --env TD_MCP_TOKEN=paste-your-token --transport stdio td-mcp -- npx -y github:r-spring/touchdesigner-mcp-server
+```
+
+On Windows (not WSL), write `cmd /c npx` instead of `npx`.
 
 ### VS Code / Codium with MCP Extensions
 
-Add to your MCP settings (`.vscode/mcp.json` or the extension's settings UI):
+VS Code itself reads `.vscode/mcp.json`:
 
 ```json
 {
-  "td-mcp": {
-    "command": "npx",
-    "args": ["@r-spring/td-mcp"]
+  "servers": {
+    "td-mcp": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "github:r-spring/touchdesigner-mcp-server"],
+      "env": { "TD_MCP_TOKEN": "paste-your-token" }
+    }
   }
 }
 ```
+
+Extensions such as Roo Code have their own MCP settings file and use the `mcpServers` form
+shown for Claude Desktop.
 
 Reload the VS Code window after changing MCP settings.
 
 ### Any MCP-compatible client
 
 The server uses the MCP stdio transport. Point your client at the `td-mcp` binary
-(global install) or `npx @r-spring/td-mcp`. The server does **not** open a network
-port — it communicates exclusively over stdin/stdout.
+(global install) or `npx -y github:r-spring/touchdesigner-mcp-server`. The server does **not** open a
+network port: it talks to your client over stdin/stdout, and to TouchDesigner by calling the
+bridge.
+
+## Connect TouchDesigner
+
+The 18 `td_*` tools need the bridge running inside TouchDesigner. In TouchDesigner, open the
+Textport (`Alt+T`), paste this line and press Enter:
+
+```python
+import urllib.request as u; exec(u.urlopen('https://raw.githubusercontent.com/r-spring/touchdesigner-mcp-server/main/td-bridge/bootstrap.py').read().decode())
+```
+
+Copy the token it prints into `TD_MCP_TOKEN` in the configuration above, restart your AI app,
+and ask it to run `td_status`. Paste the same line again whenever you want to update the
+bridge; it keeps your token. Details and security notes are in the
+[bridge guide](td-bridge/README.md).
 
 ## Verify the Installation
 
@@ -118,7 +155,7 @@ TouchDesigner MCP Server for VS Code/Codium
 
 [Server] TD MCP v3.0.0 initialized successfully
 [Server] Ready with 669 operators, 14 tutorials, and 209 Python classes
-[Server] All 21 tools registered
+[Server] All 39 tools registered (21 knowledge + 18 live-control)
 ```
 
 This diagnostic output is written to **stderr**, so it never corrupts the JSON-RPC stream on
@@ -136,7 +173,11 @@ Try one of these prompts:
 - "Show me a network template for an audio-reactive visualization"
 - "What new features are in the latest experimental TouchDesigner build?"
 
-## Available Tools (21 Total)
+## Available Tools (39 Total)
+
+### Live-Control Tools
+
+The 18 `td_*` tools are listed in the [tool reference](docs/tools.md#live-control-tools-18-total).
 
 ### Operator Tools
 
@@ -189,7 +230,7 @@ Try one of these prompts:
 | `get_experimental_build`   | Details for a specific experimental TD build series           |
 | `list_experimental_builds` | List experimental series grouped by feature area              |
 
-See the [README](README.md) for full parameter documentation for each tool.
+See the [tool reference](docs/tools.md) for full parameter documentation for each tool.
 
 ## Upgrading from Earlier Versions
 
@@ -237,7 +278,7 @@ upgrading.
 
 ### get_experimental_build returns an error
 - Use `list_experimental_builds` first to see valid series IDs
-- Valid series IDs follow the format `YYYY.NNNNN` (e.g., `2025.10000`)
+- Valid series IDs follow the format `YYYY.NNNNN` (e.g., `2026.20000`)
 - Omit the `series_id` parameter to get the latest experimental series
 
 ## How the Server Works
@@ -251,10 +292,10 @@ This is a pure MCP stdio server. Your MCP client:
 5. When the session ends, the client terminates the process
 
 The server reads all documentation from local JSON files bundled with the package.
-It makes no network requests. TouchDesigner does not need to be installed or running.
+The lookup tools make no network requests and work without TouchDesigner. The `td_*` tools
+connect only to the bridge in your own TouchDesigner.
 
 ## Support
 
 - [GitHub Issues](https://github.com/r-spring/touchdesigner-mcp-server/issues)
 - [TouchDesigner Docs](https://docs.derivative.ca)
-- [NPM Package](https://www.npmjs.com/package/@r-spring/td-mcp)

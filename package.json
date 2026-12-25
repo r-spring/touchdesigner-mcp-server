@@ -51,7 +51,8 @@
     "wiki/data/",
     "README.md",
     "CHANGELOG.md",
-    "SETUP-INSTRUCTIONS.md"
+    "SETUP-INSTRUCTIONS.md",
+    "docs/"
   ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
