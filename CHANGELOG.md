@@ -16,6 +16,8 @@ running copy of 2025.33550. If your project already has the bridge, update it wi
 line in `td-bridge/README.md`.
 
 **Added**
+- `td-mcp live-test`: builds every template, pattern and buildable shader in a running
+  TouchDesigner, checks errors, renders and parameter names, then cleans up.
 - 16 newly mapped operators. New to the catalog: Script POP, glTF In COMP, glTF Out COMP
   (2025.33070), Time Filter POP, Nuitrack CHOP, Nuitrack TOP (2025.33230), Color Mix POP,
   Delaunay POP (2025.33550) and Line Thick POP. The 7 NVIDIA operators had no create token

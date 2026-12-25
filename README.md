@@ -123,6 +123,14 @@ The server sends nothing to me or anyone else. The documentation is in files on 
 
 Looking things up works pretty darn well. Building live is newer. It was last run in a real TouchDesigner on build 2025.32820, where it built and rendered a feedback network from start to finish. The changes for 2025.33550 pass the automated tests, which run against a stand-in, not the real thing.
 
+You can check it on your own setup. With TouchDesigner open and the bridge installed, run this in a terminal and paste your token when it asks:
+
+```bash
+npx -y github:r-spring/touchdesigner-mcp-server live-test
+```
+
+It builds every template, pattern and shader in a test COMP of its own, reports what works, and cleans up after itself.
+
 ## Please complain!
 
 If something is broken or missing, [PLEASE COMPLAIN](https://github.com/r-spring/touchdesigner-mcp-server/issues)! Tell me what you asked for, what you got and which TouchDesigner build you're on. I'm just one guy with only so many tokens to burn, so if you want more of this, [buy me a beer](https://buymeacoffee.com/r.spring) or [sponsor me on GitHub](https://github.com/sponsors/r-spring) and I'll work on it.

@@ -58,6 +58,13 @@ Paste the same line again: it refreshes the callbacks in place and keeps your to
 sandbox. The `router   :` line it prints says where the new code came from; if the download
 fails, the installed copy is kept. Then save the project, and the `.tox` if you use one.
 
+### Testing it
+
+`npx -y github:r-spring/touchdesigner-mcp-server live-test` checks the live tools against your
+running TouchDesigner. It works inside one new COMP in the sandbox (`live_test`), removes it at
+the end, and touches nothing else. `--keep` leaves the test networks in place; `--images <folder>`
+saves the rendered pictures. It asks for the token if `TD_MCP_TOKEN` is not set.
+
 ### Option B — save a `.tox` and drag it in
 
 After running Option A once, right-click `/td_mcp` → **Save Component .tox**.
