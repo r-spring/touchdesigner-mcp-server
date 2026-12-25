@@ -5,6 +5,7 @@
 <p align="center"><b>Tell your AI what you want to see. It builds the network in TouchDesigner while you watch.</b></p>
 
 <p align="center">
+<a href="https://github.com/r-spring/touchdesigner-mcp-server/releases/latest"><img src="https://img.shields.io/github/v/release/r-spring/touchdesigner-mcp-server" alt="Latest release"></a>
 <a href="https://derivative.ca/download"><img src="https://img.shields.io/badge/TouchDesigner-2025.33550-7b5cf0" alt="TouchDesigner 2025.33550"></a>
 <a href="docs/tools.md"><img src="https://img.shields.io/badge/MCP-39_tools-0078D4" alt="39 MCP tools"></a>
 <a href="docs/tools.md#core-operator-tools"><img src="https://img.shields.io/badge/operators-669-3fb950" alt="669 operators"></a>

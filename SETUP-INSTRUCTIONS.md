@@ -1,6 +1,6 @@
 # TD-MCP Setup Instructions
 
-This guide covers installing and configuring the TouchDesigner MCP Server (v3.0.0) for use with
+This guide covers installing and configuring the TouchDesigner MCP Server (v3.1.0) for use with
 VS Code/Codium and Claude Desktop. Read the [README](README.md) for an overview and the
 [tool reference](docs/tools.md) for every option.
 
@@ -145,7 +145,7 @@ td-mcp
 You should see output similar to:
 
 ```
-TD-MCP v3.0.0 Server Starting...
+TD-MCP v3.1.0 Server Starting...
 ================================
 TouchDesigner MCP Server for VS Code/Codium
 
@@ -153,7 +153,7 @@ TouchDesigner MCP Server for VS Code/Codium
 [Server] Initialization took 843ms (0.84s)
 [Patterns] Loaded 32 workflow patterns
 
-[Server] TD MCP v3.0.0 initialized successfully
+[Server] TD MCP v3.1.0 initialized successfully
 [Server] Ready with 669 operators, 14 tutorials, and 209 Python classes
 [Server] All 39 tools registered (21 knowledge + 18 live-control)
 ```
@@ -233,6 +233,13 @@ The 18 `td_*` tools are listed in the [tool reference](docs/tools.md#live-contro
 See the [tool reference](docs/tools.md) for full parameter documentation for each tool.
 
 ## Upgrading from Earlier Versions
+
+### From v3.0.0
+
+Nothing to change in your configuration if you run the server from GitHub or a clone. If you
+installed a bridge before, paste the line from [Connect TouchDesigner](#connect-touchdesigner)
+again to update it. If your configuration still names an npm package, change it to
+`github:r-spring/touchdesigner-mcp-server`.
 
 ### From v2.8.0
 

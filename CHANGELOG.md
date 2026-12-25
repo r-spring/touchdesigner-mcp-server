@@ -5,7 +5,10 @@ All notable changes to the TouchDesigner MCP Server will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [3.1.0] - 2026-12-25
+
+The first GitHub release since 2.6.1. It also carries everything listed under 3.0.0, 2.8.0 and
+2.7.0 below.
 
 ### TouchDesigner 2025.33550 refresh (2026-12-25)
 
@@ -627,7 +630,7 @@ and restart your MCP server.
 Major architecture change from standalone application to MCP server:
 
 1. Uninstall the old standalone application
-2. Install via npm: `npm install -g @r-spring/td-mcp`
+2. Install from GitHub: `npm install -g github:r-spring/touchdesigner-mcp-server`
 3. Configure in VS Code MCP settings
 4. Remove old configuration files (no longer needed)
 

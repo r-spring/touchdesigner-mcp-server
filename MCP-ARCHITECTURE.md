@@ -94,7 +94,7 @@ VS Code/Claude <--stdio--> MCP Server <
 
 ### Overview
 
-A pure MCP server (v3.0.0) providing comprehensive TouchDesigner documentation: operator
+A pure MCP server (v3.1.0) providing comprehensive TouchDesigner documentation: operator
 reference, Python API docs, tutorials, advanced technique patterns, version history, and
 experimental build tracking — all served from local JSON files with zero network requests.
 
@@ -164,7 +164,7 @@ td-mcp/
     └── enrich-top-operators.js            # Add tips/examples to operators
 ```
 
-### Key Metrics (v3.0.0)
+### Key Metrics (v3.1.0)
 
 | Resource                  | Count  | Notes                                      |
 |---------------------------|--------|--------------------------------------------|
@@ -358,6 +358,7 @@ npm install -g github:r-spring/touchdesigner-mcp-server
 
 | Version | Date       | Key Changes                                                                   |
 |---------|------------|-------------------------------------------------------------------------------|
+| 3.1.0   | 2026-12-25 | Live control of a running TouchDesigner (18 `td_*` tools, 39 in total), data refreshed to 2025.33550 (669 operators, 209 Python classes), one-line bridge install, `live-test` |
 | 3.0.0   | 2026-06-25 | Modernization: 661 operators (+31 incl. missing POP members), 214 Python classes (expanded from a deduplicated 68), TD 2025 + 2025.30000 support; stdout→stderr logging, search index removed from boot/package, real stats, `files` allowlist fix, version data rewritten from live sources |
 | 2.8.0   | 2026-02-21 | 9 new tools (21 total): version system, experimental KB, core enhancements, experimental builds |
 | 2.7.0   | 2026-02-21 | 4 new tools (12 total): search_tutorials, get_operator_examples, list_python_classes, compare_operators |
@@ -790,7 +791,7 @@ assistants. The separation between documentation (21 knowledge tools) and live c
 4. **Scalability**: Add new tools without affecting existing ones
 5. **Flexibility**: Support multiple transport and deployment options
 
-The TD-MCP documentation server (v3.0.0) covers the complete TouchDesigner ecosystem and is
+The TD-MCP documentation server (v3.1.0) covers the complete TouchDesigner ecosystem and is
 current with TouchDesigner 2025 (build 2025.33550, Python 3.11.18) plus the 2026.20000 experimental series:
 stable operator documentation (669 operators), Python scripting reference (209 classes),
 interactive tutorials, version history, advanced technique patterns, and experimental build
